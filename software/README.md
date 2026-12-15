@@ -2,7 +2,7 @@
 
 Área reservada para software de apoio executado em computador: ferramentas de consulta, recepção/decodificação de vídeo em Linux e utilitários de análise.
 
-Estado em 15/12/2026: **vazio**.
+Estado em 15/12/2026: ferramenta `fh8810/` de investigação somente leitura da câmera (ver `fh8810/README.md`). Demais utilitários ainda não iniciados.
 
 Trabalho previsto (proposta, ainda não iniciado), conforme [docs/04-fh8810-lab.md](../docs/04-fh8810-lab.md) e [docs/03-video.md](../docs/03-video.md):
 

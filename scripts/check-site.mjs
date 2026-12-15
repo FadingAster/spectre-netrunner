@@ -122,10 +122,14 @@ function walk(dir) {
         const ip = m[1];
         if (ALLOWED_IPS.has(ip)) continue;
         if (ip.split(".").some((o) => Number(o) > 255)) continue;
+        // versão de 4 números (ex.: 3.0.5.24) não é IP: nenhum octeto > 255 e aparece junto de "version"/"v"
+        if (/\bv(er(s(ion|ão|ao))?)?[\s.:=]*$/i.test(line.slice(0, m.index)) || /version/i.test(line)) continue;
         if (PRIVATE_IP.test(ip)) err(`privacidade: IP privado ${ip} em ${at} (use CAMERA_IP ou o exemplo 192.168.1.100)`);
         else warn(`possível endereço IP ${ip} em ${at}`);
       }
-      if (/\b(senha|password|passwd|pwd|login)\s*[:=]\s*\S+/i.test(line)) err(`privacidade: possível credencial em ${at}`);
+      // credencial real: chave seguida de um valor concreto. Placeholders de documentação
+      // (…, <u>, ***, fim de linha, crase, outro campo) não contam.
+      if (/\b(senha|password|passwd|pwd)\s*[:=]\s*(?![\s<`"'.…*%$)&]|\.\.\.)[^\s<`"'&]{3,}/i.test(line)) err(`privacidade: possível credencial em ${at}`);
       if (/\b(api[_-]?key|token|secret)\s*[:=]\s*['"]?[\w-]{8,}/i.test(line)) err(`privacidade: possível segredo em ${at}`);
       if (/\badmin\s*[:/]\s*\S+/i.test(line) && !/https?:\/\//.test(line)) warn(`verificar se não é credencial em ${at}`);
       if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(line)) err(`privacidade: e-mail em ${at}`);

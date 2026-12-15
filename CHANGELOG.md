@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — FH8810: Telnet, mapa da interface e API sem autenticação
+
+- Ferramenta local somente leitura `software/fh8810/fh8810.mjs` (GET e leitura de banner Telnet; IP via `local/camera.env`, logs em `local/`).
+- Confirmado login de shell na porta 23 (sem credenciais enviadas). `getAllPort` revelou RTSP 8554 e DEV_MANAGE 6688; portas 6688/8554/1234 abertas, 554/1935/22 fechadas. Vários GETs da API respondem sem autenticação. Registro em `tests/2026-12-15-fh8810-telnet-api.md` e `docs/04-fh8810-lab.md`.
+
 Mudanças do **repositório e do site**. O histórico de decisões técnicas do projeto está em [docs/07-decisoes.md](docs/07-decisoes.md).
 
 Formato: data (AAAA-MM-DD), o que mudou e por quê. Não registrar aqui resultados de teste não observados.

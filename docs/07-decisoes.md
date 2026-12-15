@@ -19,6 +19,7 @@ Datas aproximadas do histórico recuperado, todas de dezembro de 2026. Nenhum it
 | 15/12 | Rede via roteador; ping, HTTP, login administrativo | Firmware v170825.1030 identificado |
 | 15/12 | DevTools/curl revelaram API PSIA/YG, dois canais | Limites de encoder registrados; nenhuma alteração persistente efetuada conforme conversa |
 | 15/12 | Teste de portas: 23, 80 e 443 abertas | Próximo: confirmar Telnet e investigar firmware somente leitura |
+| 15/12 | Telnet (login de shell) e mapa da API confirmados; RTSP 8554 e DEV_MANAGE 6688 descobertos; API responde sem autenticação | Ferramenta somente leitura criada; próximo é shell autorizado após adequar bancada |
 | 15/12 | Migrar contexto para Codex e criar página GitHub | Este pacote é a entrega de transição |
 | 15/12 | Aeronave nomeada **Spectre**; repositório público; sem licença por ora; orçamento visível no site | Título do site `Spectre / NETRUNNER`; detalhe pessoal do iPhone retirado da documentação pública |
 

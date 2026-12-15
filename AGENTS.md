@@ -55,4 +55,5 @@ Preserve a documentação em `docs/`; acrescente `hardware/`, `firmware/`, `soft
 | Data | Sessão | Resultado |
 |---|---|---|
 | 15/12/2026 | Criação do repositório local e do site | Dossiê dividido nos arquivos de origem, sem alteração de conteúdo; site estático, scripts, CI, `.gitignore` e pastas técnicas criados. Nenhuma investigação física da câmera foi feita nesta sessão, e nada foi publicado. |
+| 15/12/2026 | FH8810: Telnet e API | Login de shell na porta 23 confirmado (sem credenciais enviadas); interface web e API mapeadas; RTSP 8554, DEV_MANAGE 6688 e FLV 1234 abertas; vários GETs respondem sem autenticação. Ferramenta somente leitura `software/fh8810/fh8810.mjs`. Bancada seguiu com emendas expostas, por decisão do autor. |
 | 15/12/2026 | Decisões de nome e publicação | Aeronave nomeada Spectre; site renomeado para Spectre / NETRUNNER; repositório público sem licença; detalhe pessoal do iPhone removido dos arquivos públicos (original guardado em `local/`, fora do Git); orçamento mantido visível. |
