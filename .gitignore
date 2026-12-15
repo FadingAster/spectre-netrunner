@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------
+# Projeto FPV / NETRUNNER — o que NUNCA vai para o Git
+# A documentação (docs/, *.md) é sempre versionada.
+# ---------------------------------------------------------------
+
+# Área de trabalho local e privada: capturas, backups, logs brutos
+local/
+private/
+backups/
+captures/
+logs/
+*.log
+
+# Dumps de firmware, imagens de flash e backups de dispositivo
+# (firmware de terceiros é proprietário: não publicar)
+*.bin
+*.img
+*.dump
+*.mtd
+*.bak
+firmware/dumps/
+
+# Capturas de rede (podem conter IPs, MACs e credenciais)
+*.pcap
+*.pcapng
+*.har
+
+# Segredos e configuração local
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+credenciais*
+credentials*
+
+# Fotos brutas ainda não revisadas (podem exibir serial/QR/CID)
+assets/raw/
+
+# Sistema operacional, editores e ferramentas
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/

@@ -1,0 +1,18 @@
+# hardware/
+
+Área reservada para material de hardware **à medida que for produzido e verificado**: esquemas, pinagens medidas, desenhos mecânicos, listas de ligação e fotos revisadas.
+
+Estado em 15/12/2026: **vazio**. Nenhum esquema, pinagem ou desenho foi produzido ainda. A seleção de componentes está em [docs/01-drone.md](../docs/01-drone.md), [docs/02-netrunner.md](../docs/02-netrunner.md) e [docs/05-inventario-orcamento.md](../docs/05-inventario-orcamento.md).
+
+Organização sugerida quando houver conteúdo:
+
+| Pasta | Conteúdo |
+|---|---|
+| `drone/` | Montagem da aeronave, fiação FC/ESC/GPS/vídeo, balanço de massa medido |
+| `netrunner/` | Layout da maleta, base acrílica, distribuição elétrica, ligações S3/WROOM/E28 |
+| `fh8810-lab/` | Identificação de CIs, pontos de teste, cabo de bancada (após verificação elétrica) |
+
+Regras:
+
+- Pinagens só entram depois de confirmadas por datasheet da variante exata **e** medição; marque a fonte.
+- Não publicar fotos que exponham serial, QR, CID, MAC ou etiquetas do dispositivo. Fotos brutas ficam em `assets/raw/` (ignorado pelo Git) até serem revisadas.

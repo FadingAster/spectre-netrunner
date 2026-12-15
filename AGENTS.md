@@ -1,0 +1,56 @@
+# AGENTS.md — contexto permanente do projeto FPV / NETRUNNER
+
+## Missão
+
+Atue como engenheiro de sistemas embarcados, RF, software, eletrônica e documentação. Este projeto já existe; não reinicie decisões sem explicar por quê. Leia README.md e docs/ antes de executar tarefas. O usuário é o proprietário do hardware de bancada. Priorize baixo custo, peças já adquiridas, aprendizado técnico e desenvolvimento incremental.
+
+## Regras
+
+- Separe resultado observado, decisão, estimativa, hipótese e proposta. Nunca invente benchmarks, compras, logs, pinagens, licenças, fotos ou resultados.
+- Preserve arquitetura modular; controle de voo deve funcionar independentemente do computador Linux de vídeo. Não substituir componentes selecionados automaticamente.
+- Não publique credenciais, IPs locais reais, CID/QR/serial do dispositivo, informações pessoais, dumps de firmware proprietário ou fotos que exponham identificadores. Use exemplos fictícios de rede nos conteúdos públicos e revise arquivos antes do commit. Não atribua licença ao firmware de terceiros.
+- Antes de criar ou publicar repositório remoto, confira a conta/repositório de destino, visibilidade e autorização do usuário. Não confunda criar arquivos locais com publicação efetiva.
+- Para investigação do FH8810, limite-se à câmera de propriedade do usuário. Comece com consultas não destrutivas; não faça brute force, não altere firmware, partições, bootloader, rede ou configurações persistentes sem autorização. Faça backup verificável antes de qualquer intervenção de escrita. Não usar firmware de outra revisão por similaridade.
+- O cabo de alimentação artesanal atual funcionou, mas as emendas expostas, tensão nominal/polaridade da entrada não verificadas instrumentalmente e trava FFC quebrada são pendências de bancada. Não orientar novos testes energizados até adequar isolamento e confirmar alimentação. Não conectar UART antes de confirmar níveis lógicos. Não abrir fontes ligadas à rede elétrica.
+- Não tratar antenas ou módulos RF como intercambiáveis sem verificar faixa, conector, impedância, alimentação, host, driver e regulamentação. Não emitir RF sem antena/carga adequada; não assumir que 27 dBm é potência autorizada.
+- Não prometer voo a 1–3 km, autonomia >14 min ou massa <250 g. São metas. Validar requisitos legais aplicáveis antes de operar, respeitando VLOS e as autorizações necessárias. Não declarar isenção automática por massa.
+- Preservar a configuração original e registrar comandos e saídas com data, sem segredos. Não publicar dados locais; use `.gitignore` e sanitização de logs. Não inventar referências de documentação externa.
+
+## Prioridade imediata
+
+1. Construir a documentação e página GitHub (ver PROMPT_CODEX.md e docs/08-site-github.md). *(15/12/2026: estrutura local e site criados; faltam revisão do autor, primeiro commit e publicação remota — ver "Estado do repositório" abaixo.)*
+2. Continuar compras graduais da aeronave e a fonte de bancada, conforme orçamento.
+3. Continuar pesquisa da câmera de iPhone em paralelo, antes de comprar IMX335 se fizer sentido; SSC338Q/IMX335 segue rota de referência.
+4. FH8810: bancada didática, sem obrigação de virar câmera de voo. Porta 23 aberta, serviço Telnet provável; conexão/terminal ainda não comprovados. API de vídeo GET já confirmada. Consulte docs/04-fh8810-lab.md.
+5. NETRUNNER V1: integrar entrada Xbox, rádio ELRS, energia, interface local e vídeo em fases. Antenna Tracker só depois.
+
+## Layout sugerido para o repositório
+
+Preserve a documentação em `docs/`; acrescente `hardware/`, `firmware/`, `software/`, `scripts/`, `tests/`, `assets/` e diretórios locais ignorados pelo Git para capturas e backups. A tecnologia do site fica a critério do Codex, desde que simples, estática, responsiva, reproduzível e documentada.
+
+## Estado do repositório (atualizado em 15/12/2026)
+
+- O layout acima foi implementado. A estrutura completa e os comandos estão no README.md, seções "Estrutura do repositório" e "Site".
+- Fonte de verdade: `README.md`, `AGENTS.md` e `docs/*.md`. O dossiê consolidado que os originou está em `docs/arquivo/`, somente leitura.
+- Site: HTML/CSS/JS puros, sem dependências nem build. `index.html` resume os documentos; `doc.html?f=<chave>` renderiza os Markdown (lista de permissão em `site/js/manifest.js`). Publicação prevista: GitHub Pages "deploy from branch", `main`, `/ (root)`, com `.nojekyll`.
+- Preview: `node scripts/serve.mjs`. Verificação (links, âncoras, manifesto, privacidade): `node scripts/check-site.mjs`.
+- Área privada `local/` (capturas, backups, logs) é ignorada pelo Git e bloqueada no servidor local.
+- **Nomes:** a aeronave se chama **Spectre**; **NETRUNNER** é a estação terrestre. Não usar um nome pelo outro.
+- **Decisões de publicação (15/12/2026):** repositório público; sem licença por ora (todos os direitos reservados); valores do orçamento podem aparecer no site.
+- **Ainda não feito:** primeiro commit, criação do repositório remoto e publicação. Conta de destino e nome do repositório precisam de confirmação explícita antes de criar ou publicar.
+
+## Manutenção da documentação e do site
+
+1. Descoberta confirmada → atualizar primeiro o Markdown em `docs/` com data e nível de evidência (CONFIRMADO, COMPRADO/REGISTRADO, SELECIONADO, HIPÓTESE, PROPOSTA, ADIADO). Não apagar o histórico; marcar o que foi superado.
+2. Atualizar a seção correspondente do `index.html`, mantendo as etiquetas `.tag` coerentes com a convenção. Meta nunca recebe etiqueta de resultado.
+3. Decisão técnica → `docs/07-decisoes.md`. Mudança no repositório ou no site → `CHANGELOG.md`.
+4. Documento novo em `docs/` → registrar em `site/js/manifest.js`.
+5. Antes de qualquer commit: rodar `node scripts/check-site.mjs` **e** revisar manualmente o diff em busca de IP real, credenciais, serial/QR/CID/MAC, dados pessoais e firmware proprietário.
+6. Registros de teste: usar `tests/modelo-registro-de-teste.md`; saídas brutas ficam em `local/logs/`.
+
+## Registro de sessões
+
+| Data | Sessão | Resultado |
+|---|---|---|
+| 15/12/2026 | Criação do repositório local e do site | Dossiê dividido nos arquivos de origem, sem alteração de conteúdo; site estático, scripts, CI, `.gitignore` e pastas técnicas criados. Nenhuma investigação física da câmera foi feita nesta sessão, e nada foi publicado. |
+| 15/12/2026 | Decisões de nome e publicação | Aeronave nomeada Spectre; site renomeado para Spectre / NETRUNNER; repositório público sem licença; detalhe pessoal do iPhone removido dos arquivos públicos (original guardado em `local/`, fora do Git); orçamento mantido visível. |

@@ -1,0 +1,45 @@
+# 06 — Roadmap e validação
+
+Sequência incremental proposta a partir das decisões atuais. O usuário deseja comprar a estrutura física do drone aos poucos, iniciar a fonte de bancada e a pesquisa de câmera reaproveitada antes de comprar IMX335, sem gastar agora no Antenna Tracker.
+
+| Fase | Entrega | Critério de conclusão | Estado |
+|---|---|---|---|
+| 0 | Documentação GitHub e arquivos de contexto | Repositório/README/site reproduzíveis, fatos separados de hipóteses | Em preparação |
+| 1 | Bancada de energia | Ferramentas e alimentação verificadas, cabos isolados e proteção | Pendente |
+| 2 | FH8810-Lab | Mapeamento, identificação de serviços, shell/backup se possível | API HTTP e portas já testadas |
+| 3 | Pesquisa de câmera iPhone | Modelo/sensor/interface identificados, viabilidade técnica e financeira | Inicial |
+| 4 | Estrutura drone | Peças em mãos, massa medida, encaixes, FC/ESC/RX integrados | Seleção feita |
+| 5 | NETRUNNER controle | Xbox via USB, comunicação S3/WROOM, ELRS testado e failsafe | Arquitetura selecionada |
+| 6 | NETRUNNER energia/interface | Distribuição elétrica, TFT, controles auxiliares e autonomia | Componentes escolhidos |
+| 7 | Vídeo digital | Solução compatível, transmissão em bancada e latência medida | Pendente |
+| 8 | Integração e voo controlado | Testes de solo, alcance progressivo dentro de limites legais, autonomia/peso medidos | Pendente |
+| 9 | Expansões | Monitor/removível, SBC/óculos, Antenna Tracker | Futuro; tracker explicitamente adiado |
+
+Fases 2, 3, 4 e 5 podem evoluir em paralelo conforme disponibilidade de ferramentas e peças. Não condicionar o drone inteiro ao sucesso do FH8810 ou do iPhone.
+
+## Matriz de testes
+
+| Teste | Evidência necessária | Resultado atual |
+|---|---|---|
+| FH8810 energia e boot | LED, HTTP e rede; tensão/polaridade medida para bancada segura | LED e HTTP observados; verificação elétrica pendente |
+| FH8810 API | GET de capacidades/settings de dois canais | Passou, HTTP 200 |
+| FH8810 Telnet | Banner/protocolo e acesso autorizado | Porta aberta; sessão não realizada |
+| FH8810 firmware | Backups com tamanho/hash e procedimento de recuperação | Pendente |
+| FH8810 sensor | Conector reparado, modelo e frames efetivos | Pendente |
+| Xbox host | Entradas estáveis, desconexão detectada | Pendente |
+| ELRS TX/RX | Link, telemetria, failsafe, latência, configuração de potência legal | Pendente |
+| Alimentação GCS | Tensões sob carga, consumo/pico, temperatura | Pendente |
+| FC/ESC | Configuração, sentido de giro sem hélices, monitoramento | Pendente |
+| Vídeo | Latência vidro-a-vidro, FPS, perda/jitter, consumo | Pendente |
+| Massa | Balança com drone completo e cada bateria | Pendente |
+| Autonomia | Perfil de voo controlado, energia utilizada, reserva | Pendente |
+| Integração | Comportamento em perda separada de controle e vídeo | Pendente |
+
+## Riscos e mitigação
+
+- Elétrica: polaridade, curto, nível UART, reguladores, picos de RF; usar medição, isolamento, proteção e testes por etapa.
+- RF: interferência, coexistência 2,4 GHz, antena incompatível, driver e potência; validar cada enlace separadamente e em conjunto. Consultar regras vigentes da ANATEL, ANAC e DECEA antes de operar, sem declarar autorização automática pelo peso.
+- Software: firmware antigo vulnerável e sem suporte, API sem autenticação; isolar rede, evitar exposição WAN, não publicar credenciais/backups proprietários, não escrever flash sem backup.
+- Mecânica: capacidade de fixação de baterias, peso do conjunto e suporte da tela; medir e conferir antes de fabricar peças.
+- Custo: somar frete/imposto e componentes de integração; reavaliar experimental se mais caro que solução validada, sem desvalorizar aprendizado.
+- Voo: validar armar/desarmar, failsafe, bateria, GPS e controle. Não operar longe ou sobre terceiros simplesmente por ter link de vídeo/controle. Metas de alcance e autonomia são aspiracionais.

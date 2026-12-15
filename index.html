@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spectre / NETRUNNER — Projeto FPV</title>
+  <meta name="description" content="Documentação técnica de um projeto pessoal em desenvolvimento: Spectre, aeronave FPV digital de 3,5 polegadas, e NETRUNNER, sua estação terrestre. Metas não são resultados medidos.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0d11">
+  <link rel="icon" href="site/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site/css/netrunner.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- marcadores de seta compartilhados pelos diagramas -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="a-ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-ctl"/></marker>
+      <marker id="a-vid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-vid"/></marker>
+      <marker id="a-pwr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-pwr"/></marker>
+      <marker id="a-net" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah-net"/></marker>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="#visao">SPECTRE <span>// NETRUNNER</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidenav">MENU</button>
+    <span class="snap">SNAPSHOT 15/12/2026</span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidenav" id="sidenav" aria-label="Seções">
+      <p class="nav-title">Índice</p>
+      <ol>
+        <li><a href="#visao"><span class="n">00</span><span>Visão geral</span></a></li>
+        <li><a href="#estado"><span class="n">01</span><span>Estado do projeto</span></a></li>
+        <li><a href="#drone"><span class="n">02</span><span>Aeronave Spectre</span></a></li>
+        <li><a href="#netrunner"><span class="n">03</span><span>NETRUNNER V1</span></a></li>
+        <li><a href="#video"><span class="n">04</span><span>Vídeo digital</span></a></li>
+        <li><a href="#fh8810"><span class="n">05</span><span>FH8810-Lab</span></a></li>
+        <li><a href="#orcamento"><span class="n">06</span><span>Inventário e orçamento</span></a></li>
+        <li><a href="#roadmap"><span class="n">07</span><span>Roadmap e testes</span></a></li>
+        <li><a href="#historico"><span class="n">08</span><span>Histórico</span></a></li>
+        <li><a href="#documentacao"><span class="n">09</span><span>Documentação</span></a></li>
+      </ol>
+      <p class="nav-foot">Fonte de verdade:<br><a href="doc.html?f=readme">README</a> · <a href="doc.html?f=agents">AGENTS</a> · <a href="#documentacao">docs/</a></p>
+    </nav>
+
+    <main id="conteudo">
+
+<!-- ================================================================ 00 -->
+      <section class="hero" id="visao" aria-labelledby="t-visao">
+        <p class="kicker">Projeto FPV · snapshot de engenharia · 15/12/2026</p>
+        <h1 id="t-visao">Spectre <span class="slash">/</span> NETRUNNER</h1>
+        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="lead">Projeto pessoal, em desenvolvimento, de uma aeronave FPV digital modular e sua estação terrestre, com reaproveitamento de eletrônica e foco em aprendizado. <strong>Não é um produto acabado nem um sistema de voo validado.</strong></p>
+        <p class="muted small"><strong>Spectre</strong> é a aeronave; <strong>NETRUNNER</strong> é a estação terrestre.</p>
+
+        <div class="callout" role="note">
+          <strong>AVISO //</strong> Nenhuma meta de voo é apresentada aqui como resultado medido. A aeronave não teve montagem confirmada nem voou. Alcance, velocidade, autonomia e massa são <em>metas de projeto</em>, ainda sem ensaio.
+        </div>
+
+        <div class="grid g-asym">
+          <div class="panel green">
+            <p class="panel-title">Resultados observados até agora</p>
+            <ul class="ledger">
+              <li><span>FH8810-Lab inicializou com cabo de alimentação artesanal</span><span class="tag t-conf">Confirmado</span>
+                <span class="d">LED vermelho constante, Ethernet, ping e HTTP. Prova funcional inicial; isolamento e verificação elétrica seguem pendentes.</span></li>
+              <li><span>Ping na rede local</span><span class="v">4/4 · 0% perda</span>
+                <span class="d">Mede a rede, não a latência de vídeo.</span></li>
+              <li><span>API HTTP PSIA/YG: 4 consultas GET</span><span class="v">HTTP 200</span>
+                <span class="d">Configuração e capacidades dos canais Main (0) e Sub (1). Nenhuma alteração persistente efetuada.</span></li>
+              <li><span>Portas TCP abertas</span><span class="v">23 · 80 · 443</span>
+                <span class="d">HTTP confirmado; Telnet provável na 23, sessão ainda não realizada.</span></li>
+              <li><span>Firmware da câmera identificado</span><span class="v">HD-IPC v170825.1030</span>
+                <span class="d">Leitura pela interface administrativa.</span></li>
+            </ul>
+          </div>
+          <div class="panel amber">
+            <p class="panel-title">Metas da aeronave (não testadas)</p>
+            <ul class="ledger">
+              <li><span>Alcance técnico</span><span class="v">1–3 km <span class="tag t-meta">Meta</span></span>
+                <span class="d">Não equivale a autorização de voo.</span></li>
+              <li><span>Velocidade de cruzeiro</span><span class="v">~60 km/h <span class="tag t-meta">Meta</span></span></li>
+              <li><span>Autonomia</span><span class="v">&gt;14 min <span class="tag t-meta">Meta</span></span>
+                <span class="d">Especialmente no perfil de cruzeiro.</span></li>
+              <li><span>Massa total de decolagem</span><span class="v">&lt;250 g <span class="tag t-meta">Meta</span></span>
+                <span class="d">Incluindo bateria e vídeo. Não implica isenção regulatória automática.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid g-2" style="margin-top:18px">
+          <div class="panel cyan">
+            <p class="panel-title">Subsistemas</p>
+            <ul class="clean">
+              <li><strong>Spectre</strong> (aeronave) — plataforma de 3,5″ baseada no HappyModel Crux35, para voo FPV, filmagem e manobras, buscando baixo custo, autonomia e peso abaixo de 250&nbsp;g.</li>
+              <li><strong>NETRUNNER V1</strong> — estação terrestre modular de estética cyberpunk assimétrica, controle Xbox via USB, rádio ExpressLRS dedicado e expansão de vídeo digital e processamento Linux.</li>
+              <li><strong>FH8810-Lab</strong> — bancada de engenharia reversa de uma câmera IP reaproveitada. Já inicializou e oferece uma API de vídeo HTTP, mas não é a câmera de voo definitiva.</li>
+              <li><strong>Antenna Tracker</strong> — proposta de módulo futuro; fora do escopo imediato.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <p class="panel-title">Convenção de evidência</p>
+            <dl class="legend">
+              <div><dt><span class="tag t-conf">Confirmado</span></dt><dd>decisão expressa ou resultado observado pelo autor</dd></div>
+              <div><dt><span class="tag t-comp">Comprado</span></dt><dd>compra relatada/registrada; não significa necessariamente recebido</dd></div>
+              <div><dt><span class="tag t-sel">Selecionado</span></dt><dd>peça escolhida; compra não comprovada</dd></div>
+              <div><dt><span class="tag t-hip">Hipótese</span></dt><dd>inferência que precisa de teste</dd></div>
+              <div><dt><span class="tag t-prop">Proposta</span></dt><dd>arquitetura ou ideia sem implementação</dd></div>
+              <div><dt><span class="tag t-adi">Adiado</span></dt><dd>fora do escopo imediato</dd></div>
+              <div><dt><span class="tag t-meta">Meta</span></dt><dd>objetivo de projeto, sem medição</dd></div>
+              <div><dt><span class="tag t-pend">Pendente</span></dt><dd>ainda não executado ou não verificado</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+<!-- ================================================================ 01 -->
+      <section class="sec" id="estado" aria-labelledby="t-estado">
+        <div class="sec-head"><span class="sec-idx">§01</span><h2 id="t-estado">Estado do projeto</h2><span class="sec-src">fonte: <a href="doc.html?f=readme">README.md</a></span></div>
+        <div class="status-board">
+          <article class="status-card"><h3>Aeronave Spectre</h3><span class="tag t-sel">Selecionado</span> <span class="tag t-pend">Montagem</span><p>Componentes principais selecionados; montagem não confirmada.</p></article>
+          <article class="status-card"><h3>Controle terrestre</h3><span class="tag t-comp">Comprado</span> <span class="tag t-pend">Integração</span><p>Dois ESP32 e módulo RF selecionados, compras registradas; integração não validada.</p></article>
+          <article class="status-card"><h3>Vídeo digital</h3><span class="tag t-prop">Proposta</span><p>Arquitetura modular definida; implementação e latência pendentes.</p></article>
+          <article class="status-card"><h3>FH8810-Lab</h3><span class="tag t-conf">Confirmado</span> <span class="tag t-pend">Elétrica</span><p>Alimentação, Ethernet, interface administrativa e consultas HTTP testadas. Verificação elétrica e isolamento do cabo pendentes.</p></article>
+          <article class="status-card"><h3>Câmera do iPhone</h3><span class="tag t-hip">Em pesquisa</span><p>Módulo disponível; identificação, interface e driver ainda em pesquisa.</p></article>
+          <article class="status-card"><h3>Autonomia, alcance, massa</h3><span class="tag t-meta">Meta</span><p>Metas, sem medições de voo.</p></article>
+          <article class="status-card"><h3>Antenna Tracker</h3><span class="tag t-adi">Adiado</span><p>Aceito como ideia e adiado por decisão expressa. Motores e engrenagens pan/tilt guardados.</p></article>
+        </div>
+      </section>
+
+<!-- ================================================================ 02 -->
+      <section class="sec" id="drone" aria-labelledby="t-drone">
+        <div class="sec-head"><span class="sec-idx">§02</span><h2 id="t-drone">Aeronave FPV · Spectre</h2><span class="sec-src">fonte: <a href="doc.html?f=01-drone">docs/01-drone.md</a></span></div>
+
+        <h3>Requisitos de projeto</h3>
+        <div class="tbl" tabindex="0">
+          <table>
+            <thead><tr><th>Requisito</th><th>Meta de projeto</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>Categoria</td><td>FPV digital, voo externo, freestyle leve e filmagem</td><td><span class="tag t-conf">Decisão</span></td></tr>
+              <tr><td>Alcance técnico</td><td>1–3 km</td><td><span class="tag t-meta">Meta</span> não testada; não equivale a autorização de voo</td></tr>
+              <tr><td>Cruzeiro</td><td>~60 km/h</td><td><span class="tag t-meta">Meta</span> não testada</td></tr>
+              <tr><td>Autonomia</td><td>&gt;14 min, especialmente no perfil de cruzeiro</td><td><span class="tag t-meta">Meta</span> não testada</td></tr>
+              <tr><td>Massa total de decolagem</td><td>&lt;250 g</td><td><span class="tag t-meta">Meta</span> incluindo bateria e vídeo</td></tr>
+              <tr><td>Custo</td><td>Minimizar custo sem sacrificar desempenho essencial; reaproveitar hardware</td><td><span class="tag t-conf">Decisão</span></td></tr>
+              <tr><td>Modificabilidade</td><td>Hardware/firmware/software abertos quando possível</td><td><span class="tag t-conf">Decisão</span></td></tr>
+              <tr><td>Controle</td><td>ELRS 2,4 GHz</td><td><span class="tag t-conf">Decisão</span></td></tr>
+              <tr><td>Navegação</td><td>GPS</td><td><span class="tag t-conf">Decisão</span> de incluir; modelo pendente</td></tr>
+              <tr><td>Vídeo</td><td>Digital; H.265 preferido, baixa latência</td><td><span class="tag t-conf">Decisão</span> · desempenho <span class="tag t-pend">Pendente</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Plataforma selecionada</h3>
+        <div class="tbl" tabindex="0">
+          <table>
+            <thead><tr><th>Elemento</th><th>Modelo</th><th>Estado / observação</th></tr></thead>
+            <tbody>
+              <tr><td>Frame</td><td>HappyModel Crux35, carbono, 3,5″ (~150 mm entre motores segundo registros prévios)</td><td><span class="tag t-sel">Selecionado</span> compra não comprovada</td></tr>
+              <tr><td>Motores</td><td>4 × DarwinFPV 1504 3600KV</td><td><span class="tag t-sel">Selecionado</span> confirmar compatibilidade mecânica, conectores e corrente</td></tr>
+              <tr><td>Hélices</td><td>HQProp T3.5×2×3, lote de 20</td><td><span class="tag t-sel">Selecionado</span> conferir montagem e sentido de giro</td></tr>
+              <tr><td>Controladora</td><td>BETAFPV NEW Cube G4 2–4S 30A 3IN1 V1</td><td><span class="tag t-sel">Selecionado</span> FC + ESC + receptor ELRS integrado; confirmar SKU e firmware</td></tr>
+              <tr><td>RX</td><td>ELRS 2,4 GHz integrado inicialmente</td><td>Receptor dedicado é alternativa se necessário; não é compra obrigatória confirmada</td></tr>
+              <tr><td>GPS</td><td>A selecionar</td><td><span class="tag t-pend">Pendente</span> confirmar UART disponível e integração com a FC</td></tr>
+              <tr><td>Bateria</td><td>4S LiPo e/ou Li-ion</td><td><span class="tag t-pend">Pendente</span> capacidade, formato e packs finais</td></tr>
+              <tr><td>Vídeo</td><td>SoC + sensor + rádio externo; OpenIPC/WFB-ng como referência</td><td>Ver <a href="#video">§04 Vídeo</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">Frame, motores e FC foram escolhidos para combinar voo leve com manobrabilidade. Não há pesagem nem ensaio de empuxo confirmados. A seleção de 3600KV não dispensa verificação de corrente com hélices de 3,5″ e bateria 4S.</p>
+
+        <h3>Arquitetura funcional</h3>
+        <figure class="diagram">
+          <div class="scroll">
+            <svg viewBox="0 0 960 320" role="img" aria-labelledby="d1-t d1-d">
+              <title id="d1-t">Arquitetura funcional da aeronave Spectre</title>
+              <desc id="d1-d">NETRUNNER com ELRS TX troca controle e telemetria com o receptor ELRS integrado à FC/ESC, que aciona quatro motores. O GPS alimenta a FC. A bateria 4S candidata alimenta a FC e uma regulação de vídeo a validar, que alimenta o conjunto SoC, câmera e rádio, cujo vídeo digital segue para o receptor terrestre com Linux.</desc>
+              <g><rect class="box sel" x="20" y="24" width="180" height="56"/><text x="110" y="48" text-anchor="middle">NETRUNNER</text><text class="t2" x="110" y="66" text-anchor="middle">ELRS TX 2,4 GHz</text></g>
+              <g><rect class="box sel" x="260" y="24" width="160" height="56"/><text x="340" y="48" text-anchor="middle">ELRS RX</text><text class="t2" x="340" y="66" text-anchor="middle">integrado à FC</text></g>
+              <g><rect class="box sel" x="480" y="24" width="180" height="56"/><text x="570" y="48" text-anchor="middle">FC / ESC</text><text class="t2" x="570" y="66" text-anchor="middle">Cube G4 3IN1</text></g>
+              <g><rect class="box sel" x="720" y="24" width="220" height="56"/><text x="830" y="48" text-anchor="middle">4× 1504 3600KV</text><text class="t2" x="830" y="66" text-anchor="middle">hélices HQProp T3.5</text></g>
+              <g><rect class="box tbd" x="260" y="134" width="160" height="56"/><text x="340" y="158" text-anchor="middle">Bateria 4S</text><text class="t2" x="340" y="176" text-anchor="middle">candidata</text></g>
+              <g><rect class="box tbd" x="480" y="134" width="180" height="56"/><text x="570" y="158" text-anchor="middle">GPS</text><text class="t2" x="570" y="176" text-anchor="middle">modelo a selecionar</text></g>
+              <g><rect class="box tbd" x="260" y="244" width="160" height="56"/><text x="340" y="268" text-anchor="middle">Regulação</text><text class="t2" x="340" y="286" text-anchor="middle">de vídeo, a validar</text></g>
+              <g><rect class="box tbd" x="480" y="244" width="180" height="56"/><text x="570" y="268" text-anchor="middle">SoC + câmera</text><text class="t2" x="570" y="286" text-anchor="middle">+ rádio de vídeo</text></g>
+              <g><rect class="box tbd" x="720" y="244" width="220" height="56"/><text x="830" y="268" text-anchor="middle">Receptor terrestre</text><text class="t2" x="830" y="286" text-anchor="middle">Linux · vídeo digital</text></g>
+              <path class="ln ctl" d="M200,52 H260" marker-start="url(#a-ctl)" marker-end="url(#a-ctl)"/>
+              <path class="ln ctl" d="M420,52 H480" marker-start="url(#a-ctl)" marker-end="url(#a-ctl)"/>
+              <path class="ln ctl" d="M660,52 H720" marker-end="url(#a-ctl)"/>
+              <path class="ln ctl" d="M570,134 V80" marker-end="url(#a-ctl)"/>
+              <path class="ln pwr" d="M420,162 H450 V70 H480" marker-end="url(#a-pwr)"/>
+              <path class="ln pwr" d="M340,190 V244" marker-end="url(#a-pwr)"/>
+              <path class="ln pwr" d="M420,272 H480" marker-end="url(#a-pwr)"/>
+              <path class="ln vid" d="M660,272 H720" marker-end="url(#a-vid)"/>
+            </svg>
+          </div>
+          <div class="diag-legend"><span class="l-ctl">controle / telemetria</span><span class="l-vid">vídeo digital</span><span class="l-pwr">energia</span><span class="l-box">a definir ou validar</span></div>
+          <figcaption><b>FIG. 02-A</b> — Diagrama próprio baseado em docs/01-drone.md. Enlaces de controle e vídeo independentes: perda de vídeo não equivale automaticamente a perda de controle.</figcaption>
+          <details class="alt"><summary>Versão textual</summary>
+            <ul>
+              <li>NETRUNNER / ELRS TX ↔ ELRS RX (controle e telemetria) ↔ FC/ESC → 4 motores + hélices.</li>
+              <li>GPS → FC.</li>
+              <li>Bateria 4S candidata → FC; bateria → regulação de vídeo (a validar) → SoC + câmera + rádio.</li>
+              <li>SoC + câmera + rádio → vídeo digital → receptor terrestre / Linux.</li>
+            </ul>
+          </details>
+        </figure>
+        <div class="callout info" role="note"><strong>SEGURANÇA //</strong> Implementar e validar failsafe, monitoramento da bateria e, se adequado, GPS Rescue conforme FC/firmware e ambiente; GPS não torna o retorno autônomo garantido. Antes de qualquer voo: conferir sentido dos motores sem hélices, armar/desarmar, failsafe e integridade elétrica.</div>
+
+        <div class="grid g-asym">
+          <div>
+            <h3>Energia e autonomia</h3>
+            <ul class="clean">
+              <li>Desejo: packs intercambiáveis para dois perfis — LiPo para desempenho/manobras e Li-ion para autonomia. O autor mencionou dois packs de Li-ion e priorizar autonomia; número final de packs e ordem de aquisição ainda não reconciliados.</li>
+              <li>LiPo 4S 850 mAh foi sugerida como primeiro pack. A estimativa antiga de 213–228 g e 7–12 min era apenas um <strong>cenário</strong>, não pesagem nem teste.</li>
+              <li>4S Li-ion (inclusive a <span class="tag t-hip">Hipótese</span> 18650) discutida, não confirmada. Não assumir que o frame comporta quatro células 18650 sem medição.</li>
+              <li>Carregador balanceado adequado à química e ao número de células; conectores, proteção e fixação pendentes.</li>
+            </ul>
+            <p class="small muted"><strong>Modelo de planejamento:</strong> energia nominal (Wh) = tensão nominal × capacidade (Ah); tempo ideal (h) = energia utilizável (Wh) ÷ potência média (W). Medir em ensaio, com reserva, tensão sob carga, vento e perfil de manobra. Não extrapolar alcance a partir do tempo ideal.</p>
+          </div>
+          <div class="panel">
+            <p class="panel-title">Balanço de massa — a medir</p>
+            <div class="tbl" tabindex="0" style="margin:0">
+              <table>
+                <thead><tr><th>Item</th><th class="num">g</th></tr></thead>
+                <tbody>
+                  <tr><td>Frame e parafusos</td><td class="num">TBD</td></tr>
+                  <tr><td>4 motores</td><td class="num">TBD</td></tr>
+                  <tr><td>FC/ESC/RX</td><td class="num">TBD</td></tr>
+                  <tr><td>Hélices</td><td class="num">TBD</td></tr>
+                  <tr><td>GPS + fios</td><td class="num">TBD</td></tr>
+                  <tr><td>SoC/sensor/lente/rádio/antena</td><td class="num">TBD</td></tr>
+                  <tr><td>Alimentação e fixações</td><td class="num">TBD</td></tr>
+                  <tr><td>Bateria LiPo</td><td class="num">TBD</td></tr>
+                  <tr><td>Bateria Li-ion</td><td class="num">TBD</td></tr>
+                  <tr class="total"><td>Massa total com cada pack</td><td class="num">TBD</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+<!-- ================================================================ 03 -->
+      <section class="sec" id="netrunner" aria-labelledby="t-netrunner">
+        <div class="sec-head"><span class="sec-idx">§03</span><h2 id="t-netrunner">NETRUNNER V1 · estação terrestre</h2><span class="sec-src">fonte: <a href="doc.html?f=02-netrunner">docs/02-netrunner.md</a></span></div>
+
+        <p class="lead">Cyberdeck de campo modular, estética Netrunner: cyberpunk técnica, assimétrica, módulos aparentes. Não é uma rádio comercial convencional — o controle Xbox USB é a entrada de pilotagem escolhida, e o computador de vídeo é independente do caminho crítico de controle.</p>
+
+        <figure class="diagram">
+          <div class="scroll">
+            <svg viewBox="0 0 960 400" role="img" aria-labelledby="d2-t d2-d">
+              <title id="d2-t">Arquitetura da NETRUNNER V1</title>
+              <desc id="d2-d">Controle: Xbox USB e interface auxiliar entram no ESP32-S3, que aciona TFT e indicadores e conversa por interface serial a definir com o ESP32-WROOM-32, ligado por SPI a validar ao EBYTE E28, que faz o enlace ELRS 2,4 GHz com o drone. Vídeo: o vídeo do drone chega por WFB-ng candidato ao receptor EU2, segue por USB a um computador Linux e a um monitor. Energia: power bank, regulação e proteção alimentam os módulos.</desc>
+              <text class="lane" x="20" y="16">CONTROLE — CAMINHO CRÍTICO</text>
+              <text class="lane" x="20" y="216">VÍDEO — INDEPENDENTE DO CONTROLE</text>
+              <text class="lane" x="20" y="316">ENERGIA</text>
+              <g><rect class="box sel" x="20" y="26" width="150" height="56"/><text x="95" y="50" text-anchor="middle">Controle Xbox</text><text class="t2" x="95" y="68" text-anchor="middle">via USB</text></g>
+              <g><rect class="box sel" x="230" y="26" width="170" height="56"/><text x="315" y="50" text-anchor="middle">ESP32-S3 N16R8</text><text class="t2" x="315" y="68" text-anchor="middle">USB host · interface</text></g>
+              <g><rect class="box sel" x="470" y="26" width="170" height="56"/><text x="555" y="50" text-anchor="middle">ESP32-WROOM-32</text><text class="t2" x="555" y="68" text-anchor="middle">dedicado ao ELRS TX</text></g>
+              <g><rect class="box sel" x="710" y="26" width="230" height="56"/><text x="825" y="50" text-anchor="middle">EBYTE E28-2G4M27S</text><text class="t2" x="825" y="68" text-anchor="middle">SX1281 · 2,4 GHz</text></g>
+              <g><rect class="box sel" x="20" y="126" width="150" height="56"/><text x="95" y="150" text-anchor="middle">Interface aux.</text><text class="t2" x="95" y="168" text-anchor="middle">encoder · teclas</text></g>
+              <g><rect class="box sel" x="230" y="126" width="170" height="56"/><text x="315" y="150" text-anchor="middle">TFT 3,5″</text><text class="t2" x="315" y="168" text-anchor="middle">e indicadores</text></g>
+              <g><rect class="box" x="710" y="126" width="230" height="56"/><text x="825" y="150" text-anchor="middle">Drone</text><text class="t2" x="825" y="168" text-anchor="middle">receptor ELRS</text></g>
+              <g><rect class="box tbd" x="20" y="226" width="150" height="56"/><text x="95" y="250" text-anchor="middle">Vídeo do drone</text><text class="t2" x="95" y="268" text-anchor="middle">WFB-ng candidato</text></g>
+              <g><rect class="box sel" x="230" y="226" width="170" height="56"/><text x="315" y="250" text-anchor="middle">EU2 RX</text><text class="t2" x="315" y="268" text-anchor="middle">+ antena de vídeo</text></g>
+              <g><rect class="box tbd" x="470" y="226" width="170" height="56"/><text x="555" y="250" text-anchor="middle">Linux</text><text class="t2" x="555" y="268" text-anchor="middle">notebook / SBC futuro</text></g>
+              <g><rect class="box tbd" x="710" y="226" width="230" height="56"/><text x="825" y="250" text-anchor="middle">Monitor externo</text><text class="t2" x="825" y="268" text-anchor="middle">ou tela existente</text></g>
+              <g><rect class="box sel" x="20" y="326" width="150" height="56"/><text x="95" y="350" text-anchor="middle">Power bank</text><text class="t2" x="95" y="368" text-anchor="middle">fonte inicial</text></g>
+              <g><rect class="box tbd" x="230" y="326" width="170" height="56"/><text x="315" y="350" text-anchor="middle">Regulação</text><text class="t2" x="315" y="368" text-anchor="middle">e proteção</text></g>
+              <path class="ln ctl" d="M170,54 H230" marker-end="url(#a-ctl)"/>
+              <path class="ln ctl" d="M170,154 H200 V70 H230" marker-end="url(#a-ctl)"/>
+              <path class="ln ctl" d="M315,82 V126" marker-end="url(#a-ctl)"/>
+              <path class="ln ctl" d="M400,54 H470" marker-start="url(#a-ctl)" marker-end="url(#a-ctl)"/>
+              <text class="lbl" x="435" y="44" text-anchor="middle">serial ?</text>
+              <path class="ln ctl" d="M640,54 H710" marker-start="url(#a-ctl)" marker-end="url(#a-ctl)"/>
+              <text class="lbl" x="675" y="44" text-anchor="middle">SPI ?</text>
+              <path class="ln ctl" d="M825,82 V126" marker-start="url(#a-ctl)" marker-end="url(#a-ctl)"/>
+              <text class="lbl" x="835" y="108">ELRS 2,4 GHz</text>
+              <path class="ln vid" d="M170,254 H230" marker-end="url(#a-vid)"/>
+              <path class="ln vid" d="M400,254 H470" marker-end="url(#a-vid)"/>
+              <text class="lbl" x="435" y="244" text-anchor="middle">USB</text>
+              <path class="ln vid" d="M640,254 H710" marker-end="url(#a-vid)"/>
+              <path class="ln pwr" d="M170,354 H230" marker-end="url(#a-pwr)"/>
+              <path class="ln pwr" d="M400,354 H940"/>
+              <text class="lbl" x="420" y="344">alimenta S3 · WROOM · E28 · EU2 — topologia a definir</text>
+            </svg>
+          </div>
+          <div class="diag-legend"><span class="l-ctl">controle</span><span class="l-vid">vídeo</span><span class="l-pwr">energia</span><span class="l-box">a definir ou validar</span></div>
+          <figcaption><b>FIG. 03-A</b> — Diagrama próprio baseado em docs/02-netrunner.md. "serial ?" e "SPI ?" indicam interfaces ainda não definidas/validadas (CRSF é candidato entre os ESP32).</figcaption>
+          <details class="alt"><summary>Versão textual</summary>
+            <ul>
+              <li>Xbox USB → ESP32-S3 N16R8; encoder / joystick auxiliar / teclas → ESP32-S3; ESP32-S3 → TFT 3,5″ e indicadores.</li>
+              <li>ESP32-S3 ↔ ESP32-WROOM-32 (interface serial a definir) ↔ EBYTE E28-2G4M27S (SPI e pinos RF a validar) ↔ drone (ELRS 2,4 GHz).</li>
+              <li>Vídeo do drone → enlace WFB-ng candidato → EU2 RX / antena de vídeo → notebook Linux ou SBC futuro → monitor externo ou tela existente.</li>
+              <li>Power bank / futura bateria interna → regulação e proteção → S3, WROOM, E28 e EU2.</li>
+            </ul>
+          </details>
+        </figure>
+
+        <div class="grid g-2">
+          <div>
+            <h3>Controle</h3>
+            <ul class="clean">
+              <li><strong>ESP32-S3 N16R8</strong> (16 MB flash, 8 MB PSRAM) com expansão, host USB para o Xbox. <span class="tag t-comp">Comprado</span> Verificar protocolo/modelo do Xbox, USB host/OTG e 5 V para o controle.</li>
+              <li><strong>ESP32-WROOM-32 USB-C</strong> dedicado ao rádio ELRS TX. <span class="tag t-comp">Comprado</span> Comunicação com o S3 a definir (serial/CRSF candidato). Mapear SPI, BUSY/DIO, reset, alimentação, PA/LNA e target de firmware.</li>
+              <li><strong>EBYTE E28-2G4M27S</strong>, opção JKS/SX1281; 2,4 GHz, potência nominal reportada 27 dBm (~500 mW). <span class="tag t-comp">Comprado</span> Confirmar datasheet da variante, níveis lógicos, corrente, pinagem, firmware ELRS e permissões regulatórias.</li>
+              <li><strong>Xbox USB</strong> é a única entrada principal. Gimbals dedicados <span class="tag t-desc">descartados</span> no V1; dock portátil separada <span class="tag t-adi">Adiado</span>.</li>
+              <li>Interface auxiliar: joystick analógico 2 eixos, encoder tipo rodinha de mouse e três teclas mecânicas; atribuições a definir. Trackball e chave de três posições descartadas.</li>
+              <li>Chave protegida amarela, buzzer, barra de LED e iluminação interna; funções e lógica de segurança a validar. <strong>TFT 3,5″</strong> confirmado como display local.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Vídeo e computação</h3>
+            <ul class="clean">
+              <li>Recepção digital OpenIPC/WFB-ng com adaptador EU2 via USB para notebook/PC ou eventual SBC. Uso com celular depende de driver/OTG/software.</li>
+              <li><strong>BL-M8812EU2</strong> consta de carrinho fechado; papel RX/TX e quantidade para ambos os lados a confirmar. 5,8 GHz foi a opção do carrinho; frequência e modo finais <span class="tag t-pend">não validados</span>.</li>
+              <li>Linux no notebook/SBC para decodificação e exibição. Radxa (3W em conceito) avaliado, não confirmado. O Linux não é dependência do controle.</li>
+              <li>Monitor externo removível. Notebook Samsung antigo desmontado (placa-mãe e tela, estado desconhecido); modelo real da tela e pinagem a verificar antes de comprar controladora LCD.</li>
+              <li>Óculos FPV e segunda visualização: expansão futura, não obrigatórios nesta fase.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid g-asym-r">
+          <figure class="diagram compact" style="margin:0">
+            <svg class="case" viewBox="0 0 480 400" role="img" aria-labelledby="d3-t d3-d">
+              <title id="d3-t">Layout conceitual da maleta</title>
+              <desc id="d3-d">Vista superior conceitual: maleta de 250 por 200 milímetros com base acrílica de cerca de 194 por 128 milímetros dividida em três zonas, energia à esquerda, processamento no centro e RF à direita.</desc>
+              <text class="lbl" x="40" y="28">MALETA 250 × 200 mm · altura 66–76 mm (medir)</text>
+              <rect class="box" x="40" y="40" width="400" height="320"/>
+              <rect class="box tbd" x="85" y="97" width="310" height="205"/>
+              <rect class="box zone" x="93" y="105" width="95" height="160"/>
+              <rect class="box zone" x="193" y="105" width="95" height="160"/>
+              <rect class="box zone" x="293" y="105" width="95" height="160"/>
+              <text x="140" y="132" text-anchor="middle" class="zt">ENERGIA</text>
+              <text class="t2" x="140" y="160" text-anchor="middle">conversores</text>
+              <text class="t2" x="140" y="178" text-anchor="middle">proteção</text>
+              <text class="t2" x="140" y="196" text-anchor="middle">medição</text>
+              <text x="240" y="132" text-anchor="middle" class="zt">PROCESSAM.</text>
+              <text class="t2" x="240" y="160" text-anchor="middle">ESP32-S3</text>
+              <text class="t2" x="240" y="178" text-anchor="middle">ESP32-WROOM</text>
+              <text x="340" y="132" text-anchor="middle" class="zt">RF</text>
+              <text class="t2" x="340" y="160" text-anchor="middle">E28 · ELRS</text>
+              <text class="t2" x="340" y="178" text-anchor="middle">EU2 · vídeo</text>
+              <text class="t2" x="340" y="196" text-anchor="middle">antenas</text>
+              <text class="lbl" x="240" y="290" text-anchor="middle">base acrílica 3 mm · ~194 × 128 mm (medir)</text>
+              <text class="lbl" x="240" y="390" text-anchor="middle">conceitual — não é desenho de fabricação</text>
+            </svg>
+            <figcaption><b>FIG. 03-B</b> — Layout conceitual: alimentação à esquerda, processamento ao centro, RF à direita, com afastamento entre antenas e cabos de sinal.</figcaption>
+          </figure>
+          <div>
+            <h3>Mecânica e layout</h3>
+            <ul class="clean">
+              <li>Maleta rígida preta, 250×200 mm; altura nominal 76 mm na compra/conceitos e 66 mm em discussão posterior. <strong>Medir</strong> dimensões internas antes de cortar a base.</li>
+              <li>Tampa própria, fechamento independente do monitor. Monitor externo removível com suporte articulado/engate rápido; inclinação 0–120° e HDMI + USB-C são <span class="tag t-prop">Proposta</span>.</li>
+              <li>Base de acrílico transparente de 3 mm (~194×128 mm, medir), espaçadores M3 pretos, PCB perfurada preta, fiação organizada e módulos substituíveis.</li>
+              <li>Conectores externos USB-A/USB-C, antenas removíveis, fixação e ventilação a projetar.</li>
+            </ul>
+            <h3>Energia</h3>
+            <ul class="clean">
+              <li>Power bank como fonte inicial; bateria interna desejada depois. Topologia, capacidade, BMS e carregador não fechados.</li>
+              <li>Conversores candidatos: MP1584EN (buck, não eleva tensão) e XL4015. Ajustar e verificar antes de conectar cargas.</li>
+              <li>INA226 para monitoramento de corrente/tensão. Fusível, chave, proteção contra inversão e conectores a dimensionar.</li>
+              <li>Consumo de cada módulo (repouso e pico) e autonomia de pior caso <span class="tag t-pend">não medidos</span>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid g-2" style="margin-top:18px">
+          <div class="panel">
+            <p class="panel-title">Antenas</p>
+            <p>Duas antenas compradas, 3 dBi e 5 dBi conforme o autor. Confirmar faixa, conectores, impedância e função antes de usar — ganho informado não é medida. Direcional terrestre é opção futura para o vídeo; antena compacta no drone.</p>
+          </div>
+          <div class="panel">
+            <p class="panel-title">Módulo futuro: Antenna Tracker <span class="tag t-adi">Adiado</span></p>
+            <p>Módulo externo removível que orientaria uma antena direcional a partir do GPS/telemetria do drone. Motores e engrenagens pan/tilt da câmera FH8810 guardados. Não comprar peças nem desenvolver nesta fase.</p>
+          </div>
+        </div>
+        <div class="placeholder" role="img" aria-label="Espaço reservado para imagem conceitual">[ ESPAÇO RESERVADO ] imagem conceitual da NETRUNNER — a ser adicionada pelo autor em assets/</div>
+      </section>
+
+<!-- ================================================================ 04 -->
+      <section class="sec" id="video" aria-labelledby="t-video">
+        <div class="sec-head"><span class="sec-idx">§04</span><h2 id="t-video">Vídeo digital modular</h2><span class="sec-src">fonte: <a href="doc.html?f=03-video">docs/03-video.md</a></span></div>
+
+        <div class="grid g-asym">
+          <div>
+            <h3>Requisitos e decisões</h3>
+            <ul class="clean">
+              <li>FPV digital com latência suficientemente baixa para pilotagem, autonomia e massa reduzidas; filmagem também desejada.</li>
+              <li><strong>H.265</strong> é preferência por eficiência de banda, não requisito absoluto; H.264 pode ser usado em experiências.</li>
+              <li><strong>OpenIPC + WFB-ng</strong> são o caminho de referência. OpenIPC é firmware/ecossistema para câmeras compatíveis; WFB-ng é transporte de vídeo/dados, não encoder.</li>
+              <li>Mario AIO, Thinker e BETAFPV P1 avaliados; unidades prontas acima de ~R$&nbsp;500 motivaram a opção DIY.</li>
+              <li>Câmeras fisicamente intercambiáveis conforme a finalidade; troca só desenergizada. Duas câmeras simultâneas <span class="tag t-pend">não aprovadas</span>. Gravação local desejada, sem suporte comprovado.</li>
+            </ul>
+          </div>
+          <div class="panel red">
+            <p class="panel-title">Não são resultados</p>
+            <p>Valores como <strong>1080p120</strong> e <strong>30–50 ms</strong> apareceram em propostas anteriores, não como requisitos definitivos nem capacidades comprovadas. Nenhuma latência de vídeo foi medida.</p>
+          </div>
+        </div>
+
+        <h3>Alternativas de câmera / SoC</h3>
+        <div class="tbl" tabindex="0">
+          <table>
+            <thead><tr><th>Caminho</th><th>Papel atual</th><th>Limitações</th></tr></thead>
+            <tbody>
+              <tr><td>SigmaStar SSC338Q + Sony IMX335</td><td><span class="tag t-conf">Referência</span> para vídeo FPV OpenIPC</td><td>Comprar só quando necessário; validar placa, sensor, drivers, lente e interfaces</td></tr>
+              <tr><td>Placa SSC30KQ + IMX335</td><td>Alternativa econômica encontrada</td><td>Referência Anjoy MC-L12; confirmar SKU, firmware, modos de vídeo e interfaces</td></tr>
+              <tr><td>SSC338Q + IMX415</td><td>Alternativa integrada</td><td>Referência Anjoy MC800S; não é compra aprovada</td></tr>
+              <tr><td>Módulo de câmera de iPhone</td><td><span class="tag t-hip">Pesquisa</span> experimental com hardware existente</td><td>Sensor, interface, pinout, rails, driver, ISP e adaptação desconhecidos</td></tr>
+              <tr><td>Placa A10 inteira do iPhone</td><td>Avaliada, não priorizada</td><td>Massa, energia, acesso ao iOS e integração desfavoráveis</td></tr>
+              <tr><td>Fullhan FH8810 recuperado</td><td>Bancada experimental gratuita</td><td>H.264 apenas, OpenIPC não confirmado, latência real desconhecida</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">Referências de planejamento anteriores: MC-L12 ~US$&nbsp;11 e MC800S ~US$&nbsp;24. Valores não revalidados; não são cotações nem recomendações de compra.</p>
+
+        <div class="grid g-2">
+          <div class="panel">
+            <p class="panel-title">Módulo óptico do iPhone <span class="tag t-hip">Hipótese</span></p>
+            <ul class="clean">
+              <li>Telefone antigo disponível, provavelmente iPhone 7 Plus; modelo e sensor não confirmados. A pesquisa é física, sobre o módulo, e não usa o sistema do aparelho.</li>
+              <li>Objetivo: identificar sensor, pinagem, alimentação, clocks, comunicação de controle, interface real (MIPI CSI-2 não confirmado), driver e integração ISP. OIS/AF podem exigir interfaces próprias.</li>
+              <li>Não há driver funcional comprovado para SSC338Q. Adaptador e instrumentos podem custar mais que um IMX335 pronto; o aprendizado é parte do valor.</li>
+              <li>Decisão: priorizar estrutura do drone e pesquisa do iPhone em paralelo, antes de comprar IMX335; IMX335 segue como rota de referência.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <p class="panel-title">Rádio de vídeo e recepção</p>
+            <p>EU2 / BL-M8812EU2 selecionado no contexto WFB-ng. Confirmar chipset, interfaces, drivers, número de módulos e bandas em cada ponta, alimentação e dissipação. Não pressupor que um único adaptador seja TX e RX simultâneo, nem que seja compatível com o FH8810. A frequência final depende de análise de coexistência com o ELRS 2,4 GHz.</p>
+            <p class="panel-title" style="margin-top:14px">Métricas a medir</p>
+            <ul class="clean">
+              <li>Latência ponta a ponta (sensor → display), não apenas ping; jitter, recuperação de perdas, estabilidade.</li>
+              <li>Resolução/FPS efetivos, bitrate, GOP, gravação, compatibilidade de receptores.</li>
+              <li>Consumo, temperatura, peso completo, alcance técnico em ambiente legal e seguro, interferência com o controle.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+<!-- ================================================================ 05 -->
+      <section class="sec" id="fh8810" aria-labelledby="t-fh8810">
+        <div class="sec-head"><span class="sec-idx">§05</span><h2 id="t-fh8810">FH8810-Lab · engenharia reversa</h2><span class="sec-src">fonte: <a href="doc.html?f=04-fh8810-lab">docs/04-fh8810-lab.md</a></span></div>
+
+        <p class="lead">Uma câmera IP Wi-Fi PTZ genérica, reaproveitada sem custo, virou bancada para aprender engenharia reversa, APIs, Linux embarcado, firmware, sensores e processamento de vídeo. <strong>Não é o transmissor definitivo do drone.</strong></p>
+
+        <figure class="diagram">
+          <div class="scroll">
+            <svg viewBox="0 0 960 150" role="img" aria-labelledby="d4-t d4-d">
+              <title id="d4-t">Bancada FH8810-Lab</title>
+              <desc id="d4-d">Carregador USB de 5 volts e 3 amperes alimenta, por um cabo artesanal com isolamento pendente, a placa YYF100 V1.1 com SoC FH8810, ligada por RJ45 ao roteador, que alcança por Wi-Fi o notebook Windows com WSL.</desc>
+              <g><rect class="box" x="10" y="30" width="150" height="56"/><text x="85" y="54" text-anchor="middle">Carregador USB</text><text class="t2" x="85" y="72" text-anchor="middle">5 V / 3 A</text></g>
+              <g><rect class="box risk" x="210" y="30" width="150" height="56"/><text x="285" y="54" text-anchor="middle">Cabo artesanal</text><text class="t2" x="285" y="72" text-anchor="middle">isolamento pendente</text></g>
+              <g><rect class="box ok" x="410" y="30" width="150" height="56"/><text x="485" y="54" text-anchor="middle">YYF100 V1.1</text><text class="t2" x="485" y="72" text-anchor="middle">SoC FH8810</text></g>
+              <g><rect class="box" x="610" y="30" width="150" height="56"/><text x="685" y="54" text-anchor="middle">Roteador</text><text class="t2" x="685" y="72" text-anchor="middle">rede local</text></g>
+              <g><rect class="box" x="810" y="30" width="140" height="56"/><text x="880" y="54" text-anchor="middle">Notebook</text><text class="t2" x="880" y="72" text-anchor="middle">Windows + WSL</text></g>
+              <path class="ln pwr" d="M160,58 H210" marker-end="url(#a-pwr)"/>
+              <path class="ln pwr" d="M360,58 H410" marker-end="url(#a-pwr)"/>
+              <path class="ln net" d="M560,58 H610" marker-start="url(#a-net)" marker-end="url(#a-net)"/>
+              <text class="lbl" x="585" y="48" text-anchor="middle">RJ45</text>
+              <path class="ln net" d="M760,58 H810" marker-start="url(#a-net)" marker-end="url(#a-net)"/>
+              <text class="lbl" x="785" y="48" text-anchor="middle">Wi-Fi</text>
+              <text class="lbl" x="485" y="120" text-anchor="middle" style="fill:#5be38a">observado: LED vermelho constante · Ethernet · ping 4/4 · HTTP 200 · login administrativo</text>
+              <text class="lbl" x="485" y="140" text-anchor="middle">endereço da câmera omitido — scripts usam a variável CAMERA_IP</text>
+            </svg>
+          </div>
+          <figcaption><b>FIG. 05-A</b> — Montagem de bancada usada no primeiro boot. Sensor, motores, alto-falante e IR estavam desconectados; antenas Wi-Fi conectadas. O firmware inicializa sem sensor.</figcaption>
+        </figure>
+
+        <div class="callout" role="note"><strong>PENDÊNCIA DE SEGURANÇA //</strong> o cabo artesanal funcionou, mas tem emendas sem isolamento adequado, fio fino, e tensão/polaridade da entrada não foram verificadas por instrumento (não há multímetro disponível). Não repetir a energização antes de corrigir isso. Funcionar não significa estar seguro. Não conectar UART antes de confirmar níveis lógicos.</div>
+
+        <h3>Primeiras conquistas</h3>
+        <ol class="timeline">
+          <li><span class="when">ALIMENTAÇÃO</span><span class="what">Fonte original não localizada; cabo USB-A → plugue DC feito à mão</span><span class="then">Carregador USB 5 V/3 A + trecho do cabo de uma fonte de 6 V (a fonte de 6 V não foi usada para energizar). Continuidade testada de forma improvisada. Primeira solda do autor.</span></li>
+          <li><span class="when">BOOT</span><span class="what">LED vermelho constante e Ethernet ativa</span><span class="then">Dispositivo apareceu no roteador e respondeu ao ping (4/4, 0% perda, média 4 ms, TTL 64 — mede rede, não vídeo).</span></li>
+          <li><span class="when">INTERFACE WEB</span><span class="what">Acesso administrativo HD-IPC confirmado</span><span class="then">Firmware <code>v170825.1030</code> (formato sugere 25/08/2017, não confirmado); interface com copyright 2015–2017; ecossistema LiveYes provável. Credenciais não publicadas.</span></li>
+          <li><span class="when">API</span><span class="what">DevTools + curl revelaram API PSIA/YG com dois canais</span><span class="then">GET de configuração e capacidades retornou XML com HTTP 200, sem credenciais explícitas. Escritas não testadas.</span></li>
+          <li><span class="when">PORTAS</span><span class="what">Varredura TCP: 23, 80 e 443 abertas</span><span class="then">Próximo passo: confirmar o serviço na porta 23 e investigar o firmware em modo somente leitura.</span></li>
+        </ol>
+
+        <h3>Hardware identificado</h3>
+        <div class="tbl" tabindex="0">
+          <table>
+            <thead><tr><th>Item</th><th>Informação</th><th>Confiança</th></tr></thead>
+            <tbody>
+              <tr><td>Placa principal</td><td>YYF100 V1.1</td><td>Leitura visual; V1.3 era hipótese anterior, corrigida</td></tr>
+              <tr><td>SoC</td><td>Fullhan FH8810 (U4)</td><td><span class="tag t-conf">Confirmado</span> nas fotos</td></tr>
+              <tr><td>CPU / RAM</td><td>ARM1176JZF-S, 64 MB DDR2 integrada</td><td>Pesquisa anterior; revalidar datasheet</td></tr>
+              <tr><td>Encoder</td><td>H.264 por hardware; JPEG citado em datasheet</td><td>H.264 <span class="tag t-conf">Confirmado</span> pela API; JPEG não testado</td></tr>
+              <tr><td>Placa óptica</td><td>B1731 / LT0135 V1.0</td><td>Marcações reportadas; não são o modelo do sensor</td></tr>
+              <tr><td>Sensor</td><td>CMOS, modelo e interface desconhecidos</td><td><span class="tag t-pend">Pendente</span> identificação</td></tr>
+              <tr><td>Memória flash</td><td>U5, provável SPI NOR</td><td><span class="tag t-hip">Hipótese</span> modelo e capacidade desconhecidos</td></tr>
+              <tr><td>Ethernet</td><td>RJ45, provável PHY IP101GR e magnéticos LH16111SN</td><td>Rede testada; CIs a confirmar</td></tr>
+              <tr><td>Wi-Fi</td><td>Módulo separado e duas antenas</td><td>Chipset desconhecido</td></tr>
+              <tr><td>UART</td><td>TX0/RX0, TX1/RX1, GND; marcações 5V e 1V8</td><td>Serigrafia; níveis não medidos</td></tr>
+              <tr><td>microSD</td><td>Slot presente</td><td>Não testado</td></tr>
+              <tr><td>Periféricos</td><td>Motores pan/tilt, alto-falante, IR, lente e IR-CUT, flex, conectores</td><td>Reaproveitáveis; não testados individualmente</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">A trava do conector FFC/FPC do sensor quebrou nas extremidades e foi guardada; reparo/substituição necessário antes de restaurar imagem. Não há vídeo testado, shell confirmado nem backup de flash até este snapshot.</p>
+
+        <div class="grid g-asym-r">
+          <div>
+            <h3>Portas TCP observadas</h3>
+            <div class="tbl" tabindex="0">
+              <table>
+                <thead><tr><th class="num">Porta</th><th>Conexão</th><th>Interpretação</th></tr></thead>
+                <tbody>
+                  <tr><td class="num">22</td><td>Não</td><td>SSH não observado</td></tr>
+                  <tr><td class="num">23</td><td><strong>Sim</strong></td><td>Telnet provável; handshake e autenticação não testados</td></tr>
+                  <tr><td class="num">80</td><td><strong>Sim</strong></td><td>HTTP confirmado</td></tr>
+                  <tr><td class="num">443</td><td><strong>Sim</strong></td><td>HTTPS possível; protocolo não testado</td></tr>
+                  <tr><td class="num">554</td><td>Não</td><td>RTSP não observado nessa porta (não prova ausência)</td></tr>
+                  <tr><td class="num">8000</td><td>Não</td><td>Serviço não observado</td></tr>
+                  <tr><td class="num">8080</td><td>Não</td><td>Serviço não observado</td></tr>
+                  <tr><td class="num">8899</td><td>Não</td><td>Não observado; ONVIF ainda não descartado</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h3>API PSIA/YG (somente GET testado)</h3>
+            <div class="tbl" tabindex="0">
+              <table>
+                <thead><tr><th>Método</th><th>Caminho</th><th>Resultado</th></tr></thead>
+                <tbody>
+                  <tr><td>GET</td><td><code>/PSIA/YG/videoSetting/0</code></td><td>200 OK, configuração Main</td></tr>
+                  <tr><td>GET</td><td><code>/PSIA/YG/videoSetting/0/capabilities</code></td><td>200 OK, capacidades</td></tr>
+                  <tr><td>GET</td><td><code>/PSIA/YG/videoSetting/1</code></td><td>200 OK, configuração Sub</td></tr>
+                  <tr><td>GET</td><td><code>/PSIA/YG/videoSetting/1/capabilities</code></td><td>200 OK, capacidades</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <pre><code># exemplo de consulta somente leitura (endereço via variável, nunca fixo)
+curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
+          </div>
+        </div>
+
+        <h3>Encoder: estado e limites declarados</h3>
+        <div class="tbl" tabindex="0">
+          <table>
+            <caption>Capacidade declarada pela API — não é medição</caption>
+            <thead><tr><th>Parâmetro</th><th>Main (0)</th><th>Sub (1)</th></tr></thead>
+            <tbody>
+              <tr><td>Resolução atual</td><td>1280×720</td><td>640×360</td></tr>
+              <tr><td>Resoluções declaradas</td><td>1280×720, 720×576 (listas pareadas, a confirmar)</td><td>720×576, 720×480, 640×480, 640×360, 528×384, 352×288, 352×240 (a confirmar)</td></tr>
+              <tr><td>FPS atual / permitido</td><td>15 / 1–30</td><td>15 / 1–30</td></tr>
+              <tr><td>Bitrate atual / permitido (Kbps)</td><td>800 / 256–8192</td><td>350 / 32–2048</td></tr>
+              <tr><td>Controle</td><td>CBR/VBR</td><td>CBR/VBR</td></tr>
+              <tr><td>Qualidade atual; faixa</td><td>5; 0–5</td><td>5; 0–5</td></tr>
+              <tr><td>GOP atual; faixa</td><td>50; 1–400</td><td>50; 1–400</td></tr>
+              <tr><td>Codec</td><td>H.264 apenas</td><td>H.264 apenas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">Perfil experimental <span class="tag t-prop">Proposta</span> 720p/30 FPS, CBR 2500 Kbps, GOP 10 — <strong>não aplicado</strong>. H.265 não é listado pelo encoder; transcodificar em terra não reduz a banda já transmitida. As respostas XML completas estão em <a href="doc.html?f=04-fh8810-lab#respostas-xml-originais-reformatadas-valores-preservados">docs/04-fh8810-lab.md</a>.</p>
+
+        <div class="grid g-asym">
+          <div>
+            <h3>Próximos experimentos</h3>
+            <ul class="clean">
+              <li>Somente após adequar a bancada: confirmar o serviço da porta 23 e obter credenciais autorizadas se necessário.</li>
+              <li>Se houver shell, coleta somente leitura: <code>uname -a</code>, <code>/proc/cpuinfo</code>, <code>/proc/meminfo</code>, <code>/proc/mtd</code>, <code>/proc/cmdline</code>, <code>mount</code>, <code>df -h</code>, <code>ps</code>, <code>ls -la /</code>, <code>ls -la /dev</code>.</li>
+              <li>Planejar backup integral da flash, validar hash/tamanho e armazená-lo fora do Git público antes de qualquer escrita.</li>
+              <li>Biblioteca própria para consultar capacidades/configurações dos dois canais; medir latência quando o sensor for reparado.</li>
+              <li>Portar OpenIPC é tarefa avançada, não requisito: não foi identificado suporte oficial ao FH8810.</li>
+            </ul>
+          </div>
+          <div class="panel red">
+            <p class="panel-title">Regras da bancada</p>
+            <ul class="clean small">
+              <li>Somente a câmera de propriedade do autor; consultas não destrutivas primeiro.</li>
+              <li>Sem brute force; sem alterar firmware, partições, bootloader, rede ou configurações persistentes sem autorização.</li>
+              <li>Não usar firmware de outra revisão por similaridade. Não adivinhar métodos PUT/POST.</li>
+              <li>Câmera em rede local isolada, sem exposição à internet: firmware antigo, Telnet provável e consultas sem autenticação são riscos.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="alt"><summary>Referências de investigação (citadas em conversas anteriores; não reabertas neste snapshot)</summary>
+          <ul>
+            <li><a href="https://github.com/OpenIPC/ipctool" target="_blank" rel="noopener noreferrer">OpenIPC/ipctool</a> — identificação de câmeras; compatibilidade com FH8810 a verificar.</li>
+            <li><a href="https://www.cctvforum.com/topic/51615-fh8810-sc1145-bootstrap-image/" target="_blank" rel="noopener noreferrer">cctvforum — FH8810/SC1145 bootstrap image</a> — relato de console e backup; sensor e placa não necessariamente iguais.</li>
+            <li><a href="https://github.com/pingumacpenguin/FH86XX_Cameras/wiki" target="_blank" rel="noopener noreferrer">FH86XX_Cameras wiki</a> — família Fullhan, principalmente FH8616; não prova suporte ao FH8810.</li>
+            <li><a href="https://github.com/TFyre/yi-outdoor-1080p-ptz" target="_blank" rel="noopener noreferrer">yi-outdoor-1080p-ptz</a> — outro SoC Fullhan; não usar o firmware diretamente nesta câmera.</li>
+            <li><a href="https://github.com/OpenIPC" target="_blank" rel="noopener noreferrer">OpenIPC</a> — ecossistema de referência.</li>
+          </ul>
+        </details>
+      </section>
+
+<!-- ================================================================ 06 -->
+      <section class="sec" id="orcamento" aria-labelledby="t-orcamento">
+        <div class="sec-head"><span class="sec-idx">§06</span><h2 id="t-orcamento">Inventário e orçamento</h2><span class="sec-src">fonte: <a href="doc.html?f=05-inventario-orcamento">docs/05-inventario-orcamento.md</a></span></div>
+
+        <div class="callout info" role="note"><strong>LEIA ANTES //</strong> valores em reais, registros históricos de dezembro de 2026 — não são cotações atuais. Os estados refletem conversas, não comprovantes fiscais. Cenários alternativos não devem ser somados entre si.</div>
+
+        <div class="grid g-2">
+          <div>
+            <h3>Spectre · seleção original (10–12/12)</h3>
+            <div class="tbl" tabindex="0">
+              <table>
+                <thead><tr><th>Item</th><th class="num">Qtd.</th><th class="num">R$</th><th>Estado</th></tr></thead>
+                <tbody>
+                  <tr><td>HappyModel Crux35</td><td class="num">1</td><td class="num">85,61</td><td><span class="tag t-sel">Selecionado</span></td></tr>
+                  <tr><td>DarwinFPV 1504 3600KV</td><td class="num">4</td><td class="num">234,76</td><td><span class="tag t-sel">Selecionado</span> lote</td></tr>
+                  <tr><td>BETAFPV Cube G4 3IN1 V1</td><td class="num">1</td><td class="num">317,99</td><td><span class="tag t-sel">Selecionado</span></td></tr>
+                  <tr><td>HQProp T3.5×2×3</td><td class="num">20</td><td class="num">61,51</td><td><span class="tag t-sel">Selecionado</span> lote</td></tr>
+                  <tr class="total"><td>Subtotal</td><td></td><td class="num">699,87</td><td>registro histórico</td></tr>
+                  <tr class="total"><td>Com impostos/fretes</td><td></td><td class="num">991,10</td><td>estimativa histórica</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted small">Vídeo, GPS, baterias, carregador e fixações não incluídos. Um carrinho de 14/12 (motores, FC e hélices: R$&nbsp;888,23 finais, sem frame) é outro snapshot, não comprovado como compra, e não se soma a este cenário.</p>
+          </div>
+          <div>
+            <h3>NETRUNNER · primeiras compras</h3>
+            <div class="tbl" tabindex="0">
+              <table>
+                <thead><tr><th>Item</th><th class="num">Qtd.</th><th class="num">R$</th></tr></thead>
+                <tbody>
+                  <tr><td>ESP32-S3 N16R8 Kit A com expansão</td><td class="num">1</td><td class="num">63,63</td></tr>
+                  <tr><td>ESP32-WROOM-32 USB-C</td><td class="num">1</td><td class="num">35,60</td></tr>
+                  <tr><td>EBYTE E28-2G4M27S JKS</td><td class="num">1</td><td class="num">57,58</td></tr>
+                  <tr><td>Maleta rígida</td><td class="num">1</td><td class="num">57,71</td></tr>
+                  <tr><td>MP1584EN</td><td class="num">5</td><td class="num">21,74</td></tr>
+                  <tr><td>Espaçadores M3</td><td class="num">kit 200</td><td class="num">26,53</td></tr>
+                  <tr><td>Chave protegida amarela</td><td class="num">1</td><td class="num">17,83</td></tr>
+                  <tr><td>USB-A</td><td class="num">5</td><td class="num">12,81</td></tr>
+                  <tr><td>Adaptador USB-C</td><td class="num">1</td><td class="num">9,40</td></tr>
+                  <tr><td>Tubos termorretráteis</td><td class="num">kit</td><td class="num">11,34</td></tr>
+                  <tr class="total"><td>Total registrado <span class="tag t-comp">Comprado</span></td><td></td><td class="num">314,17</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="muted small">Compra registrada não equivale a material entregue — confirmar entregas antes de planejar a montagem.</p>
+          </div>
+        </div>
+
+        <h3>NETRUNNER · segundo carrinho (fechado, segundo o autor)</h3>
+        <div class="tbl" tabindex="0">
+          <table>
+            <caption>Total relatado R$ 465,00 — lista recuperada parcialmente, linhas não reconciliáveis sem comprovantes</caption>
+            <thead><tr><th>Item</th><th>Referência de valor ou estado</th></tr></thead>
+            <tbody>
+              <tr><td>BL-M8812EU2</td><td>R$ 127,95–147,18 em estimativas; autor relata ter pegado o EU2</td></tr>
+              <tr><td>TFT 3,5″</td><td>R$ 71,47</td></tr>
+              <tr><td>WS2812B</td><td>R$ 37,36</td></tr>
+              <tr><td>INA226</td><td>R$ 24,56</td></tr>
+              <tr><td>PCB perfurada preta 7×9</td><td>R$ 20,40 (5, carrinho anterior)</td></tr>
+              <tr><td>Suportes magnéticos</td><td>R$ 16,78 (8, carrinho anterior)</td></tr>
+              <tr><td>XL4015, JST, stick analógico, switches/keycaps, bornes, fios, buzzer</td><td>Presentes no relato; preços/quantidades finais não recuperados</td></tr>
+              <tr><td>Antenas</td><td>2 adquiridas (3 dBi e 5 dBi); preço, faixa e entrega a confirmar</td></tr>
+              <tr><td>Encoder, 3 teclas, chave protegida, barra de LED</td><td>Escolhidos para a interface; conferir itens exatos e evitar duplicação</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid g-3">
+          <div class="panel amber"><p class="panel-title">Acumulado registrado · estação</p><p><strong style="font-family:var(--mono);font-size:1.4rem">R$ 779,17</strong><br><span class="small muted">314,17 + 465,00. Não inclui a aeronave.</span></p></div>
+          <div class="panel"><p class="panel-title">Restante estimado · estação</p><p><strong style="font-family:var(--mono);font-size:1.4rem">R$ 238–430</strong><br><span class="small muted">Estimativa histórica.</span></p></div>
+          <div class="panel"><p class="panel-title">Projeção da estação</p><p><strong style="font-family:var(--mono);font-size:1.4rem">R$ 1.017–1.209</strong><br><span class="small muted">Projeção, não orçamento final do sistema.</span></p></div>
+        </div>
+        <p class="muted small">Restantes a validar: bateria interna + BMS (se adotada), carregador, acrílico 3 mm, fusível, conector de carga, controladora LCD compatível e suportes. Ferro de solda comprado e usado; não há multímetro disponível.</p>
+
+        <h3>Vídeo aéreo · cenários históricos</h3>
+        <div class="tbl" tabindex="0">
+          <table>
+            <caption>Estimativas em R$, sem impostos/frete e sem receptor terrestre</caption>
+            <thead><tr><th>Cenário</th><th class="num">SoC + sensor</th><th class="num">EU2</th><th class="num">Regulação</th><th class="num">Antena</th><th class="num">Cabos/dissip.</th><th class="num">Subtotal</th></tr></thead>
+            <tbody>
+              <tr><td>SSC30KQ + IMX335</td><td class="num">65</td><td class="num">65</td><td class="num">15</td><td class="num">20</td><td class="num">20</td><td class="num">185</td></tr>
+              <tr><td>SSC338Q + IMX415</td><td class="num">140</td><td class="num">65</td><td class="num">15</td><td class="num">20</td><td class="num">20</td><td class="num">260</td></tr>
+              <tr><td>AIO comercial</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">~500+</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted small">A referência de R$&nbsp;65 para o EU2 não bate com a do carrinho terrestre — conferir variante, função, quantidade e custo antes de fechar compra. Nenhuma economia é garantida. O FH8810-Lab começou com custo incremental relatado de R$&nbsp;0, reaproveitando carregador, cabo, câmera e ferramentas.</p>
+      </section>
+
+<!-- ================================================================ 07 -->
+      <section class="sec" id="roadmap" aria-labelledby="t-roadmap">
+        <div class="sec-head"><span class="sec-idx">§07</span><h2 id="t-roadmap">Roadmap e validação</h2><span class="sec-src">fonte: <a href="doc.html?f=06-roadmap-testes">docs/06-roadmap-testes.md</a></span></div>
+        <p>Sequência incremental proposta. Compras graduais da estrutura física, fonte de bancada primeiro, pesquisa da câmera reaproveitada antes do IMX335, nada de Antenna Tracker por enquanto. As fases 2–5 podem andar em paralelo; o drone não depende do sucesso do FH8810 ou do iPhone.</p>
+
+        <div class="tbl" tabindex="0">
+          <table>
+            <thead><tr><th class="num">Fase</th><th>Entrega</th><th>Critério de conclusão</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td class="num">0</td><td>Documentação GitHub e arquivos de contexto</td><td>Repositório/README/site reproduzíveis, fatos separados de hipóteses</td><td><span class="tag t-prop">Em preparação</span></td></tr>
+              <tr><td class="num">1</td><td>Bancada de energia</td><td>Ferramentas e alimentação verificadas, cabos isolados e proteção</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td class="num">2</td><td>FH8810-Lab</td><td>Mapeamento, identificação de serviços, shell/backup se possível</td><td><span class="tag t-conf">API HTTP e portas testadas</span></td></tr>
+              <tr><td class="num">3</td><td>Pesquisa de câmera iPhone</td><td>Modelo/sensor/interface identificados, viabilidade técnica e financeira</td><td><span class="tag t-hip">Inicial</span></td></tr>
+              <tr><td class="num">4</td><td>Estrutura do drone</td><td>Peças em mãos, massa medida, encaixes, FC/ESC/RX integrados</td><td><span class="tag t-sel">Seleção feita</span></td></tr>
+              <tr><td class="num">5</td><td>NETRUNNER controle</td><td>Xbox via USB, comunicação S3/WROOM, ELRS testado e failsafe</td><td><span class="tag t-sel">Arquitetura selecionada</span></td></tr>
+              <tr><td class="num">6</td><td>NETRUNNER energia/interface</td><td>Distribuição elétrica, TFT, controles auxiliares e autonomia</td><td><span class="tag t-sel">Componentes escolhidos</span></td></tr>
+              <tr><td class="num">7</td><td>Vídeo digital</td><td>Solução compatível, transmissão em bancada e latência medida</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td class="num">8</td><td>Integração e voo controlado</td><td>Testes de solo, alcance progressivo dentro de limites legais, autonomia/peso medidos</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td class="num">9</td><td>Expansões</td><td>Monitor removível, SBC/óculos, Antenna Tracker</td><td><span class="tag t-adi">Futuro</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Matriz de testes</h3>
+        <div class="tbl" tabindex="0">
+          <table>
+            <thead><tr><th>Teste</th><th>Evidência necessária</th><th>Resultado atual</th></tr></thead>
+            <tbody>
+              <tr><td>FH8810 energia e boot</td><td>LED, HTTP e rede; tensão/polaridade medida para bancada segura</td><td><span class="tag t-conf">Parcial</span> LED e HTTP observados; verificação elétrica pendente</td></tr>
+              <tr><td>FH8810 API</td><td>GET de capacidades/settings de dois canais</td><td><span class="tag t-conf">Passou</span> HTTP 200</td></tr>
+              <tr><td>FH8810 Telnet</td><td>Banner/protocolo e acesso autorizado</td><td><span class="tag t-pend">Pendente</span> porta aberta; sessão não realizada</td></tr>
+              <tr><td>FH8810 firmware</td><td>Backups com tamanho/hash e procedimento de recuperação</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td>FH8810 sensor</td><td>Conector reparado, modelo e frames efetivos</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td>Xbox host</td><td>Entradas estáveis, desconexão detectada</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td>ELRS TX/RX</td><td>Link, telemetria, failsafe, latência, potência legal</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td>Alimentação GCS</td><td>Tensões sob carga, consumo/pico, temperatura</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td>FC/ESC</td><td>Configuração, sentido de giro sem hélices, monitoramento</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td>Vídeo</td><td>Latência vidro-a-vidro, FPS, perda/jitter, consumo</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td>Massa</td><td>Balança com drone completo e cada bateria</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td>Autonomia</td><td>Perfil de voo controlado, energia utilizada, reserva</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td>Integração</td><td>Comportamento em perda separada de controle e vídeo</td><td><span class="tag t-pend">Pendente</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Riscos e mitigação</h3>
+        <div class="grid g-3">
+          <div class="panel"><p class="panel-title">Elétrica</p><p class="small">Polaridade, curto, nível UART, reguladores, picos de RF. Medição, isolamento, proteção e testes por etapa.</p></div>
+          <div class="panel"><p class="panel-title">RF</p><p class="small">Interferência, coexistência em 2,4 GHz, antena incompatível, driver e potência. Validar cada enlace separadamente e em conjunto; consultar as regras vigentes da ANATEL, ANAC e DECEA antes de operar.</p></div>
+          <div class="panel"><p class="panel-title">Software</p><p class="small">Firmware antigo e sem suporte, API sem autenticação. Isolar a rede, não expor à WAN, não publicar credenciais/backups, não escrever flash sem backup.</p></div>
+          <div class="panel"><p class="panel-title">Mecânica</p><p class="small">Fixação de baterias, peso do conjunto e suporte da tela: medir e conferir antes de fabricar peças.</p></div>
+          <div class="panel"><p class="panel-title">Custo</p><p class="small">Somar frete/imposto e itens de integração; reavaliar o experimental se ficar mais caro que a solução validada, sem desvalorizar o aprendizado.</p></div>
+          <div class="panel"><p class="panel-title">Voo</p><p class="small">Validar armar/desarmar, failsafe, bateria, GPS e controle. Não operar longe ou sobre terceiros só por haver link. VLOS e autorizações necessárias; sem isenção automática pela massa.</p></div>
+        </div>
+      </section>
+
+<!-- ================================================================ 08 -->
+      <section class="sec" id="historico" aria-labelledby="t-historico">
+        <div class="sec-head"><span class="sec-idx">§08</span><h2 id="t-historico">Histórico de decisões</h2><span class="sec-src">fonte: <a href="doc.html?f=07-decisoes">docs/07-decisoes.md</a> · <a href="doc.html?f=changelog">CHANGELOG.md</a></span></div>
+        <p class="muted">Datas aproximadas, todas de dezembro de 2026. Nenhuma decisão listada implica compra ou implementação.</p>
+        <div class="grid g-asym">
+          <ol class="timeline">
+            <li><span class="when">10/12</span><span class="what">Crux35 3,5″, 1504 3600KV, Cube G4, HQProp, ELRS 2,4 GHz e vídeo digital</span><span class="then">Plataforma definida; GPS incluído na intenção.</span></li>
+            <li><span class="when">10–11/12</span><span class="what">OpenIPC/Mario AIO avaliado; AIOs caros motivaram peças separadas</span><span class="then">DIY: sensor + SoC + rádio externo.</span></li>
+            <li><span class="when">11/12</span><span class="what">Reaproveitar o módulo de câmera de um iPhone antigo; A10 inteiro avaliado</span><span class="then">Pesquisa de driver/pinagem, sem depender da placa do telefone.</span></li>
+            <li><span class="when">12–14/12</span><span class="what">NETRUNNER de estética cyberpunk assimétrica; arquitetura híbrida</span><span class="then">Xbox USB + dois ESP32, ELRS dedicado, Linux separado.</span></li>
+            <li><span class="when">12–14/12</span><span class="what">Maleta, acrílico, espaçadores, chave amarela, joystick, encoder, teclas e TFT 3,5″</span><span class="then">Layout modular, tela externa futura.</span></li>
+            <li><span class="when">14–15/12</span><span class="what">Carrinhos da estação registrados, EU2 escolhido</span><span class="then">Conferir entrega e variantes RF.</span></li>
+            <li><span class="when">15/12</span><span class="what">IMX335/SSC338Q como referência OpenIPC; câmeras intercambiáveis</span><span class="then">Pesquisa do iPhone antes de comprar IMX335; dois sensores simultâneos não aprovados.</span></li>
+            <li><span class="when">15/12</span><span class="what">Comprar a estrutura física gradualmente, fonte de bancada antes</span><span class="then">Evitar comprometer o orçamento com vídeo caro.</span></li>
+            <li><span class="when">15/12</span><span class="what">Câmera Wi-Fi de segurança encontrada e desmontada</span><span class="then">FH8810 + YYF100 V1.1; câmera experimental, H.264 apenas.</span></li>
+            <li><span class="when">15/12</span><span class="what">Trava do flat do sensor quebrada; sistema óptico guardado</span><span class="then">Reparo necessário antes de testar imagem.</span></li>
+            <li><span class="when">15/12</span><span class="what">Antenna Tracker aceito e adiado</span><span class="then">Motores e engrenagens guardados; sem desenvolvimento agora.</span></li>
+            <li><span class="when">15/12</span><span class="what">Cabo artesanal, primeira solda e boot bem-sucedido</span><span class="then">Prova funcional inicial; isolamento e verificação elétrica pendentes.</span></li>
+            <li><span class="when">15/12</span><span class="what">Rede via roteador; ping, HTTP, login administrativo</span><span class="then">Firmware v170825.1030 identificado.</span></li>
+            <li><span class="when">15/12</span><span class="what">DevTools/curl revelaram a API PSIA/YG com dois canais</span><span class="then">Limites do encoder registrados; nenhuma alteração persistente.</span></li>
+            <li><span class="when">15/12</span><span class="what">Teste de portas: 23, 80 e 443 abertas</span><span class="then">Próximo: confirmar Telnet e investigar firmware em modo somente leitura.</span></li>
+            <li><span class="when">15/12</span><span class="what">Migração do contexto e criação da página GitHub</span><span class="then">Este repositório é a entrega de transição.</span></li>
+            <li><span class="when">15/12</span><span class="what">Aeronave nomeada Spectre; repositório público, sem licença por ora</span><span class="then">Título do site passa a ser Spectre / NETRUNNER.</span></li>
+          </ol>
+          <div class="panel">
+            <p class="panel-title">Descartado ou adiado</p>
+            <ul class="clean small">
+              <li>AIO comercial de vídeo caro — não prioritário; reavaliar se o DIY não compensar.</li>
+              <li>Placa A10 inteira do iPhone — não priorizada para voo.</li>
+              <li>FH8810 como vídeo definitivo — não priorizado (H.264, sem OpenIPC identificado); bancada mantida.</li>
+              <li>Gimbals próprios, trackball e chave de três posições — <span class="tag t-desc">descartados</span> no V1.</li>
+              <li>Dock portátil, tela maior/ultrawide, SBC Radxa, óculos e Antenna Tracker — fora da etapa imediata.</li>
+              <li><strong>Em aberto</strong> (não descartados): bateria Li-ion específica, câmera dupla simultânea, banda final de vídeo.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+<!-- ================================================================ 09 -->
+      <section class="sec" id="documentacao" aria-labelledby="t-docs">
+        <div class="sec-head"><span class="sec-idx">§09</span><h2 id="t-docs">Documentação</h2><span class="sec-src">Markdown no repositório = fonte de verdade</span></div>
+        <p>Esta página resume os documentos abaixo. Em caso de divergência, vale o Markdown. Cada documento abre no visualizador do site; o link “.md” leva ao arquivo bruto.</p>
+        <div class="doc-grid">
+          <a class="doc-card" href="doc.html?f=readme"><span class="k">README.md</span><span class="t">Visão geral</span><span class="s">Estado resumido e convenção de evidência</span></a>
+          <a class="doc-card" href="doc.html?f=agents"><span class="k">AGENTS.md</span><span class="t">Contexto permanente</span><span class="s">Regras de trabalho para agentes e sessões futuras</span></a>
+          <a class="doc-card" href="doc.html?f=01-drone"><span class="k">DOCS/01</span><span class="t">Aeronave Spectre</span><span class="s">Objetivos, componentes, energia, peso e montagem</span></a>
+          <a class="doc-card" href="doc.html?f=02-netrunner"><span class="k">DOCS/02</span><span class="t">NETRUNNER V1</span><span class="s">Arquitetura, interfaces, RF, design e alimentação</span></a>
+          <a class="doc-card" href="doc.html?f=03-video"><span class="k">DOCS/03</span><span class="t">Sistema de vídeo</span><span class="s">OpenIPC, WFB-ng, EU2, IMX335, iPhone e alternativas</span></a>
+          <a class="doc-card" href="doc.html?f=04-fh8810-lab"><span class="k">DOCS/04</span><span class="t">FH8810-Lab</span><span class="s">Hardware, firmware, rede, API e próximos experimentos</span></a>
+          <a class="doc-card" href="doc.html?f=05-inventario-orcamento"><span class="k">DOCS/05</span><span class="t">Inventário e orçamento</span><span class="s">Compras, carrinhos, valores e pendências</span></a>
+          <a class="doc-card" href="doc.html?f=06-roadmap-testes"><span class="k">DOCS/06</span><span class="t">Roadmap e testes</span><span class="s">Fases, critérios de validação e riscos</span></a>
+          <a class="doc-card" href="doc.html?f=07-decisoes"><span class="k">DOCS/07</span><span class="t">Histórico de decisões</span><span class="s">Decisões, mudanças e hipóteses</span></a>
+          <a class="doc-card" href="doc.html?f=08-site-github"><span class="k">DOCS/08</span><span class="t">Site GitHub</span><span class="s">Briefing e critérios de aceitação desta página</span></a>
+          <a class="doc-card" href="doc.html?f=prompt-codex"><span class="k">PROMPT_CODEX.md</span><span class="t">Prompt inicial</span><span class="s">Instrução de criação do repositório e do site</span></a>
+          <a class="doc-card" href="doc.html?f=changelog"><span class="k">CHANGELOG.md</span><span class="t">Changelog</span><span class="s">Mudanças do repositório e do site</span></a>
+        </div>
+        <p class="small muted" style="margin-top:16px">Arquivos brutos: <a href="README.md">README.md</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="docs/01-drone.md">01</a> · <a href="docs/02-netrunner.md">02</a> · <a href="docs/03-video.md">03</a> · <a href="docs/04-fh8810-lab.md">04</a> · <a href="docs/05-inventario-orcamento.md">05</a> · <a href="docs/06-roadmap-testes.md">06</a> · <a href="docs/07-decisoes.md">07</a> · <a href="docs/08-site-github.md">08</a></p>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="in">
+      <span>SPECTRE / NETRUNNER · projeto FPV · snapshot 15/12/2026</span>
+      <span>Sem fotos do projeto: apenas diagramas próprios e espaços reservados</span>
+      <span>Sem licença: todos os direitos reservados ao autor</span>
+    </div>
+  </footer>
+
+  <script src="site/js/main.js"></script>
+</body>
+</html>
