@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 — FH8810: arquitetura de software e pipeline de vídeo
+
+- Análise estática offline das extrações: rootfs é initramfs embutido no kernel (BusyBox + uClibc 0.9.32.1); app principal `apollo` estava empacotado com UPX 3.94 (desempacotado para estudo).
+- Pipeline mapeado pela API do SDK Fullhan: Sensor SC1145 → VI → ISP → VPSS → VENC (H.264) → RTSP/nuvem/FLV; VPU ligado ao encoder; saída CVBS e áudio. RTSP é servidor próprio (métodos e SDP H.264 Main@4.0 documentados). ONVIF e nuvem ICHANO presentes.
+- Sensor SC1145: i²c-0 @0x30, registradores de 16 bits, ID `0x3107=0x11`, reset GPIO2; `libsc1145.so` com init/ganho/AWB. Wi-Fi `rtl8189etv` + wpa_supplicant/hostapd.
+- Cross-compile: alvo ARMv6/EABI/uClibc 0.9.32.1; `vermagic 3.0.8 ... ARMv6` para módulos. Levantadas as alavancas de latência (GOP/rc/buffers). Detalhe em `docs/04-fh8810-lab.md`.
+- Binários proprietários e workspace de Ghidra ficam só em `local/ghidra/` (fora do Git). Nada foi regravado na câmera; nada publicado remotamente nesta sessão.
+
 ## 2026-12-15 — FH8810: shell root, backup integral e análise de firmware
 
 - Login de root pela porta 23 confirmado; inventário somente leitura (kernel Linux 3.0.8/ARMv6, mapa de flash, serviços, drivers). **Backup integral dos 8 MiB verificado byte a byte** (6/6 partições md5 == dispositivo); imagens e hashes só em `local/` (fora do Git).

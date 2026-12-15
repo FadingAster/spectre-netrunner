@@ -122,8 +122,12 @@ function walk(dir) {
         const ip = m[1];
         if (ALLOWED_IPS.has(ip)) continue;
         if (ip.split(".").some((o) => Number(o) > 255)) continue;
-        // versão de 4 números (ex.: 3.0.5.24) não é IP: nenhum octeto > 255 e aparece junto de "version"/"v"
-        if (/\bv(er(s(ion|ão|ao))?)?[\s.:=]*$/i.test(line.slice(0, m.index)) || /version/i.test(line)) continue;
+        // versão de 4 números (ex.: 3.0.5.24, uClibc 0.9.32.1) não é IP: nenhum octeto > 255 e vem
+        // após "version"/"v" ou um nome de biblioteca/ferramenta, ou é seguida por "-" (ex.: 0.9.32.1-git)
+        const before = line.slice(0, m.index);
+        const after = line.slice(m.index + ip.length);
+        if (/\bv(er(s(ion|ão|ao))?)?[\s.:=]*$/i.test(before) || /version/i.test(line)) continue;
+        if (/\b(uclibc|glibc|musl|libc|busybox|upx|kernel|sdk)[\s-]*$/i.test(before) || /^-\w/.test(after)) continue;
         if (PRIVATE_IP.test(ip)) err(`privacidade: IP privado ${ip} em ${at} (use CAMERA_IP ou o exemplo 192.168.1.100)`);
         else warn(`possível endereço IP ${ip} em ${at}`);
       }

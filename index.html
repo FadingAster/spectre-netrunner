@@ -573,11 +573,11 @@ curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
           <div>
             <h3>Próximos experimentos</h3>
             <ul class="clean">
-              <li>Somente após adequar a bancada: confirmar o serviço da porta 23 e obter credenciais autorizadas se necessário.</li>
-              <li>Se houver shell, coleta somente leitura: <code>uname -a</code>, <code>/proc/cpuinfo</code>, <code>/proc/meminfo</code>, <code>/proc/mtd</code>, <code>/proc/cmdline</code>, <code>mount</code>, <code>df -h</code>, <code>ps</code>, <code>ls -la /</code>, <code>ls -la /dev</code>.</li>
-              <li>Planejar backup integral da flash, validar hash/tamanho e armazená-lo fora do Git público antes de qualquer escrita.</li>
-              <li>Biblioteca própria para consultar capacidades/configurações dos dois canais; medir latência quando o sensor for reparado.</li>
-              <li>Portar OpenIPC é tarefa avançada, não requisito: não foi identificado suporte oficial ao FH8810.</li>
+              <li><span class="tag t-conf">Confirmado</span> Shell de root, inventário somente leitura e backup integral de 8 MiB verificado (em <code>local/</code>).</li>
+              <li><span class="tag t-conf">Confirmado</span> Análise offline do firmware: pipeline Sensor SC1145→ISP→VPSS→VENC(H.264)→RTSP mapeado pela API do SDK Fullhan; <code>apollo</code> (UPX) desempacotado para estudo.</li>
+              <li>Decompilação no Ghidra dos knobs de latência (GOP/rc/buffers do VENC/VPSS) e do servidor RTSP próprio.</li>
+              <li>Religar o sensor para confirmar fisicamente o SC1145 e obter imagem; medir latência real.</li>
+              <li>Cross-compile para ARMv6/uClibc 0.9.32.1 (teste não destrutivo em <code>/tmp</code>). Portar OpenIPC é tarefa avançada; sem suporte oficial ao FH8810.</li>
             </ul>
           </div>
           <div class="panel red">
