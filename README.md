@@ -67,7 +67,7 @@ Este snapshot consolida conversas e resumos recuperados em 15/12/2026. Não foi 
 ├── tests/                    registros de teste + modelo
 ├── scripts/                  serve.mjs (preview) e check-site.mjs (verificação)
 ├── local/                    área privada: capturas, backups, logs (ignorada)
-├── .github/workflows/        CI: roda a verificação a cada push (envio pendente)
+├── .github/workflows/        CI: roda a verificação a cada push
 ├── .gitignore
 ├── .nojekyll                 serve os arquivos como estão no GitHub Pages
 └── package.json              atalhos npm, sem dependências
@@ -105,7 +105,7 @@ O script verifica links internos, âncoras, marcadores SVG, o manifesto do visua
 1. Criar o repositório **público** no GitHub (nome a confirmar) e enviar a branch `main`.
 2. Em **Settings → Pages → Build and deployment**, escolher **Source: Deploy from a branch**, branch `main`, pasta `/ (root)`.
 3. O site fica no endereço `https://USUARIO.github.io/REPOSITORIO/` (modelo, não é URL real). Todos os caminhos são relativos, então funciona em subpasta de projeto sem ajuste.
-4. O workflow `Verificar site` roda `check-site.mjs` a cada push e não publica nada. Pendente: `.github/workflows/check-site.yml` existe localmente mas **ainda não foi enviado**: o token do `gh` não tem a permissão `workflow`. Para enviar, rode `gh auth refresh -h github.com -s workflow`, depois `git add .github` e faça commit e push.
+4. O workflow `Verificar site` roda `check-site.mjs` a cada push e não publica nada. Resultado na aba **Actions** do repositório.
 
 Atenção: num repositório **público**, todo arquivo versionado também fica acessível pelo site. Por isso dados locais ficam em `local/` e o `.gitignore` bloqueia dumps, capturas e segredos.
 
