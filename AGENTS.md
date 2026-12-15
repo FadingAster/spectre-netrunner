@@ -37,7 +37,9 @@ Preserve a documentação em `docs/`; acrescente `hardware/`, `firmware/`, `soft
 - Área privada `local/` (capturas, backups, logs) é ignorada pelo Git e bloqueada no servidor local.
 - **Nomes:** a aeronave se chama **Spectre**; **NETRUNNER** é a estação terrestre. Não usar um nome pelo outro.
 - **Decisões de publicação (15/12/2026):** repositório público; sem licença por ora (todos os direitos reservados); valores do orçamento podem aparecer no site.
-- **Ainda não feito:** primeiro commit, criação do repositório remoto e publicação. Conta de destino e nome do repositório precisam de confirmação explícita antes de criar ou publicar.
+- **Publicado (15/12/2026):** repositório público https://github.com/FadingAster/spectre-netrunner (branch `main`), site https://fadingaster.github.io/spectre-netrunner/ (GitHub Pages, deploy from branch, `/` root). Os commits usam o e-mail *noreply* do GitHub configurado só neste repositório; não trocar pelo e-mail pessoal.
+- Cada push em `main` republica o site. Rodar `node scripts/check-site.mjs` e revisar o diff antes de qualquer push.
+- **Pendente:** `.github/workflows/check-site.yml` existe localmente mas **ainda não foi enviado**: o token do `gh` não tem a permissão `workflow`. Para enviar, rode `gh auth refresh -h github.com -s workflow`, depois `git add .github` e faça commit e push.
 
 ## Manutenção da documentação e do site
 

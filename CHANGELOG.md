@@ -4,6 +4,11 @@ Mudanças do **repositório e do site**. O histórico de decisões técnicas do 
 
 Formato: data (AAAA-MM-DD), o que mudou e por quê. Não registrar aqui resultados de teste não observados.
 
+## 2026-12-15 — Publicação
+
+- Repositório público criado em https://github.com/FadingAster/spectre-netrunner e GitHub Pages ativado: https://fadingaster.github.io/spectre-netrunner/ (build verificado, sem erros de console).
+- O workflow de CI ficou fora do envio por falta da permissão `workflow` no token do `gh`; ele está no disco e aguarda essa permissão.
+
 ## 2026-12-15 — Nome Spectre e decisões de publicação
 
 - Aeronave nomeada **Spectre**. Título do site, cabeçalhos e README passam a `Spectre / NETRUNNER`.
