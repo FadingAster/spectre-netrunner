@@ -19,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import net from "node:net";
+import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -234,10 +235,164 @@ async function cmdQuery() {
   }
 }
 
-const cmds = { info: cmdInfo, video: cmdVideo, telnet: cmdTelnet, webui: cmdWebui, query: cmdQuery };
+// ---------------------------------------------------------------- shell
+// Login Telnet + bateria de comandos SOMENTE LEITURA, com marcador de fim por
+// comando. Nenhum comando altera configuração; `echo` serve só de delimitador.
+// Credenciais: env TELNET_USER/TELNET_PASS, ou local/telnet.cred (fora do Git),
+// ou prompt interativo se houver terminal. Nunca gravadas em log nem no repo.
+const READONLY_CMDS = [
+  "id",
+  "uname -a",
+  "cat /proc/version",
+  "cat /proc/cpuinfo",
+  "cat /proc/meminfo",
+  "cat /proc/mtd",
+  "cat /proc/partitions",
+  "cat /proc/cmdline",
+  "cat /proc/modules",
+  "mount",
+  "df -h",
+  "ls -la /",
+  "ls -la /dev",
+  "ls -la /dev/mtd* 2>/dev/null; ls -la /dev/mtdblock* 2>/dev/null",
+  "ls -la /lib/modules 2>/dev/null",
+  "ps -w 2>/dev/null || ps",
+  "cat /proc/net/tcp 2>/dev/null | head -40",
+  "busybox 2>&1 | head -20",
+  "for b in nc netcat wget tftp ftpput curl nanddump dd md5sum sha1sum sha256sum; do command -v $b 2>/dev/null; done",
+  "cat /proc/net/dev",
+];
+// Guarda para comando avulso (--cmd): recusa qualquer coisa que grave/altere.
+const DANGER = /\b(rm|mv|cp|dd\s+of=|mkdir|rmdir|touch|tee|ln|chmod|chown|kill|killall|reboot|halt|poweroff|passwd|flash_erase\w*|mtd_write|mtd_debug|nandwrite|fw_setenv|mkfs\w*|format|insmod|rmmod|modprobe|iptables|route\s+add|vi|vim|nano|>\s*\/)/i;
+
+function ask(q, hidden) {
+  return new Promise((res) => {
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout, terminal: true });
+    if (hidden) {
+      const orig = rl._writeToOutput.bind(rl);
+      rl._writeToOutput = (s) => orig(/[\r\n]/.test(s) ? s : "");
+    }
+    rl.question(q, (a) => { rl.close(); if (hidden) process.stdout.write("\n"); res(a); });
+  });
+}
+async function resolveCreds() {
+  if (process.env.TELNET_USER && process.env.TELNET_PASS !== undefined)
+    return { user: process.env.TELNET_USER, pass: process.env.TELNET_PASS, source: "env" };
+  const f = path.join(LOCAL, "telnet.cred");
+  if (fs.existsSync(f)) {
+    const t = fs.readFileSync(f, "utf8").trim();
+    const nl = t.split(/\r?\n/);
+    if (nl.length >= 2) return { user: nl[0].trim(), pass: nl[1], source: "local/telnet.cred" };
+    const c = t.indexOf(":");
+    if (c > 0) return { user: t.slice(0, c), pass: t.slice(c + 1), source: "local/telnet.cred" };
+  }
+  if (process.stdin.isTTY) {
+    const user = await ask("Usuário Telnet: ", false);
+    const pass = await ask("Senha Telnet: ", true);
+    return { user, pass, source: "prompt" };
+  }
+  console.error("Sem credenciais. Defina TELNET_USER/TELNET_PASS, crie local/telnet.cred (fora do Git) ou rode em terminal interativo.");
+  process.exit(2);
+}
+
+function telnetShell(user, pass, commands, { loginMs = 12000, perCmdMs = 15000 } = {}) {
+  return new Promise((resolve) => {
+    const sock = net.connect({ host: IP, port: 23 });
+    const MARK = "__FH8810_END__";
+    const markerRe = new RegExp(MARK + "(-?\\d+)" + MARK);
+    const promptRe = /(^|\n)[^\n]*[#$]\s*$/;
+    const res = { connected: false, loggedIn: false, loginMsg: "", transcript: [], error: null };
+    let buf = "", stage = "login", idx = -1, timer = null;
+    const finish = (why) => { if (res.done) return; res.done = true; if (why) res.error = why; clearTimeout(timer); sock.destroy(); resolve(res); };
+    const arm = (ms, why) => { clearTimeout(timer); timer = setTimeout(() => {
+      if (stage === "running" && idx >= 0) { res.transcript.push({ cmd: commands[idx], code: null, out: buf.trim() + "\n[timeout]" }); buf = ""; next(); }
+      else finish(why);
+    }, ms); };
+    const send = (s) => sock.write(Buffer.from(s, "binary"));
+    function next() {
+      idx++;
+      if (idx >= commands.length) { send("exit\r\n"); setTimeout(() => finish(null), 400); return; }
+      buf = "";
+      send(commands[idx] + ` ; echo "${MARK}$?${MARK}"\r\n`);
+      arm(perCmdMs, "timeout de comando");
+    }
+    function pump() {
+      if (stage === "login" && /login:\s*$/i.test(buf)) { send(user + "\r\n"); buf = ""; stage = "password"; arm(loginMs, "timeout após usuário"); }
+      else if (stage === "password" && /password:\s*$/i.test(buf)) { send(pass + "\r\n"); buf = ""; stage = "await"; arm(loginMs, "timeout após senha"); }
+      else if (stage === "await") {
+        if (/incorrect|login failed|access denied|try again|authentication fail/i.test(buf)) { res.loggedIn = false; res.loginMsg = buf.trim(); finish("login recusado"); }
+        else if (promptRe.test(buf)) { res.loggedIn = true; res.loginMsg = "prompt de shell obtido"; stage = "running"; next(); }
+      }
+      else if (stage === "running") {
+        const m = buf.match(markerRe);
+        if (m) {
+          let out = buf.slice(0, m.index);
+          out = out.replace(new RegExp("^.*" + MARK + "\\$\\?" + MARK + ".*\\r?\\n?", "m"), ""); // tira eco do input
+          out = out.replace(/\r/g, "").replace(/^\s*\n/, "").replace(/\n[^\n]*$/, "").trimEnd();
+          res.transcript.push({ cmd: commands[idx], code: Number(m[1]), out });
+          buf = buf.slice(m.index + m[0].length);
+          next();
+        }
+      }
+    }
+    sock.on("connect", () => { res.connected = true; arm(loginMs, "timeout no login"); });
+    sock.on("error", (e) => finish("erro de conexão: " + e.code));
+    sock.on("close", () => finish(res.loggedIn ? null : (res.error || "conexão fechada antes do login")));
+    sock.on("data", (d) => {
+      for (let i = 0; i < d.length; i++) {
+        if (d[i] === IAC && i + 1 < d.length) {
+          const v = d[i + 1];
+          if (v === SB) { const e = d.indexOf(Buffer.from([IAC, SE]), i + 2); i = e < 0 ? d.length : e + 1; continue; }
+          if ((v === DO || v === DONT || v === WILL || v === WONT) && i + 2 < d.length) {
+            const o = d[i + 2];
+            if (v === DO) send(String.fromCharCode(IAC, WONT, o));
+            if (v === WILL) send(String.fromCharCode(IAC, (o === 1 || o === 3) ? DO : DONT, o));
+            i += 2; continue;
+          }
+          if (v === IAC) { buf += "\xff"; i += 1; continue; }
+          i += 1; continue;
+        }
+        buf += String.fromCharCode(d[i]);
+      }
+      pump();
+    });
+  });
+}
+
+async function cmdShell() {
+  const { user, pass, source } = await resolveCreds();
+  const custom = process.argv[3] === "--cmd" ? process.argv.slice(4).join(" ") : null;
+  // redirecionamentos inofensivos (stderr p/ /dev/null, 2>&1) não contam como escrita
+  const probe = custom ? custom.replace(/\d?>\s*\/dev\/null/g, " ").replace(/\d?>&\d/g, " ") : "";
+  if (custom && DANGER.test(probe)) { console.error("Recusado: o comando parece alterar o dispositivo. Esta ferramenta é só leitura."); process.exit(2); }
+  const commands = custom ? [custom] : READONLY_CMDS;
+  const perCmdMs = Number(process.env.TELNET_CMD_MS) || 15000;
+  log(`\n## shell ${stamp} — login Telnet (origem das credenciais: ${source}); ${commands.length} comando(s) só leitura`);
+  const r = await telnetShell(user, pass, commands, { perCmdMs });
+  // máscara: IP, usuário e senha nunca vão para o log
+  const mask = (s) => {
+    s = String(s).split(IP).join("CAMERA_IP").split(user).join("<user>");
+    if (pass) s = s.split(pass).join("<pass>");
+    return s;
+  };
+  if (!r.connected) { log("não conectou à porta 23"); }
+  else if (!r.loggedIn) { log(`login NÃO efetuado: ${mask(r.loginMsg) || r.error || "sem resposta"}`); }
+  else {
+    log(`login OK (${r.transcript.length} comandos executados)`);
+    for (const t of r.transcript) {
+      log(`\n$ ${t.cmd}   [exit ${t.code}]`);
+      log(mask(t.out).split("\n").map((l) => "  " + l).join("\n"));
+    }
+  }
+  if (r.error) log(`\n(aviso: ${r.error})`);
+}
+
+const cmds = { info: cmdInfo, video: cmdVideo, telnet: cmdTelnet, webui: cmdWebui, query: cmdQuery, shell: cmdShell };
 const which = process.argv[2];
 if (!cmds[which]) {
-  console.log("Uso: node software/fh8810/fh8810.mjs <info|video|telnet|webui>");
+  console.log("Uso: node software/fh8810/fh8810.mjs <info|video|telnet|webui|query|shell>");
+  console.log("  shell        login Telnet + comandos só leitura (requer credenciais)");
+  console.log("  shell --cmd '<comando de leitura>'   executa um único comando");
   process.exit(1);
 }
 await cmds[which]();

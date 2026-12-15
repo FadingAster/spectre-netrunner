@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — FH8810: shell root, backup integral e análise de firmware
+
+- Login de root pela porta 23 confirmado; inventário somente leitura (kernel Linux 3.0.8/ARMv6, mapa de flash, serviços, drivers). **Backup integral dos 8 MiB verificado byte a byte** (6/6 partições md5 == dispositivo); imagens e hashes só em `local/` (fora do Git).
+- Análise offline em WSL (binwalk/7z/jefferson): CramFS e JFFS2 extraídos. **Sensor identificado: SmartSens SC1145** (`sensor=sc1145`; `userdata/sensor.bin → sensor_sc1145.bin`). Identidade do firmware lida em `sysinfo` (ANJIA/AJ0006/FH8810/SDK FH881X V2.0).
+- Firmware de referência **AJ0186** baixado para diretório isolado e analisado offline, **não instalado**: SoC FH8812 e Wi-Fi diferentes → incompatível para regravação; só referência.
+- Ferramenta `software/fh8810/tftp-recv.mjs` (servidor TFTP local, só recepção) e comando `shell` somente leitura em `fh8810.mjs`. Registro em `tests/2026-12-15-fh8810-firmware-backup.md` e `docs/04-fh8810-lab.md`.
+
 ## 2026-12-16 — FH8810: Telnet, mapa da interface e API sem autenticação
 
 - Ferramenta local somente leitura `software/fh8810/fh8810.mjs` (GET e leitura de banner Telnet; IP via `local/camera.env`, logs em `local/`).

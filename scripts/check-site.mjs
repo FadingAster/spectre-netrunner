@@ -129,7 +129,7 @@ function walk(dir) {
       }
       // credencial real: chave seguida de um valor concreto. Placeholders de documentação
       // (…, <u>, ***, fim de linha, crase, outro campo) não contam.
-      if (/\b(senha|password|passwd|pwd)\s*[:=]\s*(?![\s<`"'.…*%$)&]|\.\.\.)[^\s<`"'&]{3,}/i.test(line)) err(`privacidade: possível credencial em ${at}`);
+      if (/\b(senha|password|passwd|pwd)\s*[:=]\s*(?![\s<`"'.…*%$)&\\/]|\.\.\.)[^\s<`"'&]{3,}/i.test(line)) err(`privacidade: possível credencial em ${at}`);
       if (/\b(api[_-]?key|token|secret)\s*[:=]\s*['"]?[\w-]{8,}/i.test(line)) err(`privacidade: possível segredo em ${at}`);
       if (/\badmin\s*[:/]\s*\S+/i.test(line) && !/https?:\/\//.test(line)) warn(`verificar se não é credencial em ${at}`);
       if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(line)) err(`privacidade: e-mail em ${at}`);

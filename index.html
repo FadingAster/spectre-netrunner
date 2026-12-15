@@ -71,10 +71,16 @@
                 <span class="d">Mede a rede, não a latência de vídeo.</span></li>
               <li><span>API HTTP PSIA/YG: 4 consultas GET</span><span class="v">HTTP 200</span>
                 <span class="d">Configuração e capacidades dos canais Main (0) e Sub (1). Nenhuma alteração persistente efetuada.</span></li>
-              <li><span>Portas TCP abertas</span><span class="v">23 · 80 · 443</span>
-                <span class="d">HTTP confirmado; Telnet provável na 23, sessão ainda não realizada.</span></li>
+              <li><span>Portas TCP abertas</span><span class="v">23 · 80 · 443 · 6688 · 8554 · 1234</span>
+                <span class="d">RTSP 8554 e DEV_MANAGE 6688 revelados por <code>getAllPort</code>.</span></li>
+              <li><span>Shell de root pela porta 23 (Telnet)</span><span class="tag t-conf">Confirmado</span>
+                <span class="d">Inventário somente leitura: Linux 3.0.8/ARMv6, mapa de flash, serviços, drivers.</span></li>
+              <li><span>Backup integral da flash (8 MiB)</span><span class="tag t-conf">Confirmado</span>
+                <span class="d">6/6 partições com md5 conferido byte a byte contra o dispositivo. Imagens só em <code>local/</code>, fora do Git.</span></li>
+              <li><span>Sensor identificado</span><span class="v">SmartSens SC1145 · 720p</span>
+                <span class="d">Perfil salvo no firmware (<code>sensor=sc1145</code>); confirmação física pende de religar o módulo.</span></li>
               <li><span>Firmware da câmera identificado</span><span class="v">HD-IPC v170825.1030</span>
-                <span class="d">Leitura pela interface administrativa.</span></li>
+                <span class="d">ANJIA AJ0006, SoC FH8810, SDK FH881X V2.0 — lido do próprio firmware (<code>sysinfo</code>).</span></li>
             </ul>
           </div>
           <div class="panel amber">
@@ -124,7 +130,7 @@
           <article class="status-card"><h3>Aeronave Spectre</h3><span class="tag t-sel">Selecionado</span> <span class="tag t-pend">Montagem</span><p>Componentes principais selecionados; montagem não confirmada.</p></article>
           <article class="status-card"><h3>Controle terrestre</h3><span class="tag t-comp">Comprado</span> <span class="tag t-pend">Integração</span><p>Dois ESP32 e módulo RF selecionados, compras registradas; integração não validada.</p></article>
           <article class="status-card"><h3>Vídeo digital</h3><span class="tag t-prop">Proposta</span><p>Arquitetura modular definida; implementação e latência pendentes.</p></article>
-          <article class="status-card"><h3>FH8810-Lab</h3><span class="tag t-conf">Confirmado</span> <span class="tag t-pend">Elétrica</span><p>Alimentação, Ethernet, interface administrativa e consultas HTTP testadas. Verificação elétrica e isolamento do cabo pendentes.</p></article>
+          <article class="status-card"><h3>FH8810-Lab</h3><span class="tag t-conf">Confirmado</span> <span class="tag t-pend">Elétrica</span><p>Shell de root, inventário e backup integral de 8 MiB (verificado) concluídos; sensor SC1145 identificado. Verificação elétrica e isolamento do cabo seguem pendentes.</p></article>
           <article class="status-card"><h3>Câmera do iPhone</h3><span class="tag t-hip">Em pesquisa</span><p>Módulo disponível; identificação, interface e driver ainda em pesquisa.</p></article>
           <article class="status-card"><h3>Autonomia, alcance, massa</h3><span class="tag t-meta">Meta</span><p>Metas, sem medições de voo.</p></article>
           <article class="status-card"><h3>Antenna Tracker</h3><span class="tag t-adi">Adiado</span><p>Aceito como ideia e adiado por decisão expressa. Motores e engrenagens pan/tilt guardados.</p></article>
@@ -490,20 +496,21 @@
             <tbody>
               <tr><td>Placa principal</td><td>YYF100 V1.1</td><td>Leitura visual; V1.3 era hipótese anterior, corrigida</td></tr>
               <tr><td>SoC</td><td>Fullhan FH8810 (U4)</td><td><span class="tag t-conf">Confirmado</span> nas fotos</td></tr>
-              <tr><td>CPU / RAM</td><td>ARM1176JZF-S, 64 MB DDR2 integrada</td><td>Pesquisa anterior; revalidar datasheet</td></tr>
-              <tr><td>Encoder</td><td>H.264 por hardware; JPEG citado em datasheet</td><td>H.264 <span class="tag t-conf">Confirmado</span> pela API; JPEG não testado</td></tr>
+              <tr><td>CPU / kernel</td><td>ARM1176 (ARMv6); Linux 3.0.8; BusyBox 1.19.3</td><td><span class="tag t-conf">Confirmado</span> por <code>uname</code> e uImage</td></tr>
+              <tr><td>SDK</td><td>FH881X_IPC_V2.0_20161130 (Fullhan)</td><td><span class="tag t-conf">Confirmado</span> em <code>sysinfo</code></td></tr>
+              <tr><td>Encoder</td><td>H.264 por hardware (módulos <code>enc</code>/<code>vpu</code>); JPEG (<code>jpeg.ko</code>)</td><td>H.264 <span class="tag t-conf">Confirmado</span> pela API; drivers no firmware</td></tr>
               <tr><td>Placa óptica</td><td>B1731 / LT0135 V1.0</td><td>Marcações reportadas; não são o modelo do sensor</td></tr>
-              <tr><td>Sensor</td><td>CMOS, modelo e interface desconhecidos</td><td><span class="tag t-pend">Pendente</span> identificação</td></tr>
-              <tr><td>Memória flash</td><td>U5, provável SPI NOR</td><td><span class="tag t-hip">Hipótese</span> modelo e capacidade desconhecidos</td></tr>
-              <tr><td>Ethernet</td><td>RJ45, provável PHY IP101GR e magnéticos LH16111SN</td><td>Rede testada; CIs a confirmar</td></tr>
-              <tr><td>Wi-Fi</td><td>Módulo separado e duas antenas</td><td>Chipset desconhecido</td></tr>
+              <tr><td>Sensor</td><td>SmartSens SC1145, 1280×720</td><td><span class="tag t-conf">Confirmado</span> pelo perfil salvo; autodetecta entre ov9732/sc1135/sc1145</td></tr>
+              <tr><td>Memória flash</td><td>SPI NOR, 8 MiB (6 partições mtd)</td><td><span class="tag t-conf">Confirmado</span> por <code>/proc/mtd</code></td></tr>
+              <tr><td>Ethernet</td><td>RJ45, PHY IC Plus IP101G</td><td><span class="tag t-conf">Confirmado</span> em <code>hw_info</code></td></tr>
+              <tr><td>Wi-Fi</td><td>Realtek RTL8189E (driver <code>rtl8189etv</code>), duas antenas</td><td><span class="tag t-conf">Confirmado</span> pelo módulo no firmware</td></tr>
               <tr><td>UART</td><td>TX0/RX0, TX1/RX1, GND; marcações 5V e 1V8</td><td>Serigrafia; níveis não medidos</td></tr>
               <tr><td>microSD</td><td>Slot presente</td><td>Não testado</td></tr>
               <tr><td>Periféricos</td><td>Motores pan/tilt, alto-falante, IR, lente e IR-CUT, flex, conectores</td><td>Reaproveitáveis; não testados individualmente</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="muted small">A trava do conector FFC/FPC do sensor quebrou nas extremidades e foi guardada; reparo/substituição necessário antes de restaurar imagem. Não há vídeo testado, shell confirmado nem backup de flash até este snapshot.</p>
+        <p class="muted small">A trava do conector FFC/FPC do sensor quebrou nas extremidades e foi guardada; reparo/substituição necessário antes de restaurar imagem. Shell de root, inventário e backup integral de 8 MiB (verificado) já foram concluídos — tudo somente leitura; ainda não há vídeo testado porque o sensor está desconectado.</p>
 
         <div class="grid g-asym-r">
           <div>
@@ -513,12 +520,13 @@
                 <thead><tr><th class="num">Porta</th><th>Conexão</th><th>Interpretação</th></tr></thead>
                 <tbody>
                   <tr><td class="num">22</td><td>Não</td><td>SSH não observado</td></tr>
-                  <tr><td class="num">23</td><td><strong>Sim</strong></td><td>Telnet provável; handshake e autenticação não testados</td></tr>
+                  <tr><td class="num">23</td><td><strong>Sim</strong></td><td><strong>Telnet confirmado:</strong> login de root (credenciais fora do Git)</td></tr>
                   <tr><td class="num">80</td><td><strong>Sim</strong></td><td>HTTP confirmado</td></tr>
                   <tr><td class="num">443</td><td><strong>Sim</strong></td><td>HTTPS possível; protocolo não testado</td></tr>
-                  <tr><td class="num">554</td><td>Não</td><td>RTSP não observado nessa porta (não prova ausência)</td></tr>
-                  <tr><td class="num">8000</td><td>Não</td><td>Serviço não observado</td></tr>
-                  <tr><td class="num">8080</td><td>Não</td><td>Serviço não observado</td></tr>
+                  <tr><td class="num">554</td><td>Não</td><td>Fechada; o RTSP real está na 8554</td></tr>
+                  <tr><td class="num">1234</td><td><strong>Sim</strong></td><td>FLV (<code>flv://host:1234/profile0</code>)</td></tr>
+                  <tr><td class="num">6688</td><td><strong>Sim</strong></td><td><code>DEV_MANAGE</code>; protocolo da fabricante não investigado</td></tr>
+                  <tr><td class="num">8554</td><td><strong>Sim</strong></td><td>RTSP real; streams <code>profile0</code>/<code>profile1</code></td></tr>
                   <tr><td class="num">8899</td><td>Não</td><td>Não observado; ONVIF ainda não descartado</td></tr>
                 </tbody>
               </table>
@@ -578,7 +586,7 @@ curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
               <li>Somente a câmera de propriedade do autor; consultas não destrutivas primeiro.</li>
               <li>Sem brute force; sem alterar firmware, partições, bootloader, rede ou configurações persistentes sem autorização.</li>
               <li>Não usar firmware de outra revisão por similaridade. Não adivinhar métodos PUT/POST.</li>
-              <li>Câmera em rede local isolada, sem exposição à internet: firmware antigo, Telnet provável e consultas sem autenticação são riscos.</li>
+              <li>Câmera em rede local isolada, sem exposição à internet: firmware antigo, shell de root por Telnet e consultas sem autenticação são riscos.</li>
             </ul>
           </div>
         </div>
@@ -694,7 +702,7 @@ curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
             <tbody>
               <tr><td class="num">0</td><td>Documentação GitHub e arquivos de contexto</td><td>Repositório/README/site reproduzíveis, fatos separados de hipóteses</td><td><span class="tag t-prop">Em preparação</span></td></tr>
               <tr><td class="num">1</td><td>Bancada de energia</td><td>Ferramentas e alimentação verificadas, cabos isolados e proteção</td><td><span class="tag t-pend">Pendente</span></td></tr>
-              <tr><td class="num">2</td><td>FH8810-Lab</td><td>Mapeamento, identificação de serviços, shell/backup se possível</td><td><span class="tag t-conf">API HTTP e portas testadas</span></td></tr>
+              <tr><td class="num">2</td><td>FH8810-Lab</td><td>Mapeamento, identificação de serviços, shell/backup se possível</td><td><span class="tag t-conf">Shell, backup e firmware mapeados</span></td></tr>
               <tr><td class="num">3</td><td>Pesquisa de câmera iPhone</td><td>Modelo/sensor/interface identificados, viabilidade técnica e financeira</td><td><span class="tag t-hip">Inicial</span></td></tr>
               <tr><td class="num">4</td><td>Estrutura do drone</td><td>Peças em mãos, massa medida, encaixes, FC/ESC/RX integrados</td><td><span class="tag t-sel">Seleção feita</span></td></tr>
               <tr><td class="num">5</td><td>NETRUNNER controle</td><td>Xbox via USB, comunicação S3/WROOM, ELRS testado e failsafe</td><td><span class="tag t-sel">Arquitetura selecionada</span></td></tr>
@@ -713,9 +721,9 @@ curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
             <tbody>
               <tr><td>FH8810 energia e boot</td><td>LED, HTTP e rede; tensão/polaridade medida para bancada segura</td><td><span class="tag t-conf">Parcial</span> LED e HTTP observados; verificação elétrica pendente</td></tr>
               <tr><td>FH8810 API</td><td>GET de capacidades/settings de dois canais</td><td><span class="tag t-conf">Passou</span> HTTP 200</td></tr>
-              <tr><td>FH8810 Telnet</td><td>Banner/protocolo e acesso autorizado</td><td><span class="tag t-pend">Pendente</span> porta aberta; sessão não realizada</td></tr>
-              <tr><td>FH8810 firmware</td><td>Backups com tamanho/hash e procedimento de recuperação</td><td><span class="tag t-pend">Pendente</span></td></tr>
-              <tr><td>FH8810 sensor</td><td>Conector reparado, modelo e frames efetivos</td><td><span class="tag t-pend">Pendente</span></td></tr>
+              <tr><td>FH8810 Telnet</td><td>Banner/protocolo e acesso autorizado</td><td><span class="tag t-conf">Passou</span> login de root; inventário somente leitura</td></tr>
+              <tr><td>FH8810 firmware</td><td>Backups com tamanho/hash e procedimento de recuperação</td><td><span class="tag t-conf">Passou</span> 8 MiB, 6/6 md5 == dispositivo (em <code>local/</code>)</td></tr>
+              <tr><td>FH8810 sensor</td><td>Conector reparado, modelo e frames efetivos</td><td><span class="tag t-conf">Parcial</span> modelo SC1145 pelo firmware; imagem pende do conector</td></tr>
               <tr><td>Xbox host</td><td>Entradas estáveis, desconexão detectada</td><td><span class="tag t-pend">Pendente</span></td></tr>
               <tr><td>ELRS TX/RX</td><td>Link, telemetria, failsafe, latência, potência legal</td><td><span class="tag t-pend">Pendente</span></td></tr>
               <tr><td>Alimentação GCS</td><td>Tensões sob carga, consumo/pico, temperatura</td><td><span class="tag t-pend">Pendente</span></td></tr>
@@ -760,6 +768,7 @@ curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
             <li><span class="when">15/12</span><span class="what">Rede via roteador; ping, HTTP, login administrativo</span><span class="then">Firmware v170825.1030 identificado.</span></li>
             <li><span class="when">15/12</span><span class="what">DevTools/curl revelaram a API PSIA/YG com dois canais</span><span class="then">Limites do encoder registrados; nenhuma alteração persistente.</span></li>
             <li><span class="when">15/12</span><span class="what">Teste de portas: 23, 80 e 443 abertas</span><span class="then">Próximo: confirmar Telnet e investigar firmware em modo somente leitura.</span></li>
+            <li><span class="when">15/12</span><span class="what">Shell de root na 23; backup integral de 8 MiB verificado; firmware analisado offline</span><span class="then">Sensor SC1145 identificado pelo perfil salvo; AJ0186 (FH8812) só referência, não regravar. Próximo: religar o sensor.</span></li>
             <li><span class="when">15/12</span><span class="what">Migração do contexto e criação da página GitHub</span><span class="then">Este repositório é a entrega de transição.</span></li>
             <li><span class="when">15/12</span><span class="what">Aeronave nomeada Spectre; repositório público, sem licença por ora</span><span class="then">Título do site passa a ser Spectre / NETRUNNER.</span></li>
           </ol>
