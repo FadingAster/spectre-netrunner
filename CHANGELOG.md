@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Spectre: controladora mantida e alimentação do vídeo
+
+- Comparação Cube G4 × SpeedyBee F405 AIO V2 registrada em `docs/05-inventario-orcamento.md`; Cube mantida (`docs/07-decisoes.md`).
+- Proposta de alimentação do vídeo (reguladores separados do BEC da Cube) e das antenas do EU2 em `docs/01-drone.md`, resumida no `index.html`.
+
 ## 2026-12-18 — Spectre: nariz no padrão FPV e fios (rev. D)
 
 - Novo `hardware/drone/cad/spectre-rev-d/`: suporte de câmera "micro" de 19 mm com pivô e rasgo para 0–50°, base presa nos espaçadores dianteiros, lente de 2,1 mm de referência e rasgos de abraçadeira nos braços. 74 verificações aprovadas.

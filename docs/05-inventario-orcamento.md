@@ -58,6 +58,8 @@ O relato anterior de um carrinho de R$ 465,00 e os preços abaixo ficam como ref
 | **Subtotal** | | **699,87** | Registro histórico |
 | **Com impostos/fretes** | | **991,10** | Estimativa histórica |
 
+**Comparação de controladora (18/12/2026, preços vistos pelo autor no AliExpress, com taxas).** A SpeedyBee F405 AIO V2 custa **R$ 400** na versão normal e **R$ 460** com case CNC, sem receptor de rádio. Ela tem só Bluetooth com antena na placa, então o receptor ELRS seria comprado à parte. A Cube G4 30A 3IN1 custa **R$ 315 + R$ 85** de taxas, com o ELRS embutido. O autor **manteve a Cube**: mesmo preço sem o receptor extra, 2–6 g mais leve, e 30 A por motor contra ~12 A de pico do 1504 no ensaio do fabricante. A SpeedyBee (35–40 A, 3–6S, blackbox de 8 MB) só valeria com motores maiores. Não foram encontradas avaliações independentes da Cube G4. Na chegada, inspecionar as soldas e fazer o primeiro teste com limitador de corrente.
+
 Vídeo, GPS, baterias, carregador, fixações e outros complementos não incluídos nesse cenário. O custo do frame próprio está a cotar após revisão do CAD e dos materiais. [Plano do Spectre](01-drone.md)
 
 Outro carrinho recuperado (14/12), ainda não comprovado como compra: motores R$257,56 antes de encargos / R$381,58 final; FC R$320,99 / R$393,22 final; hélices R$62,10 / R$113,43 final. Soma final dos três = R$888,23, sem frame. Não somar ao cenário R$991,10. Preços anteriores divergem porque são snapshots diferentes. Receptor dedicado, se necessário, está pendente. Um receptor BETAFPV SuperX ELRS Nano foi visualizado por R$172,15; não é seleção/compra confirmada. Motores HappyModel também foram visualizados, não substituem a seleção DarwinFPV.

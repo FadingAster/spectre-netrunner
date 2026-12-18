@@ -312,6 +312,33 @@ Resultado do builder (`assembly-build` e `assembly-verify`, 39 verificações):
 - Escolher carregador balanceado apropriado à química e número de células; conectores, proteção e fixação ainda pendentes.
 - Não misturar química/células de procedência ou estado incompatível; montagem de packs exige ferramentas e procedimento apropriados.
 
+### Alimentação do vídeo e antenas do EU2 (PROPOSTA, 18/12/2026)
+
+**PROPOSTA**, com dados de anúncio e documentação ainda não medidos. Nada foi comprado nem energizado.
+
+**Arquitetura.** A Cube alimenta só a FC, o receptor ELRS e o GPS pelo BEC dela. O vídeo tem reguladores próprios ligados direto nos terminais da bateria. Assim, um curto ou uma partida pesada do rádio de vídeo não derruba a controladora, coerente com a regra de o controle funcionar com o vídeo desligado. Com isso, a opção "BEC compartilhado" do item acima vira o plano B: só se a medição mostrar margem folgada.
+
+| Carga | Dados de documentação | Regulador proposto | Requisitos |
+|---|---|---|---|
+| BL-M8812EU2 | 5,0 V ± 0,25 V, até 1,8 A ([OpenIPC](https://docs.openipc.org/use-cases/fpv/net-cards/rtl8812eu/)); a [Rotorama](https://www.rotorama.com/product/bl-m8812eu2-wi-fi-modul-rtl8812eu) recomenda fonte de 5 V separada com folga de corrente | Abaixador de 5 V dedicado | Entrada que cubra a 4S inteira (~12–17 V). **≥ 3 A contínuos**, porque a wiki cita mais de 10 W em potência alta. Ventoinha de 5 V do dissipador ligada nele também. |
+| MC800S | Entrada de 12 V, 170 mA pelo anúncio (~2 W) | **Pendente da placa recebida** (ver abaixo) | ≥ 0,5 A para cobrir a partida e o IR-cut. |
+
+**Por que a câmera fica pendente.** A 4S cai de 16,8 V para ~13,2 V no fim do voo e menos ainda nas acelerações. Um abaixador para 12 V perde a regulação aí e pode reiniciar a câmera no meio do voo. Opções, em ordem de preferência:
+
+1. **Ler o regulador da própria MC800S, com a placa desligada.** Com lupa, anotar a marcação do CI conversor de entrada e consultar a faixa na ficha do fabricante. Se ele aceitar, por exemplo, 5 V, a câmera pode sair do mesmo regulador de 5 V do EU2 (refazer o balanço) ou de um segundo de 5 V. Se aceitar até ~17 V, ela pode ir direto na bateria com filtro. É **HIPÓTESE** até ver a placa. Essa leitura não exige energizar nada.
+2. **Regulador elevador-abaixador (buck-boost) de 12 V**, que mantém os 12 V em toda a descarga. É um pouco maior e mais pesado.
+3. Abaixador simples de 12 V, só se o teste mostrar que a câmera aguenta a queda sem reiniciar. É a pior opção.
+
+**Balanço de energia (estimativa).** EU2 ~9 W + câmera ~2 W, com ~88% de eficiência, dá ~12,5 W, ou ~0,85 A a 14,8 V. Num voo de 5 min, isso é ~1 Wh, ~8% da LiPo de 850 mAh (~12,6 Wh). É pouco perto dos motores (até ~12 A cada um no ensaio da DarwinFPV), mas não desprezível. Medir em bancada quando houver fonte adequada.
+
+**Antenas do EU2.** O módulo é 2T2R, com duas saídas u.FL (IPEX MHF1), só em 5 GHz. A faixa não se sobrepõe ao ELRS de 2,4 GHz.
+
+- **Tipo:** dois dipolos de 5 GHz (5,1–5,9 GHz) com cabo e plugue u.FL, de ~1–2 g cada (estimativa). As antenas de 3 dBi e 5 dBi já compradas são da estação, e a faixa delas ainda está para confirmar ([02-netrunner.md](02-netrunner.md)).
+- **Posição:** na traseira, com as pontas para fora do frame, em "V" a ~90° entre si (uma para cada lado, inclinadas para baixo). As polarizações diferentes ajudam nas curvas e o "V" reduz pontos cegos. Manter longe do carbono, que é condutor e faz sombra, e fora do disco das hélices traseiras. Prender com tubo termorretrátil ou suporte impresso nos espaçadores traseiros.
+- **Segurança e regulamentação:** nunca ligar o EU2 sem as duas antenas ou carga de 50 Ω, porque o amplificador pode queimar ([Rotorama](https://www.rotorama.com/product/bl-m8812eu2-wi-fi-modul-rtl8812eu)). Canal, largura (5, 10 ou 20 MHz para transmissão no OpenIPC) e potência só depois de conferir a regulamentação aplicável. Os 29 dBm do módulo não são potência autorizada. Na bancada, usar a menor potência.
+
+**Consequência para o CAD (próxima revisão).** Reservar dois envelopes de regulador perto da traseira, longe do GPS. As dimensões só saem com os modelos escolhidos; até lá, ~25 × 15 × 6 mm cada é uma **estimativa**. Reservar também uma passagem curta do par trançado USB do EU2 e dois pontos de fixação das antenas na traseira.
+
 ### Balanço de massa a preencher
 
 | Item | Massa medida (g) |
