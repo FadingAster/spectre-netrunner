@@ -8,6 +8,7 @@
 - Componentes de volume: GPS GM10 Nano V3.1, rádio BL-M8812EU2 e placa SSC30KQ + IMX335 selecionados pelo autor. Riscos da rota SSC30KQ registrados: firmware do EU2, regulador de 5 V dedicado, dissipação e desempenho de um núcleo. Comparação LiPo × Li-ion 4S estimada com dados de catálogo das células e proposta de baia de bateria para os dois formatos.
 - Placa de vídeo trocada pelo autor para a Anjoy MC800S (SSC338Q + IMX415, 12 V, lente de 2,8 mm, R$ 392 antes de impostos); SSC30KQ + IMX335 vira alternativa econômica. Walksnail Ascent Lite avaliado e descartado. Loja oficial da Thinker fora do ar (404).
 - Novo `scripts/spectre-geometria.mjs`: estudo paramétrico das seis geometrias com aros e volumes centrais, autoteste que reproduz os números publicados e geração opcional de prancha SVG. Volumes sem cota medida entram como HIPÓTESE.
+- Prancha `hardware/drone/geometrias-dimensionadas.svg` e tabela preliminar em `docs/01-drone.md`. Geometria **Wide X** escolhida pelo autor. Decidido comprar a MC800S com a lente de 2,8 mm, porque o suporte rosqueado só vem nessa versão.
 
 ## 2026-12-18 — FPV e filmagem a bordo simultâneos
 

@@ -28,7 +28,7 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 
 | Elemento | Modelo ou referência | Estado em 16/12/2026 |
 |---|---|---|
-| Frame | Projeto próprio em CAD para hélices de 3,5″ | **CONFIRMADO** o desenho próprio. Distância entre motores, espessuras e geometria em aberto. |
+| Frame | Projeto próprio em CAD para hélices de 3,5″, geometria **Wide X** | **CONFIRMADO** o desenho próprio (16/12) e a geometria Wide X (18/12/2026). Proporção, distância entre motores e espessuras a fechar no CAD. |
 | Motores | 4 × DarwinFPV 1504 3600KV | **No carrinho.** Conferir furação, eixo, parafusos, fios, plugues e corrente com a hélice escolhida. |
 | Hélices | HQProp T3.5×2×3 | **SELECIONADO.** Conferir versão, montagem no eixo e pares CW/CCW. |
 | Controle e propulsão | BETAFPV Cube G4 2–4S 30 A **3IN1**, uma placa com FC, ESC e RX ELRS 2,4 GHz | **No carrinho.** Confirmar versão do anúncio, revisão, acessórios e firmware da placa recebida. |
@@ -206,7 +206,7 @@ A [prancha de geometrias e resistência](../hardware/drone/geometrias-frame.svg)
 | H (posições do Wide X) | 184 | 253 × 208 | ~97° | Entre hélices vizinhas |
 | Plus | 218 | 320 × 320 | 0° | Módulo do nariz |
 
-Leitura para a escolha. A lente de 2,8 mm (~90° horizontais) fica livre dos aros no Wide X, no H e no Deadcat. Uma lente grande-angular de FPV (~140–160°) vai mostrar parte dos aros em qualquer arranjo neste modelo plano. Isso exige conferir no CAD 3D a altura e a inclinação da câmera e o avanço do nariz. Stretch X e Plus ficam maiores e com pior visão nesta configuração.
+**Escolha do autor (18/12/2026): Wide X.** Leitura que apoiou a escolha. A lente de 2,8 mm (~90° horizontais) fica livre dos aros no Wide X, no H e no Deadcat. Uma lente grande-angular de FPV (~140–160°) vai mostrar parte dos aros em qualquer arranjo neste modelo plano. Isso exige conferir no CAD 3D a altura e a inclinação da câmera e o avanço do nariz. Stretch X e Plus ficam maiores e com pior visão nesta configuração.
 
 O quadro registra princípios e aplicações usuais, com resultados de voo do Spectre pendentes. A resposta angular depende tanto das alavancas dos motores quanto do momento de inércia das massas. A Cube precisará de configuração compatível com a posição e orientação reais de cada motor. [Geometrias FPV](https://oscarliang.com/fpv-drone-frames/) · [Wide X e outros arranjos](https://www.rotorama.com/t-ramy) · [Mixer Betaflight](https://betaflight.com/docs/wiki/guides/current/Mixer) · [Dinâmica de quadricópteros](https://www.intechopen.com/chapters/76926)
 
@@ -268,7 +268,7 @@ A lista da montagem precisa indicar, por ligação, origem, destino, conector, p
 **Ordem decidida pelo autor em 18/12/2026:** fechar primeiro os componentes que definem os volumes e depois escolher a geometria.
 
 1. **Componentes de volume.** Selecionar a bateria de referência (LiPo 4S; Li-ion 4S como estimativa), a placa de vídeo com sensor e lente de FOV conhecido, o rádio de vídeo, o GPS e a reserva para o regulador do vídeo. A rota SSC338Q + IMX335 serve de referência técnica para o FPV.
-2. **Geometria modular.** Com esses envelopes, comparar True X, Wide X, Stretch X, Deadcat, H e Plus pelos critérios de [modularidade](#modularidade), e depois por visão, espaço, manobrabilidade e resistência. Calcular a menor distância entre motores com e sem aros.
+2. **Geometria modular.** *Concluído em 18/12/2026: Wide X escolhido.* Com esses envelopes, comparar True X, Wide X, Stretch X, Deadcat, H e Plus pelos critérios de [modularidade](#modularidade), e depois por visão, espaço, manobrabilidade e resistência. Calcular a menor distância entre motores com e sem aros.
 3. **Disposição e alimentação.** Escolher a disposição do conjunto e a alimentação do vídeo, a validar em bancada.
 
 A câmera do iPhone e o gravador não entram nesta revisão (adiados em 18/12/2026).
