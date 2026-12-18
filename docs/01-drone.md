@@ -349,6 +349,13 @@ Resultado do builder (`assembly-build` e `assembly-verify`, 39 verificações):
 
 Não usar módulos genéricos sem ficha, como os de "buck-boost automático" sem datasheet. Os MP1584 e Mini-360 não aguentam 3 A contínuos. A Matek UBEC DUO (5 V e 12 V, 4 A cada) pesa 32 g e o 12 V dela também é abaixador.
 
+**Compra pelo AliExpress, Mercado Livre ou Amazon (autor, 18/12/2026).** Os anúncios podem não ser desses modelos. Critérios para aceitar um equivalente:
+
+- **5 V do EU2:** abaixador síncrono com entrada que cubra a 4S com folga (pelo menos ~9–25 V), saída fixa de 5,0–5,2 V e **≥ 3 A contínuos**. Muitos anúncios dão só o pico. Em torno de 35 × 25 mm e 6 g, com marca e ficha (fabricantes de FPV como Matek ou Holybro). Saída ajustável por trimpot só se ajustada e medida antes de ligar o EU2, que não aceita mais de 5,25 V.
+- **12 V da câmera:** o anúncio precisa dizer **"step up/step down"** (buck-boost) e manter 12 V com entrada **abaixo de 12 V**, cobrindo pelo menos ~10–18 V. ≥ 0,5 A, em torno de 25 × 25 mm e 5 g. O anúncio deve trazer o nome do CI, para conferir a ficha. Módulos grandes de buck-boost servem na bancada, mas são pesados para o voo.
+- **Desconfiar** de anúncios sem ficha, de cópias de marcas e de correntes "máximas" sem valor contínuo.
+- **Antes de ligar qualquer carga:** medir a saída sem carga, o que exige multímetro. Registrado em [05-inventario-orcamento.md](05-inventario-orcamento.md) que ainda não há um disponível.
+
 **Combinação proposta:** BEC12S-PRO para o EU2 e a ventoinha, mais S13V25F12 para a MC800S. São ~8,8 g de reguladores. Nada foi comprado, e os preços em reais estão a cotar. Se a leitura da placa mostrar que a MC800S aceita 5 V, ela pode sair da própria BEC12S-PRO (5 A cobrem ~1,8 A do EU2, a câmera e a ventoinha, a medir) e o S13V25F12 sai da lista.
 
 **Consequência para o CAD (próxima revisão).** Reservar dois envelopes de regulador perto da traseira, longe do GPS: **35 × 24 × 5,5 mm** (BEC12S-PRO) e **23 × 23 × 10 mm** (S13V25F12), mais os fios. Reservar também uma passagem curta do par trançado USB do EU2 e dois pontos de fixação das antenas na traseira.
