@@ -33,8 +33,8 @@ flowchart LR
 | Caminho | Papel atual | Limitações |
 |---|---|---|
 | SigmaStar SSC338Q + Sony IMX335 | Referência para vídeo FPV OpenIPC | Comprar só quando necessário; validar placa, sensor, drivers, lente e interfaces |
-| Placa SSC30KQ + IMX335 | Alternativa econômica encontrada | Referência Anjoy MC-L12; confirmar SKU, firmware, modos de vídeo e interfaces |
-| SSC338Q + IMX415 | Alternativa integrada | Referência Anjoy MC800S; não é compra aprovada |
+| Placa SSC30KQ + IMX335 | Alternativa econômica (R$ 275 antes de impostos, 18/12/2026). Selecionada e depois substituída em 18/12 | Referência Anjoy MC-L12; confirmar SKU, firmware, modos de vídeo e interfaces |
+| SSC338Q + IMX415 | **SELECIONADO** em 18/12/2026: Anjoy MC800S, versão de 12 V, lente de 2,8 mm, R$ 392 antes de impostos | Não é compra registrada. Dimensões, tensão do módulo, flash, firmware do EU2 e modos de vídeo no OpenIPC a confirmar em bancada |
 | Módulo de câmera de iPhone | Segunda câmera para gravação local, pesquisa experimental com hardware existente | Sensor, interface, pinout, rails, driver, ISP, encoder, armazenamento e adaptação a verificar |
 | Placa A10 inteira do iPhone | Avaliada, não priorizada | Massa, energia, acesso ao iOS e integração desfavoráveis |
 | Fullhan FH8810 recuperado | Bancada experimental gratuita | H.264 apenas, OpenIPC não confirmado, latência real desconhecida |

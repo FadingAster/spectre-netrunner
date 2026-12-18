@@ -65,7 +65,7 @@ Este snapshot consolida conversas e resumos recuperados em 15/12/2026. Não foi 
 ├── firmware/                 firmware próprio e configs (vazio; sem dumps)
 ├── software/                 ferramentas de apoio (vazio)
 ├── tests/                    registros de teste + modelo
-├── scripts/                  serve.mjs (preview) e check-site.mjs (verificação)
+├── scripts/                  serve.mjs (preview), check-site.mjs (verificação) e spectre-geometria.mjs (estudo de geometria)
 ├── local/                    área privada: capturas, backups, logs (ignorada)
 ├── .github/workflows/        CI: roda a verificação a cada push
 ├── .gitignore
