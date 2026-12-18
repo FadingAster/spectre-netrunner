@@ -1,5 +1,5 @@
 # Planta (vista de cima) das placas, braços, espaçadores e discos das hélices de uma entrega do plugin.
-# Uso no WSL: <runtime>/bin/python planta_png.py <entrega>/assembly.step <saida.png>
+# Uso no WSL: <runtime>/bin/python planta_png.py <entrega>/assembly.step <saida.png> ["título"]
 import sys, build123d as bd
 from PIL import Image, ImageDraw
 src, out = sys.argv[1], sys.argv[2]
@@ -25,10 +25,13 @@ for k in ("fd","td","te","fe"):
     d.ellipse([x-r, y-r, x+r, y+r], outline=(150,190,240), width=2)
 contorno("estrutura/placa_inferior", (120,120,120), 3)
 for k in ("fd","td","te","fe"): contorno(f"estrutura/braco_{k}", (0,0,0), 3)
+if "estrutura/batente_central" in nos:
+    contorno("estrutura/batente_central", (0,140,90), 3)
 contorno("estrutura/placa_superior", (200,40,40), 2)
 for i in range(4):
     c = nos[f"ferragens/espacador_{i}"].center(); x, y = P(c.X, c.Y)
     d.ellipse([x-12, y-12, x+12, y+12], outline=(200,120,0), width=3)
-d.text((10, 10), "Spectre rev. B - planta (cinza: placa inferior; preto: bracos; vermelho: placa superior; laranja: espacadores; azul: helices)", fill="black")
+titulo = sys.argv[3] if len(sys.argv) > 3 else "Spectre - planta"
+d.text((10, 10), titulo + " (cinza: placa inferior; preto: bracos; verde: batente; vermelho: placa superior; laranja: espacadores; azul: helices)", fill="black")
 d.text((10, 26), "frente para cima; escala 5 px/mm", fill="black")
 img.save(out)

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-18 — Spectre: junta reforçada rev. C
+
+- Novo `hardware/drone/cad/spectre-rev-c/`: placa de fixação de 2,5 mm, batente central de carbono com entalhes para linguetas de 8 × 5 mm nos braços, parafuso externo da junta a 43 mm. 70 verificações aprovadas; estrutura com ~78,7 g estimados.
+- `scripts/spectre-queda.mjs` ganhou a seção da rev. C; `hardware/drone/cad/planta_png.py` desenha o batente e aceita título.
+
+## 2026-12-18 — Spectre: estimativa de queda dos braços
+
+- Novo `scripts/spectre-queda.mjs`: energia de ruptura dos braços de 12 e 14 mm em queda e batida lateral, e esforço na junta. Achado: com placas de 2 mm e parafusos a 12 mm, a junta rompe antes do braço. Propostas para a rev. C em `docs/01-drone.md`.
+
 ## 2026-12-18 — Spectre: esqueleto estrutural rev. B
 
 - Novo `hardware/drone/cad/spectre-rev-b/`: junta dos braços com 2 parafusos M3 entre placas, furação M2 9 × 9 mm dos motores e M2 26 × 26 mm da Cube, espaçadores M3 de 25 mm, calços, rasgos de cinta e recortes de alívio. 60 verificações aprovadas.

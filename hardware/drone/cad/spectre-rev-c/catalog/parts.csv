@@ -1,0 +1,26 @@
+ID,Scope,Group,Part,Qty,Unit,Supply,Specification,Source
+EST-01,Instalado,Estrutura,Placa inferior,1,ea,CNC carbono (proposta),2 mm; centro 40 x 94.5 mm com abas de 16 mm sobre a raiz dos braços; furos M3 da junta e dos espaçadores; recortes de alívio (um sob o EU2). HIPÓTESE.,components/placa_inferior.step
+EST-02,Instalado,Estrutura,Braço substituível,4,ea,CNC carbono (proposta),4 mm (decisão do autor); largura 14 mm; lingueta 8 x 5 mm na raiz; ponta Ø24 mm com 4 furos M2 9 x 9 mm e furo central Ø5; 2 furos M3 da junta a 27 e 43 mm do centro.,components/braco_fd.step
+EST-03,Instalado,Estrutura,Placa de fixação dos braços,1,ea,CNC carbono (proposta),2.5 mm (rev. C; queda); mesmo contorno da placa inferior; furos M2 26 x 26 mm da Cube. HIPÓTESE.,components/placa_fixacao.step
+EST-04,Instalado,Estrutura,Placa superior (baia da bateria e GPS),1,ea,CNC carbono (proposta),37 x 89 x 2 mm; 4 rasgos 2.5 x 15 mm para 2 cintas; 3 recortes de alívio. HIPÓTESE.,components/placa_superior.step
+EST-05,Instalado,Estrutura,Suporte lateral do nariz,1,ea,Impressão PETG (proposta),Duas laterais 2 mm e base recuada; módulo frontal removível. HIPÓTESE.,print/suporte_nariz.stl
+EST-06,Instalado,Estrutura,Batente central,1,ea,CNC carbono 4 mm (mesma chapa dos braços),Estrela de 4 pontas entre as placas com entalhes para as linguetas (folga 0.15 mm); furo central Ø8 para fios; furos M2 da Cube. HIPÓTESE.,components/batente_central.step
+MOT-01,Instalado,Propulsão,DarwinFPV 1504 3600KV,4,ea,No carrinho,Corpo Ø18.25 x 18.5 mm; furação 9 x 9 mm M2 (catálogo).,https://darwinfpv.com/
+HEL-01,Instalado,Propulsão,Envelope da hélice de 3.5 pol.,4,ea,Selecionado,Disco Ø89.5 mm (Gemfan 3520-3 maior candidata) x 6 mm de espessura (HIPÓTESE). HQProp T3.5x2x3 selecionada.,https://www.gemfanhobby.com/3520-hurricane-pc-3-blade-t-mount.html
+ELE-01,Instalado,Eletrônica,BETAFPV Cube G4 2-4S 30 A 3IN1,1,ea,No carrinho,33.2 x 33.2 mm (catálogo); altura instalada 8 mm HIPÓTESE.,https://betafpv.com/products/cube-2-4s-brushless-flight-controller
+ELE-02,Instalado,Eletrônica,Placa do processador MC800S (SSC338Q),1,ea,Selecionado,Envelope 38 x 38 x 10 mm HIPÓTESE; medir a placa recebida.,
+ELE-03,Instalado,Eletrônica,Sensor IMX415 com suporte M12 e lente 2.8 mm,1,ea,Selecionado (kit MC800S),Placa 20 x 20 mm + suporte 14 mm + lente Ø14 x 12 mm; inclinação 20°. HIPÓTESE; sensor separado por flat (informado pelo autor).,
+ELE-04,Instalado,Eletrônica,LB-LINK BL-M8812EU2 com dissipador,1,ea,No carrinho,32 x 32 x 3.4 mm (catálogo); 12 mm com dissipador e ventoinha HIPÓTESE.,https://www.lb-link.com/M8812EU2-2T2R-802-11a-n-ac-WiFi-Module-pd548696668.html
+ELE-05,Instalado,Eletrônica,Flywoo GM10 Nano V3.1,1,ea,Selecionado,12 x 16 x 4.5 mm; 2.5 g (catálogo).,https://flywoo.net/products/goku-gm10-nano-v3.1-gps
+ELE-06,Instalado,Eletrônica,Regulador(es) do vídeo,1,lot,A definir,Depende da faixa de tensão da MC800S e dos 5 V acima de 3 A do EU2.,
+ELE-07,Instalado,Eletrônica,Antenas do EU2,2,ea,A definir,Duas saídas IPEX; tipo e posição a escolher.,
+ELE-08,Instalado,Eletrônica,Cabo flat do sensor,1,ea,Kit MC800S,Comprimento a medir.,
+BAT-01,Instalado,Energia,Baia da bateria (envelope),1,ea,Decisão 18/12,37 x 65 x 37 mm: LiPo 4S 850 mAh ou 18650 4S1P 2x2.,
+BAT-02,Instalado,Energia,Cinta e batentes da bateria,1,lot,A definir,Ajustáveis para os dois packs.,
+FER-01,Instalado,Ferragens,Parafuso M2 do motor,16,ea,A definir,Comprimento conforme braço e rosca útil.,
+FER-02,Instalado,Ferragens,Parafusos M3 e porcas da junta e dos espaçadores,1,lot,A definir,8 parafusos M3 x 12 com porca autotravante na junta; 8 M3 nos espaçadores; 2 M3 nos calços do eixo (a porca do traseiro fica sob o EU2). Comprimentos a conferir.,
+FER-04,Instalado,Ferragens,Calço M3 de 4 mm entre placas,6,ea,A definir,Alumínio Ø5 x 4 mm; mantém a distância das placas sob os espaçadores.,
+FER-05,Instalado,Ferragens,Espaçador M3 de 25 mm,4,ea,A definir,Alumínio Ø5 x 25 mm; da placa de fixação à placa superior.,
+FER-03,Instalado,Ferragens,Amortecedores da Cube,4,ea,A definir,Para furação 26 x 26 mm.,
+BAN-01,Bancada,Medição,Paquímetro,1,ea,Bancada,Medir MC800S e sensor recebidos.,
+BAN-02,Bancada,Medição,Balança 0.1 g,1,ea,Bancada,Pesar peças para o balanço de massa.,
