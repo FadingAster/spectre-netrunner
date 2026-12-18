@@ -350,6 +350,13 @@ Resultado do builder (`assembly-build` e `assembly-verify`, 39 verificações):
 - Para comparar volumes no primeiro esboço, usar como referências de catálogo duas LiPo 4S com XT30. A GNB 850 mAh tem **64 × 30 × 31 mm** e **102 g** nominais. A GNB 550 mAh tem **58 × 31 × 21 mm** e **65 g** nominais. São candidatas para o estudo de espaço e massa. A escolha do pack depende também da carga dos motores com as hélices previstas e da folga para cabos e cinta. [GNB 850 mAh](https://www.gaoneng.shop/products/gaoneng-gnb-4s-14.8v-850mah-80c-xt30-lipo-battery) · [GNB 550 mAh](https://www.gaoneng.shop/products/gaoneng-gnb-4s-14.8v-550mah-80c-xt30-lipo-battery)
 - 4S Li-ion, inclusive a opção 18650, segue em estudo. Avaliar massa, corrente contínua e de pico, tensão sob carga, geometria, retenção do pack e esforço no frame próprio.
 - Para a alimentação de vídeo, medir a carga combinada de processador, rádio e periféricos nos modos de partida e operação. A ficha da Cube 3IN1 declara BEC de 5 V / 3 A e a página do OpenIPC lista até 1,8 A para a referência BL-M8812EU2. São dados de documentação. Aprovar BEC compartilhado ou regulador dedicado com base em carga e margem medidas, temperatura e estabilidade da FC ao conectar ou desligar o vídeo. [BEC da Cube](https://betafpv.com/products/cube-2-4s-brushless-flight-controller) · [Requisitos do EU2](https://docs.openipc.org/use-cases/fpv/net-cards/rtl8812eu/#specifications)
+- **LiPo 4S 850 mAh mantida como referência (CONFIRMADO pelo autor, 18/12/2026),** acima da meta flexível de 250 g. O modelo da rev. F estima ~278 g sem fios, parafusos e cintas, ou ~295–305 g realistas. A LiPo de 550 mAh (65 g) reduziria ~37 g.
+- **Empuxo e velocidade (ESTIMATIVA de ordem de grandeza, nada medido).**
+  - O ensaio da DarwinFPV dá 418 gf por motor a 16 V com a Gemfan 3520. A HQProp T3.5×2×3 não foi ensaiada.
+  - Com ~300 g, a relação empuxo/peso fica em ~5,6:1 com a bateria cheia e ~4,3:1 com a tensão caída (~14 V). É faixa de drone de freestyle bem manobrável.
+  - Velocidade de passo da hélice (3600 KV × ~14 V × ~80% de carga, passo de 2″): ~123 km/h, um teto teórico. Em reta, drones desse porte costumam ficar abaixo disso por causa do arrasto e da hélice "descarregando". Uma ordem de grandeza plausível é **~70–100 km/h** em arrancadas curtas com a bateria cheia, a medir pelo GPS.
+  - A ~48 A com tudo no máximo, os 850 mAh durariam ~1 min. A velocidade máxima é só em trechos curtos.
+  - Respeitar VLOS e as regras aplicáveis.
 - Escolher carregador balanceado apropriado à química e número de células; conectores, proteção e fixação ainda pendentes.
 - Não misturar química/células de procedência ou estado incompatível; montagem de packs exige ferramentas e procedimento apropriados.
 
