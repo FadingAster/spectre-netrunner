@@ -35,7 +35,7 @@ O autor conferiu os pedidos e ditou o carrinho atual. **COMPRADO/REGISTRADO** in
 | NETRUNNER | Fita LED 5 V | Autor cogita adiar a compra. |
 | NETRUNNER | Conversor abaixador DC-DC ajustável | Faixa anunciada de 4–38 V. Modelo e especificação da placa a conferir. |
 | NETRUNNER | LCD de 3,5″ | Dito `Starding`. Confirmar modelo, controladora, interface e alimentação. |
-| Vídeo | Módulo de rádio ditado `PLM 882L2` | `BL-M8812EU2` é a referência anterior. Conferir a etiqueta, a função e a quantidade antes de comprar. |
+| Vídeo | Módulo de rádio ditado `PLM 882L2` | **CONFIRMADO** pelo autor em 18/12/2026 como o `BL-M8812EU2`. Conferir quantidade por ponta (ar e terra). |
 | Spectre | BETAFPV Cube G4 | 1 unidade. Confirmar variante 3IN1 e conteúdo do kit. |
 | Spectre | DarwinFPV 1504 3600KV | 4 motores. Confirmar conectores, furação e montagem das hélices para o lote. |
 
