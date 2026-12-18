@@ -267,6 +267,18 @@ Resultado do builder (`assembly-build` e `assembly-verify`, 39 verificações):
 - **Queda (`scripts/spectre-queda.mjs`, seção rev. C):** quando o braço chega à ruptura, a aba de 2,5 mm fica em ~352 MPa (~59% da resistência estimada). O parafuso externo recebe ~3,3 kN, contra ~4,5 kN de esmagamento do furo. A lingueta de 8 mm, ~104 MPa de cisalhamento; a de 6 mm ficava no limite (~139 MPa). Agora o braço volta a ser o "fusível", como pede a modularidade. Os valores dependem das propriedades reais do carbono.
 - **Massa da estrutura (estimativa):** **~78,7 g**, contra 67,1 g na rev. B. Acréscimos: placa de fixação +3,5 g, batente 5,1 g, placa inferior com recorte central menor por causa dos furos da Cube, linguetas. **Próximo passo sugerido:** uma rodada de alívio, com recortes extras nas placas onde a conta mostra folga.
 
+#### Nariz no padrão FPV e fios rev. D (18/12/2026)
+
+**ESTIMATIVA em CAD**, com o pedido do autor: suporte de câmera no padrão já usado em FPV e lente grande-angular na IMX415. Fonte: [`hardware/drone/cad/spectre-rev-d/`](../hardware/drone/cad/spectre-rev-d/handoff.md). [Planta](../hardware/drone/spectre-rev-d-planta.png) · [Vista 3D](../hardware/drone/spectre-rev-d.png)
+
+- **Suporte no padrão FPV "micro".** O sensor e o suporte M12 ficam numa gaiola impressa de 19 mm de largura, o tamanho de câmera FPV mais comum, presa entre duas laterais por um parafuso M2 de pivô e outro de trava num rasgo em arco. Inclinação ajustável de **0° a 50°**; referência a 30°. As laterais e a base são uma peça impressa (TPU ou PETG). A base fica presa sob os 2 espaçadores dianteiros, que passam a 23 mm, e no calço dianteiro. A placa inferior continua recuada, com a visão de baixo livre.
+- **Posição da lente.** A frente da lente fica em y = 60 mm e z = 32 mm a 30°, 6 mm mais à frente e 8 mm mais alta que nas revisões anteriores, escolha feita pela simulação abaixo.
+- **Lente grande-angular (PROPOSTA).** M12 de 2,1 mm (Commonlands, 129° H / 142° D, ficha do fabricante). `node scripts/spectre-visao.mjs` traça os raios de cada pixel e mede a parte da imagem coberta por hélices: na posição antiga, ~3%; na nova, **~0,7% a 20°, ~0,3% a 30° e 0% a partir de 40°**. Com a lente de 2,8 mm, as hélices não aparecem em nenhuma posição. No CAD, a 30° a lente de 2,1 mm ainda toca as pontas das hélices dianteiras (sobreposição de 14 mm³, contra ~4.480 mm³ na posição antiga).
+- **Lente de 1,8 mm (pergunta do autor, sem ficha).** Supondo ~160° H, as hélices cobririam ~3,4% da imagem a 30° na posição nova. Uma lente tão curta também pode não cobrir o sensor de 1/2,8″ inteiro, dando cantos pretos, e distorce mais. **PROPOSTA:** manter a 2,1 mm como referência. A 1,8 mm só entra com ficha que confirme FOV e círculo de imagem para a IMX415.
+- **Fios dos motores.** Dois pares de rasgos de abraçadeira (1,5 × 3 mm) por braço, a 62 e 68 mm do centro. Ficam fora do trecho mais carregado: o momento ali é ~66% e ~47% do da raiz, e o rasgo tira ~21% da largura. Os fios seguem por cima do braço e da aba até as portas laterais da Cube. O furo central de 8 mm do batente fica para outros fios.
+- **Verificações:** 74 aprovadas (entrega `spectre-rev-d-001`). Curso da câmera de 0° a 50°: 2,4 mm das peças fixas. Gaiola–laterais: 0,5 mm. Lente de 2,8 mm livre com folga de 14 mm. Uma verificação inicial, nariz–espaçador dianteiro, foi retirada porque o contato é intencional (a base fica sob o espaçador). Pelo desenho, as laterais ficam a 1,0 mm do espaçador.
+- **Massa da estrutura (estimativa):** ~79,4 g; o suporte do nariz tem ~5,4 g em PETG.
+
 ### Resistência estrutural
 
 #### Estimativa de queda e impacto nos braços (rev. B, 18/12/2026)

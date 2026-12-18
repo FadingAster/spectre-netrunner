@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Spectre: nariz no padrão FPV e fios (rev. D)
+
+- Novo `hardware/drone/cad/spectre-rev-d/`: suporte de câmera "micro" de 19 mm com pivô e rasgo para 0–50°, base presa nos espaçadores dianteiros, lente de 2,1 mm de referência e rasgos de abraçadeira nos braços. 74 verificações aprovadas.
+- Novo `scripts/spectre-visao.mjs`: porcentagem da imagem coberta por hélices e motores por lente, posição e inclinação (2,8 mm, 2,1 mm e 1,8 mm hipotética).
+
 ## 2026-12-18 — Spectre: junta reforçada rev. C
 
 - Novo `hardware/drone/cad/spectre-rev-c/`: placa de fixação de 2,5 mm, batente central de carbono com entalhes para linguetas de 8 × 5 mm nos braços, parafuso externo da junta a 43 mm. 70 verificações aprovadas; estrutura com ~78,7 g estimados.
