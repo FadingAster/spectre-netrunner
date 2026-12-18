@@ -10,8 +10,8 @@ def walk(s, path=""):
         yield p, c
         yield from walk(c, p)
 nos = dict(walk(a))
-K, W, H = 5, 900, 760   # px/mm
-cx, cy = W/2, H/2 + 10
+K, W, H = 5, 900, 1160   # px/mm (rev. E: altura para o módulo traseiro e as antenas)
+cx, cy = W/2, 515
 img = Image.new("RGB", (W, H), "white"); d = ImageDraw.Draw(img)
 P = lambda x, y: (cx + K*x, cy - K*y)
 def contorno(no, cor, largura):
@@ -28,10 +28,20 @@ for k in ("fd","td","te","fe"): contorno(f"estrutura/braco_{k}", (0,0,0), 3)
 if "estrutura/batente_central" in nos:
     contorno("estrutura/batente_central", (0,140,90), 3)
 contorno("estrutura/placa_superior", (200,40,40), 2)
+def caixa_bb(no, cor, largura):
+    b = nos[no].bounding_box(); d.rectangle([P(b.min.X, b.max.Y), P(b.max.X, b.min.Y)], outline=cor, width=largura)
+def arestas(no, cor, largura):
+    for e in nos[no].edges():
+        d.line([P(v.X, v.Y) for v in (e.position_at(t/20) for t in range(21))], fill=cor, width=largura)
+extras = []
+if "eletronica/reg_5v" in nos:   # rev. E
+    for k in ("reg_5v", "reg_12v"): caixa_bb(f"eletronica/{k}", (230,140,0), 2)
+    for k in ("antena_d", "antena_e"): arestas(f"eletronica/{k}", (220,40,150), 2)
+    extras.append("amarelo: reguladores; rosa: antenas")
 for i in range(4):
     c = nos[f"ferragens/espacador_{i}"].center(); x, y = P(c.X, c.Y)
     d.ellipse([x-12, y-12, x+12, y+12], outline=(200,120,0), width=3)
 titulo = sys.argv[3] if len(sys.argv) > 3 else "Spectre - planta"
 d.text((10, 10), titulo + " (cinza: placa inferior; preto: bracos; verde: batente; vermelho: placa superior; laranja: espacadores; azul: helices)", fill="black")
-d.text((10, 26), "frente para cima; escala 5 px/mm", fill="black")
+d.text((10, 26), "frente para cima; escala 5 px/mm" + ("; " + "; ".join(extras) if extras else ""), fill="black")
 img.save(out)

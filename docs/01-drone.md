@@ -279,6 +279,24 @@ Resultado do builder (`assembly-build` e `assembly-verify`, 39 verificações):
 - **Verificações:** 74 aprovadas (entrega `spectre-rev-d-001`). Curso da câmera de 0° a 50°: 2,4 mm das peças fixas. Gaiola–laterais: 0,5 mm. Lente de 2,8 mm livre com folga de 14 mm. Uma verificação inicial, nariz–espaçador dianteiro, foi retirada porque o contato é intencional (a base fica sob o espaçador). Pelo desenho, as laterais ficam a 1,0 mm do espaçador.
 - **Massa da estrutura (estimativa):** ~79,4 g; o suporte do nariz tem ~5,4 g em PETG.
 
+#### Cauda com reguladores e antenas rev. E (18/12/2026)
+
+**ESTIMATIVA em CAD**, com a [proposta de alimentação do vídeo](#alimentacao-do-video-e-antenas-do-eu2-proposta-18-12-2026). Fonte: [`hardware/drone/cad/spectre-rev-e/`](../hardware/drone/cad/spectre-rev-e/handoff.md). [Planta](../hardware/drone/spectre-rev-e-planta.png) · [Vista 3D](../hardware/drone/spectre-rev-e.png)
+
+- **Por que atrás.** Os reguladores não cabem no corpo: entre o EU2, a MC800S e as placas não sobram nem 4 mm. Atrás do corpo, a faixa central até ~18 mm para cada lado fica fora do alcance das hélices traseiras.
+- **Cauda na própria placa inferior.** O autor preferiu a cauda integrada a uma bandeja impressa separada (testada no mesmo dia: ~4,5 g em PETG e 2 parafusos). A placa inferior de carbono ganha uma cauda de 44 × 33 mm, com ~3,3 g a mais. Ela tem uma janela de 26 × 14 mm sob os reguladores, para ar e massa, e rasgos de abraçadeira.
+- **Reguladores ("tamanho comum", pedido do autor).** Envelope do regulador de 5 V: Matek BEC12S-PRO, 35 × 24 × 5,5 mm, deitado na cauda. Envelope do buck-boost de 12 V: Pololu S13V25F12, 23 × 23 × 10 mm, por cima, com 2 mm de ar. A compra será de equivalentes (AliExpress, Mercado Livre ou Amazon). Refazer as folgas com as peças recebidas.
+- **Antenas.** Presas no fundo da cauda por abraçadeira e termorretrátil, o jeito comum no FPV. Ficam em "V" a 90° entre si, 45° da vertical para fora e 30° para trás. O envelope de Ø5 × 40 mm é hipótese.
+- **Verificações:** 89 aprovadas (entrega `spectre-rev-e-004`), entre elas:
+  - antenas a ~20 mm das hélices traseiras e cauda a 23,5 mm;
+  - reguladores a 15,5 mm das hélices, 6 mm do EU2 e ~18 mm do GPS. A meta de ≥ 10 mm até o GPS reduz o ruído; é critério de projeto, não exigência de fabricante;
+  - o regulador de 5 V fica a 1,5 mm da placa de fixação.
+- **Massa da estrutura (estimativa):** ~81,8 g. Os reguladores somam ~8,8 g de catálogo e as antenas ~3 g (hipótese).
+- **Centro de gravidade (ESTIMATIVA, com massas de catálogo e hipóteses):** a MC800S, o EU2 com dissipador, o sensor com lente e as hélices não foram pesados.
+  - Na rev. D, o CG ficava ~2 mm atrás do centro dos motores. Com a cauda, fica **~6,5 mm atrás**: os motores traseiros carregam ~57% do peso, contra ~43% nos dianteiros.
+  - Para voltar ao centro, a LiPo teria de ir ~18 mm para a frente, e a placa superior só deixa ~0,5 mm. Se a MC800S aceitar 5 V e o regulador de 12 V sair, o CG fica em ~5,5 mm.
+  - **PROPOSTA:** pesar as peças quando chegarem e, se a diferença se confirmar, alongar a placa superior para a frente numa próxima revisão, para a bateria poder deslizar. O Betaflight compensa diferenças pequenas, mas os motores traseiros ficam com menos folga.
+
 ### Resistência estrutural
 
 #### Estimativa de queda e impacto nos braços (rev. B, 18/12/2026)
@@ -358,7 +376,7 @@ Não usar módulos genéricos sem ficha, como os de "buck-boost automático" sem
 
 **Combinação proposta:** BEC12S-PRO para o EU2 e a ventoinha, mais S13V25F12 para a MC800S. São ~8,8 g de reguladores. Nada foi comprado, e os preços em reais estão a cotar. Se a leitura da placa mostrar que a MC800S aceita 5 V, ela pode sair da própria BEC12S-PRO (5 A cobrem ~1,8 A do EU2, a câmera e a ventoinha, a medir) e o S13V25F12 sai da lista.
 
-**Consequência para o CAD (próxima revisão).** Reservar dois envelopes de regulador perto da traseira, longe do GPS: **35 × 24 × 5,5 mm** (BEC12S-PRO) e **23 × 23 × 10 mm** (S13V25F12), mais os fios. Reservar também uma passagem curta do par trançado USB do EU2 e dois pontos de fixação das antenas na traseira.
+**Consequência para o CAD.** Reservar dois envelopes de regulador perto da traseira, longe do GPS: **35 × 24 × 5,5 mm** (BEC12S-PRO) e **23 × 23 × 10 mm** (S13V25F12), mais os fios. *Feito na [rev. E](#cauda-com-reguladores-e-antenas-rev-e-18-12-2026).* Reservar também uma passagem curta do par trançado USB do EU2 e dois pontos de fixação das antenas na traseira.
 
 ### Balanço de massa a preencher
 

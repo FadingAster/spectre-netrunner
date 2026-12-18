@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Spectre: cauda com reguladores e antenas (rev. E)
+
+- Novo `hardware/drone/cad/spectre-rev-e/`: cauda de 44 × 33 mm na placa inferior com os envelopes do regulador de 5 V e do buck-boost de 12 V e as antenas do EU2 em "V". 89 verificações aprovadas; estrutura com ~81,8 g estimados. Uma bandeja impressa separada foi testada e trocada pela cauda a pedido do autor.
+- `hardware/drone/cad/planta_png.py` desenha reguladores e antenas e ganhou altura para a traseira.
+- Critérios para comprar reguladores equivalentes em `docs/01-drone.md`; estimativa de centro de gravidade com a cauda.
+
 ## 2026-12-18 — Spectre: controladora mantida e alimentação do vídeo
 
 - Comparação Cube G4 × SpeedyBee F405 AIO V2 registrada em `docs/05-inventario-orcamento.md`; Cube mantida (`docs/07-decisoes.md`).

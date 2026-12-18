@@ -1,0 +1,28 @@
+ID,Scope,Group,Part,Qty,Unit,Supply,Specification,Source
+EST-01,Instalado,Estrutura,Placa inferior,1,ea,CNC carbono (proposta),2 mm; centro 40 x 94.5 mm com abas de 16 mm sobre a raiz dos braços; furos M3 da junta e dos espaçadores; cauda traseira de 44 x 33 mm (reguladores e antenas) com janela e 8 rasgos de abraçadeira; recortes de alívio (um sob o EU2). HIPÓTESE.,components/placa_inferior.step
+EST-02,Instalado,Estrutura,Braço substituível,4,ea,CNC carbono (proposta),4 mm (decisão do autor); largura 14 mm; lingueta 8 x 5 mm na raiz; ponta Ø24 mm com 4 furos M2 9 x 9 mm e furo central Ø5; 2 furos M3 da junta a 27 e 43 mm do centro; 2 pares de rasgos de abraçadeira (1.5 x 3 mm) a 62 e 68 mm.,components/braco_fd.step
+EST-03,Instalado,Estrutura,Placa de fixação dos braços,1,ea,CNC carbono (proposta),2.5 mm (rev. C; queda); mesmo contorno da placa inferior; furos M2 26 x 26 mm da Cube. HIPÓTESE.,components/placa_fixacao.step
+EST-04,Instalado,Estrutura,Placa superior (baia da bateria e GPS),1,ea,CNC carbono (proposta),37 x 89 x 2 mm; 4 rasgos 2.5 x 15 mm para 2 cintas; 3 recortes de alívio. HIPÓTESE.,components/placa_superior.step
+EST-05,Instalado,Estrutura,Suporte do nariz (padrão FPV micro 19 mm),1,ea,Impressão TPU ou PETG (proposta),Base de 2 mm presa sob os espaçadores dianteiros e no calço dianteiro; laterais de 2.5 mm com pivô M2 e rasgo em arco para 0–50°. HIPÓTESE.,print/suporte_nariz.stl
+EST-06,Instalado,Estrutura,Batente central,1,ea,CNC carbono 4 mm (mesma chapa dos braços),Estrela de 4 pontas entre as placas com entalhes para as linguetas (folga 0.15 mm); furo central Ø8 para fios; furos M2 da Cube. HIPÓTESE.,components/batente_central.step
+MOT-01,Instalado,Propulsão,DarwinFPV 1504 3600KV,4,ea,No carrinho,Corpo Ø18.25 x 18.5 mm; furação 9 x 9 mm M2 (catálogo).,https://darwinfpv.com/
+HEL-01,Instalado,Propulsão,Envelope da hélice de 3.5 pol.,4,ea,Selecionado,Disco Ø89.5 mm (Gemfan 3520-3 maior candidata) x 6 mm de espessura (HIPÓTESE). HQProp T3.5x2x3 selecionada.,https://www.gemfanhobby.com/3520-hurricane-pc-3-blade-t-mount.html
+ELE-01,Instalado,Eletrônica,BETAFPV Cube G4 2-4S 30 A 3IN1,1,ea,No carrinho,33.2 x 33.2 mm (catálogo); altura instalada 8 mm HIPÓTESE.,https://betafpv.com/products/cube-2-4s-brushless-flight-controller
+ELE-02,Instalado,Eletrônica,Placa do processador MC800S (SSC338Q),1,ea,Selecionado,Envelope 38 x 38 x 10 mm HIPÓTESE; medir a placa recebida.,
+ELE-03,Instalado,Eletrônica,Sensor IMX415 em gaiola de 19 mm com lente M12 de 2.1 mm,1,ea,Selecionado (kit MC800S) + lente proposta,Gaiola impressa 19 x 14 x 19 mm com parafusos M2 laterais (pivô e trava); lente Ø14 x 16 mm HIPÓTESE (Commonlands 2.1 mm proposta). Sensor separado por flat.,
+ELE-04,Instalado,Eletrônica,LB-LINK BL-M8812EU2 com dissipador,1,ea,No carrinho,32 x 32 x 3.4 mm (catálogo); 12 mm com dissipador e ventoinha HIPÓTESE.,https://www.lb-link.com/M8812EU2-2T2R-802-11a-n-ac-WiFi-Module-pd548696668.html
+ELE-05,Instalado,Eletrônica,Flywoo GM10 Nano V3.1,1,ea,Selecionado,12 x 16 x 4.5 mm; 2.5 g (catálogo).,https://flywoo.net/products/goku-gm10-nano-v3.1-gps
+ELE-06,Instalado,Eletrônica,Regulador 5 V do EU2 (Matek BEC12S-PRO ou equivalente),1,ea,A comprar (AliExpress / Mercado Livre / Amazon),Envelope 35 x 24 x 5.5 mm (catálogo Matek); 5.2 V; >= 3 A contínuos; entrada >= 9-25 V. Critérios em docs/01-drone.md.,https://www.readymaderc.com/products/details/matek-bec12s-pro
+ELE-07,Instalado,Eletrônica,Antena dipolo linear 5.8 GHz u.FL do EU2,2,ea,A comprar,Envelope Ø5 x 40 mm HIPÓTESE (conferir o anúncio); em V a 90° e 30° para trás; presas na cauda por abraçadeira e termorretrátil.,https://www.getfpv.com/hglrc-5-8ghz-u-fl-linear-dipole-antenna.html
+ELE-08,Instalado,Eletrônica,Cabo flat do sensor,1,ea,Kit MC800S,Comprimento a medir.,
+ELE-09,Instalado,Eletrônica,Regulador 12 V buck-boost da MC800S (Pololu S13V25F12 ou equivalente),1,ea,A comprar; pendente da leitura do conversor da MC800S,Envelope 23 x 23 x 10 mm (catálogo Pololu 22.9 x 22.9 x 9.7); entrada 2.8-22 V; acima do regulador de 5 V com 2 mm de ar.,https://www.pololu.com/product/4984/specs
+BAT-01,Instalado,Energia,Baia da bateria (envelope),1,ea,Decisão 18/12,37 x 65 x 37 mm: LiPo 4S 850 mAh ou 18650 4S1P 2x2.,
+BAT-02,Instalado,Energia,Cinta e batentes da bateria,1,lot,A definir,Ajustáveis para os dois packs.,
+FER-01,Instalado,Ferragens,Parafuso M2 do motor,16,ea,A definir,Comprimento conforme braço e rosca útil.,
+FER-02,Instalado,Ferragens,Parafusos M3 e porcas da junta e dos espaçadores,1,lot,A definir,8 parafusos M3 x 12 com porca autotravante na junta; 8 M3 nos espaçadores; 2 M3 nos calços do eixo (a porca do traseiro fica sob o EU2). Comprimentos a conferir.,
+FER-04,Instalado,Ferragens,Calço M3 de 4 mm entre placas,6,ea,A definir,Alumínio Ø5 x 4 mm; mantém a distância das placas sob os espaçadores.,
+FER-05,Instalado,Ferragens,Espaçador M3,4,ea,A definir,Alumínio Ø5; 2 traseiros de 25 mm e 2 dianteiros de 23 mm (base do nariz por baixo).,
+FER-03,Instalado,Ferragens,Amortecedores da Cube,4,ea,A definir,Para furação 26 x 26 mm.,
+FER-07,Instalado,Ferragens,Abraçadeiras e termorretrátil dos reguladores e das antenas,4,ea,A definir,2 nos reguladores e 1 por antena (rasgos de 1.5 mm); termorretrátil mantém o ângulo da antena.,
+BAN-01,Bancada,Medição,Paquímetro,1,ea,Bancada,Medir MC800S e sensor recebidos.,
+BAN-02,Bancada,Medição,Balança 0.1 g,1,ea,Bancada,Pesar peças para o balanço de massa.,
