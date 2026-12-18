@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Spectre: esqueleto estrutural rev. B
+
+- Novo `hardware/drone/cad/spectre-rev-b/`: junta dos braços com 2 parafusos M3 entre placas, furação M2 9 × 9 mm dos motores e M2 26 × 26 mm da Cube, espaçadores M3 de 25 mm, calços, rasgos de cinta e recortes de alívio. 60 verificações aprovadas.
+- Ajustes do autor: folga de 6 mm entre hélices (raio de 83,3 mm) e mais 2 calços; EU2 3 mm acima da placa. 65 verificações aprovadas; estrutura com ~67,1 g estimados.
+- Massa estimada antes dos ajustes: 65,5 g, contra 77,6 g na primeira versão da rev. B. Imagens `hardware/drone/spectre-rev-b.png` e `spectre-rev-b-planta.png`; script da planta em `hardware/drone/cad/planta_png.py`.
+
 ## 2026-12-18 — Spectre: primeiro modelo 3D de envelopes (rev. A)
 
 - Novo `hardware/drone/cad/spectre-rev-a/`: receita do plugin Physical Engineering (gerador build123d, BOM, verificações de folga e campo de visão). As saídas geradas ficam em `local/cad/`, fora do Git. Imagem em `hardware/drone/spectre-rev-a.png`.
