@@ -1,0 +1,23 @@
+ID,Scope,Group,Part,Qty,Unit,Supply,Specification,Source
+EST-01,Instalado,Estrutura,Placa inferior,1,ea,CNC carbono (proposta),Envelope 48 x 92.5 x 2 mm. HIPÓTESE: contorno e espessura sem alívios nem furos.,
+EST-02,Instalado,Estrutura,Braço substituível,4,ea,CNC carbono (proposta),Largura 14 mm; espessura 4 mm; ponta Ø24 mm; preso entre placa inferior e placa de fixação. HIPÓTESE.,
+EST-03,Instalado,Estrutura,Placa de fixação dos braços,1,ea,CNC carbono (proposta),Mesmo contorno da placa inferior; 2 mm. HIPÓTESE.,
+EST-04,Instalado,Estrutura,Placa superior (baia da bateria e GPS),1,ea,CNC carbono (proposta),Envelope 37 x 89 x 2 mm. HIPÓTESE.,
+EST-05,Instalado,Estrutura,Suporte lateral do nariz,1,ea,Impressão PETG (proposta),Duas laterais 2 mm e base recuada; módulo frontal removível. HIPÓTESE.,print/suporte_nariz.stl
+MOT-01,Instalado,Propulsão,DarwinFPV 1504 3600KV,4,ea,No carrinho,Corpo Ø18.25 x 18.5 mm; furação 9 x 9 mm M2 (catálogo).,https://darwinfpv.com/
+HEL-01,Instalado,Propulsão,Envelope da hélice de 3.5 pol.,4,ea,Selecionado,Disco Ø89.5 mm (Gemfan 3520-3 maior candidata) x 6 mm de espessura (HIPÓTESE). HQProp T3.5x2x3 selecionada.,https://www.gemfanhobby.com/3520-hurricane-pc-3-blade-t-mount.html
+ELE-01,Instalado,Eletrônica,BETAFPV Cube G4 2-4S 30 A 3IN1,1,ea,No carrinho,33.2 x 33.2 mm (catálogo); altura instalada 8 mm HIPÓTESE.,https://betafpv.com/products/cube-2-4s-brushless-flight-controller
+ELE-02,Instalado,Eletrônica,Placa do processador MC800S (SSC338Q),1,ea,Selecionado,Envelope 38 x 38 x 10 mm HIPÓTESE; medir a placa recebida.,
+ELE-03,Instalado,Eletrônica,Sensor IMX415 com suporte M12 e lente 2.8 mm,1,ea,Selecionado (kit MC800S),Placa 20 x 20 mm + suporte 14 mm + lente Ø14 x 12 mm; inclinação 20°. HIPÓTESE; sensor separado por flat (informado pelo autor).,
+ELE-04,Instalado,Eletrônica,LB-LINK BL-M8812EU2 com dissipador,1,ea,No carrinho,32 x 32 x 3.4 mm (catálogo); 12 mm com dissipador e ventoinha HIPÓTESE.,https://www.lb-link.com/M8812EU2-2T2R-802-11a-n-ac-WiFi-Module-pd548696668.html
+ELE-05,Instalado,Eletrônica,Flywoo GM10 Nano V3.1,1,ea,Selecionado,12 x 16 x 4.5 mm; 2.5 g (catálogo).,https://flywoo.net/products/goku-gm10-nano-v3.1-gps
+ELE-06,Instalado,Eletrônica,Regulador(es) do vídeo,1,lot,A definir,Depende da faixa de tensão da MC800S e dos 5 V acima de 3 A do EU2.,
+ELE-07,Instalado,Eletrônica,Antenas do EU2,2,ea,A definir,Duas saídas IPEX; tipo e posição a escolher.,
+ELE-08,Instalado,Eletrônica,Cabo flat do sensor,1,ea,Kit MC800S,Comprimento a medir.,
+BAT-01,Instalado,Energia,Baia da bateria (envelope),1,ea,Decisão 18/12,37 x 65 x 37 mm: LiPo 4S 850 mAh ou 18650 4S1P 2x2.,
+BAT-02,Instalado,Energia,Cinta e batentes da bateria,1,lot,A definir,Ajustáveis para os dois packs.,
+FER-01,Instalado,Ferragens,Parafuso M2 do motor,16,ea,A definir,Comprimento conforme braço e rosca útil.,
+FER-02,Instalado,Ferragens,Parafusos e espaçadores das placas,1,lot,A definir,Furação a definir.,
+FER-03,Instalado,Ferragens,Amortecedores da Cube,4,ea,A definir,Para furação 26 x 26 mm.,
+BAN-01,Bancada,Medição,Paquímetro,1,ea,Bancada,Medir MC800S e sensor recebidos.,
+BAN-02,Bancada,Medição,Balança 0.1 g,1,ea,Bancada,Pesar peças para o balanço de massa.,

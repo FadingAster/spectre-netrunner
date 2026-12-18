@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "spectre-rev-a",
+  "mechanical_only": true,
+  "display": {
+    "title": "Spectre rev. A",
+    "subtitle": "Envelopes do Wide X sem aros, R 80,7 mm (estudo, não fabricação)",
+    "camera": {"yaw_deg": 215, "elevation_deg": 30, "zoom": 1.1},
+    "focus": "eletronica",
+    "focus_label": "Eletrônica",
+    "explode": {"bateria": 1.0, "eletronica": 0.4}
+  },
+  "bom": {"title": "Spectre rev. A (envelopes)", "scopes": ["Instalado", "Bancada"]},
+  "inspection": {
+    "parts": {
+      "EST-01": [{"node": "estrutura/placa_inferior", "center_mm": [0, -13.75, 1]}],
+      "EST-02": [
+        {"node": "estrutura/braco_fd", "center_mm": [44.418, 31.439, 4]},
+        {"node": "estrutura/braco_td", "center_mm": [44.418, -31.439, 4]},
+        {"node": "estrutura/braco_te", "center_mm": [-44.418, -31.439, 4]},
+        {"node": "estrutura/braco_fe", "center_mm": [-44.418, 31.439, 4]}
+      ],
+      "EST-03": [{"node": "estrutura/placa_fixacao", "center_mm": [0, -13.75, 7]}],
+      "EST-04": [{"node": "estrutura/placa_superior", "center_mm": [0, -11.5, 34]}],
+      "EST-05": [{"node": "estrutura/suporte_nariz", "center_mm": [0, 43.5, 17],
+                  "component": "components/suporte_nariz.step", "print": "print/suporte_nariz.stl"}],
+      "MOT-01": [
+        {"node": "propulsao/motor_fd", "center_mm": [66.106, 46.288, 15.25]},
+        {"node": "propulsao/motor_td", "center_mm": [66.106, -46.288, 15.25]},
+        {"node": "propulsao/motor_te", "center_mm": [-66.106, -46.288, 15.25]},
+        {"node": "propulsao/motor_fe", "center_mm": [-66.106, 46.288, 15.25]}
+      ],
+      "HEL-01": [
+        {"node": "propulsao/helice_fd", "center_mm": [66.106, 46.288, 28.5]},
+        {"node": "propulsao/helice_td", "center_mm": [66.106, -46.288, 28.5]},
+        {"node": "propulsao/helice_te", "center_mm": [-66.106, -46.288, 28.5]},
+        {"node": "propulsao/helice_fe", "center_mm": [-66.106, 46.288, 28.5]}
+      ],
+      "ELE-01": [{"node": "eletronica/cube_g4", "center_mm": [0, 0, 14]}],
+      "ELE-02": [{"node": "eletronica/mc800s", "center_mm": [0, 0, 26]}],
+      "ELE-03": [{"node": "eletronica/camera", "center_mm": [0, 43.15, 18.828]}],
+      "ELE-04": [{"node": "eletronica/eu2", "center_mm": [0, -37, 15]}],
+      "ELE-05": [{"node": "eletronica/gps", "center_mm": [0, -48, 37.25]}],
+      "BAT-01": [{"node": "bateria/bateria", "center_mm": [0, 0, 53.5]}]
+    },
+    "unmodeled": {
+      "FER-01": "Parafusos M2 dos motores: comprimento depende da espessura final do braço e da rosca útil do motor.",
+      "FER-02": "Parafusos e espaçadores das placas e da junta dos braços: furação ainda não definida.",
+      "FER-03": "Amortecedores da Cube: representados só pela folga de 2 mm sob a placa.",
+      "ELE-06": "Regulador(es) do vídeo: modelo depende da faixa de tensão da MC800S, a medir.",
+      "ELE-07": "Antenas do EU2: tipo, cabo e posição de saída ainda não escolhidos.",
+      "ELE-08": "Cabo flat do sensor: comprimento e rota dependem da placa recebida.",
+      "BAT-02": "Cinta e batentes da bateria: desenho depende da baia final."
+    },
+    "gaps": [
+      {"id": "helices-vizinhas-laterais", "nodes": ["propulsao/helice_fd", "propulsao/helice_td"], "min_mm": 3.0, "max_mm": 4.0},
+      {"id": "helices-dianteiras", "nodes": ["propulsao/helice_fd", "propulsao/helice_fe"], "min_mm": 3.0, "max_mm": 200},
+      {"id": "helice-camera", "nodes": ["propulsao/helice_fd", "eletronica/camera"], "min_mm": 3.0, "max_mm": 200},
+      {"id": "helice-nariz", "nodes": ["propulsao/helice_fd", "estrutura/suporte_nariz"], "min_mm": 3.0, "max_mm": 200},
+      {"id": "helice-mc800s", "nodes": ["propulsao/helice_fd", "eletronica/mc800s"], "min_mm": 3.0, "max_mm": 200},
+      {"id": "helice-cube", "nodes": ["propulsao/helice_fd", "eletronica/cube_g4"], "min_mm": 3.0, "max_mm": 200},
+      {"id": "helice-dianteira-bateria", "nodes": ["propulsao/helice_fd", "bateria/bateria"], "min_mm": 3.0, "max_mm": 200},
+      {"id": "helice-traseira-bateria", "nodes": ["propulsao/helice_td", "bateria/bateria"], "min_mm": 3.0, "max_mm": 200},
+      {"id": "helice-dianteira-placa-superior", "nodes": ["propulsao/helice_fd", "estrutura/placa_superior"], "min_mm": 3.0, "max_mm": 200},
+      {"id": "helice-traseira-placa-superior", "nodes": ["propulsao/helice_td", "estrutura/placa_superior"], "min_mm": 3.0, "max_mm": 200},
+      {"id": "helice-eu2", "nodes": ["propulsao/helice_td", "eletronica/eu2"], "min_mm": 3.0, "max_mm": 200},
+      {"id": "helice-gps", "nodes": ["propulsao/helice_td", "eletronica/gps"], "min_mm": 3.0, "max_mm": 200}
+    ],
+    "fits": [
+      {"id": "visao-lente-2p8mm", "fixed": "features/obstaculos_visao.step", "moving": "features/fov_2p8mm.step", "min_mm": 1.0}
+    ]
+  }
+}

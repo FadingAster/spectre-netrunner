@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18 — Spectre: primeiro modelo 3D de envelopes (rev. A)
+
+- Novo `hardware/drone/cad/spectre-rev-a/`: receita do plugin Physical Engineering (gerador build123d, BOM, verificações de folga e campo de visão). As saídas geradas ficam em `local/cad/`, fora do Git. Imagem em `hardware/drone/spectre-rev-a.png`.
+- Registradas as decisões do autor: sensor da MC800S separado por flat, braço preso entre placas, aros retirados pela massa (~44 g estimados). Com isso, o Wide X passa a 80,7 mm do centro a cada motor.
+- Resultado: 39 verificações aprovadas depois de estreitar a placa superior. Folgas, diagnóstico da lente de 2,1 mm e massa estimada em `docs/01-drone.md`. Site, decisões e README de hardware atualizados.
+- Corrigida no `index.html` a linha "Vídeo FPV", que tinha um trecho antigo da SSC30KQ colado no meio do preço.
+
 ## 2026-12-18 — Spectre: iPhone adiado, componentes antes da geometria e modularidade
 
 - Câmera do iPhone, gravador e host retirados do Spectre por decisão do autor, pois o desenvolvimento vai demorar mais que o resto. O objetivo continua como pesquisa paralela em `docs/03-video.md`. Frame, diagrama funcional, ligações, encaixes e balanço de massa passam a considerar só o FPV com IMX335.

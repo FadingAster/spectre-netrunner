@@ -102,7 +102,7 @@ A tabela usa a documentação da controladora e dos sistemas de GPS e vídeo. [B
 | Parte superior, perto do centro | Bateria com cintas, retenção contra deslizamento e espaço para ajuste longitudinal. Validar centro de gravidade com cada pack proposto. |
 | Traseira ou suporte elevado | GPS e saídas das antenas em suportes próprios. Verificar afastamento de fontes de ruído, rota dos cabos, alívio de tração e folga das hélices. |
 | Braços | Motores e fios fixados fora dos discos das hélices. Conferir furação, comprimento de parafusos e profundidade disponível no motor. |
-| Perímetro das hélices | Aros laterais abertos por cima e por baixo. Prever fixação e folgas necessárias para acomodar variações das hélices de 3,5″. |
+| Perímetro das hélices | ~~Aros laterais abertos por cima e por baixo. Prever fixação e folgas necessárias para acomodar variações das hélices de 3,5″.~~ *Aros adiados em 18/12/2026 por causa da massa. Ver [modelo 3D rev. A](#modelo-3d-de-envelopes-rev-a-18-12-2026).* |
 
 ### Componentes selecionados para o CAD
 
@@ -177,7 +177,7 @@ Para evoluir o primeiro CAD, fechar a disposição das placas, a bateria de refe
 | Módulo | Intenção do autor | O que o projeto precisa resolver |
 |---|---|---|
 | Braços substituíveis | Trocar um braço com seu motor sem refazer o frame | Junta braço–corpo (por exemplo, braço preso entre placas), número e posição dos parafusos, rigidez e folga da junta, passagem dos fios do motor e custo de reposição. |
-| Aros removíveis | Tirar ou pôr os aros sem desmontar os braços, para voar com ou sem proteção | Fixação independente do braço, acesso aos parafusos ou presilhas, rigidez do aro sozinho, massa e efeito na inércia com e sem aros. |
+| Aros removíveis | Tirar ou pôr os aros sem desmontar os braços, para voar com ou sem proteção | Fixação independente do braço, acesso aos parafusos ou presilhas, rigidez do aro sozinho, massa e efeito na inércia com e sem aros. *ADIADO em 18/12/2026: aros retirados do Spectre pela massa (~44 g estimados para os quatro).* |
 | Nariz como módulo | Trocar o conjunto da câmera inteiro | Interface frontal padronizada (furação, passagem do flex, conector), campo de visão livre com e sem aros e espaço para uma versão futura com segunda câmera. |
 
 O tamanho do frame fica livre. O estudo de geometria deverá calcular a menor distância entre motores que atende a cada arranjo com esses módulos. O cálculo será feito depois que os componentes de volume forem selecionados. **PROPOSTA:** as interfaces e a forma de fixação serão definidas no estudo de geometria.
@@ -213,6 +213,36 @@ A [prancha de geometrias e resistência](../hardware/drone/geometrias-frame.svg)
 O quadro registra princípios e aplicações usuais, com resultados de voo do Spectre pendentes. A resposta angular depende tanto das alavancas dos motores quanto do momento de inércia das massas. A Cube precisará de configuração compatível com a posição e orientação reais de cada motor. [Geometrias FPV](https://oscarliang.com/fpv-drone-frames/) · [Wide X e outros arranjos](https://www.rotorama.com/t-ramy) · [Mixer Betaflight](https://betaflight.com/docs/wiki/guides/current/Mixer) · [Dinâmica de quadricópteros](https://www.intechopen.com/chapters/76926)
 
 Exemplo geométrico preliminar para comparar espaço, com disco de estudo de 90 mm, folga radial hipotética de 4 mm e largura ilustrativa de 2,5 mm para o aro. Isso produz um aro de 98 mm de diâmetro interno e 103 mm externo. No primeiro X de 156 mm, as projeções desses aros invadiriam cerca de 5,1 mm do envelope da bateria e 6,0 mm do envelope do rádio. Um X de 180 mm, como exemplo alternativo, deixaria cerca de 6,5 mm e 5,7 mm respectivamente, com largura e comprimento externos de aproximadamente 230 mm. Os números consideram apenas os envelopes planos anteriores. Fixação, tolerâncias, resistência, deformação e alturas ainda precisam de validação. A geometria escolhida poderá exigir outras cotas.
+
+#### Modelo 3D de envelopes rev. A (18/12/2026)
+
+**ESTIMATIVA em CAD.** Primeiro modelo 3D do Spectre, feito com o plugin Physical Engineering (build123d, runtime no WSL). Fonte editável: [`hardware/drone/cad/spectre-rev-a/`](../hardware/drone/cad/spectre-rev-a/handoff.md). O gerador `geometry/build.py` marca cada cota como CATÁLOGO, DECISÃO, HIPÓTESE ou ESTIMATIVA. As saídas geradas (STEP, GLB, visualizador, BOM e medições) ficam em `local/cad/`, fora do Git, e são refeitas pelo builder do plugin. [Imagem do modelo](../hardware/drone/spectre-rev-a.png)
+
+Decisões do autor usadas, todas de 18/12/2026:
+
+- **Braço preso entre placas** (SELECIONADO como primeiro conceito de junta): placa inferior de 2 mm, braços de 4 mm e placa de fixação de 2 mm por cima, nas espessuras de estudo.
+- **Sensor separado por flat** (informado pelo autor a partir das fotos do anúncio): só o sensor com o suporte M12 vai no nariz, e a placa do processador fica no centro, acima da Cube.
+- **Aros retirados do Spectre** (ADIADO): na primeira montagem, os quatro aros (faixa de 8 mm, 2,5 mm de parede, abas e postes em PETG) somavam cerca de **44 g estimados**, ~11 g por aro. O autor decidiu tirá-los. Pouco antes, tinha escolhido prender o aro pelos parafusos do motor, decisão superada junto com os aros. O gerador mantém a geometria (`AROS = False`) para reavaliar.
+
+Sem aros, o raio do Wide X cai de 92,0 para **80,7 mm** do centro a cada motor, uma diagonal equivalente de ~161 mm. O estudo em planta dava 80,6 mm, e o modelo arredonda para cima para manter 3 mm entre hélices vizinhas. Níveis de estudo em z: braços de 2 a 6 mm, motores de 6 a 24,5 mm, envelope da hélice de 25,5 a 31,5 mm (espessura de 6 mm, hipótese), Cube a 10 mm, placa do processador a 21 mm, placa superior a 33 mm e baia da bateria de 35 a 72 mm. Lente a z = 24 mm, inclinada 20° para cima (hipótese).
+
+Resultado do builder (`assembly-build` e `assembly-verify`, 39 verificações):
+
+| Verificação (mínimo de 3 mm) | Folga medida em 3D |
+|---|---:|
+| Hélices vizinhas laterais (fd–td) | **3,08 mm** (a mais apertada) |
+| Hélice traseira – placa superior | 3,23 mm |
+| Hélice – baia da bateria | 5,95 mm |
+| Hélice – suporte do nariz | 6,36 mm |
+| Hélice traseira – EU2 com dissipador | 7,00 mm |
+| Hélice – placa MC800S | 9,69 mm |
+| Hélice – câmera | 12,59 mm |
+| Campo de visão da lente de 2,8 mm (~90° H × 59° V) – hélices, motores e braços (mínimo de 1 mm) | 6,63 mm |
+
+- **Primeira tentativa recusada.** Com a placa superior de ±22 mm de largura, as hélices passavam a 1,5 mm dela (cálculo: disco até x = 21,4 mm e 1,5 mm abaixo da placa). O builder recusou a montagem em 2 das 39 verificações. A placa foi estreitada para ±18,5 mm, a largura da baia, e a mesma verificação passou sem mudar o limite.
+- **Lente de 2,1 mm (diagnóstico separado).** Com uma pirâmide de 129° H × 73° V (ficha da Commonlands; vertical estimada por proporção), as duas hélices dianteiras entram nas bordas da imagem, na faixa de x = 25–76 mm e y = 64–91 mm. Para usar essa lente sem ver hélices, seria preciso subir ou avançar a câmera, ou aceitar hélices nas bordas. Comparar quando a lente for escolhida.
+- **Bateria em cima mantida (CONFIRMADO pelo autor, 18/12/2026).** A baia sobre a placa superior parece uma corcunda no modelo, mas a posição não muda a massa, só o centro de gravidade e a inércia. **Estimativa** com massas de catálogo e ~45 g de frame recortado (hipótese): com a LiPo 850 (102 g), o CG fica a ~31 mm de altura, ~2,5 mm acima do centro do plano das hélices (28,5 mm), porque motores, braços, Cube e EU2 estão embaixo. Com a Li-ion 4S 2×2 (184 g), o CG sobe para ~38 mm, ~9 mm acima, com mais inércia em roll e pitch. A caixa do modelo tem os 37 mm de altura das 18650; a LiPo tem 31 mm. **Prioridade definida pelo autor (18/12/2026):** o Spectre é otimizado para manobras com a LiPo. A Li-ion fica para voos ocasionais de exploração, com mais autonomia, usando a mesma baia, sem mudar o frame por causa dela. A ideia de baixar a pilha para a Li-ion foi descartada. A bateria embaixo do frame foi descartada: viraria apoio no pouso e atrapalharia a visão inferior da câmera.
+- **Massa da estrutura (estimativa).** As placas e os braços modelados maciços, sem furos nem alívios, em carbono de 1,6 g/cm³, somam **~75 g**. É um teto pessimista: um frame real recortado pesa bem menos. A meta flexível de 250 g torna o alívio das placas uma tarefa da próxima revisão.
 
 ### Resistência estrutural
 
@@ -271,6 +301,8 @@ A lista da montagem precisa indicar, por ligação, origem, destino, conector, p
 
 1. **Componentes de volume.** Selecionar a bateria de referência (LiPo 4S; Li-ion 4S como estimativa), a placa de vídeo com sensor e lente de FOV conhecido, o rádio de vídeo, o GPS e a reserva para o regulador do vídeo. A rota SSC338Q + IMX335 serve de referência técnica para o FPV.
 2. **Geometria modular.** *Concluído em 18/12/2026: Wide X escolhido.* Com esses envelopes, comparar True X, Wide X, Stretch X, Deadcat, H e Plus pelos critérios de [modularidade](#modularidade), e depois por visão, espaço, manobrabilidade e resistência. Calcular a menor distância entre motores com e sem aros.
-3. **Disposição e alimentação.** Escolher a disposição do conjunto e a alimentação do vídeo, a validar em bancada.
+3. **Disposição e alimentação.** Escolher a disposição do conjunto e a alimentação do vídeo, a validar em bancada. *Primeira disposição modelada em 18/12/2026 ([rev. A](#modelo-3d-de-envelopes-rev-a-18-12-2026)): Cube no centro, placa do processador acima, EU2 atrás, GPS na traseira da placa superior e sensor no nariz.*
+4. **Próxima revisão do CAD (rev. B).** Braços de 4 mm (CONFIRMADO em 18/12/2026); parafusos M3 na junta e nos espaçadores e M2 nos motores e na Cube (recomendação registrada em [decisões](07-decisoes.md)). Posição dos furos da junta dos braços, alívios das placas, rota do flat, das antenas e dos fios dos motores, espaço do regulador e medição da MC800S e do sensor quando chegarem.
+5. **Proteção contra chuvisco (PROPOSTA, conversa com o autor em 18/12/2026).** Verniz de placa (conformal coating) em todas as placas, aplicado só depois dos testes de bancada, porque a gravação do OpenIPC pode precisar da UART da MC800S. Massa estimada de 1 a 3 g. Não cobrir conectores, USB, IPEX, o dissipador e a ventoinha do EU2, a lente, os botões e um eventual barômetro da Cube. Complemento: **capa modular** removível, usada só com tempo duvidoso. Fechada em cima e na frente, aberta embaixo e atrás com bordas viradas para baixo, para ventilar. Presa por clipes ou 2 parafusos nos espaçadores da placa superior. Massa estimada de 6 a 10 g em TPU ou PETG. A bateria em cima já cobre a pilha contra a chuva que cai de cima. **Risco:** o EU2 pode passar de 9 W. Reservar o espaço da capa na rev. B e fechar o desenho só depois de medir na bancada a temperatura do EU2 e da MC800S com e sem capa. É para chuvisco leve: com chuva de verdade, pousar, tirar a bateria e secar antes de religar.
 
 A câmera do iPhone e o gravador não entram nesta revisão (adiados em 18/12/2026).

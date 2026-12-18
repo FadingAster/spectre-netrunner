@@ -148,7 +148,7 @@
             <tbody>
               <tr><td>Categoria</td><td>FPV digital, voo externo, freestyle leve e filmagem</td><td><span class="tag t-conf">Decisão</span></td></tr>
               <tr><td>Manobrabilidade</td><td>Preservar a resposta em freestyle leve com bateria e vídeo instalados</td><td><span class="tag t-conf">Decisão</span> · validação pendente</td></tr>
-              <tr><td>Proteção lateral</td><td>Aros de hélice de 3,5″ abertos por cima e por baixo</td><td><span class="tag t-conf">Decisão</span> · estrutura e folgas a validar</td></tr>
+              <tr><td>Proteção lateral</td><td>Aros de hélice de 3,5″ abertos por cima e por baixo</td><td><span class="tag t-adi">Adiado</span> em 18/12/2026 pelo autor, por causa da massa (~11 g por aro estimados no CAD). Geometria guardada no gerador para reavaliar.</td></tr>
               <tr><td>Câmera</td><td>Encaixe lateral e base recuada para permitir visão inferior livre</td><td><span class="tag t-conf">Decisão</span> · validação óptica pendente</td></tr>
               <tr><td>Alcance técnico</td><td>1–3 km</td><td><span class="tag t-meta">Meta</span> não testada; não equivale a autorização de voo</td></tr>
               <tr><td>Cruzeiro</td><td>~60 km/h</td><td><span class="tag t-meta">Meta</span> não testada</td></tr>
@@ -159,7 +159,7 @@
               <tr><td>Controle</td><td>ELRS 2,4 GHz</td><td><span class="tag t-conf">Decisão</span></td></tr>
               <tr><td>Navegação</td><td>GPS</td><td><span class="tag t-conf">Decisão</span> de incluir; modelo pendente</td></tr>
               <tr><td>Vídeo</td><td>Digital; H.265 preferido, baixa latência</td><td><span class="tag t-conf">Decisão</span> · desempenho <span class="tag t-pend">Pendente</span></td></tr>
-              <tr><td>Modularidade</td><td>Braços substituíveis, aros removíveis e nariz das câmeras como módulo único</td><td><span class="tag t-conf">Decisão</span> de 18/12/2026 · critério principal da geometria</td></tr>
+              <tr><td>Modularidade</td><td>Braços substituíveis presos entre placas e nariz das câmeras como módulo único</td><td><span class="tag t-conf">Decisão</span> de 18/12/2026 · critério principal da geometria. Aros removíveis adiados com os aros.</td></tr>
               <tr><td>Filmagem local</td><td>Módulo do iPhone gravando a bordo junto ao FPV da IMX335</td><td><span class="tag t-adi">Adiado</span> no Spectre em 18/12/2026 · pesquisa em paralelo</td></tr>
             </tbody>
           </table>
@@ -176,12 +176,17 @@
               <tr><td>Controladora</td><td>BETAFPV Cube G4 2–4S 30 A 3IN1</td><td><span class="tag t-sel">No carrinho</span> A ficha informa placa de 33,2 × 33,2 mm e furação de 26 × 26 mm. Confirmar SKU e firmware.</td></tr>
               <tr><td>GPS</td><td>Flywoo GM10 Nano V3.1 (12 × 16 × 4,5 mm, 2,5 g em catálogo)</td><td><span class="tag t-sel">Selecionado</span> 18/12/2026 · UART da Cube a confirmar</td></tr>
               <tr><td>Bateria</td><td>LiPo 4S (GNB 850/550 mAh) e Li-ion 4S1P 18650 em comparação</td><td><span class="tag t-prop">Proposta</span> baia para os dois formatos · Li-ion 1P limitada a cruzeiro pela corrente de catálogo</td></tr>
-              <tr><td>Vídeo FPV</td><td>Anjoy MC800S (SSC338Q + IMX415, lente de 2,8 mm), rádio BL-M8812EU2, OpenIPC/WFB-ng</td><td><span class="tag t-sel">Selecionado</span> 18/12/2026 · R<tr><td>Vídeo FPV</td><td>Placa SSC30KQ + IMX335 do AliExpress, rádio BL-M8812EU2, OpenIPC/WFB-ng</td><td><span class="tag t-sel">Selecionado</span> 18/12/2026, pelo custo · firmware com driver do EU2, regulador de 5 V dedicado e desempenho a validar.nbsp;392 antes de impostos · firmware do EU2, reguladores e modos de vídeo a validar. Ver <a href="#video">§04 Vídeo</a></td></tr>
+              <tr><td>Vídeo FPV</td><td>Anjoy MC800S (SSC338Q + IMX415, lente de 2,8 mm), rádio BL-M8812EU2, OpenIPC/WFB-ng</td><td><span class="tag t-sel">Selecionado</span> 18/12/2026 · R&nbsp;392 antes de impostos · firmware do EU2, reguladores e modos de vídeo a validar. Sensor separado da placa, ligado por flat (informado pelo autor). Ver <a href="#video">§04 Vídeo</a></td></tr>
               <tr><td>Gravador local</td><td>Módulo de câmera do iPhone, host dedicado e armazenamento a bordo</td><td><span class="tag t-adi">Adiado</span> fora do frame atual; poderá entrar depois por um nariz modular.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="muted small">O estudo reserva espaço para a Cube, vídeo FPV, GPS e bateria. Por decisão de 18/12/2026, os componentes que definem os volumes (bateria, placa de vídeo com IMX335 e lente, rádio, GPS e regulador) serão fechados antes de escolher a geometria modular. Thinker Base e Flywoo GM10 servem de referência dimensional. A geometria do frame e dos braços, os aros de 3,5″ e os encaixes de câmera com a base recuada estão em revisão. <a href="hardware/drone/geometrias-dimensionadas.svg">Geometrias dimensionadas (estimativa)</a> · <a href="hardware/drone/geometrias-frame.svg">Geometrias e resistência</a> · <a href="hardware/drone/layout-preliminar.svg">Primeiro esboço de posicionamento</a></p>
+        <p class="muted small">O estudo reserva espaço para a Cube, vídeo FPV, GPS e bateria. Por decisão de 18/12/2026, os componentes que definem os volumes (bateria, placa de vídeo com IMX335 e lente, rádio, GPS e regulador) serão fechados antes de escolher a geometria modular. Thinker Base e Flywoo GM10 servem de referência dimensional. A geometria do frame e dos braços e os encaixes de câmera com a base recuada estão em revisão.</p>
+        <figure>
+          <img src="hardware/drone/spectre-rev-a.png" alt="Modelo 3D de envelopes do Spectre rev. A: Wide X sem aros, quatro discos de hélice, baia da bateria no topo, nariz com câmera inclinada" loading="lazy" style="max-width:100%;height:auto">
+          <figcaption class="muted small"><span class="tag t-hip">Estimativa</span> Spectre rev. A (18/12/2026): modelo 3D de envelopes em build123d, Wide X sem aros com 80,7 mm do centro a cada motor (diagonal equivalente de ~161 mm). Passou nas 39 verificações do plugin Physical Engineering. A folga mais apertada é a de 3,08 mm entre hélices vizinhas. Com a lente de 2,8 mm, o campo de visão fica livre das hélices, com folga de 6,6 mm. A lente de 2,1 mm proposta mostraria as hélices dianteiras nas bordas. Placa MC800S, sensor e dissipador entram com cotas hipotéticas. <a href="doc.html?f=01-drone#modelo-3d-de-envelopes-rev-a-18-12-2026">Detalhes</a></figcaption>
+        </figure>
+        <p class="muted small"><a href="hardware/drone/geometrias-dimensionadas.svg">Geometrias dimensionadas (estimativa)</a> · <a href="hardware/drone/geometrias-frame.svg">Geometrias e resistência</a> · <a href="hardware/drone/layout-preliminar.svg">Primeiro esboço de posicionamento</a></p>
 
         <h3>Arquitetura funcional</h3>
         <figure class="diagram">
@@ -796,6 +801,7 @@ curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
             <li><span class="when">18/12</span><span class="what">Câmera do iPhone e gravador adiados no Spectre</span><span class="then">Frame, massa e montagem consideram só o FPV da IMX335. Pesquisa segue em paralelo.</span></li>
             <li><span class="when">18/12</span><span class="what">Componentes de volume antes da geometria; modularidade como critério principal</span><span class="then">Braços substituíveis, aros removíveis e nariz como módulo. Tamanho do frame livre.</span></li>
             <li><span class="when">18/12</span><span class="what">Vídeo com MC800S (SSC338Q + IMX415) e BL-M8812EU2; geometria Wide X</span><span class="then">Wide X deixa a imagem livre dos aros com a lente de 2,8 mm e mantém o senso de direção. Distância final no CAD.</span></li>
+            <li><span class="when">18/12</span><span class="what">Braços entre placas; sensor da MC800S separado por flat; aros retirados pela massa</span><span class="then">Modelo 3D rev. A sem aros: 80,7 mm do centro a cada motor, 39 verificações aprovadas.</span></li>
           </ol>
           <div class="panel">
             <p class="panel-title">Descartado ou adiado</p>
