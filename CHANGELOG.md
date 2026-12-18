@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Spectre: "X" recuado para centralizar o CG (rev. F)
+
+- Novo `hardware/drone/cad/spectre-rev-f/`: braços, motores, hélices e batente recuam 9 mm em relação ao corpo; um espaçador traseiro central no lugar dos dois laterais; buchas M2 nos furos dianteiros da Cube. 93 verificações aprovadas.
+- O build calcula o CG estimado em `reviews/massa_estimada.json` (massas de catálogo e hipóteses no `build.py`). Rev. E: ~5,7 mm atrás; rev. F: ~0,3 mm à frente do centro dos motores.
+- `planta_png.py` aceita qualquer número de espaçadores.
+
 ## 2026-12-18 — Spectre: cauda com reguladores e antenas (rev. E)
 
 - Novo `hardware/drone/cad/spectre-rev-e/`: cauda de 44 × 33 mm na placa inferior com os envelopes do regulador de 5 V e do buck-boost de 12 V e as antenas do EU2 em "V". 89 verificações aprovadas; estrutura com ~81,8 g estimados. Uma bandeja impressa separada foi testada e trocada pela cauda a pedido do autor.

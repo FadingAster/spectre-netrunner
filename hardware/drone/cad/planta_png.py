@@ -38,7 +38,7 @@ if "eletronica/reg_5v" in nos:   # rev. E
     for k in ("reg_5v", "reg_12v"): caixa_bb(f"eletronica/{k}", (230,140,0), 2)
     for k in ("antena_d", "antena_e"): arestas(f"eletronica/{k}", (220,40,150), 2)
     extras.append("amarelo: reguladores; rosa: antenas")
-for i in range(4):
+for i in [i for i in range(8) if f"ferragens/espacador_{i}" in nos]:
     c = nos[f"ferragens/espacador_{i}"].center(); x, y = P(c.X, c.Y)
     d.ellipse([x-12, y-12, x+12, y+12], outline=(200,120,0), width=3)
 titulo = sys.argv[3] if len(sys.argv) > 3 else "Spectre - planta"

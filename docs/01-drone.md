@@ -295,7 +295,30 @@ Resultado do builder (`assembly-build` e `assembly-verify`, 39 verificações):
 - **Centro de gravidade (ESTIMATIVA, com massas de catálogo e hipóteses):** a MC800S, o EU2 com dissipador, o sensor com lente e as hélices não foram pesados.
   - Na rev. D, o CG ficava ~2 mm atrás do centro dos motores. Com a cauda, fica **~6,5 mm atrás**: os motores traseiros carregam ~57% do peso, contra ~43% nos dianteiros.
   - Para voltar ao centro, a LiPo teria de ir ~18 mm para a frente, e a placa superior só deixa ~0,5 mm. Se a MC800S aceitar 5 V e o regulador de 12 V sair, o CG fica em ~5,5 mm.
-  - **PROPOSTA:** pesar as peças quando chegarem e, se a diferença se confirmar, alongar a placa superior para a frente numa próxima revisão, para a bateria poder deslizar. O Betaflight compensa diferenças pequenas, mas os motores traseiros ficam com menos folga.
+  - *Superado na mesma data:* em vez de alongar a placa superior, a [rev. F](#x-recuado-para-centralizar-o-cg-rev-f-18-12-2026) recua o "X" dos motores 9 mm. O cálculo no modelo deu ~5,7 mm para a rev. E.
+
+#### "X" recuado para centralizar o CG rev. F (18/12/2026)
+
+**ESTIMATIVA em CAD.** Pedido do autor: corrigir o CG da rev. E mantendo os três andares (base, eletrônica empilhada, bateria em cima). Fonte: [`hardware/drone/cad/spectre-rev-f/`](../hardware/drone/cad/spectre-rev-f/handoff.md). [Planta](../hardware/drone/spectre-rev-f-planta.png) · [Vista 3D](../hardware/drone/spectre-rev-f.png)
+
+- **Três andares mantidos (decisão do autor, 18/12/2026).** Dois andares mais largos poriam placas sob os discos das hélices: o corpo só pode ir a ~±27–29 mm do centro, e a Cube e a MC800S lado a lado pedem ~±38 mm. A bateria dentro ou embaixo baixaria o CG para longe das hélices, o que é pior para manobras.
+- **O que mudou.** O "X" recua **9 mm** em relação ao corpo: braços, motores, hélices, batente central e abas da junta. Placas, pilha, nariz, bateria, EU2, GPS e cauda ficam onde estavam. Recuar só a bateria não dava: a lente sobe acima da placa superior a partir de ~30° de inclinação.
+- **Por que 9 mm e não 6.** Braços, motores, hélices e batente (~80 g) andam junto com o "X". Por isso, cada milímetro de recuo corrige só ~0,7 mm de CG.
+- **CG (ESTIMATIVA, agora calculado no próprio modelo).** Estrutura por volume × densidade; os demais itens com massas de catálogo ou hipóteses (MC800S 10 g, EU2 com dissipador 8 g, câmera com lente 6 g, hélices 2,5 g cada, antenas 1,5 g cada).
+  - Rev. E: ~5,7 mm atrás do centro dos motores. A conta à mão anterior dava ~6,5 mm.
+  - Rev. F: **~0,3 mm à frente**, ou seja, centrado.
+  - Massa estimada sem fios e parafusos: ~278 g com a LiPo de 850 mAh.
+  - O recuo é um parâmetro (`X_RECUO`): ajustar depois de pesar as peças.
+- **Consequências.**
+  - Os dois espaçadores traseiros laterais cairiam sobre a raiz dos braços traseiros. Passam a **um espaçador central** em (0; −22,5), o único ponto livre entre a MC800S e o EU2. A placa superior fica com três apoios.
+  - Os dois furos M2 dianteiros da Cube saem do batente: bucha M2 de 4 mm em cada um.
+- **Bônus na câmera.** A lente fica 9 mm mais à frente das hélices. Com a de 2,1 mm, `node scripts/spectre-visao.mjs --lente 2.1 --incl 30 --y 69 --z 32` dá **0% de hélices** de 0° a 40°; antes eram ~0,3% a 30°. A de 1,8 mm hipotética cai para ~1,5% a 30°. A folga do campo de visão da lente de 2,8 mm sobe de 14 para 19,6 mm.
+- **Verificações:** 93 aprovadas (entrega `spectre-rev-f-001`), entre elas:
+  - hélices dianteiras a 5,7 mm da placa superior e 6,7 mm da bateria; traseiras a 5,4 mm da placa superior e 7,7 mm do EU2;
+  - antenas a 12,8 mm das hélices;
+  - espaçador central a 1,0 mm da MC800S e do EU2;
+  - calço central a 1,6 mm do batente.
+- **Massa da estrutura (estimativa):** ~81,9 g.
 
 ### Resistência estrutural
 
