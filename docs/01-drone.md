@@ -2,41 +2,170 @@
 
 Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER continua sendo o nome da estação terrestre.
 
+**Revisão de projeto · 16/12/2026.** Este documento reúne o plano atual do Spectre, do posicionamento das placas à ordem de montagem. O autor confirmou em 16/12 que o frame será desenhado em CAD no projeto. O Crux35 fica como referência histórica da seleção original. A plataforma de 3,5″ segue como base da revisão. Carbono cortado em CNC é a preferência inicial para a estrutura, com geometria, construção e material a validar.
+
 ## Objetivos
 
 | Requisito | Meta de projeto | Estado |
 |---|---|---|
 | Categoria | FPV digital, voo externo, freestyle leve e filmagem | Decisão |
+| Manobrabilidade | Preservar a resposta em manobras de freestyle leve com a bateria e o vídeo instalados | **CONFIRMADO** como condição para aceitar mais massa em 16/12/2026. Validação pendente. |
+| Proteção lateral | Aros em torno das hélices de 3,5″, abertos por cima e por baixo | **CONFIRMADO** pelo autor em 18/12/2026. Fixação, material, massa e resistência a validar. |
+| Campo de visão | Suporte lateral de câmera com a base recuada para liberar a região abaixo da lente | **CONFIRMADO** pelo autor em 18/12/2026. Verificar a imagem com a lente e inclinação reais. |
 | Alcance técnico | 1–3 km | Meta não testada; não equivale a autorização de voo |
 | Cruzeiro | ~60 km/h | Meta não testada |
 | Autonomia | >14 min, especialmente no perfil de cruzeiro | Meta não testada |
-| Massa total de decolagem | <250 g | Meta, incluindo bateria e vídeo |
+| Massa total de decolagem | <250 g como referência, incluindo bateria e vídeo | **Meta flexível.** O autor aceita avaliar um conjunto acima de 250 g se mantiver a manobrabilidade. |
 | Custo | Minimizar custo sem sacrificar desempenho essencial; reaproveitar hardware | Decisão |
 | Modificabilidade | Hardware/firmware/software abertos quando possível | Decisão |
 | Controle | ELRS 2,4 GHz | Decisão |
 | Navegação | GPS | Decisão de incluir; modelo pendente |
 | Vídeo | Digital; H.265 preferido, baixa latência | Decisão / desempenho pendente |
+| Filmagem a bordo | IMX335 para FPV e segunda câmera reaproveitada do iPhone gravando localmente durante o voo | **CONFIRMADO** como objetivo em 18/12/2026. Implementação experimental. |
 
-## Plataforma selecionada
+## Componentes da primeira montagem
 
-| Elemento | Modelo | Observação |
+| Elemento | Modelo ou referência | Estado em 16/12/2026 |
 |---|---|---|
-| Frame | HappyModel Crux35, carbono, 3,5″ (~150 mm entre motores segundo registros prévios) | Selecionado; compra não comprovada |
-| Motores | 4 × DarwinFPV 1504 3600KV | Selecionados; confirmar compatibilidade mecânica, conectores e corrente |
-| Hélices | HQProp T3.5×2×3, lote de 20 | Selecionadas; conferir montagem e sentido de giro |
-| Controladora | BETAFPV NEW Cube G4 2–4S 30A 3IN1 V1 | FC + ESC + receptor ELRS integrado conforme seleção anterior; confirmar SKU e firmware |
-| RX | ELRS 2,4 GHz integrado inicialmente | Receptor dedicado é alternativa se necessário; não é compra obrigatória confirmada |
-| GPS | A selecionar | Confirmar UART disponível e integração com FC |
-| Bateria | 4S LiPo e/ou Li-ion | Capacidade, formato e packs finais pendentes |
-| Vídeo | SoC + sensor + rádio externo; OpenIPC/WFB-ng como referência | Ver documento 03 |
+| Frame | Projeto próprio em CAD para hélices de 3,5″ | **CONFIRMADO** o desenho próprio. Distância entre motores, espessuras e geometria em aberto. |
+| Motores | 4 × DarwinFPV 1504 3600KV | **No carrinho.** Conferir furação, eixo, parafusos, fios, plugues e corrente com a hélice escolhida. |
+| Hélices | HQProp T3.5×2×3 | **SELECIONADO.** Conferir versão, montagem no eixo e pares CW/CCW. |
+| Controle e propulsão | BETAFPV Cube G4 2–4S 30 A **3IN1**, uma placa com FC, ESC e RX ELRS 2,4 GHz | **No carrinho.** Confirmar versão do anúncio, revisão, acessórios e firmware da placa recebida. |
+| Navegação | 1 módulo GPS/GNSS serial | **CONFIRMADO** incluir. Modelo, tensão, sinais e dimensões a definir. |
+| Bateria | LiPo 4S compacta como referência de manobras. Li-ion 4S como candidata para autonomia. | **PROPOSTA.** Capacidade, formato e conector precisam de confirmação. |
+| Vídeo FPV | IMX335, placa processadora de vídeo e módulo RF | SSC338Q + IMX335/OpenIPC com WFB-ng como referência. BL-M8812EU2 é candidato a rádio na variante compatível. Placa exata, lado de uso e quantidades pendentes. [Estudo de vídeo](03-video.md) |
+| Filmagem local | Módulo de câmera reaproveitado do iPhone, host Rockchip dedicado (modelo e marca exata a confirmar) com MIPI e armazenamento a bordo | **CONFIRMADO** como arquitetura pretendida. Sensor, modelo do host, adaptador, armazenamento, alimentação e massa em pesquisa. Sua instalação depende da validação do subsistema. |
 
-O frame, motores e FC foram escolhidos para combinar voo leve com manobrabilidade. Não há pesagem nem ensaio de empuxo confirmados. A seleção de 3600KV não dispensa verificação de corrente com hélices de 3,5″ e bateria 4S.
+### Especificações de catálogo da Cube e dos motores
+
+| Referência consultada em 16/12/2026 | Dados do fabricante |
+|---|---|
+| BETAFPV Cube G4 2–4S 30 A 3IN1, SKU `01040023_1` | Placa de **33,2 × 33,2 mm**, furação de **26 × 26 mm**, massa de **6,8 ± 0,2 g**. STM32G473, ESC Bluejay e ELRS serial 2,4 GHz integrados. Alimentação 2–4S LiPo/LiHV e cabo XT30 no kit oficial. Portas de motor laterais de passo 1,25 mm, designadas JST1.25 pela BETAFPV. [Ficha oficial](https://betafpv.com/products/cube-2-4s-brushless-flight-controller) · [Comparativo dimensional da BETAFPV](https://betafpv.com/collections/components/products/cube-2-4s-20a-brushless-flight-controller) |
+| DarwinFPV 1504 3600KV, versão 4S | Corpo de **Ø18,25 × 18,5 mm**, furação **9 × 9 mm** com quatro roscas M2, eixo de **Ø1,5 mm** e massa de **9,1 ± 0,2 g** com fios de 28 AWG e 150 mm. A galeria mostra fios com pontas livres. Confirmar se o lote vem assim e prever quatro chicotes de três vias compatíveis com a Cube caso necessário. [Ficha oficial](https://cdn.shopify.com/s/files/1/0585/5841/5023/files/94259a9ed379e62894a647240bfe8189_131121e9-f7a8-4de8-ac1c-ea55398f885a_2048x2048.jpg?v=1710237544) · [Foto do cabo na galeria DarwinFPV](https://darwinfpv.com/cdn/shop/files/4_32a28059-ae78-43e6-a3aa-cab6b8c435a1.jpg?v=1775726673&width=1000) |
+
+A DarwinFPV usou esse motor com as HQProp T3.5×2×3 no BabyApe II 4S, junto de uma LiPo 4S de 850 mAh. O ensaio separado da DarwinFPV para o motor registrou **12,1 A e 418 gf a 16 V e 100%** com hélice Gemfan 3520, por motor. Corrente e empuxo do conjunto Spectre com as HQProp seguem a medir. Conferir a espessura do braço e a profundidade útil da rosca ao escolher o comprimento dos parafusos M2. [Configuração de fábrica do BabyApe II](https://darwinfpv.com/products/babyape-%E2%85%B1-fpv-drone-rtf) · [Ensaio do 1504 3600KV](https://cdn.shopify.com/s/files/1/0585/5841/5023/files/3600_2048x2048.jpg?v=1710237737)
+
+### Variações de hélices de 3,5″
+
+**Decisão de 18/12/2026.** Manter a plataforma de 3,5″. A intenção é prever a troca de modelos dentro dessa categoria e reservar folgas suficientes para os aros. Os três valores de uma hélice como 3,5×2×3 representam o diâmetro em polegadas, o passo em polegadas e a quantidade de pás. O passo descreve um avanço geométrico nominal por volta. A carga real depende do perfil, passo, largura, massa da pá e regime de giro.
+
+| Modelo | Diâmetro de catálogo | Passo | Pás | Massa por hélice | Papel no projeto |
+|---|---:|---:|---:|---:|---|
+| [HQProp T3.5×2×3](https://darwinfpv.com/products/darwinfpv-hqprop-t3-5x2x3grey-propeller) | 3,5″ (88,9 mm nominais) | 2″ | 3 | 1,5 g | Seleção original, usada pela DarwinFPV com os motores de referência. |
+| [HQProp T3.5×2,5×3](https://www.hqprop.com/hqprop-t35x25x3-2cw2ccw-poly-carbonate-p0354.html) | 3,5″ nominal | 2,5″ | 3 | 1,55 g | Alternativa com passo maior; escolher variante de eixo de 1,5 mm e medir corrente. |
+| [HQProp T3.5×2,2](https://www.hqprop.com/hqprop-t35x22grey-2cw2ccw-poly-carbonate-p0359.html) | 3,5″ nominal | 2,2″ | 2 | 1,1 g | Candidata para comparar consumo e resposta. Conferir pares CW/CCW no anúncio, pois a descrição do kit tem divergência de código. |
+| [Gemfan 3520-3](https://www.gemfanhobby.com/3520-hurricane-pc-3-blade-t-mount.html) | 89,5 mm | 2″ | 3 | 1,8 g | Referência de diâmetro real de catálogo e de montagem T-mount de 1,5 mm. |
+
+O aro deverá considerar o maior diâmetro efetivo entre as hélices escolhidas, com margem para tolerância, montagem e flexão. A compatibilidade com o eixo e o encaixe, a corrente, o aquecimento e a resposta são critérios do ensaio de cada modelo.
+
+## Placas e ligações
+
+```mermaid
+flowchart LR
+  TX[NETRUNNER / ELRS TX] <-->|Controle e telemetria| FC[Cube 3IN1 / RX + FC + ESC]
+  GPS[GPS] -->|UART a confirmar| FC
+  FC --> MOT[4 motores]
+  BAT[Pack 4S candidato] --> FC
+  BAT --> PWR[Alimentação de vídeo a dimensionar]
+  PWR --> SOC[Placa OpenIPC / processador de vídeo]
+  PWR --> VTX[Módulo RF de vídeo]
+  CAM[IMX335] -->|Interface da placa| SOC
+  SOC -->|USB se confirmado na placa| VTX
+  FC -.->|OSD opcional via UART| SOC
+  VTX -->|WFB-ng| GCS[Recepção de vídeo / Linux em terra]
+  BAT --> RECPWR[Alimentação do gravador a dimensionar]
+  RECPWR --> REC[Host dedicado ao iPhone a validar]
+  IPH[Módulo de câmera do iPhone] --> REC
+  REC --> SD[Armazenamento a bordo]
+```
+
+O diagrama representa funções. A implementação da alimentação de vídeo pode usar o BEC da Cube ou um regulador dedicado, conforme a medição do conjunto. O controle ELRS e a FC precisam funcionar com o vídeo desligado. A conexão opcional para OSD leva informações da FC ao vídeo. O autor definiu um host dedicado ao gravador local, cuja implementação será validada em paralelo com o FPV.
+
+| Ligação | Interface de projeto | Conferência antes da montagem |
+|---|---|---|
+| Bateria → Cube | Entrada principal. A ficha da Cube 3IN1 lista XT30. | Tensão do pack e proteção, polaridade, comprimento e retenção do cabo. |
+| Cube → quatro motores | Saídas do ESC integrado. A ficha lista JST de 1,25 mm para os motores. | Confirmar os plugues do lote. Registrar a posição de cada motor no frame, seu número no Betaflight e o sentido de giro antes de colocar as hélices. |
+| GPS → Cube | UART1 como primeira proposta, com UART2 disponível na ficha. A UART3 atende o ELRS interno. | Conferir revisão da FC, alimentação, níveis lógicos, pinagem e baud rate do módulo. |
+| Sensor → processador de vídeo | Sensor, lente, cabo flex e placa vendidos ou documentados como compatíveis. | Conferir peça e revisão, conector, encaixe do flex, driver e firmware. A pesquisa do módulo de iPhone segue em paralelo. |
+| Módulo do iPhone → gravador local | Interface elétrica a identificar, host dedicado com ISP/encoder e armazenamento compatível. | Confirmar sensor, pinagem, alimentação, driver, capacidade de gravação e recuperação dos arquivos. |
+| Processador → rádio de vídeo | USB candidato para o BL-M8812EU2, com alimentação conforme o módulo. | Confirmar host USB da placa, firmware/driver, alimentação, dissipação e antenas. Conferir o SKU do módulo no carrinho da estação e a quantidade necessária para cada ponta. |
+| Cube → processador de vídeo | UART4 e MSP DisplayPort se o conjunto escolhido suportar OSD. | Confirmar pinagem, níveis lógicos e suporte nas versões de Betaflight e OpenIPC escolhidas. |
+| PC → Cube | USB via adaptador da Cube 3IN1, listado no kit do fabricante. | Conferir conteúdo do anúncio e reservar acesso ao conector com a aeronave montada. |
+
+Na primeira versão, a **proposta** é usar módulos prontos, suportes CAD e chicotes definidos por conector. Reavaliar se compensa desenhar uma PCB adaptadora quando os módulos, a alimentação e o espaço tiverem sido medidos e os testes de bancada mostrarem o que ela precisa resolver.
+
+A tabela usa a documentação da controladora e dos sistemas de GPS e vídeo. [BETAFPV Cube 3IN1](https://betafpv.com/products/cube-2-4s-brushless-flight-controller) · [GPS no Betaflight](https://betaflight.com/docs/wiki/guides/current/Gps) · [OpenIPC e WFB-ng](https://docs.openipc.org/use-cases/fpv/wfb-ng/quick-start/) · [BL-M8812EU2](https://docs.openipc.org/use-cases/fpv/net-cards/rtl8812eu/#bl-m8812eu2) · [OSD no OpenIPC](https://docs.openipc.org/use-cases/fpv/wfb-ng/advanced-setup/)
+
+## Distribuição física proposta
+
+| Posição | Elementos e verificação de encaixe |
+|---|---|
+| Centro | Cube em amortecedores, com montagem de 26 × 26 mm e corpo de 33,2 × 33,2 mm de catálogo. Confirmar a altura da placa montada, o espaço para os plugues laterais e o acesso ao USB. A orientação da placa e dos eixos precisa constar no CAD e na configuração de voo. |
+| Nariz | IMX335 em suporte lateral removível, com placa inferior recuada para liberar o campo abaixo da lente. Prever segundo encaixe para a câmera do iPhone, comparando montagem superior, inferior e lado a lado. Verificar a imagem das duas lentes instaladas, seus ângulos, cabos e o espaço dos aros dianteiros. |
+| Região central e traseira | Reservar envelope ventilado para a placa de vídeo e o transmissor. Estudar espaço adicional para o gravador e acesso ao armazenamento local. A posição final depende dos cabos das câmeras, antenas, conectores e dissipação. |
+| Parte superior, perto do centro | Bateria com cintas, retenção contra deslizamento e espaço para ajuste longitudinal. Validar centro de gravidade com cada pack proposto. |
+| Traseira ou suporte elevado | GPS e saídas das antenas em suportes próprios. Verificar afastamento de fontes de ruído, rota dos cabos, alívio de tração e folga das hélices. |
+| Braços | Motores e fios fixados fora dos discos das hélices. Conferir furação, comprimento de parafusos e profundidade disponível no motor. |
+| Perímetro das hélices | Aros laterais abertos por cima e por baixo. Prever fixação e folgas necessárias para acomodar variações das hélices de 3,5″. |
+
+### Cotas para o estudo de encaixe
+
+Em 16/12/2026 foram pesquisados modelos comerciais para estimar volumes. A revisão de 18/12 mantém a escolha original de vídeo DIY com sensor, SoC e rádio externo. **Thinker Base e Flywoo GM10 são referências de dimensão.** A seleção da placa de vídeo, do módulo de câmera, do GPS e do pack específico segue em aberto.
+
+| Sistema a posicionar | Plano original | Referência dimensional provisória para CAD |
+|---|---|---|
+| Câmera FPV no nariz | IMX335 pretendida para pilotagem | Módulo IMX335 do Thinker com face de **14 × 14 mm**. Reservar profundidade para lente, inclinação, encaixe no suporte e saída do flex. [OpenIPC](https://docs.openipc.org/hardware/openipc/vtx/fpv-thinker-aio/#camera-options) |
+| Segunda câmera e gravador | Módulo de iPhone para gravação a bordo | Dimensões e furação a medir. Incluir lente, flex, adaptador, processador, alimentação, armazenamento e espaço de acesso. |
+| Placa processadora de vídeo | SSC338Q como SoC de referência; SSC30KQ como alternativa econômica. Placa específica a selecionar conforme [estudo de vídeo](03-video.md). | Comparativo com o Thinker Base, exemplo comercial de placa SSC338Q de **25 × 25 mm**. Furação **20 × 20 mm** na PCB e **25,5 × 25,5 mm** com dissipador. Massa de referência de aproximadamente **13,4 g** com câmera e dissipador. [OpenIPC](https://docs.openipc.org/hardware/openipc/vtx/fpv-thinker-aio/) |
+| Rádio de vídeo | BL-M8812EU2 como candidato anterior; quantidade e lado de uso a confirmar | Placa de **32 × 32 × 3,4 mm**, USB 2.0, banda de 5 GHz e alimentação de 5 V. Reservar dissipação, cabos, suporte e duas saídas de antena IPEX/MHF-1. O rádio ELRS de controle é integrado à Cube e tem sua própria antena. [LB-LINK](https://www.lb-link.com/M8812EU2-2T2R-802-11a-n-ac-WiFi-Module-pd548696668.html) · [OpenIPC](https://docs.openipc.org/use-cases/fpv/net-cards/rtl8812eu/#bl-m8812eu2) |
+| GPS | Incluir GPS; modelo a selecionar | Flywoo GOKU GM10 Nano V3.1 como exemplo pesquisado, **12 × 16 × 4,5 mm** e **2,5 g**. Reservar suporte e saída do chicote para a UART da Cube. [Flywoo](https://flywoo.net/products/goku-gm10-nano-v3.1-gps) |
+| Bateria e distribuição | LiPo 4S compacta como proposta de referência; Li-ion 4S como candidata à autonomia | GNB LiPo 4S 850 mAh, **64 × 30 × 31 mm**. Incluir cinta, plugue XT30, cabo de balanceamento e ajuste de posição do pack. Reservar volume para capacitor, isolamento e regulador separado se os testes de alimentação indicarem necessidade. [Gaoneng](https://www.gaoneng.shop/products/gaoneng-gnb-4s-14.8v-850mah-80c-xt30-lipo-battery) |
+
+Fazer vista superior e lateral com todos os volumes instalados, inclusive curso de retirada da bateria e acesso aos plugues. Comparar placa de vídeo e rádio lado a lado ou em níveis diferentes antes de fechar largura, altura e rota de ventilação. Estudar um suporte removível para cada câmera, começando por comparar o empilhamento vertical com o arranjo lado a lado. A geometria final dependerá das dimensões e do campo de visão das duas lentes. O espaço para a segunda câmera e seu gravador será refinado com o desenvolvimento experimental, preservando a possibilidade de montagem apenas do FPV.
+
+No levantamento, registrar dimensões em milímetros a partir do centro do frame e da direção do nariz. As hélices HQProp de 3,5″ têm diâmetro nominal de 88,9 mm, antes da folga de projeto. Para cada módulo, anotar fonte da cota, contorno incluindo componentes, altura, posição dos furos, conector com plugue instalado, espaço para retirar o plugue e massa. Cotar folga dos discos das hélices, acesso de ferramenta, troca de câmera/bateria, proteção contra atrito dos cabos e isolamento elétrico entre placas e estrutura. [Ficha da HQProp T3.5×2×3 na DarwinFPV](https://darwinfpv.com/products/darwinfpv-hqprop-t3-5x2x3grey-propeller)
+
+Comparar uma base monobloco com uma de braços substituíveis usando massa prevista, custo de corte, acesso aos parafusos e custo de reposição. O desenho pode usar impressão 3D para conferir encaixes em bancada e, se aprovados, para suportes de câmera, GPS e antena. O protótipo de encaixe e o frame estrutural têm critérios de validação próprios.
+
+### Primeiro esboço de posicionamento
+
+**REGISTRO DE PROPOSTA · 18/12/2026.** O [primeiro estudo de posicionamento](../hardware/drone/layout-preliminar.svg) reuniu as vistas superior e lateral para um X simétrico de 156 mm entre eixos de motor na diagonal. Durante a revisão, o autor identificou a pequena folga junto às hélices e o contorno da base abaixo da câmera. O primeiro esboço fica como referência da revisão geométrica; o modelo definitivo, as distâncias, o contorno, os braços e os níveis estão em estudo.
+
+No modelo simplificado em planta, com os discos nominais de 88,9 mm, o pack de referência centrado de 64 × 30 mm deixa cerca de 1,9 mm de distância até o disco mais próximo. O envelope de 32 × 32 mm do rádio, centrado 16 mm atrás do centro do frame, deixa cerca de 1,0 mm. Esses valores são cálculos geométricos antes das folgas, tolerâncias e volumes reais. A sobreposição das projeções da bateria, Cube e vídeo representa a hipótese de montagem em alturas distintas.
+
+Para evoluir o primeiro CAD, fechar a disposição das placas, a bateria de referência e a posição dos motores. Levantar as alturas instaladas, os dissipadores, a câmera e sua lente, dimensões e saídas do GPS, espaço dos conectores, antenas, cabos e fixações. Depois comparar as versões de braços e revisar a folga tridimensional com as hélices.
+
+### Geometrias em comparação
+
+A [prancha de geometrias e resistência](../hardware/drone/geometrias-frame.svg) compara seis arranjos e ilustra o suporte lateral da câmera com a base recuada. O formato, a distância entre motores, o tipo de braço e a construção do conjunto ainda serão escolhidos pelo autor.
+
+| Arranjo | Ideia geométrica | O que avaliar no Spectre |
+|---|---|---|
+| True X | Quatro motores em configuração quadrada e simétrica | Distribuição equilibrada de alavancas de roll e pitch quando o centro de gravidade está centrado. Campo de visão da câmera, espaço central e dos aros. |
+| Wide X | Distância lateral maior que a longitudinal | Reserva de largura e alavanca de roll. A proximidade frente–trás das hélices e a distribuição das massas precisam de revisão. |
+| Stretch X | Distância longitudinal maior que a lateral | Reserva de comprimento e alavanca de pitch. Conferir folga lateral, espaço da bateria e interação aerodinâmica entre rotores. |
+| Deadcat | Motores dianteiros deslocados para fora e para trás em relação ao X | Favorecer o campo de visão frontal. Conferir centro de gravidade, alavancas diferentes e resposta da Cube com a geometria assimétrica. |
+| H | Duas travessas ligadas por corpo central | Acesso e espaço para os módulos. A distribuição das massas, rigidez das juntas e vibração determinam as consequências para o voo. |
+| Plus (+) | Um motor à frente, outro atrás e dois nas laterais | Configuração própria no mixer. Conferir a interferência do motor frontal no campo da câmera. |
+
+O quadro registra princípios e aplicações usuais, com resultados de voo do Spectre pendentes. A resposta angular depende tanto das alavancas dos motores quanto do momento de inércia das massas. A Cube precisará de configuração compatível com a posição e orientação reais de cada motor. [Geometrias FPV](https://oscarliang.com/fpv-drone-frames/) · [Wide X e outros arranjos](https://www.rotorama.com/t-ramy) · [Mixer Betaflight](https://betaflight.com/docs/wiki/guides/current/Mixer) · [Dinâmica de quadricópteros](https://www.intechopen.com/chapters/76926)
+
+Exemplo geométrico preliminar para comparar espaço, com disco de estudo de 90 mm, folga radial hipotética de 4 mm e largura ilustrativa de 2,5 mm para o aro. Isso produz um aro de 98 mm de diâmetro interno e 103 mm externo. No primeiro X de 156 mm, as projeções desses aros invadiriam cerca de 5,1 mm do envelope da bateria e 6,0 mm do envelope do rádio. Um X de 180 mm, como exemplo alternativo, deixaria cerca de 6,5 mm e 5,7 mm respectivamente, com largura e comprimento externos de aproximadamente 230 mm. Os números consideram apenas os envelopes planos anteriores. Fixação, tolerâncias, resistência, deformação e alturas ainda precisam de validação. A geometria escolhida poderá exigir outras cotas.
+
+### Resistência estrutural
+
+- **Braços e transições.** Modelar a abertura para o motor, a ligação ao corpo, o perfil de largura ao longo do vão e as transições arredondadas. Um braço em balanço com força na ponta tem momento de flexão crescente até a raiz, aproximadamente `M = F × L` na junção. O alargamento local, inclusive no trecho intermediário, a orientação das fibras e as aberturas podem influenciar rigidez à flexão e torção, distribuição de tensões e modos de vibração. [Teoria de vigas](https://mechanics.ju.se/SolidMechanics/BeamTheory.html)
+- **Largura e espessura.** Para uma seção retangular idealizada, o momento de área para flexão fora do plano é `I = b × t³ / 12`, sendo `b` a largura e `t` a espessura da placa. A rigidez elástica depende de `EI` nesse modelo. Um braço de laminado de carbono exige as propriedades e orientações das camadas reais. [Teoria de vigas](https://mechanics.ju.se/SolidMechanics/BeamTheory.html) · [Propriedades dos laminados](https://www.mdpi.com/2079-6439/14/3/29)
+- **Furação, juntas e aros.** Conferir tensões locais junto aos furos, distância às bordas, comprimento dos parafusos, transferência de carga ao corpo, flexão, torção e deformação dos aros. Comparar braços inteiriços com braços substituíveis e prever como reparar colisões ou desgaste. [Estudo de concentração de tensão em laminados](https://www.mdpi.com/2504-477x/10/4/196)
+- **Verificação antes da fabricação.** Definir materiais reais, espessuras, disposição de fibras, cargas de empuxo, torção e impactos considerados. Comparar rigidez, tensões, modos de vibração, massa e deflexão das variantes em CAD, cálculo e análise estrutural. Validar o protótipo com as medidas e ensaios correspondentes, incluindo o espaço das hélices.
 
 ## Energia e autonomia
 
-- Desejo: packs intercambiáveis para dois perfis, LiPo para desempenho/manobras e Li-ion para autonomia; usuário mencionou dois packs de Li-ion e priorizar autonomia. Número final de packs e ordem de aquisição ainda não reconciliados.
+- O autor aceita considerar mais massa para o conjunto, desde que preserve a manobrabilidade. A **proposta** é partir de uma LiPo 4S compacta com massa e envelope conhecidos para o CAD e verificar se uma Li-ion 4S candidata à autonomia cabe na mesma estrutura.
 - Em conversa anterior foi sugerida LiPo 4S 850 mAh como primeiro pack. Estimativa antiga de 213–228 g e 7–12 min era apenas um cenário, não pesagem nem teste; não representa garantia com sistema de vídeo definitivo.
-- 4S Li-ion (inclusive hipótese 18650) discutida, mas não confirmada. Avaliar massa, corrente contínua/pico, resistência interna, capacidade de descarga, geometria, retenção do pack e esforço estrutural no Crux35. Não assumir que o frame comporta quatro células 18650 sem medição.
+- Para comparar volumes no primeiro esboço, usar como referências de catálogo duas LiPo 4S com XT30. A GNB 850 mAh tem **64 × 30 × 31 mm** e **102 g** nominais. A GNB 550 mAh tem **58 × 31 × 21 mm** e **65 g** nominais. São candidatas para o estudo de espaço e massa. A escolha do pack depende também da carga dos motores com as hélices previstas e da folga para cabos e cinta. [GNB 850 mAh](https://www.gaoneng.shop/products/gaoneng-gnb-4s-14.8v-850mah-80c-xt30-lipo-battery) · [GNB 550 mAh](https://www.gaoneng.shop/products/gaoneng-gnb-4s-14.8v-550mah-80c-xt30-lipo-battery)
+- 4S Li-ion, inclusive a opção 18650, segue em estudo. Avaliar massa, corrente contínua e de pico, tensão sob carga, geometria, retenção do pack e esforço no frame próprio.
+- Para a alimentação de vídeo, medir a carga combinada de processador, rádio e periféricos nos modos de partida e operação. A ficha da Cube 3IN1 declara BEC de 5 V / 3 A e a página do OpenIPC lista até 1,8 A para a referência BL-M8812EU2. São dados de documentação. Aprovar BEC compartilhado ou regulador dedicado com base em carga e margem medidas, temperatura e estabilidade da FC ao conectar ou desligar o vídeo. [BEC da Cube](https://betafpv.com/products/cube-2-4s-brushless-flight-controller) · [Requisitos do EU2](https://docs.openipc.org/use-cases/fpv/net-cards/rtl8812eu/#specifications)
 - Escolher carregador balanceado apropriado à química e número de células; conectores, proteção e fixação ainda pendentes.
 - Não misturar química/células de procedência ou estado incompatível; montagem de packs exige ferramentas e procedimento apropriados.
 
@@ -50,27 +179,33 @@ O frame, motores e FC foram escolhidos para combinar voo leve com manobrabilidad
 | Hélices | TBD |
 | GPS + fios | TBD |
 | SoC/sensor/lente/radio/antena | TBD |
+| Segunda câmera, gravador, armazenamento e suportes | TBD |
 | Alimentação e fixações | TBD |
 | Bateria LiPo | TBD |
 | Bateria Li-ion | TBD |
 | Massa total com cada pack | TBD |
 
+Usar 250 g como referência para o balanço e comparar a massa prevista em cada configuração antes da cotação. Registrar a massa adicionada e o benefício esperado de cada proposta acima dessa referência. Para aceitar a configuração mais pesada, comparar massa, centro de gravidade, tensão sob carga, resposta e recuperação após manobras leves no mesmo frame. Registrar condições do ensaio e o ganho de autonomia observado, quando aplicável.
+
 ### Modelo de autonomia (planejamento)
 
 Energia nominal aproximada (Wh) = tensão nominal do pack × capacidade (Ah). Tempo ideal (h) = energia utilizável (Wh) / potência média (W). Medir potência e energia realmente utilizável em ensaios; incluir reserva, tensão sob carga, vento e perfil de manobra. Não extrapolar alcance a partir de tempo ideal.
 
-## Arquitetura funcional
+## Sequência de montagem e validação
 
-```mermaid
-flowchart LR
-  TX[NETRUNNER / ELRS TX] <-->|Controle e telemetria| RX[ELRS RX]
-  RX <--> FC[FC / ESC]
-  GPS[GPS] --> FC
-  FC --> MOT[4 motores + hélices]
-  BAT[Bateria 4S candidata] --> FC
-  BAT --> PWR[Regulação de vídeo a validar]
-  PWR --> V[SoC + câmera + rádio]
-  V -->|Vídeo digital| GCS[Receptor terrestre / Linux]
-```
+| Etapa | Entrega necessária para avançar |
+|---|---|
+| 1. Levantar as peças | Identificar Cube, motores e hélices exatos, conferir os conectores e pesar as peças. Definir pack de referência, modelo do GPS e envelope de câmera, processador e rádio. |
+| 2. Validar módulos e alimentação | Registrar a configuração original da Cube. Conferir interfaces do GPS e do vídeo em bancada. Para fechar o espaço do regulador e da ventilação, medir consumo, estabilidade da alimentação e aquecimento no modo previsto. |
+| 3. Modelar e conferir | Montagem CAD editável do frame e dos envelopes. Comparar geometrias, resistência, rigidez, vibração e massa. Conferir campo de visão, folgas de hélices e aros, bateria, conectores, acesso de ferramenta e troca de módulos. Confirmar encaixes relevantes em bancada. |
+| 4. Fechar fabricação | Revisão do frame aprovada com material, espessura, tolerâncias, furos e quantidade. Entregar DXF/STEP e desenho cotado conforme o fornecedor, com lista de ferragens e peças impressas da mesma revisão. |
+| 5. Montar e integrar | Montar Cube e motores, conferir isolamento, polaridade e continuidade. Sem hélices, verificar ELRS, mapa e sentido dos motores, armar/desarmar e failsafe com vídeo desligado. Em seguida integrar GPS e vídeo, verificar antenas, dissipação, latência e coexistência dos enlaces. Simular no solo perdas separadas de vídeo e controle. |
+| 6. Validar conjunto | Inspecionar retenção dos componentes, pesar a aeronave completa, conferir o centro de gravidade e registrar a configuração final. Avançar para ensaio de voo controlado conforme as regras locais e os resultados de solo. |
 
-Os enlaces de controle e vídeo devem permanecer independentes na arquitetura. Perda de vídeo não equivale automaticamente a perda de controle. Implementar/validar failsafe, monitoramento da bateria e, se adequado, GPS Rescue conforme FC/firmware e ambiente; GPS não torna retorno autônomo garantido. Antes de qualquer voo, conferir sentido de motores sem hélices, armar/desarmar, failsafe e integridade elétrica. Em voo, seguir regulamentação e condições de segurança locais.
+A lista da montagem precisa indicar, por ligação, origem, destino, conector, pinos, tensão/nível, bitola, comprimento e rota do chicote. Completar com BOM por revisão, ferragens, vista de montagem, configuração original e registros dos testes. Usar o [modelo de registro](../tests/modelo-registro-de-teste.md) e os critérios de [roadmap](06-roadmap-testes.md). Para configurar e testar o comportamento em perda de sinal, consultar o [guia de failsafe do Betaflight](https://betaflight.com/docs/wiki/guides/current/Failsafe).
+
+## Decisões para a revisão
+
+1. Revisar True X, Wide X, Stretch X, Deadcat, H e Plus com o autor. Definir os critérios de visão, espaço, manobrabilidade, reparo e resistência antes de escolher o desenho.
+2. Identificar a LiPo 4S candidata e medir seu envelope para projetar a retenção. Comparar a segunda bateria com os mesmos critérios de massa, encaixe e manobrabilidade.
+3. Após confirmar os modelos de GPS e vídeo, escolher a disposição do conjunto e a alimentação do vídeo. A rota SSC338Q + IMX335 serve de referência técnica para FPV. Em paralelo, medir o módulo de iPhone e estudar os encaixes, a eletrônica e o armazenamento do gravador local.

@@ -4,7 +4,7 @@
 
 ## Visão geral
 
-- **Spectre (drone):** plataforma de 3,5 polegadas, baseada no HappyModel Crux35, para voo FPV, filmagem e manobras, buscando baixo custo, autonomia e peso abaixo de 250 g.
+- **Spectre (drone)** em planejamento, com frame próprio em CAD para a plataforma de 3,5 polegadas. Projetado para FPV, filmagem e manobras, com 250 g como referência flexível e manobrabilidade como condição para aceitar mais massa.
 - **NETRUNNER V1:** estação terrestre modular de estética cyberpunk assimétrica, controle Xbox via USB, rádio ExpressLRS dedicado e expansão de vídeo digital e processamento Linux.
 - **FH8810-Lab:** bancada experimental de engenharia reversa de uma câmera IP reaproveitada. Já inicializou e oferece uma API de vídeo HTTP, mas não é a câmera de voo definitiva.
 - **Antenna Tracker:** proposta de módulo futuro; fora do escopo imediato.
@@ -14,7 +14,7 @@
 | Documento | Conteúdo |
 |---|---|
 | [AGENTS.md](AGENTS.md) | Contexto operacional e regras para o Codex |
-| [01 — Drone](docs/01-drone.md) | Objetivos, componentes, energia, peso e montagem |
+| [01 — Plano do Spectre](docs/01-drone.md) | Frame, placas, ligações, disposição física, massa e ordem de montagem |
 | [02 — NETRUNNER](docs/02-netrunner.md) | Arquitetura, interfaces, RF, design e alimentação |
 | [03 — Sistema de vídeo](docs/03-video.md) | OpenIPC, WFB-ng, EU2, IMX335, iPhone e alternativas |
 | [04 — FH8810-Lab](docs/04-fh8810-lab.md) | Hardware, firmware, rede, API e próximos experimentos |
@@ -30,11 +30,11 @@
 
 | Subsistema | Estado |
 |---|---|
-| Aeronave | Componentes principais selecionados; montagem não confirmada |
+| Aeronave | Frame próprio decidido. Cube G4 e motores no carrinho. Plano de integração em revisão. |
 | Controle terrestre | Dois ESP32 e módulo RF selecionados/compras registradas; integração não validada |
-| Vídeo digital | Arquitetura modular definida; implementação e latência pendentes |
+| Vídeo digital | IMX335 pretendida para FPV. Arquitetura modular definida, implementação e latência pendentes |
 | FH8810 | Alimentação, Ethernet, interface administrativa e consultas HTTP testadas |
-| Câmera do iPhone | Módulo disponível; identificação, interface e driver ainda em pesquisa |
+| Câmera do iPhone | Segunda câmera pretendida para gravação local durante o FPV. Integração experimental com módulo disponível |
 | Autonomia, alcance e massa | Metas, sem medições de voo |
 
 ## Convenção de evidência
@@ -61,7 +61,7 @@ Este snapshot consolida conversas e resumos recuperados em 15/12/2026. Não foi 
 │   ├── js/main.js, md.js, doc-viewer.js, manifest.js
 │   └── img/favicon.svg
 ├── assets/                   imagens do projeto (vazio; raw/ é ignorado)
-├── hardware/                 esquemas, pinagens e mecânica (vazio)
+├── hardware/                 esquemas, pinagens e mecânica (estudo do Spectre)
 ├── firmware/                 firmware próprio e configs (vazio; sem dumps)
 ├── software/                 ferramentas de apoio (vazio)
 ├── tests/                    registros de teste + modelo

@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="900" viewBox="0 0 1360 900" role="img" aria-labelledby="title description">
+  <title id="title">Spectre — estudo preliminar de posicionamento</title>
+  <desc id="description">Vistas superior e lateral de uma proposta em X simétrico. A vista superior usa proporções nominais de catálogo e uma diagonal entre motores de 156 mm em estudo. A vista lateral representa a organização em níveis, com a altura por definir. O vídeo e o GPS ainda têm modelos em aberto.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #172b3b; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #526574; }
+      .heading { font-size: 19px; font-weight: 700; }
+      .label { font-size: 15px; font-weight: 700; }
+      .small { font-size: 14px; fill: #526574; }
+      .body { font-size: 15px; }
+      .note { font-size: 14px; fill: #384f63; }
+      .center { text-anchor: middle; }
+      .rule { stroke: #aebdc8; stroke-width: 1.5; fill: none; }
+      .prop { fill: #e5f2f6; fill-opacity: .68; stroke: #87b5c7; stroke-width: .5; stroke-dasharray: 2 1.5; }
+      .motor { fill: #dbe2e8; stroke: #405465; stroke-width: .65; }
+      .axis { stroke: #7f94a5; stroke-width: .28; stroke-dasharray: 2 2; }
+      .fc { fill: #b6dcee; stroke: #246389; stroke-width: 1.5; }
+      .video { fill: #dfd2f4; stroke: #6c4da1; stroke-width: 1.5; }
+      .batt { fill: #ffe5bb; stroke: #a96612; stroke-width: 1.8; }
+      .camera { fill: #fff2c2; stroke: #98741c; stroke-width: 1.5; }
+      .gps { fill: #cce8d4; stroke: #36764c; stroke-width: 1.5; }
+      .unknown { stroke-dasharray: 5 4; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#526574"/>
+    </marker>
+    <g id="propeller">
+      <circle r="44.45" class="prop"/>
+      <path d="M -44.45 0 H 44.45 M 0 -44.45 V 44.45" class="axis"/>
+    </g>
+    <g id="motor">
+      <circle r="9.125" class="motor"/>
+      <circle r="1" fill="#405465"/>
+    </g>
+  </defs>
+
+  <rect width="1360" height="900" fill="#f0f4f6"/>
+  <text x="30" y="46" class="title">SPECTRE</text>
+  <text x="30" y="73" class="subtitle">Estudo preliminar de posicionamento · 18/12/2026 · proposta para revisão</text>
+  <text x="1330" y="45" class="label" text-anchor="end">3,5″ · X simétrico em avaliação</text>
+
+  <rect x="28" y="95" width="720" height="771" rx="10" fill="#fff" stroke="#d0dce4"/>
+  <text x="52" y="127" class="heading">Vista superior</text>
+  <text x="52" y="143" class="small">Proporções nominais · frente para cima</text>
+
+  <!-- Escala XY de 3,2 px/mm. Distância diagonal hipotética de 156 mm. -->
+  <g transform="translate(388 470) scale(3.2)">
+    <use href="#propeller" x="-55.154" y="-55.154"/>
+    <use href="#propeller" x="55.154" y="-55.154"/>
+    <use href="#propeller" x="-55.154" y="55.154"/>
+    <use href="#propeller" x="55.154" y="55.154"/>
+
+    <path d="M -55.154 -55.154 L 55.154 55.154 M 55.154 -55.154 L -55.154 55.154" stroke="#b0bfca" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <use href="#motor" x="-55.154" y="-55.154"/>
+    <use href="#motor" x="55.154" y="-55.154"/>
+    <use href="#motor" x="-55.154" y="55.154"/>
+    <use href="#motor" x="55.154" y="55.154"/>
+
+    <!-- Contorno ilustrativo do espaço central. Nenhum corte de fabricação definido. -->
+    <path d="M -9 -54 H 9 L 20 -23 V 30 L 9 54 H -9 L -20 30 V -23 Z" fill="#edf1f4" stroke="#718696" stroke-width=".55" stroke-dasharray="2.2 1.4"/>
+    <path d="M 0 -55 V 55" class="axis"/>
+
+    <!-- Câmera: a largura de 14 mm é de referência; profundidade ilustrativa. -->
+    <g id="camera-envelope">
+      <rect x="-7" y="-48" width="14" height="15" fill="#fff2c2" stroke="#98741c" stroke-width=".55" stroke-dasharray="1.5 1.2" rx="1"/>
+      <path d="M -4 -48 H 4 V -50 H -4 Z" fill="#fff2c2" stroke="#98741c" stroke-width=".5"/>
+    </g>
+    <!-- 33,2 mm, contorno nominal da Cube. Orientação final e altura a verificar. -->
+    <rect id="cube-envelope" x="-16.6" y="-16.6" width="33.2" height="33.2" rx="1" fill="#b6dcee" stroke="#246389" stroke-width=".55"/>
+    <!-- Projeção de uma reserva de vídeo em outro nível, 16 mm atrás do centro. -->
+    <rect id="radio-envelope" x="-16" y="0" width="32" height="32" rx="1" fill="#dfd2f4" fill-opacity=".8" stroke="#6c4da1" stroke-width=".55" stroke-dasharray="1.6 1.1"/>
+    <rect id="processor-envelope" x="-12.5" y="3.5" width="25" height="25" fill="none" stroke="#6c4da1" stroke-width=".45" stroke-dasharray="1.2 1.2"/>
+    <!-- Projeções dos módulos em níveis diferentes. -->
+    <rect id="battery-envelope" x="-15" y="-32" width="30" height="64" rx="1.5" fill="none" stroke="#a96612" stroke-width=".7" stroke-dasharray="2 1.3"/>
+    <rect id="gps-envelope" x="-6" y="34" width="12" height="16" rx="1" fill="#cce8d4" stroke="#36764c" stroke-width=".55" stroke-dasharray="1.5 1"/>
+  </g>
+
+  <g class="center">
+    <path d="M 388 207 V 172" class="rule" marker-end="url(#arrow)"/>
+    <text x="388" y="226" class="label">Frente</text>
+    <text x="212" y="219" class="label">Ø 88,9 mm</text>
+    <text x="212" y="239" class="small">disco da hélice</text>
+    <text x="565" y="219" class="label">4 × motor 1504</text>
+    <text x="565" y="239" class="small">Ø 18,25 mm</text>
+    <text x="388" y="344" class="label">Câmera</text>
+    <text x="388" y="444" class="label" fill="#246389">Cube</text>
+    <text x="388" y="518" class="label" fill="#6c4da1">Vídeo</text>
+    <text x="388" y="538" class="small" fill="#6c4da1">outro nível</text>
+    <text x="388" y="607" class="label" fill="#36764c">GPS</text>
+  </g>
+  <path d="M 436 380 H 500 V 403" stroke="#a96612" stroke-width="1.5" fill="none"/>
+  <rect x="467" y="403" width="166" height="48" rx="5" fill="#fff7e8" stroke="#d9b17a"/>
+  <text x="479" y="422" class="label">Bateria (acima)</text>
+  <text x="479" y="440" class="small">64 × 30 mm em planta</text>
+
+  <g transform="translate(54 799)">
+    <path d="M 0 0 H 64 M 0 -5 V 5 M 32 -4 V 4 M 64 -5 V 5" stroke="#526574" stroke-width="2" fill="none"/>
+    <text x="32" y="23" class="small center">20 mm</text>
+  </g>
+  <text x="738" y="802" class="small" text-anchor="end">156 mm na diagonal · hipótese de arranjo</text>
+  <text x="738" y="827" class="small" text-anchor="end">Linhas dos braços e contorno central ilustrativos.</text>
+
+  <rect x="768" y="95" width="564" height="771" rx="10" fill="#fff" stroke="#d0dce4"/>
+  <text x="792" y="127" class="heading">Vista lateral esquemática</text>
+  <text x="792" y="150" class="small">Organização em níveis · alturas e orientação das placas a definir</text>
+
+  <!-- Esta vista explica os níveis físicos; a escala Z é esquemática. -->
+  <text x="810" y="188" class="small">Frente</text>
+  <path d="M 922 182 H 871" class="rule" marker-end="url(#arrow)"/>
+  <text x="1299" y="188" text-anchor="end" class="small">Traseira</text>
+  <path d="M 1194 182 H 1237" class="rule" marker-end="url(#arrow)"/>
+
+  <rect x="941" y="222" width="237" height="65" rx="8" class="batt unknown"/>
+  <text x="1059.5" y="249" class="label center">Bateria</text>
+  <text x="1059.5" y="270" class="small center">4S · altura de referência 31 mm</text>
+  <path d="M 955 215 V 294 M 1164 215 V 294" stroke="#a96612" stroke-width="3" stroke-dasharray="5 4"/>
+  <text x="1188" y="248" class="small">cinta</text>
+
+  <rect x="808" y="320" width="86" height="58" rx="6" class="camera unknown"/>
+  <rect x="798" y="333" width="10" height="29" rx="3" fill="#d7bb72" stroke="#98741c"/>
+  <text x="851" y="345" class="label center">Câmera</text>
+  <text x="851" y="364" class="small center">removível</text>
+
+  <rect x="920" y="333" width="127" height="44" rx="5" class="fc"/>
+  <text x="983.5" y="352" class="label center">Cube G4</text>
+  <text x="983.5" y="368" class="small center">controle</text>
+  <path d="M 935 378 V 401 M 1032 378 V 401" stroke="#718696" stroke-width="2"/>
+
+  <rect x="1064" y="299" width="112" height="35" rx="5" class="video unknown"/>
+  <text x="1120" y="321" class="label center">Rádio RF</text>
+  <rect x="1064" y="342" width="112" height="35" rx="5" class="video unknown"/>
+  <text x="1120" y="364" class="label center">Processador</text>
+  <path d="M 1187 336 H 1198 V 377 H 1187" stroke="#6c4da1" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+  <rect x="1212" y="329" width="82" height="38" rx="5" class="gps unknown"/>
+  <text x="1253" y="353" class="label center">GPS</text>
+  <path d="M 1253 368 V 401" stroke="#718696" stroke-width="2" stroke-dasharray="4 3"/>
+
+  <path d="M 823 402 H 1290" stroke="#526574" stroke-width="7" stroke-linecap="round"/>
+  <text x="1056" y="427" class="small center">Plano do frame · espessuras a definir</text>
+  <path d="M 846 308 C 894 293 916 296 1080 340" stroke="#98741c" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+  <text x="926" y="302" class="small">flex da câmera</text>
+  <path d="M 1176 316 L 1225 280 M 1176 303 L 1225 259" stroke="#718696" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+  <path d="M 1047 350 H 1054 V 292" stroke="#718696" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+  <text x="1298" y="277" class="small" text-anchor="end">antenas de vídeo</text>
+
+  <path d="M 792 447 H 1308" stroke="#d0dce4" stroke-width="1.5"/>
+  <text x="792" y="475" class="heading">Espaços que faltam fechar</text>
+
+  <g class="body">
+    <circle cx="804" cy="505" r="4" fill="#246389"/>
+    <text x="817" y="510">Altura da Cube instalada, amortecedores e USB.</text>
+    <circle cx="804" cy="536" r="4" fill="#6c4da1"/>
+    <text x="817" y="541">Placa de vídeo, rádio, dissipadores e chicotes.</text>
+    <circle cx="804" cy="567" r="4" fill="#98741c"/>
+    <text x="817" y="572">Câmera definitiva, lente e ângulo de montagem.</text>
+    <circle cx="804" cy="598" r="4" fill="#a96612"/>
+    <text x="817" y="603">Bateria real, centro de gravidade e retenção.</text>
+    <circle cx="804" cy="629" r="4" fill="#36764c"/>
+    <text x="817" y="634">GPS, antenas, ventilação e espaço para regulação.</text>
+    <circle cx="804" cy="660" r="4" fill="#718696"/>
+    <text x="817" y="665">Braços integrados ou substituíveis e ferragens.</text>
+  </g>
+
+  <rect x="792" y="690" width="516" height="147" rx="7" fill="#fff4dd" stroke="#ddb46e"/>
+  <text x="809" y="714" class="label">Atenção ao espaço entre os discos das hélices</text>
+  <text x="809" y="739" class="note">No X de 156 mm em estudo, a folga nominal em projeção</text>
+  <text x="809" y="758" class="note">é de ~1,9 mm para o pack de referência e ~1,0 mm para o rádio.</text>
+  <text x="809" y="781" class="note">Considerar as folgas reais, orientação e alturas no próximo CAD.</text>
+  <text x="809" y="806" class="note">As posições e os modelos de vídeo e GPS seguem em revisão.</text>
+</svg>

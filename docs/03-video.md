@@ -6,7 +6,25 @@
 - OpenIPC + WFB-ng escolhidos como caminho de referência. OpenIPC é firmware/ecossistema para hardware de câmera compatível; WFB-ng é transporte de vídeo/dados, não encoder. Compatibilidade depende de SoC/sensor/driver/placa e adaptador RF.
 - Mario AIO, Thinker e BETAFPV P1 foram avaliados; unidades prontas acima de ~R$500 motivaram a opção DIY. Não comprar AIO por padrão.
 - Dois fluxos de vídeo (pilotagem/estação, ou pilotagem/filmagem) foram discutidos. Não confundir dois fluxos codificados com duas câmeras físicas.
-- Decisão atual: câmeras fisicamente intercambiáveis conforme finalidade, ou eventualmente seleção de duas câmeras compartilhando sistema de transmissão. Instalar duas câmeras simultâneas não foi aprovado. Troca física somente desenergizada. Gravação local é desejada, mas suporte microSD e throughput do hardware final ainda precisam ser comprovados.
+- **CONFIRMADO · 18/12/2026.** O autor pretende usar a Sony IMX335 para pilotagem FPV ao vivo e, simultaneamente, reaproveitar o módulo de câmera do iPhone para filmagem gravada a bordo, com recuperação dos arquivos após o voo. A gravação extra dispensa transmissão de vídeo em tempo real. Esta decisão atualiza o plano anterior de câmeras intercambiáveis. A implementação da segunda câmera permanece experimental.
+
+## Arquitetura de pilotagem e filmagem
+
+```mermaid
+flowchart LR
+  CAM[IMX335] --> SOC[SoC de FPV / OpenIPC]
+  SOC --> RF[Rádio de vídeo / WFB-ng]
+  RF --> GCS[NETRUNNER]
+  SOC -.-> DVR[Gravação FPV opcional]
+  IPH[Módulo do iPhone] --> REC[Host dedicado / ISP / encoder]
+  REC --> SD[Armazenamento local]
+```
+
+- **CONFIRMADO · 18/12/2026.** A câmera do iPhone terá um host dedicado à captura do sensor, ao processamento e à gravação em armazenamento local no drone. O modelo do host, o driver, a alimentação e o armazenamento ainda serão definidos. O OpenIPC e o WFB-ng compõem a rota de pilotagem com a IMX335. A gravação do iPhone será independente desse enlace de vídeo.
+- **Intenção do autor · 18/12/2026.** O processador dedicado será da Rockchip (interpretação do nome ditado), com interface de câmera MIPI. Confirmar o modelo e a placa escolhida. A compatibilidade da pinagem, do número de lanes CSI-2, dos clocks, das tensões, do driver do sensor e do ISP precisa ser verificada entre as duas peças. [Documentação Linux de drivers de sensor](https://docs.kernel.org/6.1/driver-api/media/camera-sensor.html) · [CSI-2](https://docs.kernel.org/5.10/driver-api/media/csi2.html)
+- A gravação FPV também pode ser avaliada. Há suporte a microSD em placas OpenIPC como a Mario AIO, usado aqui como exemplo de arquitetura. A documentação do Majestic prevê gravação local e várias fontes em hardware e builds compatíveis. Os recursos da placa FPV específica precisam ser verificados. [Mario AIO](https://docs.openipc.org/hardware/openipc/vtx/fpv-mario-aio/) · [Majestic](https://github.com/OpenIPC/wiki/blob/master/en/majestic-streamer.md)
+- Prever iniciar a gravação antes da decolagem, conferir o estado do gravador, encerrar ou recuperar os arquivos após o pouso e validar o comportamento na perda de alimentação. Resolução, FPS, bitrate, duração, capacidade do armazenamento e sincronização entre as duas gravações serão definidos conforme o hardware.
+- O CAD deverá estudar os dois encaixes no nariz, em arranjo vertical ou lateral, com campo de visão livre, volume para eletrônica e armazenamento, ventilação e acesso ao cartão/conector. Comparar massa, centro de gravidade e consumo com a configuração de FPV simples.
 
 ## Alternativas
 
@@ -15,11 +33,13 @@
 | SigmaStar SSC338Q + Sony IMX335 | Referência para vídeo FPV OpenIPC | Comprar só quando necessário; validar placa, sensor, drivers, lente e interfaces |
 | Placa SSC30KQ + IMX335 | Alternativa econômica encontrada | Referência Anjoy MC-L12; confirmar SKU, firmware, modos de vídeo e interfaces |
 | SSC338Q + IMX415 | Alternativa integrada | Referência Anjoy MC800S; não é compra aprovada |
-| Módulo de câmera de iPhone | Pesquisa experimental com hardware existente | Sensor, interface, pinout, rails, driver, ISP e adaptação desconhecidos |
+| Módulo de câmera de iPhone | Segunda câmera para gravação local, pesquisa experimental com hardware existente | Sensor, interface, pinout, rails, driver, ISP, encoder, armazenamento e adaptação a verificar |
 | Placa A10 inteira do iPhone | Avaliada, não priorizada | Massa, energia, acesso ao iOS e integração desfavoráveis |
 | Fullhan FH8810 recuperado | Bancada experimental gratuita | H.264 apenas, OpenIPC não confirmado, latência real desconhecida |
 
 Referências comerciais de planejamento anteriores: MC-L12 ~US$11 e MC800S ~US$24. Valores não revalidados; não são cotações finais nem recomendações de compra.
+
+**Revisão de 18/12/2026.** A rota DIY com SSC338Q/IMX335 e rádio externo permanece como referência de projeto. A placa processadora específica continua a selecionar. O Thinker Base reapareceu na pesquisa de 16/12 somente como exemplo dimensional de uma placa comercial SSC338Q para o estudo de encaixe do Spectre. Os modelos Anjoy da tabela continuam como alternativas a avaliar.
 
 ## Módulo óptico do iPhone
 
@@ -27,7 +47,7 @@ Referências comerciais de planejamento anteriores: MC-L12 ~US$11 e MC800S ~US$2
 - Módulo traseiro removido/avaliado, proteção metálica solta relatada. Conservar lente, flex e contatos; evitar poeira/ESD.
 - Objetivo: usar sensor existente com hardware próprio, investigar identificação, pinagem, alimentação, clocks, comunicação de controle, MIPI CSI-2 ou interface real, driver e integração ISP. MIPI não está confirmado para o módulo exato. OIS/AF podem requerer interfaces próprias.
 - Não há driver funcional comprovado do módulo do iPhone para SSC338Q. Adaptador e instrumentos podem custar mais do que um IMX335 pronto; aprendizado é parte do valor. Orçamento experimental de R$50 foi sugestão anterior, não limite aprovado.
-- Usuário decidiu priorizar compras da estrutura física do drone e pesquisa do iPhone em paralelo, antes de comprar IMX335; IMX335 permanece rota de referência.
+- A IMX335 passa a ser a câmera pretendida para FPV. A pesquisa do iPhone segue em paralelo como subsistema de filmagem local. O módulo óptico precisa de um host compatível que controle o sensor, processe a imagem, codifique o vídeo e escreva os arquivos. A identificação do sensor e a integração do driver são os primeiros passos. [Documentação de desenvolvimento de câmeras Raspberry Pi](https://www.raspberrypi.com/documentation/accessories/camera-software.html#camera-sensors)
 
 ## Rádio e recepção
 
@@ -37,5 +57,6 @@ EU2 / BL-M8812EU2 selecionado no contexto WFB-ng. Confirmar chipset, interfaces,
 
 - Latência ponta a ponta (sensor até display), não apenas ping; recuperação após perda de pacotes, jitter, estabilidade e qualidade.
 - Resolução e FPS efetivos, bitrate, GOP, uso de encoder, gravação e compatibilidade com receptores.
+- Filmagem local: duração gravada, integridade e recuperação dos arquivos, acesso ao armazenamento, consumo, temperatura e efeito sobre o FPV simultâneo.
 - Consumo, temperatura, peso completo, alcance técnico em ambiente legal e seguro, interferência com controle.
 - 1080p120 e 30–50 ms apareceram em propostas anteriores, não como requisitos definitivos nem capacidades comprovadas. Não anunciar no site como resultados.

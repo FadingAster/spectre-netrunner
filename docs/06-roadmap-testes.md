@@ -1,14 +1,14 @@
 # 06 — Roadmap e validação
 
-Sequência incremental proposta a partir das decisões atuais. O usuário deseja comprar a estrutura física do drone aos poucos, iniciar a fonte de bancada e a pesquisa de câmera reaproveitada antes de comprar IMX335, sem gastar agora no Antenna Tracker.
+Sequência incremental proposta a partir das decisões atuais. O usuário deseja comprar a estrutura física do drone aos poucos, iniciar a fonte de bancada e desenvolver o vídeo FPV com a IMX335 em paralelo à pesquisa do módulo de iPhone para gravação local, sem gastar agora no Antenna Tracker.
 
 | Fase | Entrega | Critério de conclusão | Estado |
 |---|---|---|---|
 | 0 | Documentação GitHub e arquivos de contexto | Repositório/README/site reproduzíveis, fatos separados de hipóteses | Em preparação |
 | 1 | Bancada de energia | Ferramentas e alimentação verificadas, cabos isolados e proteção | Pendente |
 | 2 | FH8810-Lab | Mapeamento, identificação de serviços, shell/backup se possível | API HTTP e portas já testadas |
-| 3 | Pesquisa de câmera iPhone | Modelo/sensor/interface identificados, viabilidade técnica e financeira | Inicial |
-| 4 | Estrutura drone | Peças em mãos, massa medida, encaixes, FC/ESC/RX integrados | Seleção feita |
+| 3 | Pesquisa de câmera iPhone para filmagem a bordo | Modelo/sensor/interface identificados, viabilidade técnica e financeira, processamento e gravação local validados | Inicial |
+| 4 | Estrutura e montagem do Spectre | Peças identificadas e pesadas, CAD conferido, frame fabricado e FC/ESC/RX integrados conforme o [plano do Spectre](01-drone.md) | Frame próprio decidido. Plano em revisão. |
 | 5 | NETRUNNER controle | Xbox via USB, comunicação S3/WROOM, ELRS testado e failsafe | Arquitetura selecionada |
 | 6 | NETRUNNER energia/interface | Distribuição elétrica, TFT, controles auxiliares e autonomia | Componentes escolhidos |
 | 7 | Vídeo digital | Solução compatível, transmissão em bancada e latência medida | Pendente |
@@ -31,6 +31,7 @@ Fases 2, 3, 4 e 5 podem evoluir em paralelo conforme disponibilidade de ferramen
 | Alimentação GCS | Tensões sob carga, consumo/pico, temperatura | Pendente |
 | FC/ESC | Configuração, sentido de giro sem hélices, monitoramento | Pendente |
 | Vídeo | Latência vidro-a-vidro, FPS, perda/jitter, consumo | Pendente |
+| Filmagem local | Arquivos recuperáveis após o voo, comportamento na perda de alimentação, massa, consumo, temperatura e estabilidade do FPV simultâneo | Pendente |
 | Massa | Balança com drone completo e cada bateria | Pendente |
 | Autonomia | Perfil de voo controlado, energia utilizada, reserva | Pendente |
 | Integração | Comportamento em perda separada de controle e vídeo | Pendente |

@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-18 — FPV e filmagem a bordo simultâneos
+
+- Registrado o objetivo de usar a IMX335 para FPV e o módulo de iPhone para gravação local durante o voo. Atualizados o plano de vídeo, o posicionamento no frame, o diagrama funcional, o levantamento de massa, o roadmap e o site. A eletrônica e as dimensões do gravador experimental seguem em pesquisa.
+- Definido pelo autor um host dedicado à câmera do iPhone, com gravação em armazenamento a bordo.
+- Registrada a intenção de usar um host Rockchip com interface MIPI para o gravador, aguardando confirmação do modelo e da compatibilidade com o sensor.
+
+## 2026-12-18 — Geometria, resistência e revisão dos encaixes
+
+- Registradas as preferências do autor por hélices de 3,5″, aros laterais abertos e suporte de câmera que libera a visão abaixo da lente. Comparadas variantes de hélices, folgas em planta e formatos de frame. Adicionada `hardware/drone/geometrias-frame.svg` para discutir o arranjo e a resistência antes de selecionar uma geometria.
+
+## 2026-12-18 — Primeiro estudo de posicionamento do Spectre
+
+- Criado `hardware/drone/layout-preliminar.svg` com a projeção das peças, organização em níveis e as escolhas pendentes para o primeiro CAD. O X simétrico de 156 mm é hipótese de estudo.
+
+## 2026-12-18 — Revisão das referências de encaixe do Spectre
+
+- Identificadas no plano e no site as referências dimensionais de 16/12. Thinker Base e Flywoo GM10 são exemplos para o CAD. Mantida a rota de vídeo DIY com placa específica e GPS ainda a selecionar.
+
+## 2026-12-16 — Plano de integração do Spectre
+
+- Consolidado em `docs/01-drone.md` o plano de frame próprio, placas, ligações, disposição física, massa e sequência de montagem. README, orçamento histórico, roadmap e site refletem a transição do frame comercial Crux35 para o desenho próprio.
+- Registrada a meta flexível de 250 g e a condição de preservar a manobrabilidade ao avaliar uma configuração mais pesada.
+- Acrescentadas referências de catálogo para comparar os volumes e as massas de duas baterias candidatas no esboço do frame.
+- Conferidas as fichas da Cube 3IN1 e do DarwinFPV 1504 3600KV. O estudo de encaixe inclui cotas de referência para câmera, placa de vídeo, rádio e GPS, além dos espaços para bateria, antenas, cabos e alimentação.
+
+## 2026-12-16 — Compras e carrinho do NETRUNNER e do Spectre
+
+- Registrada a conferência de pedidos e carrinho relatada pelo autor, com variantes a verificar e valores históricos sinalizados. A documentação e o site indicam a Cube G4 e os quatro motores DarwinFPV no carrinho atual.
+
 ## 2026-12-15 — FH8810: arquitetura de software e pipeline de vídeo
 
 - Análise estática offline das extrações: rootfs é initramfs embutido no kernel (BusyBox + uClibc 0.9.32.1); app principal `apollo` estava empacotado com UPX 3.94 (desempacotado para estudo).

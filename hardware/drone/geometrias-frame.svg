@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1160" viewBox="0 0 1380 1160" role="img" aria-labelledby="title description">
+  <title id="title">Spectre — geometrias e resistência do frame</title>
+  <desc id="description">Seis geometrias conceituais de quadricóptero, com a posição dos motores e da câmera indicada. Na parte inferior, um esquema da solicitação de um braço e a correção do suporte frontal da câmera.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #182e3e; }
+      .title { font-size: 34px; font-weight: 700; }
+      .heading { font-size: 22px; font-weight: 700; }
+      .label { font-size: 16px; font-weight: 600; }
+      .small { font-size: 14px; fill: #526575; }
+      .body { fill: #d8e3eb; stroke: #647c8e; stroke-width: 1.4; }
+      .arm { stroke: #647c8e; stroke-width: 10; stroke-linecap: round; fill: none; }
+      .edge { fill: #b6cbd8; stroke: #526b7d; stroke-width: 1.5; }
+      .motor { fill: #607988; stroke: #324b5a; stroke-width: 1.4; }
+      .disc { fill: #e2f0f5; stroke: #8ab3c5; stroke-width: 1.35; stroke-dasharray: 5 4; }
+      .cam { fill: #ffe4a0; stroke: #ac7a22; stroke-width: 1.4; }
+      .fov { fill: #f8cd65; fill-opacity: .23; stroke: #ccaf65; stroke-width: 1; stroke-dasharray: 5 4; }
+      .measure { stroke: #607888; stroke-width: 1.6; fill: none; }
+      .center { text-anchor: middle; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#607888"/>
+    </marker>
+    <marker id="force-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#b87523"/>
+    </marker>
+    <g id="disk"><circle r="31" class="disc"/></g>
+    <g id="motor"><circle r="9" class="motor"/><circle r="2.6" fill="#fff"/></g>
+    <g id="camera"><rect x="-8" y="-10" width="16" height="18" rx="3" class="cam"/><rect x="-4" y="-13" width="8" height="4" rx="1" fill="#a77d30"/></g>
+  </defs>
+
+  <rect width="1380" height="1160" fill="#f0f4f6"/>
+  <text x="30" y="45" class="title">Geometrias do frame FPV</text>
+  <text x="30" y="73" class="small">SPECTRE · comparação conceitual, vista superior · 18/12/2026</text>
+  <g transform="translate(920 36)">
+    <circle cx="0" cy="0" r="10" class="disc"/><text x="17" y="5" class="small">Disco da hélice</text>
+    <rect x="150" y="-8" width="17" height="16" rx="3" class="cam"/><text x="175" y="5" class="small">Câmera</text>
+    <text x="423" y="5" text-anchor="end" class="label">Frente ↑</text>
+  </g>
+
+  <!-- Cada desenho compara apenas a distribuição qualitativa dos motores. -->
+  <rect x="28" y="94" width="432" height="314" rx="10" fill="#fff" stroke="#d0dce4"/>
+  <text x="50" y="126" class="heading">True X</text>
+  <text x="50" y="148" class="small">Motores nos vértices de um quadrado</text>
+  <g transform="translate(244 263)">
+    <use href="#disk" x="-50" y="-50"/><use href="#disk" x="50" y="-50"/>
+    <use href="#disk" x="-50" y="50"/><use href="#disk" x="50" y="50"/>
+    <path class="arm" d="M -50 -50 L 50 50 M 50 -50 L -50 50"/>
+    <rect x="-18" y="-32" width="36" height="64" rx="7" class="body"/>
+    <path d="M 0 -39 L -64 -101 L 64 -101 Z" class="fov"/>
+    <use href="#camera" y="-28"/>
+    <use href="#motor" x="-50" y="-50"/><use href="#motor" x="50" y="-50"/>
+    <use href="#motor" x="-50" y="50"/><use href="#motor" x="50" y="50"/>
+  </g>
+  <text x="50" y="385" class="label">Simetria e controle em freestyle.</text>
+
+  <rect x="474" y="94" width="432" height="314" rx="10" fill="#fff" stroke="#d0dce4"/>
+  <text x="496" y="126" class="heading">Wide X</text>
+  <text x="496" y="148" class="small">Mais largo entre os motores laterais</text>
+  <g transform="translate(690 263)">
+    <use href="#disk" x="-67" y="-41"/><use href="#disk" x="67" y="-41"/>
+    <use href="#disk" x="-67" y="41"/><use href="#disk" x="67" y="41"/>
+    <path class="arm" d="M -67 -41 L 67 41 M 67 -41 L -67 41"/>
+    <rect x="-25" y="-32" width="50" height="64" rx="7" class="body"/>
+    <path d="M 0 -39 L -64 -101 L 64 -101 Z" class="fov"/>
+    <use href="#camera" y="-28"/>
+    <use href="#motor" x="-67" y="-41"/><use href="#motor" x="67" y="-41"/>
+    <use href="#motor" x="-67" y="41"/><use href="#motor" x="67" y="41"/>
+  </g>
+  <text x="496" y="385" class="label">Espaço lateral para distribuir as peças.</text>
+
+  <rect x="920" y="94" width="432" height="314" rx="10" fill="#fff" stroke="#d0dce4"/>
+  <text x="942" y="126" class="heading">Stretch X</text>
+  <text x="942" y="148" class="small">Mais longo no sentido frente–trás</text>
+  <g transform="translate(1136 263)">
+    <use href="#disk" x="-41" y="-67"/><use href="#disk" x="41" y="-67"/>
+    <use href="#disk" x="-41" y="67"/><use href="#disk" x="41" y="67"/>
+    <path class="arm" d="M -41 -67 L 41 67 M 41 -67 L -41 67"/>
+    <rect x="-18" y="-42" width="36" height="84" rx="7" class="body"/>
+    <path d="M 0 -49 L -52 -101 L 52 -101 Z" class="fov"/>
+    <use href="#camera" y="-38"/>
+    <use href="#motor" x="-41" y="-67"/><use href="#motor" x="41" y="-67"/>
+    <use href="#motor" x="-41" y="67"/><use href="#motor" x="41" y="67"/>
+  </g>
+  <text x="942" y="385" class="label">Espaço longitudinal e alavanca de pitch.</text>
+
+  <rect x="28" y="420" width="432" height="314" rx="10" fill="#fff" stroke="#d0dce4"/>
+  <text x="50" y="452" class="heading">Deadcat</text>
+  <text x="50" y="474" class="small">Motores dianteiros mais abertos e recuados</text>
+  <g transform="translate(244 589)">
+    <use href="#disk" x="-69" y="-31"/><use href="#disk" x="69" y="-31"/>
+    <use href="#disk" x="-45" y="58"/><use href="#disk" x="45" y="58"/>
+    <path class="arm" d="M -69 -31 L 0 0 L 45 58 M 69 -31 L 0 0 L -45 58"/>
+    <rect x="-18" y="-59" width="36" height="94" rx="7" class="body"/>
+    <path d="M 0 -67 L -48 -110 L 48 -110 Z" class="fov"/>
+    <use href="#camera" y="-55"/>
+    <use href="#motor" x="-69" y="-31"/><use href="#motor" x="69" y="-31"/>
+    <use href="#motor" x="-45" y="58"/><use href="#motor" x="45" y="58"/>
+  </g>
+  <text x="50" y="711" class="label">Favorece a imagem livre das hélices.</text>
+
+  <rect x="474" y="420" width="432" height="314" rx="10" fill="#fff" stroke="#d0dce4"/>
+  <text x="496" y="452" class="heading">H</text>
+  <text x="496" y="474" class="small">Duas travessas ligadas pelo corpo central</text>
+  <g transform="translate(690 589)">
+    <use href="#disk" x="-58" y="-52"/><use href="#disk" x="58" y="-52"/>
+    <use href="#disk" x="-58" y="52"/><use href="#disk" x="58" y="52"/>
+    <path class="arm" d="M -58 -52 H 58 M -58 52 H 58"/>
+    <rect x="-23" y="-57" width="46" height="114" rx="6" class="body"/>
+    <path d="M 0 -62 L -45 -108 L 45 -108 Z" class="fov"/>
+    <use href="#camera" y="-50"/>
+    <use href="#motor" x="-58" y="-52"/><use href="#motor" x="58" y="-52"/>
+    <use href="#motor" x="-58" y="52"/><use href="#motor" x="58" y="52"/>
+  </g>
+  <text x="496" y="711" class="label">Corpo amplo para módulos e manutenção.</text>
+
+  <rect x="920" y="420" width="432" height="314" rx="10" fill="#fff" stroke="#d0dce4"/>
+  <text x="942" y="452" class="heading">Plus (+)</text>
+  <text x="942" y="474" class="small">Motores nos eixos dianteiro, traseiro e laterais</text>
+  <g transform="translate(1136 589)">
+    <use href="#disk" x="0" y="-74"/><use href="#disk" x="0" y="74"/>
+    <use href="#disk" x="-74" y="0"/><use href="#disk" x="74" y="0"/>
+    <path class="arm" d="M -74 0 H 74 M 0 -74 V 74"/>
+    <rect x="-18" y="-28" width="36" height="56" rx="7" class="body"/>
+    <path d="M 0 -36 L -67 -103 L 67 -103 Z" class="fov"/>
+    <use href="#camera" y="-24"/>
+    <use href="#motor" x="0" y="-74"/><use href="#motor" x="0" y="74"/>
+    <use href="#motor" x="-74" y="0"/><use href="#motor" x="74" y="0"/>
+  </g>
+  <text x="942" y="711" class="label">Motor frontal pode entrar na imagem.</text>
+
+  <text x="28" y="760" class="small">Os cones representam a direção aproximada da câmera. As folgas reais dependem da lente, posição, inclinação e alturas dos componentes.</text>
+
+  <rect x="28" y="780" width="662" height="352" rx="10" fill="#fff" stroke="#d0dce4"/>
+  <text x="50" y="812" class="heading">Geometria de resistência do braço</text>
+  <text x="50" y="835" class="small">Um braço em balanço, com a força representada na ponta</text>
+
+  <rect x="68" y="880" width="105" height="108" rx="6" fill="#e0e7ed" stroke="#526b7d" stroke-width="1.5"/>
+  <path d="M 145 895 Q 179 891 195 911 Q 205 922 226 921 L 467 925 Q 478 900 501 902 A 32 32 0 1 1 501 966 Q 479 968 467 943 L 226 947 Q 205 946 195 957 Q 179 977 145 973 Z" class="edge"/>
+  <circle cx="501" cy="934" r="21" fill="none" stroke="#526b7d" stroke-width="1.5"/>
+  <circle cx="501" cy="934" r="5" fill="#526b7d"/>
+  <circle cx="489" cy="922" r="3.2" fill="#fff" stroke="#526b7d"/><circle cx="513" cy="922" r="3.2" fill="#fff" stroke="#526b7d"/>
+  <circle cx="489" cy="946" r="3.2" fill="#fff" stroke="#526b7d"/><circle cx="513" cy="946" r="3.2" fill="#fff" stroke="#526b7d"/>
+  <circle cx="98" cy="907" r="5" fill="#fff" stroke="#526b7d"/><circle cx="98" cy="960" r="5" fill="#fff" stroke="#526b7d"/>
+  <path d="M 170 912 L 225 869 H 312" class="measure"/>
+  <text x="225" y="862" class="small">transição arredondada</text>
+  <path d="M 110 974 V 994 H 205" class="measure"/>
+  <text x="68" y="1013" class="label">Raiz: maior esforço de flexão</text>
+  <path d="M 336 925 V 943" class="measure" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="326" y="915" class="small">largura</text>
+  <path d="M 501 880 V 848" stroke="#b87523" stroke-width="2.5" marker-end="url(#force-arrow)"/>
+  <text x="515" y="858" class="small">força do motor</text>
+  <text x="462" y="989" class="small">furação do motor</text>
+
+  <path d="M 162 1047 L 501 1086 L 162 1086 Z" fill="#f2d6aa" stroke="#b87523" stroke-width="1.3"/>
+  <path d="M 162 1043 V 1090 M 162 1086 H 501" class="measure"/>
+  <text x="175" y="1043" class="small">Momento de flexão no modelo simplificado</text>
+  <text x="58" y="1111" class="small">Espessura, largura, fibras, furos, carga e vibração entram no CAD e na análise.</text>
+
+  <rect x="704" y="780" width="648" height="352" rx="10" fill="#fff" stroke="#d0dce4"/>
+  <text x="726" y="812" class="heading">Detalhes fixos para revisar no Spectre</text>
+  <text x="726" y="835" class="small">Independentemente da geometria escolhida</text>
+
+  <!-- Perfil do suporte de câmera: base recuada e campo inferior desobstruído. -->
+  <g>
+    <path d="M 805 909 L 735 859 L 735 973 Z" class="fov"/>
+    <rect x="805" y="882" width="65" height="54" rx="6" class="cam"/>
+    <rect x="793" y="896" width="12" height="26" rx="3" fill="#be9750" stroke="#98741c"/>
+    <circle cx="852" cy="909" r="5" fill="#8b6d35"/>
+    <path d="M 852 909 H 889 L 904 960" stroke="#607888" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M 889 960 H 1030" stroke="#526b7d" stroke-width="9" stroke-linecap="square"/>
+    <text x="736" y="992" class="small">Frente e abaixo: área óptica livre</text>
+    <text x="914" y="948" class="small">base recuada</text>
+    <text x="849" y="864" class="label">Suporte lateral da câmera</text>
+  </g>
+
+  <!-- Corte esquemático de um aro lateral. A passagem vertical fica aberta. -->
+  <g>
+    <text x="1190" y="864" class="label center">Aro lateral</text>
+    <rect x="1093" y="888" width="9" height="58" rx="2" class="edge"/>
+    <rect x="1278" y="888" width="9" height="58" rx="2" class="edge"/>
+    <path d="M 1110 916 H 1270" stroke="#8ab3c5" stroke-width="4" stroke-dasharray="6 3"/>
+    <rect x="1179" y="927" width="22" height="22" rx="3" class="motor"/>
+    <path d="M 1157 890 V 873 M 1223 945 V 966" class="measure" marker-end="url(#arrow)"/>
+    <text x="1190" y="991" class="small center">Aberto em cima e embaixo</text>
+  </g>
+
+  <path d="M 726 1010 H 1329" stroke="#d0dce4" stroke-width="1.4"/>
+  <text x="726" y="1033" class="label">Hélices 3,5″</text>
+  <text x="726" y="1055" class="small">Diâmetro nominal: 88,9 mm. Gemfan 3520: 89,5 mm em catálogo.</text>
+  <text x="726" y="1077" class="small">Aro e frame devem prever variações, folgas e deformação em uso.</text>
+  <text x="726" y="1099" class="small">Corpo, câmera, aros e braços serão posicionados em volumes 3D reais.</text>
+  <text x="726" y="1119" class="small">Esquemas para escolher a geometria e comparar conceitos.</text>
+</svg>

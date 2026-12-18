@@ -2,18 +2,63 @@
 
 Valores em reais, registros históricos de dezembro de 2026. Não são cotações atuais. Os status refletem conversas, não comprovantes fiscais. Não somar cenários alternativos nem somar o subtotal do carrinho aos itens que já o compõem.
 
+## Atualização de 16/12/2026 — pedidos e carrinho
+
+O autor conferiu os pedidos e ditou o carrinho atual. **COMPRADO/REGISTRADO** indica presença nos pedidos. A entrega, a identificação física e os preços atuais seguem por conferir.
+
+### NETRUNNER — comprado
+
+| Item | Quantidade ou observação |
+|---|---|
+| ESP32-S USB-C de 30 pinos | 1 placa, registrada anteriormente como ESP32-WROOM-32 |
+| Placa de desenvolvimento ESP32 com adaptador de expansão Kit A | 1 kit. Dito `N16R18`; o registro anterior traz `ESP32-S3 N16R8`. Conferir a inscrição do módulo. |
+| EBYTE E28-2G4M27SJKS, SX1281 | 1 módulo de RF |
+| Conversor DC-DC ajustável, anunciado como 3 A | 5 unidades. Dito `MB1548EN`; o registro anterior traz `MP1584EN`. Conferir a inscrição do CI. |
+| Maleta | 1, dimensões nominais 250 × 200 × 76 mm. Medir o espaço interno útil. |
+| Interruptor com LED amarelo | 1 |
+| Tubos termorretráteis | Kits, quantidade não informada |
+| Placa adaptadora USB-C | 1 |
+| Espaçadores M3 pretos | 1 kit |
+| Conector USB-A fêmea para DIP de 2,54 mm | 5 unidades |
+
+### Carrinho atual
+
+| Subsistema | Item | Quantidade ou observação |
+|---|---|---|
+| NETRUNNER | Teclas e switches mecânicos | Autor cogita adiar a compra e começar pela entrada USB. |
+| NETRUNNER | Cabos com conectores de 3 e 5 pinos, 20 cm | 5 conjuntos de cada. Confirmar família e passo. |
+| NETRUNNER | PCB preta perfurada 7 × 9 | 5 unidades. Conferir dimensões e passo no anúncio. |
+| NETRUNNER | Fio de cobre 22 e 26 | Conferir bitola no anúncio. |
+| NETRUNNER | Conectores pretos de 2 vias para PCB | 10 unidades. Verificar passo e se são bornes de parafuso. |
+| NETRUNNER | INA226 | Monitoramento de tensão e corrente. |
+| NETRUNNER | Buzzer passivo | Item de interface auxiliar. |
+| NETRUNNER | Fita LED 5 V | Autor cogita adiar a compra. |
+| NETRUNNER | Conversor abaixador DC-DC ajustável | Faixa anunciada de 4–38 V. Modelo e especificação da placa a conferir. |
+| NETRUNNER | LCD de 3,5″ | Dito `Starding`. Confirmar modelo, controladora, interface e alimentação. |
+| Vídeo | Módulo de rádio ditado `PLM 882L2` | `BL-M8812EU2` é a referência anterior. Conferir a etiqueta, a função e a quantidade antes de comprar. |
+| Spectre | BETAFPV Cube G4 | 1 unidade. Confirmar variante 3IN1 e conteúdo do kit. |
+| Spectre | DarwinFPV 1504 3600KV | 4 motores. Confirmar conectores, furação e montagem das hélices para o lote. |
+
+O relato anterior de um carrinho de R$ 465,00 e os preços abaixo ficam como referências históricas. Itens reapareceram no carrinho atual e a correspondência de cada linha com pedidos pagos segue em aberto.
+
+### Prioridade para a próxima etapa (proposta)
+
+- Na primeira bancada do **NETRUNNER**, testar a leitura do Xbox no PC com um cabo USB de dados. Depois conferir se a placa ESP32-S3 expõe o USB nativo e suporta o modo host na montagem prevista. Para a fiação e os conversores, priorizar um multímetro com tensão DC e continuidade, emprestado se possível. [USB Host do ESP32-S3](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s3/api-reference/peripherals/usb_host.html) · [Guia de multímetro da Fluke](https://www.fluke.com/en-my/learn/blog/maintenance-monitoring/how-to-use-a-multimeter-guide)
+- No **carrinho da estação**, fios, PCB perfurada e cabos servem à montagem depois de verificar as ligações e o passo. Tela, INA226, buzzer, iluminação, teclas, switches, conversor adicional e módulo de vídeo podem esperar o teste inicial por USB.
+- Para o **Spectre**, priorizar a identificação da controladora e dos motores. A Cube 3IN1 da ficha oficial tem furação de 26 × 26 mm, conector de motor JST de 1,25 mm e receptor ELRS integrado. O kit oficial lista adaptador e cabo USB. Conferir se os motores vêm com os plugues compatíveis e medir as peças antes de fechar o CAD. Hélices, bateria e carregador balanceado ficam para quando a combinação da propulsão e o espaço do pack forem definidos. [BETAFPV Cube 3IN1](https://betafpv.com/products/cube-2-4s-brushless-flight-controller) · [DarwinFPV 1504](https://darwinfpv.com/products/darwinfpv-1504-motor)
+
 ## Aeronave: seleção original (10–12/12)
 
 | Item | Qtd. | Valor listado | Estado |
 |---|---:|---:|---|
-| HappyModel Crux35 | 1 | 85,61 | Selecionado |
+| HappyModel Crux35 | 1 | 85,61 | Seleção histórica, substituída pela decisão de desenhar o frame próprio em 16/12 |
 | DarwinFPV 1504 3600KV | 4 | 234,76 (lote) | Selecionado |
 | BETAFPV NEW Cube G4 2–4S 30A 3IN1 V1 | 1 | 317,99 | Selecionado |
 | HQProp T3.5×2×3 | 20 | 61,51 (lote) | Selecionado |
 | **Subtotal** | | **699,87** | Registro histórico |
 | **Com impostos/fretes** | | **991,10** | Estimativa histórica |
 
-Vídeo, GPS, baterias, carregador, fixações e outros complementos não incluídos nesse cenário.
+Vídeo, GPS, baterias, carregador, fixações e outros complementos não incluídos nesse cenário. O custo do frame próprio está a cotar após revisão do CAD e dos materiais. [Plano do Spectre](01-drone.md)
 
 Outro carrinho recuperado (14/12), ainda não comprovado como compra: motores R$257,56 antes de encargos / R$381,58 final; FC R$320,99 / R$393,22 final; hélices R$62,10 / R$113,43 final. Soma final dos três = R$888,23, sem frame. Não somar ao cenário R$991,10. Preços anteriores divergem porque são snapshots diferentes. Receptor dedicado, se necessário, está pendente. Um receptor BETAFPV SuperX ELRS Nano foi visualizado por R$172,15; não é seleção/compra confirmada. Motores HappyModel também foram visualizados, não substituem a seleção DarwinFPV.
 
@@ -35,7 +80,7 @@ Outro carrinho recuperado (14/12), ainda não comprovado como compra: motores R$
 
 O usuário informou não ter termorretrátil disponível durante o teste FH8810; compra registrada não equivale a material entregue/em mãos. Confirmar entregas antes de planejar montagem.
 
-## Segundo carrinho NETRUNNER (fechado segundo usuário)
+## NETRUNNER: segundo carrinho (relato anterior)
 
 Valor total relatado R$465,00. Lista recuperada parcialmente: não é possível reconciliar cada linha com total sem comprovantes.
 
@@ -51,7 +96,7 @@ Valor total relatado R$465,00. Lista recuperada parcialmente: não é possível 
 | Antenas | 2 adquiridas conforme usuário: 3 dBi e 5 dBi; preço, faixa e entrega a confirmar |
 | Encoder, 3 teclas, chave protegida, barra de LED | Escolhidos para interface; conferir itens exatos e evitar duplicação |
 
-Acumulado registrado: R$314,17 + R$465,00 = **R$779,17**. Estimativa histórica do restante R$238–430; projeção do total da estação R$1.017,17–1.209,17. Não é orçamento final do sistema completo e não inclui os itens da aeronave acima.
+Acumulado do cenário histórico: R$314,17 + R$465,00 = **R$779,17**. Estimativa histórica do restante R$238–430; projeção do total da estação R$1.017,17–1.209,17. O desembolso atual aguarda conciliação com os pedidos. Os valores cobrem apenas a estação.
 
 Itens restantes/validar: bateria interna+BMS (se adotada), carregador, acrílico 3 mm, fusível, conector de carga, controladora LCD compatível e suportes. Power bank como opção inicial. Fios/jumpers 20–26 AWG foram adiados em um momento; conferir se incluídos depois. Ferro de solda comprado e usado; não há multímetro disponível. Capacitores e cabos pendentes conforme integração.
 

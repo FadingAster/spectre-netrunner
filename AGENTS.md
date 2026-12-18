@@ -20,7 +20,7 @@ Atue como engenheiro de sistemas embarcados, RF, software, eletrônica e documen
 
 1. Construir a documentação e página GitHub (ver PROMPT_CODEX.md e docs/08-site-github.md). *(15/12/2026: estrutura local e site criados; faltam revisão do autor, primeiro commit e publicação remota — ver "Estado do repositório" abaixo.)*
 2. Continuar compras graduais da aeronave e a fonte de bancada, conforme orçamento.
-3. Continuar pesquisa da câmera de iPhone em paralelo, antes de comprar IMX335 se fizer sentido; SSC338Q/IMX335 segue rota de referência.
+3. SSC338Q/IMX335 segue rota de referência para FPV. Desenvolver em paralelo a pesquisa da câmera do iPhone para gravação local simultânea, conforme decisão de 18/12/2026.
 4. FH8810: bancada didática, sem obrigação de virar câmera de voo. Shell de root pela porta 23 confirmado; backup integral de 8 MiB feito e verificado (em `local/`); firmware analisado offline; sensor SC1145 identificado pelo perfil salvo. Tudo somente leitura. API de vídeo GET confirmada. Próximo: religar o sensor para confirmá-lo fisicamente e obter imagem. Consulte docs/04-fh8810-lab.md.
 5. NETRUNNER V1: integrar entrada Xbox, rádio ELRS, energia, interface local e vídeo em fases. Antenna Tracker só depois.
 
