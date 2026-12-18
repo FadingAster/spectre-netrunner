@@ -5,6 +5,7 @@
 - Câmera do iPhone, gravador e host retirados do Spectre por decisão do autor, pois o desenvolvimento vai demorar mais que o resto. O objetivo continua como pesquisa paralela em `docs/03-video.md`. Frame, diagrama funcional, ligações, encaixes e balanço de massa passam a considerar só o FPV com IMX335.
 - Registrada a ordem de trabalho: fechar os componentes que definem volumes antes de escolher a geometria.
 - Registrada a modularidade como critério principal da geometria: braços substituíveis, aros removíveis e nariz como módulo. Nova seção "Modularidade" em `docs/01-drone.md`. Site, README, roadmap e decisões atualizados.
+- Componentes de volume: GPS GM10 Nano V3.1, rádio BL-M8812EU2 e placa SSC30KQ + IMX335 selecionados pelo autor. Riscos da rota SSC30KQ registrados: firmware do EU2, regulador de 5 V dedicado, dissipação e desempenho de um núcleo. Comparação LiPo × Li-ion 4S estimada com dados de catálogo das células e proposta de baia de bateria para os dois formatos.
 
 ## 2026-12-18 — FPV e filmagem a bordo simultâneos
 

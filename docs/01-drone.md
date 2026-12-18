@@ -104,6 +104,43 @@ A tabela usa a documentação da controladora e dos sistemas de GPS e vídeo. [B
 | Braços | Motores e fios fixados fora dos discos das hélices. Conferir furação, comprimento de parafusos e profundidade disponível no motor. |
 | Perímetro das hélices | Aros laterais abertos por cima e por baixo. Prever fixação e folgas necessárias para acomodar variações das hélices de 3,5″. |
 
+### Componentes selecionados para o CAD
+
+**Revisão de 18/12/2026.** Seleção dos componentes que definem os volumes, antes da geometria. SELECIONADO significa escolhido para o CAD, não comprado.
+
+| Sistema | Escolha | Dados de catálogo | Estado |
+|---|---|---|---|
+| GPS | Flywoo GOKU GM10 Nano V3.1, sem bússola | **12 × 16 × 4,5 mm**, **2,5 g**, chip M10050, alimentação de 3,3–5 V, quatro ilhas (RX, TX, VCC, GND), 115200 bps e 10 Hz por padrão, US$ 18,99 no site. UBLOX a partir do Betaflight 4.3. [Flywoo](https://flywoo.net/products/goku-gm10-nano-v3.1-gps) | **SELECIONADO** pelo autor em 18/12/2026. Corrente não publicada: medir. |
+| Rádio de vídeo | LB-LINK BL-M8812EU2 | **32 × 32 × 3,4 mm** na LB-LINK. Pela página do OpenIPC: USB 2.0, **5,0 V ± 0,25 V até 1800 mA**, duas saídas IPEX, até 29 dBm. A potência autorizada é outra questão e não é assumida. [OpenIPC](https://docs.openipc.org/use-cases/fpv/net-cards/rtl8812eu/) · [LB-LINK](https://www.lb-link.com/M8812EU2-2T2R-802-11a-n-ac-WiFi-Module-pd548696668.html) | **SELECIONADO** pelo autor em 18/12/2026. Conferir o SKU ditado `PLM 882L2` no carrinho. |
+| Placa de vídeo + IMX335 | Placa de câmera IP SSC30KQ + IMX335 do AliExpress (do tipo Anjoy MC-L12/L12B) | Segundo a OpenFPV: SoC SSC30KQ com um núcleo Cortex-A7, alimentação de 5 V ou 12 V conforme a placa, flash NOR de 8/16 MB ou NAND conforme a versão, Wi-Fi apenas por adaptador USB externo, UART em ilhas RX/TX/GND. Modos da IMX335: 1080p60, 1600×904 a 80 fps, 1424×800 a 100 fps e 720p120. Latência citada de ~80 ms (1080p60) e ~60 ms (720p60). Firmware `openipc.ssc30kq-nor-fpv` disponível. Cerca de US$ 11. Dimensões, furação, massa, consumo e lente não publicados: **medir na placa ou tirar do anúncio**. [OpenFPV](https://openfpv.com.ua/en/hardware/vtx/sigmastar-ssc30kq) · [OpenIPC](https://openipc.org/cameras/vendors/sigmastar/socs/ssc30kq) | **SELECIONADO** pelo autor em 18/12/2026, pelo custo: a Thinker Base, referência anterior, custa muito mais no site oficial. |
+| Bateria | LiPo 4S e Li-ion 4S em comparação | Ver [estimativa abaixo](#comparacao-lipo-e-li-ion). | Autor pediu para avaliar a Li-ion também (18/12/2026). |
+
+#### Riscos e consequências da rota SSC30KQ
+
+Fontes: [OpenFPV](https://openfpv.com.ua/en/hardware/vtx/sigmastar-ssc30kq), [OpenIPC SSC30KQ](https://openipc.org/cameras/vendors/sigmastar/socs/ssc30kq) e [wiki do BL-M8812EU2](https://github.com/OpenIPC/wiki/blob/master/en/fpv-bl-m8812eu2-wifi-adaptors.md).
+
+- **Desempenho.** O SSC30KQ é a versão de um núcleo do SSC338Q. Um relato da comunidade, reproduzido na página do OpenIPC, diz que o WFB "mal roda" nesse processador. **HIPÓTESE a testar em bancada:** latência, FPS e estabilidade com o WFB-ng e o EU2 juntos.
+- **Firmware do rádio.** O driver do RTL8812EU vem desativado por padrão por falta de espaço na flash. Será preciso compilar o firmware com `BR2_PACKAGE_RTL88X2EU_OPENIPC=y`. Numa flash NOR de 8 MB talvez seja preciso desativar outros drivers. Conferir o tamanho da flash da placa recebida.
+- **Alimentação.** A wiki do EU2 pede fonte de **5 V acima de 3 A** e dissipador com ventoinha. O módulo pode passar de 2 A quando `driver_txpower_override` fica acima de ~40, e a wiki recomenda 40–50. Somando a placa de câmera, o BEC de 5 V/3 A da Cube não tem margem. **Consequência para o CAD:** reservar volume e fixação para um regulador abaixador de 5 V dedicado ao vídeo, com dissipação. Também reservar espaço para dissipador e ventoinha do EU2. A placa de câmera pode exigir 12 V, conforme o modelo.
+- **Ligação do EU2.** D+ e D− em par trançado até as ilhas USB da placa de câmera, mais GND comum. Os 5 V do rádio vêm do regulador, não da placa.
+- **Lente.** O FOV depende da lente que vier no anúncio. Para o estudo de visão, usar como referência a lente de 140° do módulo IMX335 da Thinker, a confirmar.
+- **Alternativa se a bancada reprovar.** Placa SSC338Q, como a Thinker Base ou uma placa SSC338Q de câmera IP, com a mesma IMX335 e o mesmo EU2.
+
+#### Comparação LiPo e Li-ion
+
+Valores calculados a partir dos dados de catálogo das células e dos packs. **São estimativas, não pesagens.** A massa da Li-ion conta só as células, sem fios, níquel, isolamento e conector.
+
+| Pack 4S | Fonte | Energia nominal | Massa | Envelope | Corrente de catálogo |
+|---|---|---:|---:|---|---|
+| GNB LiPo 550 mAh | Gaoneng | 14,8 V × 0,55 Ah ≈ **8,1 Wh** | 65 g | 58 × 31 × 21 mm | 80C no nome do produto |
+| GNB LiPo 850 mAh | Gaoneng | 14,8 V × 0,85 Ah ≈ **12,6 Wh** | 102 g | 64 × 30 × 31 mm | 80C no nome do produto |
+| 4S1P Molicel P28A (18650) | [Molicel](https://www.molicel.com/product/inr-18650-p28a/) | 4 × 3,6 V × 2,8 Ah ≈ **40,3 Wh** | 4 × 46 g = **184 g** só de células | Células de Ø18,6 × 65,2 mm (máx.). Por exemplo, 2 × 2 ≈ 37 × 37 × 65 mm ou 4 lado a lado ≈ 74 × 65 × 19 mm. | 35 A |
+| 4S1P Murata VTC6 (18650) | [Murata](https://www.murata.com/en-global/products/batteries/cylindrical) | 4 × 3,6 V × 3,12 Ah ≈ **44,9 Wh** | 4 × 46,6 g ≈ **186 g** só de células | Células de Ø18 × 65 mm | 30 A contínuos |
+
+**Observação técnica (estimativa).** O ensaio da DarwinFPV registrou 12,1 A por motor a 100% com hélice Gemfan 3520. Quatro motores somariam cerca de 48 A em aceleração máxima. Isso passa dos 30–35 A de catálogo de um pack 4S1P de 18650. Um pack Li-ion 1P só faz sentido para cruzeiro, com aceleração limitada na configuração da FC. Um pack 2P (cerca de 370 g só de células) é incompatível com a manobrabilidade pretendida. A corrente real com as HQProp ainda precisa ser medida. A Li-ion tem mais que o triplo da energia do pack de 850 mAh, com cerca de 1,8 vez a massa. A autonomia efetiva depende da massa total e da tensão sob carga, a medir.
+
+**PROPOSTA para o CAD.** Projetar a baia superior da bateria para o maior envelope entre os packs candidatos: cerca de 65 mm de comprimento, 37 mm de largura e 37 mm de altura, que acomoda a LiPo de 850 mAh e uma 4S1P de 18650 em 2 × 2. Isso exige cintas e batentes ajustáveis e conferência do centro de gravidade com cada pack.
+
 ### Cotas para o estudo de encaixe
 
 Em 16/12/2026 foram pesquisados modelos comerciais para estimar volumes. A revisão de 18/12 mantém a escolha original de vídeo DIY com sensor, SoC e rádio externo. **Thinker Base e Flywoo GM10 são referências de dimensão.** A seleção da placa de vídeo, do módulo de câmera, do GPS e do pack específico segue em aberto.
