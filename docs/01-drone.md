@@ -337,7 +337,21 @@ Resultado do builder (`assembly-build` e `assembly-verify`, 39 verificações):
 - **Posição:** na traseira, com as pontas para fora do frame, em "V" a ~90° entre si (uma para cada lado, inclinadas para baixo). As polarizações diferentes ajudam nas curvas e o "V" reduz pontos cegos. Manter longe do carbono, que é condutor e faz sombra, e fora do disco das hélices traseiras. Prender com tubo termorretrátil ou suporte impresso nos espaçadores traseiros.
 - **Segurança e regulamentação:** nunca ligar o EU2 sem as duas antenas ou carga de 50 Ω, porque o amplificador pode queimar ([Rotorama](https://www.rotorama.com/product/bl-m8812eu2-wi-fi-modul-rtl8812eu)). Canal, largura (5, 10 ou 20 MHz para transmissão no OpenIPC) e potência só depois de conferir a regulamentação aplicável. Os 29 dBm do módulo não são potência autorizada. Na bancada, usar a menor potência.
 
-**Consequência para o CAD (próxima revisão).** Reservar dois envelopes de regulador perto da traseira, longe do GPS. As dimensões só saem com os modelos escolhidos; até lá, ~25 × 15 × 6 mm cada é uma **estimativa**. Reservar também uma passagem curta do par trançado USB do EU2 e dois pontos de fixação das antenas na traseira.
+**Candidatos pesquisados (18/12/2026, dados de fabricante e lojas, sem compra).**
+
+| Função | Modelo | Entrada | Saída | Tamanho e massa | Observação |
+|---|---|---|---|---|---|
+| 5 V do EU2 (preferido) | Matek BEC12S-PRO | 9–55 V | 5,2 V (padrão), 8 V ou 12 V; **5 A** contínuos, 9 A de pico | 35 × 24 × 5,5 mm, **5 g** | Proteção TVS, sobrecorrente e temperatura. 5,2 V fica dentro dos 4,75–5,25 V do EU2, mas no limite: medir. Na saída de 12 V, pede **≥ 14 V** de entrada (queda de 2 V), então **não serve para a câmera**. [RMRC](https://www.readymaderc.com/products/details/matek-bec12s-pro) · [FPV Faster](https://www.fpvfaster.com.au/collections/esc/products/matek-bec12s-pro-9-55v-input-5v-8v-12v-5a-output) |
+| 5 V do EU2 (alternativa) | Pololu D36V28F5 | 5,3–50 V | 5 V; 3,2 A (a 36 V de entrada, limitado por temperatura) | 17,8 × 20,3 × 8,8 mm, **3,3 g** | Menor e mais leve, mas com menos folga de corrente. US$ 31,95 na Pololu, importado. [Pololu](https://www.pololu.com/product/3782/specs) |
+| 12 V da câmera (preferido) | Pololu S13V25F12 (buck-boost) | 2,8–22 V | 12 V ± 4%; 2,5 A típicos, 0,5–3 A conforme a entrada | 22,9 × 22,9 × 9,7 mm, **3,8 g** | Mantém 12 V até o fim da descarga. Máximo de 22 V: a 4S cheia tem 16,8 V (LiHV, 17,4 V), então pôr capacitor perto da entrada contra picos. Proteção contra inversão até 20 V. US$ 18,95. [Pololu](https://www.pololu.com/product/4984/specs) |
+| 12 V da câmera (alternativa) | Pololu S18V20F12 (buck-boost) | 3–30 V | 12 V; 2 A típicos | 21 × 43 × 9,7 mm, **7,5 g** | Mais margem de entrada, o dobro da massa. US$ 29,95. [Pololu](https://www.pololu.com/product/2577/specs) |
+| Antenas do EU2 | Dipolos lineares 5,8 GHz u.FL de FPV: HGLRC, Flywoo Light Brass (3 dBi de ficha), Happymodel (par) | — | — | massa a conferir no anúncio | Feitos para o vídeo analógico de 5,8 GHz, servem aos canais Wi-Fi da faixa de 5,7–5,85 GHz. Para canais mais baixos (5,1–5,3 GHz), o casamento piora. A escolha do canal depende da regulamentação. Lineares, como as antenas Wi-Fi da estação; evitar as circulares (LHCP/RHCP) de FPV. [HGLRC](https://www.getfpv.com/hglrc-5-8ghz-u-fl-linear-dipole-antenna.html) · [Flywoo](https://fpvracing.ch/en/dipol/4322-flywoo-light-brass-58ghz-antenna-ufl-dipole.html) · [Happymodel](https://speedyfpv.com/products/happymodel-dipole-antenna-ipex-u-fl-connector-2-pieces) |
+
+Não usar módulos genéricos sem ficha, como os de "buck-boost automático" sem datasheet. Os MP1584 e Mini-360 não aguentam 3 A contínuos. A Matek UBEC DUO (5 V e 12 V, 4 A cada) pesa 32 g e o 12 V dela também é abaixador.
+
+**Combinação proposta:** BEC12S-PRO para o EU2 e a ventoinha, mais S13V25F12 para a MC800S. São ~8,8 g de reguladores. Nada foi comprado, e os preços em reais estão a cotar. Se a leitura da placa mostrar que a MC800S aceita 5 V, ela pode sair da própria BEC12S-PRO (5 A cobrem ~1,8 A do EU2, a câmera e a ventoinha, a medir) e o S13V25F12 sai da lista.
+
+**Consequência para o CAD (próxima revisão).** Reservar dois envelopes de regulador perto da traseira, longe do GPS: **35 × 24 × 5,5 mm** (BEC12S-PRO) e **23 × 23 × 10 mm** (S13V25F12), mais os fios. Reservar também uma passagem curta do par trançado USB do EU2 e dois pontos de fixação das antenas na traseira.
 
 ### Balanço de massa a preencher
 

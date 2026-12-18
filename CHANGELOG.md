@@ -4,6 +4,7 @@
 
 - Comparação Cube G4 × SpeedyBee F405 AIO V2 registrada em `docs/05-inventario-orcamento.md`; Cube mantida (`docs/07-decisoes.md`).
 - Proposta de alimentação do vídeo (reguladores separados do BEC da Cube) e das antenas do EU2 em `docs/01-drone.md`, resumida no `index.html`.
+- Candidatos pesquisados: Matek BEC12S-PRO (5 V do EU2), Pololu S13V25F12 (12 V buck-boost da câmera) e dipolos lineares de 5,8 GHz u.FL, com alternativas.
 
 ## 2026-12-18 — Spectre: nariz no padrão FPV e fios (rev. D)
 
