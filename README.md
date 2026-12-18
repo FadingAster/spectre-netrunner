@@ -34,7 +34,7 @@
 | Controle terrestre | Dois ESP32 e módulo RF selecionados/compras registradas; integração não validada |
 | Vídeo digital | IMX335 pretendida para FPV. Arquitetura modular definida, implementação e latência pendentes |
 | FH8810 | Alimentação, Ethernet, interface administrativa e consultas HTTP testadas |
-| Câmera do iPhone | Segunda câmera pretendida para gravação local durante o FPV. Integração experimental com módulo disponível |
+| Câmera do iPhone | Segunda câmera pretendida para gravação local. Pesquisa em paralelo, fora do Spectre por agora (18/12/2026) |
 | Autonomia, alcance e massa | Metas, sem medições de voo |
 
 ## Convenção de evidência

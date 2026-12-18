@@ -131,7 +131,7 @@
           <article class="status-card"><h3>Controle terrestre</h3><span class="tag t-comp">Comprado</span> <span class="tag t-pend">Integração</span><p>Dois ESP32 e módulo RF selecionados, compras registradas; integração não validada.</p></article>
           <article class="status-card"><h3>Vídeo digital</h3><span class="tag t-prop">Proposta</span><p>Arquitetura modular definida; implementação e latência pendentes.</p></article>
           <article class="status-card"><h3>FH8810-Lab</h3><span class="tag t-conf">Confirmado</span> <span class="tag t-pend">Elétrica</span><p>Shell de root, inventário e backup integral de 8 MiB (verificado) concluídos; sensor SC1145 identificado. Verificação elétrica e isolamento do cabo seguem pendentes.</p></article>
-          <article class="status-card"><h3>Câmera do iPhone</h3><span class="tag t-hip">Em pesquisa</span><p>Segunda câmera para filmagem local durante o FPV. Integração do módulo disponível ainda em pesquisa.</p></article>
+          <article class="status-card"><h3>Câmera do iPhone</h3><span class="tag t-hip">Em pesquisa</span><p>Segunda câmera para filmagem local. Pesquisa em paralelo, fora do Spectre por agora.</p></article>
           <article class="status-card"><h3>Autonomia, alcance, massa</h3><span class="tag t-meta">Meta</span><p>Metas, sem medições de voo.</p></article>
           <article class="status-card"><h3>Antenna Tracker</h3><span class="tag t-adi">Adiado</span><p>Aceito como ideia e adiado por decisão expressa. Motores e engrenagens pan/tilt guardados.</p></article>
         </div>
@@ -159,7 +159,8 @@
               <tr><td>Controle</td><td>ELRS 2,4 GHz</td><td><span class="tag t-conf">Decisão</span></td></tr>
               <tr><td>Navegação</td><td>GPS</td><td><span class="tag t-conf">Decisão</span> de incluir; modelo pendente</td></tr>
               <tr><td>Vídeo</td><td>Digital; H.265 preferido, baixa latência</td><td><span class="tag t-conf">Decisão</span> · desempenho <span class="tag t-pend">Pendente</span></td></tr>
-              <tr><td>Filmagem local</td><td>IMX335 para FPV e módulo do iPhone para gravar a bordo simultaneamente</td><td><span class="tag t-conf">Decisão</span> · implementação experimental</td></tr>
+              <tr><td>Modularidade</td><td>Braços substituíveis, aros removíveis e nariz das câmeras como módulo único</td><td><span class="tag t-conf">Decisão</span> de 18/12/2026 · critério principal da geometria</td></tr>
+              <tr><td>Filmagem local</td><td>Módulo do iPhone gravando a bordo junto ao FPV da IMX335</td><td><span class="tag t-adi">Adiado</span> no Spectre em 18/12/2026 · pesquisa em paralelo</td></tr>
             </tbody>
           </table>
         </div>
@@ -176,18 +177,18 @@
               <tr><td>GPS</td><td>A selecionar</td><td><span class="tag t-pend">Pendente</span> confirmar UART disponível e integração com a FC</td></tr>
               <tr><td>Bateria</td><td>4S LiPo e/ou Li-ion</td><td><span class="tag t-pend">Pendente</span> capacidade, formato e packs finais</td></tr>
               <tr><td>Vídeo FPV</td><td>SSC338Q + IMX335 + rádio externo, OpenIPC/WFB-ng como referência</td><td>Ver <a href="#video">§04 Vídeo</a></td></tr>
-              <tr><td>Gravador local</td><td>Módulo de câmera do iPhone, host dedicado e armazenamento a bordo</td><td><span class="tag t-hip">Em pesquisa</span> Integração e dimensões a validar.</td></tr>
+              <tr><td>Gravador local</td><td>Módulo de câmera do iPhone, host dedicado e armazenamento a bordo</td><td><span class="tag t-adi">Adiado</span> fora do frame atual; poderá entrar depois por um nariz modular.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="muted small">O estudo reserva espaço para a Cube, vídeo FPV, GPS e bateria. A próxima revisão deverá incluir o segundo encaixe de câmera e investigar o volume do gravador. Thinker Base e Flywoo GM10 servem de referência dimensional. A geometria do frame e dos braços, os aros de 3,5″ e os encaixes de câmera com a base recuada estão em revisão. <a href="hardware/drone/geometrias-frame.svg">Geometrias e resistência</a> · <a href="hardware/drone/layout-preliminar.svg">Primeiro esboço de posicionamento</a></p>
+        <p class="muted small">O estudo reserva espaço para a Cube, vídeo FPV, GPS e bateria. Por decisão de 18/12/2026, os componentes que definem os volumes (bateria, placa de vídeo com IMX335 e lente, rádio, GPS e regulador) serão fechados antes de escolher a geometria modular. Thinker Base e Flywoo GM10 servem de referência dimensional. A geometria do frame e dos braços, os aros de 3,5″ e os encaixes de câmera com a base recuada estão em revisão. <a href="hardware/drone/geometrias-frame.svg">Geometrias e resistência</a> · <a href="hardware/drone/layout-preliminar.svg">Primeiro esboço de posicionamento</a></p>
 
         <h3>Arquitetura funcional</h3>
         <figure class="diagram">
           <div class="scroll">
-            <svg viewBox="0 0 960 428" role="img" aria-labelledby="d1-t d1-d">
+            <svg viewBox="0 0 960 320" role="img" aria-labelledby="d1-t d1-d">
               <title id="d1-t">Arquitetura funcional da aeronave Spectre</title>
-              <desc id="d1-d">NETRUNNER com ELRS TX troca controle e telemetria com o receptor ELRS integrado à FC/ESC, que aciona quatro motores. O GPS envia dados à FC. A bateria 4S candidata alimenta a FC e o conjunto de vídeo FPV com IMX335, que envia vídeo ao receptor terrestre com Linux. Uma segunda câmera reaproveitada do iPhone alimenta um gravador a validar, que escreve em armazenamento local. A alimentação dos módulos de vídeo e gravação precisa ser dimensionada.</desc>
+              <desc id="d1-d">NETRUNNER com ELRS TX troca controle e telemetria com o receptor ELRS integrado à FC/ESC, que aciona quatro motores. O GPS envia dados à FC. A bateria 4S candidata alimenta a FC e o conjunto de vídeo FPV com IMX335, que envia vídeo ao receptor terrestre com Linux. A alimentação do vídeo precisa ser dimensionada.</desc>
               <g><rect class="box sel" x="20" y="24" width="180" height="56"/><text x="110" y="48" text-anchor="middle">NETRUNNER</text><text class="t2" x="110" y="66" text-anchor="middle">ELRS TX 2,4 GHz</text></g>
               <g><rect class="box sel" x="260" y="24" width="160" height="56"/><text x="340" y="48" text-anchor="middle">ELRS RX</text><text class="t2" x="340" y="66" text-anchor="middle">integrado à FC</text></g>
               <g><rect class="box sel" x="480" y="24" width="180" height="56"/><text x="570" y="48" text-anchor="middle">FC / ESC</text><text class="t2" x="570" y="66" text-anchor="middle">Cube G4 3IN1</text></g>
@@ -197,9 +198,6 @@
               <g><rect class="box tbd" x="260" y="244" width="160" height="56"/><text x="340" y="268" text-anchor="middle">Regulação</text><text class="t2" x="340" y="286" text-anchor="middle">de vídeo, a validar</text></g>
               <g><rect class="box tbd" x="480" y="244" width="180" height="56"/><text x="570" y="268" text-anchor="middle">SoC + IMX335</text><text class="t2" x="570" y="286" text-anchor="middle">+ rádio de vídeo</text></g>
               <g><rect class="box tbd" x="720" y="244" width="220" height="56"/><text x="830" y="268" text-anchor="middle">Receptor terrestre</text><text class="t2" x="830" y="286" text-anchor="middle">Linux · vídeo digital</text></g>
-              <g><rect class="box tbd" x="260" y="352" width="160" height="56"/><text x="340" y="376" text-anchor="middle">Módulo iPhone</text><text class="t2" x="340" y="394" text-anchor="middle">sensor a identificar</text></g>
-              <g><rect class="box tbd" x="480" y="352" width="180" height="56"/><text x="570" y="376" text-anchor="middle">Gravador local</text><text class="t2" x="570" y="394" text-anchor="middle">host dedicado a definir</text></g>
-              <g><rect class="box tbd" x="720" y="352" width="220" height="56"/><text x="830" y="376" text-anchor="middle">Armazenamento</text><text class="t2" x="830" y="394" text-anchor="middle">arquivos a bordo</text></g>
               <path class="ln ctl" d="M200,52 H260" marker-start="url(#a-ctl)" marker-end="url(#a-ctl)"/>
               <path class="ln ctl" d="M420,52 H480" marker-start="url(#a-ctl)" marker-end="url(#a-ctl)"/>
               <path class="ln ctl" d="M660,52 H720" marker-end="url(#a-ctl)"/>
@@ -208,20 +206,16 @@
               <path class="ln pwr" d="M340,190 V244" marker-end="url(#a-pwr)"/>
               <path class="ln pwr" d="M420,272 H480" marker-end="url(#a-pwr)"/>
               <path class="ln vid" d="M660,272 H720" marker-end="url(#a-vid)"/>
-              <path class="ln pwr" d="M260,162 H230 V330 H570 V352" marker-end="url(#a-pwr)"/>
-              <path class="ln vid" d="M420,380 H480" marker-end="url(#a-vid)"/>
-              <path class="ln vid" d="M660,380 H720" marker-end="url(#a-vid)"/>
             </svg>
           </div>
           <div class="diag-legend"><span class="l-ctl">controle / telemetria</span><span class="l-vid">vídeo digital</span><span class="l-pwr">energia</span><span class="l-box">a definir ou validar</span></div>
-          <figcaption><b>FIG. 02-A</b> — Funções do Spectre. O ELRS e a FC precisam funcionar com o vídeo desligado. A alimentação de vídeo e do gravador local deve ser validada em bancada. A arquitetura de gravação simultânea está em pesquisa.</figcaption>
+          <figcaption><b>FIG. 02-A</b> — Funções do Spectre. O ELRS e a FC precisam funcionar com o vídeo desligado. A alimentação de vídeo deve ser validada em bancada. O gravador do iPhone foi retirado do Spectre em 18/12/2026 e segue em pesquisa (§04 Vídeo).</figcaption>
           <details class="alt"><summary>Versão textual</summary>
             <ul>
               <li>NETRUNNER / ELRS TX ↔ ELRS RX (controle e telemetria) ↔ FC/ESC → 4 motores + hélices.</li>
               <li>GPS → FC.</li>
               <li>Bateria 4S candidata → FC; bateria → regulação de vídeo (a validar) → SoC + câmera + rádio.</li>
               <li>SoC + câmera + rádio → vídeo digital → receptor terrestre / Linux.</li>
-              <li>Módulo do iPhone → gravador a validar → armazenamento local. Alimentação do gravador a dimensionar.</li>
             </ul>
           </details>
         </figure>
@@ -250,7 +244,6 @@
                   <tr><td>Hélices</td><td class="num">TBD</td></tr>
                   <tr><td>GPS + fios</td><td class="num">TBD</td></tr>
                   <tr><td>SoC/sensor/lente/rádio/antena</td><td class="num">TBD</td></tr>
-                  <tr><td>Segunda câmera, gravador, armazenamento e suportes</td><td class="num">TBD</td></tr>
                   <tr><td>Alimentação e fixações</td><td class="num">TBD</td></tr>
                   <tr><td>Bateria LiPo</td><td class="num">TBD</td></tr>
                   <tr><td>Bateria Li-ion</td><td class="num">TBD</td></tr>
@@ -413,7 +406,7 @@
               <li><strong>H.265</strong> é preferência por eficiência de banda, não requisito absoluto; H.264 pode ser usado em experiências.</li>
               <li><strong>OpenIPC + WFB-ng</strong> são o caminho de referência. OpenIPC é firmware/ecossistema para câmeras compatíveis; WFB-ng é transporte de vídeo/dados, não encoder.</li>
               <li>Mario AIO, Thinker e BETAFPV P1 avaliados; unidades prontas acima de ~R$&nbsp;500 motivaram a opção DIY.</li>
-              <li><span class="tag t-conf">Decisão 18/12</span> IMX335 para FPV e câmera reaproveitada do iPhone gravando simultaneamente a bordo. Recuperar as filmagens após o voo. A implementação da segunda câmera está em pesquisa.</li>
+              <li><span class="tag t-conf">Decisão 18/12</span> IMX335 para FPV e câmera reaproveitada do iPhone gravando simultaneamente a bordo. Recuperar as filmagens após o voo. <span class="tag t-adi">Adiado</span> no Spectre na mesma data: o frame atual considera só o FPV, e a segunda câmera segue em pesquisa.</li>
             </ul>
           </div>
           <div class="panel red">
@@ -447,7 +440,7 @@
               <li>Não há driver funcional comprovado para SSC338Q. Adaptador e instrumentos podem custar mais que um IMX335 pronto; o aprendizado é parte do valor.</li>
               <li><span class="tag t-conf">Decisão</span> A câmera do iPhone terá host dedicado, responsável pela captura do sensor, processamento, codificação e gravação a bordo. O modelo do host e a compatibilidade estão em pesquisa. OpenIPC/WFB-ng fazem parte da rota FPV da IMX335.</li>
               <li>Processador Rockchip com interface MIPI como intenção do autor, com modelo e marca exata a confirmar. Conferir pinagem, alimentação, lanes e driver do sensor.</li>
-              <li>O CAD deverá prever dois encaixes, campo de visão livre e acesso ao armazenamento. Pesquisar a câmera do iPhone em paralelo com o FPV IMX335.</li>
+              <li>O CAD atual não reserva encaixe para a segunda câmera. Quando o gravador estiver validado em bancada, estudar uma nova versão do módulo do nariz.</li>
               <li>Algumas placas OpenIPC oferecem gravação em microSD. A placa FPV final e a gravação simultânea precisam ser confirmadas. <a href="https://docs.openipc.org/hardware/openipc/vtx/fpv-mario-aio/">Exemplo Mario AIO</a> · <a href="https://github.com/OpenIPC/wiki/blob/master/en/majestic-streamer.md">Majestic</a></li>
             </ul>
           </div>
@@ -800,6 +793,8 @@ curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
             <li><span class="when">18/12</span><span class="what">Hélices de 3,5″, aros laterais e encaixe de câmera com visão inferior livre mantidos como requisitos</span><span class="then">Geometria e resistência do frame em comparação.</span></li>
             <li><span class="when">18/12</span><span class="what">IMX335 para pilotagem e câmera do iPhone para gravação local simultânea</span><span class="then">Prever dois encaixes no CAD e investigar eletrônica e armazenamento do gravador.</span></li>
             <li><span class="when">18/12</span><span class="what">Host dedicado à câmera do iPhone</span><span class="then">Captura e gravação local independentes do enlace FPV.</span></li>
+            <li><span class="when">18/12</span><span class="what">Câmera do iPhone e gravador adiados no Spectre</span><span class="then">Frame, massa e montagem consideram só o FPV da IMX335. Pesquisa segue em paralelo.</span></li>
+            <li><span class="when">18/12</span><span class="what">Componentes de volume antes da geometria; modularidade como critério principal</span><span class="then">Braços substituíveis, aros removíveis e nariz como módulo. Tamanho do frame livre.</span></li>
           </ol>
           <div class="panel">
             <p class="panel-title">Descartado ou adiado</p>

@@ -10,6 +10,8 @@
 
 ## Arquitetura de pilotagem e filmagem
 
+**ADIADO no Spectre · 18/12/2026.** O autor decidiu tirar a câmera do iPhone e o gravador do drone por agora, porque o desenvolvimento vai demorar muito mais que o resto. O objetivo e a arquitetura abaixo continuam como trilha de pesquisa em paralelo, sem encaixe reservado no frame. O Spectre segue só com o FPV da IMX335, e o nariz modular permite acrescentar a segunda câmera depois. [Decisões](07-decisoes.md)
+
 ```mermaid
 flowchart LR
   CAM[IMX335] --> SOC[SoC de FPV / OpenIPC]
@@ -24,7 +26,7 @@ flowchart LR
 - **Intenção do autor · 18/12/2026.** O processador dedicado será da Rockchip (interpretação do nome ditado), com interface de câmera MIPI. Confirmar o modelo e a placa escolhida. A compatibilidade da pinagem, do número de lanes CSI-2, dos clocks, das tensões, do driver do sensor e do ISP precisa ser verificada entre as duas peças. [Documentação Linux de drivers de sensor](https://docs.kernel.org/6.1/driver-api/media/camera-sensor.html) · [CSI-2](https://docs.kernel.org/5.10/driver-api/media/csi2.html)
 - A gravação FPV também pode ser avaliada. Há suporte a microSD em placas OpenIPC como a Mario AIO, usado aqui como exemplo de arquitetura. A documentação do Majestic prevê gravação local e várias fontes em hardware e builds compatíveis. Os recursos da placa FPV específica precisam ser verificados. [Mario AIO](https://docs.openipc.org/hardware/openipc/vtx/fpv-mario-aio/) · [Majestic](https://github.com/OpenIPC/wiki/blob/master/en/majestic-streamer.md)
 - Prever iniciar a gravação antes da decolagem, conferir o estado do gravador, encerrar ou recuperar os arquivos após o pouso e validar o comportamento na perda de alimentação. Resolução, FPS, bitrate, duração, capacidade do armazenamento e sincronização entre as duas gravações serão definidos conforme o hardware.
-- O CAD deverá estudar os dois encaixes no nariz, em arranjo vertical ou lateral, com campo de visão livre, volume para eletrônica e armazenamento, ventilação e acesso ao cartão/conector. Comparar massa, centro de gravidade e consumo com a configuração de FPV simples.
+- ~~O CAD deverá estudar os dois encaixes no nariz, em arranjo vertical ou lateral, com campo de visão livre, volume para eletrônica e armazenamento, ventilação e acesso ao cartão/conector.~~ *Superado em 18/12/2026:* o CAD atual considera só a IMX335. Quando o gravador estiver validado em bancada, estudar uma nova versão do módulo do nariz e comparar massa, centro de gravidade e consumo com a configuração de FPV simples.
 
 ## Alternativas
 

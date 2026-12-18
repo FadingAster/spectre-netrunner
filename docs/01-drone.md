@@ -21,7 +21,8 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 | Controle | ELRS 2,4 GHz | Decisão |
 | Navegação | GPS | Decisão de incluir; modelo pendente |
 | Vídeo | Digital; H.265 preferido, baixa latência | Decisão / desempenho pendente |
-| Filmagem a bordo | IMX335 para FPV e segunda câmera reaproveitada do iPhone gravando localmente durante o voo | **CONFIRMADO** como objetivo em 18/12/2026. Implementação experimental. |
+| Modularidade | Braços substituíveis, aros removíveis sem desmontar os braços e nariz das câmeras como módulo único | **CONFIRMADO** pelo autor em 18/12/2026 como critério principal da geometria. Interfaces a projetar. [Modularidade](#modularidade) |
+| Filmagem a bordo | IMX335 para FPV e segunda câmera reaproveitada do iPhone gravando localmente durante o voo | Objetivo **CONFIRMADO** em 18/12/2026. Integração no Spectre **ADIADA** na mesma data: o frame atual considera só o FPV. A pesquisa segue em [03-video.md](03-video.md). |
 
 ## Componentes da primeira montagem
 
@@ -34,7 +35,7 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 | Navegação | 1 módulo GPS/GNSS serial | **CONFIRMADO** incluir. Modelo, tensão, sinais e dimensões a definir. |
 | Bateria | LiPo 4S compacta como referência de manobras. Li-ion 4S como candidata para autonomia. | **PROPOSTA.** Capacidade, formato e conector precisam de confirmação. |
 | Vídeo FPV | IMX335, placa processadora de vídeo e módulo RF | SSC338Q + IMX335/OpenIPC com WFB-ng como referência. BL-M8812EU2 é candidato a rádio na variante compatível. Placa exata, lado de uso e quantidades pendentes. [Estudo de vídeo](03-video.md) |
-| Filmagem local | Módulo de câmera reaproveitado do iPhone, host Rockchip dedicado (modelo e marca exata a confirmar) com MIPI e armazenamento a bordo | **CONFIRMADO** como arquitetura pretendida. Sensor, modelo do host, adaptador, armazenamento, alimentação e massa em pesquisa. Sua instalação depende da validação do subsistema. |
+| Filmagem local | Módulo de câmera reaproveitado do iPhone, host Rockchip dedicado (modelo e marca exata a confirmar) com MIPI e armazenamento a bordo | **ADIADO** no Spectre em 18/12/2026. Fora do frame, da massa e da montagem atuais. Pesquisa em paralelo; poderá entrar depois por um nariz modular. |
 
 ### Especificações de catálogo da Cube e dos motores
 
@@ -73,13 +74,9 @@ flowchart LR
   SOC -->|USB se confirmado na placa| VTX
   FC -.->|OSD opcional via UART| SOC
   VTX -->|WFB-ng| GCS[Recepção de vídeo / Linux em terra]
-  BAT --> RECPWR[Alimentação do gravador a dimensionar]
-  RECPWR --> REC[Host dedicado ao iPhone a validar]
-  IPH[Módulo de câmera do iPhone] --> REC
-  REC --> SD[Armazenamento a bordo]
 ```
 
-O diagrama representa funções. A implementação da alimentação de vídeo pode usar o BEC da Cube ou um regulador dedicado, conforme a medição do conjunto. O controle ELRS e a FC precisam funcionar com o vídeo desligado. A conexão opcional para OSD leva informações da FC ao vídeo. O autor definiu um host dedicado ao gravador local, cuja implementação será validada em paralelo com o FPV.
+O diagrama representa funções. A implementação da alimentação de vídeo pode usar o BEC da Cube ou um regulador dedicado, conforme a medição do conjunto. O controle ELRS e a FC precisam funcionar com o vídeo desligado. A conexão opcional para OSD leva informações da FC ao vídeo. O gravador do iPhone com host dedicado foi retirado do diagrama em 18/12/2026, quando sua integração no Spectre foi adiada. A arquitetura dele segue em [03-video.md](03-video.md#arquitetura-de-pilotagem-e-filmagem).
 
 | Ligação | Interface de projeto | Conferência antes da montagem |
 |---|---|---|
@@ -87,7 +84,6 @@ O diagrama representa funções. A implementação da alimentação de vídeo po
 | Cube → quatro motores | Saídas do ESC integrado. A ficha lista JST de 1,25 mm para os motores. | Confirmar os plugues do lote. Registrar a posição de cada motor no frame, seu número no Betaflight e o sentido de giro antes de colocar as hélices. |
 | GPS → Cube | UART1 como primeira proposta, com UART2 disponível na ficha. A UART3 atende o ELRS interno. | Conferir revisão da FC, alimentação, níveis lógicos, pinagem e baud rate do módulo. |
 | Sensor → processador de vídeo | Sensor, lente, cabo flex e placa vendidos ou documentados como compatíveis. | Conferir peça e revisão, conector, encaixe do flex, driver e firmware. A pesquisa do módulo de iPhone segue em paralelo. |
-| Módulo do iPhone → gravador local | Interface elétrica a identificar, host dedicado com ISP/encoder e armazenamento compatível. | Confirmar sensor, pinagem, alimentação, driver, capacidade de gravação e recuperação dos arquivos. |
 | Processador → rádio de vídeo | USB candidato para o BL-M8812EU2, com alimentação conforme o módulo. | Confirmar host USB da placa, firmware/driver, alimentação, dissipação e antenas. Conferir o SKU do módulo no carrinho da estação e a quantidade necessária para cada ponta. |
 | Cube → processador de vídeo | UART4 e MSP DisplayPort se o conjunto escolhido suportar OSD. | Confirmar pinagem, níveis lógicos e suporte nas versões de Betaflight e OpenIPC escolhidas. |
 | PC → Cube | USB via adaptador da Cube 3IN1, listado no kit do fabricante. | Conferir conteúdo do anúncio e reservar acesso ao conector com a aeronave montada. |
@@ -101,8 +97,8 @@ A tabela usa a documentação da controladora e dos sistemas de GPS e vídeo. [B
 | Posição | Elementos e verificação de encaixe |
 |---|---|
 | Centro | Cube em amortecedores, com montagem de 26 × 26 mm e corpo de 33,2 × 33,2 mm de catálogo. Confirmar a altura da placa montada, o espaço para os plugues laterais e o acesso ao USB. A orientação da placa e dos eixos precisa constar no CAD e na configuração de voo. |
-| Nariz | IMX335 em suporte lateral removível, com placa inferior recuada para liberar o campo abaixo da lente. Prever segundo encaixe para a câmera do iPhone, comparando montagem superior, inferior e lado a lado. Verificar a imagem das duas lentes instaladas, seus ângulos, cabos e o espaço dos aros dianteiros. |
-| Região central e traseira | Reservar envelope ventilado para a placa de vídeo e o transmissor. Estudar espaço adicional para o gravador e acesso ao armazenamento local. A posição final depende dos cabos das câmeras, antenas, conectores e dissipação. |
+| Nariz | Módulo frontal removível com a IMX335 em suporte lateral e placa inferior recuada para liberar o campo abaixo da lente. Interface de fixação e passagem do flex padronizadas, para trocar o módulo inteiro. Verificar a imagem com a lente instalada, o ângulo, o cabo e o espaço dos aros dianteiros. |
+| Região central e traseira | Reservar envelope ventilado para a placa de vídeo e o transmissor. A posição final depende do cabo da câmera, das antenas, dos conectores e da dissipação. |
 | Parte superior, perto do centro | Bateria com cintas, retenção contra deslizamento e espaço para ajuste longitudinal. Validar centro de gravidade com cada pack proposto. |
 | Traseira ou suporte elevado | GPS e saídas das antenas em suportes próprios. Verificar afastamento de fontes de ruído, rota dos cabos, alívio de tração e folga das hélices. |
 | Braços | Motores e fios fixados fora dos discos das hélices. Conferir furação, comprimento de parafusos e profundidade disponível no motor. |
@@ -115,13 +111,12 @@ Em 16/12/2026 foram pesquisados modelos comerciais para estimar volumes. A revis
 | Sistema a posicionar | Plano original | Referência dimensional provisória para CAD |
 |---|---|---|
 | Câmera FPV no nariz | IMX335 pretendida para pilotagem | Módulo IMX335 do Thinker com face de **14 × 14 mm**. Reservar profundidade para lente, inclinação, encaixe no suporte e saída do flex. [OpenIPC](https://docs.openipc.org/hardware/openipc/vtx/fpv-thinker-aio/#camera-options) |
-| Segunda câmera e gravador | Módulo de iPhone para gravação a bordo | Dimensões e furação a medir. Incluir lente, flex, adaptador, processador, alimentação, armazenamento e espaço de acesso. |
 | Placa processadora de vídeo | SSC338Q como SoC de referência; SSC30KQ como alternativa econômica. Placa específica a selecionar conforme [estudo de vídeo](03-video.md). | Comparativo com o Thinker Base, exemplo comercial de placa SSC338Q de **25 × 25 mm**. Furação **20 × 20 mm** na PCB e **25,5 × 25,5 mm** com dissipador. Massa de referência de aproximadamente **13,4 g** com câmera e dissipador. [OpenIPC](https://docs.openipc.org/hardware/openipc/vtx/fpv-thinker-aio/) |
 | Rádio de vídeo | BL-M8812EU2 como candidato anterior; quantidade e lado de uso a confirmar | Placa de **32 × 32 × 3,4 mm**, USB 2.0, banda de 5 GHz e alimentação de 5 V. Reservar dissipação, cabos, suporte e duas saídas de antena IPEX/MHF-1. O rádio ELRS de controle é integrado à Cube e tem sua própria antena. [LB-LINK](https://www.lb-link.com/M8812EU2-2T2R-802-11a-n-ac-WiFi-Module-pd548696668.html) · [OpenIPC](https://docs.openipc.org/use-cases/fpv/net-cards/rtl8812eu/#bl-m8812eu2) |
 | GPS | Incluir GPS; modelo a selecionar | Flywoo GOKU GM10 Nano V3.1 como exemplo pesquisado, **12 × 16 × 4,5 mm** e **2,5 g**. Reservar suporte e saída do chicote para a UART da Cube. [Flywoo](https://flywoo.net/products/goku-gm10-nano-v3.1-gps) |
 | Bateria e distribuição | LiPo 4S compacta como proposta de referência; Li-ion 4S como candidata à autonomia | GNB LiPo 4S 850 mAh, **64 × 30 × 31 mm**. Incluir cinta, plugue XT30, cabo de balanceamento e ajuste de posição do pack. Reservar volume para capacitor, isolamento e regulador separado se os testes de alimentação indicarem necessidade. [Gaoneng](https://www.gaoneng.shop/products/gaoneng-gnb-4s-14.8v-850mah-80c-xt30-lipo-battery) |
 
-Fazer vista superior e lateral com todos os volumes instalados, inclusive curso de retirada da bateria e acesso aos plugues. Comparar placa de vídeo e rádio lado a lado ou em níveis diferentes antes de fechar largura, altura e rota de ventilação. Estudar um suporte removível para cada câmera, começando por comparar o empilhamento vertical com o arranjo lado a lado. A geometria final dependerá das dimensões e do campo de visão das duas lentes. O espaço para a segunda câmera e seu gravador será refinado com o desenvolvimento experimental, preservando a possibilidade de montagem apenas do FPV.
+Fazer vista superior e lateral com todos os volumes instalados, inclusive curso de retirada da bateria e acesso aos plugues. Comparar placa de vídeo e rádio lado a lado ou em níveis diferentes antes de fechar largura, altura e rota de ventilação. A geometria final dependerá das dimensões e do campo de visão da lente da IMX335. A segunda câmera não tem espaço reservado no frame desde 18/12/2026. Se for retomada, entra por uma nova versão do módulo do nariz.
 
 No levantamento, registrar dimensões em milímetros a partir do centro do frame e da direção do nariz. As hélices HQProp de 3,5″ têm diâmetro nominal de 88,9 mm, antes da folga de projeto. Para cada módulo, anotar fonte da cota, contorno incluindo componentes, altura, posição dos furos, conector com plugue instalado, espaço para retirar o plugue e massa. Cotar folga dos discos das hélices, acesso de ferramenta, troca de câmera/bateria, proteção contra atrito dos cabos e isolamento elétrico entre placas e estrutura. [Ficha da HQProp T3.5×2×3 na DarwinFPV](https://darwinfpv.com/products/darwinfpv-hqprop-t3-5x2x3grey-propeller)
 
@@ -134,6 +129,18 @@ Comparar uma base monobloco com uma de braços substituíveis usando massa previ
 No modelo simplificado em planta, com os discos nominais de 88,9 mm, o pack de referência centrado de 64 × 30 mm deixa cerca de 1,9 mm de distância até o disco mais próximo. O envelope de 32 × 32 mm do rádio, centrado 16 mm atrás do centro do frame, deixa cerca de 1,0 mm. Esses valores são cálculos geométricos antes das folgas, tolerâncias e volumes reais. A sobreposição das projeções da bateria, Cube e vídeo representa a hipótese de montagem em alturas distintas.
 
 Para evoluir o primeiro CAD, fechar a disposição das placas, a bateria de referência e a posição dos motores. Levantar as alturas instaladas, os dissipadores, a câmera e sua lente, dimensões e saídas do GPS, espaço dos conectores, antenas, cabos e fixações. Depois comparar as versões de braços e revisar a folga tridimensional com as hélices.
+
+### Modularidade
+
+**CONFIRMADO pelo autor · 18/12/2026.** A modularidade é o critério principal para escolher a geometria. São três módulos:
+
+| Módulo | Intenção do autor | O que o projeto precisa resolver |
+|---|---|---|
+| Braços substituíveis | Trocar um braço com seu motor sem refazer o frame | Junta braço–corpo (por exemplo, braço preso entre placas), número e posição dos parafusos, rigidez e folga da junta, passagem dos fios do motor e custo de reposição. |
+| Aros removíveis | Tirar ou pôr os aros sem desmontar os braços, para voar com ou sem proteção | Fixação independente do braço, acesso aos parafusos ou presilhas, rigidez do aro sozinho, massa e efeito na inércia com e sem aros. |
+| Nariz como módulo | Trocar o conjunto da câmera inteiro | Interface frontal padronizada (furação, passagem do flex, conector), campo de visão livre com e sem aros e espaço para uma versão futura com segunda câmera. |
+
+O tamanho do frame fica livre. O estudo de geometria deverá calcular a menor distância entre motores que atende a cada arranjo com esses módulos. O cálculo será feito depois que os componentes de volume forem selecionados. **PROPOSTA:** as interfaces e a forma de fixação serão definidas no estudo de geometria.
 
 ### Geometrias em comparação
 
@@ -179,7 +186,6 @@ Exemplo geométrico preliminar para comparar espaço, com disco de estudo de 90 
 | Hélices | TBD |
 | GPS + fios | TBD |
 | SoC/sensor/lente/radio/antena | TBD |
-| Segunda câmera, gravador, armazenamento e suportes | TBD |
 | Alimentação e fixações | TBD |
 | Bateria LiPo | TBD |
 | Bateria Li-ion | TBD |
@@ -206,6 +212,10 @@ A lista da montagem precisa indicar, por ligação, origem, destino, conector, p
 
 ## Decisões para a revisão
 
-1. Revisar True X, Wide X, Stretch X, Deadcat, H e Plus com o autor. Definir os critérios de visão, espaço, manobrabilidade, reparo e resistência antes de escolher o desenho.
-2. Identificar a LiPo 4S candidata e medir seu envelope para projetar a retenção. Comparar a segunda bateria com os mesmos critérios de massa, encaixe e manobrabilidade.
-3. Após confirmar os modelos de GPS e vídeo, escolher a disposição do conjunto e a alimentação do vídeo. A rota SSC338Q + IMX335 serve de referência técnica para FPV. Em paralelo, medir o módulo de iPhone e estudar os encaixes, a eletrônica e o armazenamento do gravador local.
+**Ordem decidida pelo autor em 18/12/2026:** fechar primeiro os componentes que definem os volumes e depois escolher a geometria.
+
+1. **Componentes de volume.** Selecionar a bateria de referência (LiPo 4S; Li-ion 4S como estimativa), a placa de vídeo com IMX335 e lente com FOV publicado, o rádio de vídeo, o GPS e a reserva para o regulador do vídeo. A rota SSC338Q + IMX335 serve de referência técnica para o FPV.
+2. **Geometria modular.** Com esses envelopes, comparar True X, Wide X, Stretch X, Deadcat, H e Plus pelos critérios de [modularidade](#modularidade), e depois por visão, espaço, manobrabilidade e resistência. Calcular a menor distância entre motores com e sem aros.
+3. **Disposição e alimentação.** Escolher a disposição do conjunto e a alimentação do vídeo, a validar em bancada.
+
+A câmera do iPhone e o gravador não entram nesta revisão (adiados em 18/12/2026).

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 — Spectre: iPhone adiado, componentes antes da geometria e modularidade
+
+- Câmera do iPhone, gravador e host retirados do Spectre por decisão do autor, pois o desenvolvimento vai demorar mais que o resto. O objetivo continua como pesquisa paralela em `docs/03-video.md`. Frame, diagrama funcional, ligações, encaixes e balanço de massa passam a considerar só o FPV com IMX335.
+- Registrada a ordem de trabalho: fechar os componentes que definem volumes antes de escolher a geometria.
+- Registrada a modularidade como critério principal da geometria: braços substituíveis, aros removíveis e nariz como módulo. Nova seção "Modularidade" em `docs/01-drone.md`. Site, README, roadmap e decisões atualizados.
+
 ## 2026-12-18 — FPV e filmagem a bordo simultâneos
 
 - Registrado o objetivo de usar a IMX335 para FPV e o módulo de iPhone para gravação local durante o voo. Atualizados o plano de vídeo, o posicionamento no frame, o diagrama funcional, o levantamento de massa, o roadmap e o site. A eletrônica e as dimensões do gravador experimental seguem em pesquisa.
