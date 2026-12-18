@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1170" viewBox="0 0 1300 1170" role="img" aria-labelledby="title description">
+  <title id="title">Spectre — geometrias dimensionadas com aros</title>
+  <desc id="description">Seis geometrias na menor distância entre motores que respeita as margens de estudo com aros removíveis. Mostra discos, aros, volumes centrais projetados e o campo de visão horizontal livre a partir da câmera. Gerado por scripts/spectre-geometria.mjs.</desc>
+  <defs><style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; fill: #182e3e; }
+    .title { font-size: 30px; font-weight: 700; } .heading { font-size: 20px; font-weight: 700; }
+    .small { font-size: 13px; fill: #526575; } .tiny { font-size: 11px; fill: #526575; }
+    .disc { fill: #e2f0f5; stroke: #8ab3c5; stroke-width: 1; stroke-dasharray: 4 3; }
+    .ring { fill: none; stroke: #324b5a; stroke-width: 2.63; stroke-opacity: .55; }
+    .vol { fill: #d8e3eb; fill-opacity: .55; stroke: #647c8e; stroke-width: 1; }
+    .hyp { fill: #fff3d6; fill-opacity: .6; stroke: #ac7a22; stroke-width: 1; stroke-dasharray: 5 3; }
+    .arm { stroke: #647c8e; stroke-width: 7; stroke-linecap: round; }
+    .motor { fill: #607988; stroke: #324b5a; stroke-width: 1; }
+    .fov { fill: #f8cd65; fill-opacity: .25; stroke: #ccaf65; stroke-width: 1; stroke-dasharray: 5 4; }
+  </style></defs>
+  <rect width="1300" height="1170" fill="#f0f4f6"/>
+  <text x="24" y="44" class="title">Geometrias dimensionadas · Spectre</text>
+  <text x="24" y="70" class="small">Menor distância entre motores com aros (Ø102,5 mm externo) e margens de 3,0 mm · escala comum · frente para cima · estimativa em planta, 2026-12-18</text>
+  <text x="24" y="90" class="small">Tracejado laranja = volume com cota HIPOTÉTICA (medir). Cinza = cota de catálogo ou proposta. Leque amarelo = FOV horizontal livre dos aros.</text>
+  <g>
+    <rect x="26" y="110" width="408" height="486" rx="10" fill="#fff" stroke="#c9d6df"/>
+    <text x="42" y="140" class="heading">True X</text>
+    <path class="fov" d="M 230 277.775 L 181.1 196.3 A 95 95 0 0 1 278.9 196.3 Z"/>
+    <line class="arm" x1="230" y1="335" x2="301.0" y2="264.0"/>
+    <line class="arm" x1="230" y1="335" x2="301.0" y2="406.0"/>
+    <line class="arm" x1="230" y1="335" x2="159.0" y2="406.0"/>
+    <line class="arm" x1="230" y1="335" x2="159.0" y2="264.0"/>
+    <rect class="vol" x="210.6" y="300.9" width="38.9" height="68.3"/>
+    <rect class="vol" x="212.6" y="317.6" width="34.9" height="34.9"/>
+    <rect class="hyp" x="210.1" y="315.1" width="39.9" height="39.9"/>
+    <rect class="vol" x="213.2" y="335.0" width="33.6" height="33.6"/>
+    <rect class="vol" x="223.7" y="368.6" width="12.6" height="16.8"/>
+    <rect class="hyp" x="214.3" y="277.8" width="31.5" height="23.1"/>
+    <circle class="disc" cx="301.0" cy="264.0" r="47.0"/>
+    <circle class="ring" cx="301.0" cy="264.0" r="52.5"/>
+    <circle class="motor" cx="301.0" cy="264.0" r="9.6"/>
+    <circle class="disc" cx="301.0" cy="406.0" r="47.0"/>
+    <circle class="ring" cx="301.0" cy="406.0" r="52.5"/>
+    <circle class="motor" cx="301.0" cy="406.0" r="9.6"/>
+    <circle class="disc" cx="159.0" cy="406.0" r="47.0"/>
+    <circle class="ring" cx="159.0" cy="406.0" r="52.5"/>
+    <circle class="motor" cx="159.0" cy="406.0" r="9.6"/>
+    <circle class="disc" cx="159.0" cy="264.0" r="47.0"/>
+    <circle class="ring" cx="159.0" cy="264.0" r="52.5"/>
+    <circle class="motor" cx="159.0" cy="264.0" r="9.6"/>
+    <text x="42" y="522" class="small">R = 95,7 mm · diagonal eq. 191,3 mm · externo 237,8 × 237,8 mm</text>
+    <text x="42" y="540" class="small">Sem aros: R = 87,9 mm · FOV livre dos aros: 61,9°</text>
+    <text x="42" y="558" class="tiny">Limita: Módulo do nariz (câmera + suporte).</text>
+    <text x="42" y="574" class="tiny">Quadrado simétrico.</text>
+  </g>
+  <g>
+    <rect x="446" y="110" width="408" height="486" rx="10" fill="#fff" stroke="#c9d6df"/>
+    <text x="462" y="140" class="heading">Wide X</text>
+    <path class="fov" d="M 650 277.775 L 578.9 214.8 A 95 95 0 0 1 721.1 214.8 Z"/>
+    <line class="arm" x1="650" y1="335" x2="729.1" y2="279.6"/>
+    <line class="arm" x1="650" y1="335" x2="729.1" y2="390.4"/>
+    <line class="arm" x1="650" y1="335" x2="570.9" y2="390.4"/>
+    <line class="arm" x1="650" y1="335" x2="570.9" y2="279.6"/>
+    <rect class="vol" x="630.6" y="300.9" width="38.9" height="68.3"/>
+    <rect class="vol" x="632.6" y="317.6" width="34.9" height="34.9"/>
+    <rect class="hyp" x="630.0" y="315.1" width="39.9" height="39.9"/>
+    <rect class="vol" x="633.2" y="335.0" width="33.6" height="33.6"/>
+    <rect class="vol" x="643.7" y="368.6" width="12.6" height="16.8"/>
+    <rect class="hyp" x="634.3" y="277.8" width="31.5" height="23.1"/>
+    <circle class="disc" cx="729.1" cy="279.6" r="47.0"/>
+    <circle class="ring" cx="729.1" cy="279.6" r="52.5"/>
+    <circle class="motor" cx="729.1" cy="279.6" r="9.6"/>
+    <circle class="disc" cx="729.1" cy="390.4" r="47.0"/>
+    <circle class="ring" cx="729.1" cy="390.4" r="52.5"/>
+    <circle class="motor" cx="729.1" cy="390.4" r="9.6"/>
+    <circle class="disc" cx="570.9" cy="390.4" r="47.0"/>
+    <circle class="ring" cx="570.9" cy="390.4" r="52.5"/>
+    <circle class="motor" cx="570.9" cy="390.4" r="9.6"/>
+    <circle class="disc" cx="570.9" cy="279.6" r="47.0"/>
+    <circle class="ring" cx="570.9" cy="279.6" r="52.5"/>
+    <circle class="motor" cx="570.9" cy="279.6" r="9.6"/>
+    <text x="462" y="522" class="small">R = 92,0 mm · diagonal eq. 183,9 mm · externo 253,2 × 208,0 mm</text>
+    <text x="462" y="540" class="small">Sem aros: R = 80,6 mm · FOV livre dos aros: 97,0°</text>
+    <text x="462" y="558" class="tiny">Limita: Entre hélices vizinhas.</text>
+    <text x="462" y="574" class="tiny">Largura/comprimento ≈ 1,43.</text>
+  </g>
+  <g>
+    <rect x="866" y="110" width="408" height="486" rx="10" fill="#fff" stroke="#c9d6df"/>
+    <text x="882" y="140" class="heading">Stretch X</text>
+    <path class="fov" d="M 1070 277.775 L 1048.6 185.2 A 95 95 0 0 1 1091.4 185.2 Z"/>
+    <line class="arm" x1="1070" y1="335" x2="1132.7" y2="245.5"/>
+    <line class="arm" x1="1070" y1="335" x2="1132.7" y2="424.5"/>
+    <line class="arm" x1="1070" y1="335" x2="1007.3" y2="424.5"/>
+    <line class="arm" x1="1070" y1="335" x2="1007.3" y2="245.5"/>
+    <rect class="vol" x="1050.6" y="300.9" width="38.9" height="68.3"/>
+    <rect class="vol" x="1052.6" y="317.6" width="34.9" height="34.9"/>
+    <rect class="hyp" x="1050.0" y="315.1" width="39.9" height="39.9"/>
+    <rect class="vol" x="1053.2" y="335.0" width="33.6" height="33.6"/>
+    <rect class="vol" x="1063.7" y="368.6" width="12.6" height="16.8"/>
+    <rect class="hyp" x="1054.3" y="277.8" width="31.5" height="23.1"/>
+    <circle class="disc" cx="1132.7" cy="245.5" r="47.0"/>
+    <circle class="ring" cx="1132.7" cy="245.5" r="52.5"/>
+    <circle class="motor" cx="1132.7" cy="245.5" r="9.6"/>
+    <circle class="disc" cx="1132.7" cy="424.5" r="47.0"/>
+    <circle class="ring" cx="1132.7" cy="424.5" r="52.5"/>
+    <circle class="motor" cx="1132.7" cy="424.5" r="9.6"/>
+    <circle class="disc" cx="1007.3" cy="424.5" r="47.0"/>
+    <circle class="ring" cx="1007.3" cy="424.5" r="52.5"/>
+    <circle class="motor" cx="1007.3" cy="424.5" r="9.6"/>
+    <circle class="disc" cx="1007.3" cy="245.5" r="47.0"/>
+    <circle class="ring" cx="1007.3" cy="245.5" r="52.5"/>
+    <circle class="motor" cx="1007.3" cy="245.5" r="9.6"/>
+    <text x="882" y="522" class="small">R = 104,1 mm · diagonal eq. 208,2 mm · externo 221,9 × 273,0 mm</text>
+    <text x="882" y="540" class="small">Sem aros: R = 97,1 mm · FOV livre dos aros: 26,0°</text>
+    <text x="882" y="558" class="tiny">Limita: Módulo do nariz (câmera + suporte).</text>
+    <text x="882" y="574" class="tiny">Comprimento/largura ≈ 1,43.</text>
+  </g>
+  <g>
+    <rect x="26" y="610" width="408" height="486" rx="10" fill="#fff" stroke="#c9d6df"/>
+    <text x="42" y="640" class="heading">Deadcat</text>
+    <path class="fov" d="M 230 777.775 L 151.1 724.9 A 95 95 0 0 1 308.9 724.9 Z"/>
+    <line class="arm" x1="230" y1="835" x2="311.3" y2="788.1"/>
+    <line class="arm" x1="230" y1="835" x2="296.4" y2="901.4"/>
+    <line class="arm" x1="230" y1="835" x2="163.6" y2="901.4"/>
+    <line class="arm" x1="230" y1="835" x2="148.7" y2="788.1"/>
+    <rect class="vol" x="210.6" y="800.9" width="38.9" height="68.3"/>
+    <rect class="vol" x="212.6" y="817.6" width="34.9" height="34.9"/>
+    <rect class="hyp" x="210.1" y="815.0" width="39.9" height="39.9"/>
+    <rect class="vol" x="213.2" y="835.0" width="33.6" height="33.6"/>
+    <rect class="vol" x="223.7" y="868.6" width="12.6" height="16.8"/>
+    <rect class="hyp" x="214.3" y="777.8" width="31.5" height="23.1"/>
+    <circle class="disc" cx="311.3" cy="788.1" r="47.0"/>
+    <circle class="ring" cx="311.3" cy="788.1" r="52.5"/>
+    <circle class="motor" cx="311.3" cy="788.1" r="9.6"/>
+    <circle class="disc" cx="296.4" cy="901.4" r="47.0"/>
+    <circle class="ring" cx="296.4" cy="901.4" r="52.5"/>
+    <circle class="motor" cx="296.4" cy="901.4" r="9.6"/>
+    <circle class="disc" cx="163.6" cy="901.4" r="47.0"/>
+    <circle class="ring" cx="163.6" cy="901.4" r="52.5"/>
+    <circle class="motor" cx="163.6" cy="901.4" r="9.6"/>
+    <circle class="disc" cx="148.7" cy="788.1" r="47.0"/>
+    <circle class="ring" cx="148.7" cy="788.1" r="52.5"/>
+    <circle class="motor" cx="148.7" cy="788.1" r="9.6"/>
+    <text x="42" y="1022" class="small">R = 89,4 mm · diagonal eq. 178,8 mm · externo 257,4 × 210,4 mm</text>
+    <text x="42" y="1040" class="small">Sem aros: R = 82,8 mm · FOV livre dos aros: 112,3°</text>
+    <text x="42" y="1058" class="tiny">Limita: Baia da bateria (LiPo 850 e 18650 4S1P 2×2).</text>
+    <text x="42" y="1074" class="tiny">Dianteiros a 60°, traseiros a 135°.</text>
+  </g>
+  <g>
+    <rect x="446" y="610" width="408" height="486" rx="10" fill="#fff" stroke="#c9d6df"/>
+    <text x="462" y="640" class="heading">H</text>
+    <path class="fov" d="M 650 777.775 L 578.9 714.8 A 95 95 0 0 1 721.1 714.8 Z"/>
+    <line class="arm" x1="650" y1="835" x2="729.1" y2="779.6"/>
+    <line class="arm" x1="650" y1="835" x2="729.1" y2="890.4"/>
+    <line class="arm" x1="650" y1="835" x2="570.9" y2="890.4"/>
+    <line class="arm" x1="650" y1="835" x2="570.9" y2="779.6"/>
+    <rect class="vol" x="630.6" y="800.9" width="38.9" height="68.3"/>
+    <rect class="vol" x="632.6" y="817.6" width="34.9" height="34.9"/>
+    <rect class="hyp" x="630.0" y="815.0" width="39.9" height="39.9"/>
+    <rect class="vol" x="633.2" y="835.0" width="33.6" height="33.6"/>
+    <rect class="vol" x="643.7" y="868.6" width="12.6" height="16.8"/>
+    <rect class="hyp" x="634.3" y="777.8" width="31.5" height="23.1"/>
+    <circle class="disc" cx="729.1" cy="779.6" r="47.0"/>
+    <circle class="ring" cx="729.1" cy="779.6" r="52.5"/>
+    <circle class="motor" cx="729.1" cy="779.6" r="9.6"/>
+    <circle class="disc" cx="729.1" cy="890.4" r="47.0"/>
+    <circle class="ring" cx="729.1" cy="890.4" r="52.5"/>
+    <circle class="motor" cx="729.1" cy="890.4" r="9.6"/>
+    <circle class="disc" cx="570.9" cy="890.4" r="47.0"/>
+    <circle class="ring" cx="570.9" cy="890.4" r="52.5"/>
+    <circle class="motor" cx="570.9" cy="890.4" r="9.6"/>
+    <circle class="disc" cx="570.9" cy="779.6" r="47.0"/>
+    <circle class="ring" cx="570.9" cy="779.6" r="52.5"/>
+    <circle class="motor" cx="570.9" cy="779.6" r="9.6"/>
+    <text x="462" y="1022" class="small">R = 92,0 mm · diagonal eq. 183,9 mm · externo 253,2 × 208,0 mm</text>
+    <text x="462" y="1040" class="small">Sem aros: R = 80,6 mm · FOV livre dos aros: 97,0°</text>
+    <text x="462" y="1058" class="tiny">Limita: Entre hélices vizinhas.</text>
+    <text x="462" y="1074" class="tiny">Mesmas posições do Wide X; difere na estrutura (travessas).</text>
+  </g>
+  <g>
+    <rect x="866" y="610" width="408" height="486" rx="10" fill="#fff" stroke="#c9d6df"/>
+    <text x="882" y="640" class="heading">Plus (+)</text>
+    <path class="fov" d="M 1070 777.775 L 1070.0 682.8 A 95 95 0 0 1 1070.0 682.8 Z"/>
+    <line class="arm" x1="1070" y1="835" x2="1070.0" y2="720.8"/>
+    <line class="arm" x1="1070" y1="835" x2="1184.2" y2="835.0"/>
+    <line class="arm" x1="1070" y1="835" x2="1070.0" y2="949.2"/>
+    <line class="arm" x1="1070" y1="835" x2="955.8" y2="835.0"/>
+    <rect class="vol" x="1050.6" y="800.9" width="38.9" height="68.3"/>
+    <rect class="vol" x="1052.6" y="817.6" width="34.9" height="34.9"/>
+    <rect class="hyp" x="1050.0" y="815.0" width="39.9" height="39.9"/>
+    <rect class="vol" x="1053.2" y="835.0" width="33.6" height="33.6"/>
+    <rect class="vol" x="1063.7" y="868.6" width="12.6" height="16.8"/>
+    <rect class="hyp" x="1054.3" y="777.8" width="31.5" height="23.1"/>
+    <circle class="disc" cx="1070.0" cy="720.8" r="47.0"/>
+    <circle class="ring" cx="1070.0" cy="720.8" r="52.5"/>
+    <circle class="motor" cx="1070.0" cy="720.8" r="9.6"/>
+    <circle class="disc" cx="1184.2" cy="835.0" r="47.0"/>
+    <circle class="ring" cx="1184.2" cy="835.0" r="52.5"/>
+    <circle class="motor" cx="1184.2" cy="835.0" r="9.6"/>
+    <circle class="disc" cx="1070.0" cy="949.2" r="47.0"/>
+    <circle class="ring" cx="1070.0" cy="949.2" r="52.5"/>
+    <circle class="motor" cx="1070.0" cy="949.2" r="9.6"/>
+    <circle class="disc" cx="955.8" cy="835.0" r="47.0"/>
+    <circle class="ring" cx="955.8" cy="835.0" r="52.5"/>
+    <circle class="motor" cx="955.8" cy="835.0" r="9.6"/>
+    <text x="882" y="1022" class="small">R = 108,8 mm · diagonal eq. 217,5 mm · externo 320,0 × 320,0 mm</text>
+    <text x="882" y="1040" class="small">Sem aros: R = 102,3 mm · FOV livre dos aros: 0,0°</text>
+    <text x="882" y="1058" class="tiny">Limita: Módulo do nariz (câmera + suporte).</text>
+    <text x="882" y="1074" class="tiny">Motor dianteiro no eixo da câmera.</text>
+  </g>
+  <text x="24" y="1148" class="tiny">Estimativa geométrica para escolher a geometria. Alturas, tolerâncias, fixação dos aros, juntas dos braços, deformação e resistência ficam para o CAD 3D e os ensaios.</text>
+</svg>

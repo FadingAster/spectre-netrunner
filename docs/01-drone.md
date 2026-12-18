@@ -124,7 +124,7 @@ Fontes: [wiki SigmaStar](https://github.com/OpenIPC/wiki/blob/master/en/fpv-sigm
 - **Alimentação.** A versão de 12 V traz a placa de interface (energia e Ethernet), útil na bancada e removível no voo. No drone: regulador 4S → tensão do módulo (provavelmente 12 V, a confirmar). O EU2 pede **5 V acima de 3 A** com dissipador e ventoinha. **Consequência para o CAD:** reservar volume e fixação para dois reguladores, ou um só se o módulo aceitar 5 V, além do resfriamento do rádio.
 - **Ligação do EU2.** D+ e D− em par trançado até a USB do MC800S, mais GND comum. Os 5 V do rádio vêm do regulador.
 - **IR-cut.** O filtro mecânico deve ficar na posição diurna. Configurar no OpenIPC e conferir as cores na bancada.
-- **Lente e FOV.** Estimativa para a lente retilínea de 2,8 mm na largura do sensor (3864 × 1,45 µm ≈ 5,6 mm): **~90° na horizontal** e ~98° na diagonal. As lentes de 3,6, 4 e 6 mm dão ~76°, ~70° e ~50°. Bem menos aberto que os ~140° da câmera FPV da Thinker. Se a montagem for M12, avaliar depois uma lente FPV grande-angular. A distorção da lente real altera esses valores.
+- **Lente e FOV.** Estimativa para a lente retilínea de 2,8 mm na largura do sensor (3864 × 1,45 µm ≈ 5,6 mm): **~90° na horizontal** e ~98° na diagonal. As lentes de 3,6, 4 e 6 mm dão ~76°, ~70° e ~50°. Bem menos aberto que os ~140° da câmera FPV da Thinker. A distorção da lente real altera esses valores. **Observado pelo autor nas fotos do anúncio (18/12/2026):** o suporte rosqueado da lente só aparece na versão com lente. **Decisão:** comprar com a lente de 2,8 mm, que garante imagem na bancada e fica de reserva. **PROPOSTA:** depois comprar uma lente M12 grande-angular de FPV para formato 1/2,8″ ou maior, em geral com distância focal entre 1,7 e 2,1 mm. Confirmar antes que a rosca é M12 (cerca de 12 mm) e usar o FOV informado pelo fabricante da lente. Lentes grande-angulares são mais longas e alteram o comprimento do módulo do nariz.
 - **Superado em 18/12/2026.** A SSC30KQ + IMX335 tinha como riscos o processador de um núcleo (relato de que o WFB "mal roda"), o driver do EU2 numa flash pequena e o regulador dedicado. Continua como alternativa econômica. [OpenFPV](https://openfpv.com.ua/en/hardware/vtx/sigmastar-ssc30kq) · [OpenIPC SSC30KQ](https://openipc.org/cameras/vendors/sigmastar/socs/ssc30kq)
 
 #### Comparação LiPo e Li-ion
@@ -192,6 +192,21 @@ A [prancha de geometrias e resistência](../hardware/drone/geometrias-frame.svg)
 | Deadcat | Motores dianteiros deslocados para fora e para trás em relação ao X | Favorecer o campo de visão frontal. Conferir centro de gravidade, alavancas diferentes e resposta da Cube com a geometria assimétrica. |
 | H | Duas travessas ligadas por corpo central | Acesso e espaço para os módulos. A distribuição das massas, rigidez das juntas e vibração determinam as consequências para o voo. |
 | Plus (+) | Um motor à frente, outro atrás e dois nas laterais | Configuração própria no mixer. Conferir a interferência do motor frontal no campo da câmera. |
+
+#### Dimensionamento preliminar (18/12/2026)
+
+**ESTIMATIVA** gerada por `node scripts/spectre-geometria.mjs --svg` ([prancha](../hardware/drone/geometrias-dimensionadas.svg)). Disco de 89,5 mm, aro removível de Ø102,5 mm externo e margens de 3 mm (hipóteses de estudo). A placa MC800S e o módulo do nariz entram com cotas **HIPOTÉTICAS** até a medição. O modelo é em planta e conservador: a câmera fica acima do plano das hélices e inclinada, o que tende a liberar mais ângulo que o calculado.
+
+| Geometria | Diagonal eq. com aros (mm) | Externo com aros (mm) | FOV horizontal livre dos aros | Restrição limitante |
+|---|---:|---|---:|---|
+| True X | 191 | 238 × 238 | ~62° | Módulo do nariz |
+| Wide X | 184 | 253 × 208 | ~97° | Entre hélices vizinhas |
+| Stretch X | 208 | 222 × 273 | ~26° | Módulo do nariz |
+| Deadcat | 179 | 257 × 210 | ~112° | Baia da bateria |
+| H (posições do Wide X) | 184 | 253 × 208 | ~97° | Entre hélices vizinhas |
+| Plus | 218 | 320 × 320 | 0° | Módulo do nariz |
+
+Leitura para a escolha. A lente de 2,8 mm (~90° horizontais) fica livre dos aros no Wide X, no H e no Deadcat. Uma lente grande-angular de FPV (~140–160°) vai mostrar parte dos aros em qualquer arranjo neste modelo plano. Isso exige conferir no CAD 3D a altura e a inclinação da câmera e o avanço do nariz. Stretch X e Plus ficam maiores e com pior visão nesta configuração.
 
 O quadro registra princípios e aplicações usuais, com resultados de voo do Spectre pendentes. A resposta angular depende tanto das alavancas dos motores quanto do momento de inércia das massas. A Cube precisará de configuração compatível com a posição e orientação reais de cada motor. [Geometrias FPV](https://oscarliang.com/fpv-drone-frames/) · [Wide X e outros arranjos](https://www.rotorama.com/t-ramy) · [Mixer Betaflight](https://betaflight.com/docs/wiki/guides/current/Mixer) · [Dinâmica de quadricópteros](https://www.intechopen.com/chapters/76926)
 

@@ -160,10 +160,10 @@ function tabela(rs) {
 }
 
 function svg(rs) {
-  const COL = 3, PW = 420, PH = 470, TOP = 110;
+  const COL = 3, PW = 420, PH = 500, TOP = 110;
   const W = COL * PW + 40, H = TOP + Math.ceil(rs.length / COL) * PH + 60;
   const ra = raioAro(), rd = raioDisco();
-  const esc = 1.45; // px por mm
+  const esc = 1.05; // px por mm (escala comum a todos os painéis)
   const out = [];
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="title description">`);
   out.push(`  <title id="title">Spectre — geometrias dimensionadas com aros</title>`);
@@ -185,13 +185,14 @@ function svg(rs) {
   out.push(`  <text x="24" y="70" class="small">Menor distância entre motores com aros (Ø${n1(2 * ra)} mm externo) e margens de ${n1(MARGEM_VOLUME)} mm · escala comum · frente para cima · estimativa em planta, ${new Date().toISOString().slice(0, 10)}</text>`);
   out.push(`  <text x="24" y="90" class="small">Tracejado laranja = volume com cota HIPOTÉTICA (medir). Cinza = cota de catálogo ou proposta. Leque amarelo = FOV horizontal livre dos aros.</text>`);
   rs.forEach((r, i) => {
-    const ox = 20 + (i % COL) * PW + PW / 2, oy = TOP + Math.floor(i / COL) * PH + PH / 2 - 10;
+    const ox = 20 + (i % COL) * PW + PW / 2, oy = TOP + Math.floor(i / COL) * PH + 225;
+    const topo = TOP + Math.floor(i / COL) * PH;
     const P = (x, y) => `${(ox + x * esc).toFixed(1)},${(oy - y * esc).toFixed(1)}`;
     out.push(`  <g>`);
-    out.push(`    <rect x="${ox - PW / 2 + 6}" y="${oy - PH / 2 + 10}" width="${PW - 12}" height="${PH - 10}" rx="10" fill="#fff" stroke="#c9d6df"/>`);
-    out.push(`    <text x="${ox - PW / 2 + 22}" y="${oy - PH / 2 + 38}" class="heading">${r.nome}</text>`);
+    out.push(`    <rect x="${ox - PW / 2 + 6}" y="${topo}" width="${PW - 12}" height="${PH - 14}" rx="10" fill="#fff" stroke="#c9d6df"/>`);
+    out.push(`    <text x="${ox - PW / 2 + 22}" y="${topo + 30}" class="heading">${r.nome}</text>`);
     // campo de visão
-    const meio = rad(r.fov / 2), raioFov = 120;
+    const meio = rad(r.fov / 2), raioFov = 95;
     const cx = ox, cy = oy - CAMERA_Y * esc;
     out.push(`    <path class="fov" d="M ${cx} ${cy} L ${(cx - Math.sin(meio) * raioFov).toFixed(1)} ${(cy - Math.cos(meio) * raioFov).toFixed(1)} A ${raioFov} ${raioFov} 0 0 1 ${(cx + Math.sin(meio) * raioFov).toFixed(1)} ${(cy - Math.cos(meio) * raioFov).toFixed(1)} Z"/>`);
     for (const m of r.motores) out.push(`    <line class="arm" x1="${ox}" y1="${oy}" x2="${P(m.x, m.y).split(",")[0]}" y2="${P(m.x, m.y).split(",")[1]}"/>`);
@@ -205,10 +206,11 @@ function svg(rs) {
       out.push(`    <circle class="ring" cx="${x}" cy="${y}" r="${((ra - ARO_LARGURA / 2) * esc).toFixed(1)}"/>`);
       out.push(`    <circle class="motor" cx="${x}" cy="${y}" r="${(18.25 / 2 * esc).toFixed(1)}"/>`);
     }
-    const base = oy + PH / 2 - 62;
+    const base = topo + PH - 88;
     out.push(`    <text x="${ox - PW / 2 + 22}" y="${base}" class="small">R = ${n1(r.Raro)} mm · diagonal eq. ${n1(2 * r.Raro)} mm · externo ${n1(r.largura)} × ${n1(r.comprimento)} mm</text>`);
     out.push(`    <text x="${ox - PW / 2 + 22}" y="${base + 18}" class="small">Sem aros: R = ${n1(r.Rdisco)} mm · FOV livre dos aros: ${n1(r.fov)}°</text>`);
-    out.push(`    <text x="${ox - PW / 2 + 22}" y="${base + 36}" class="tiny">Limita: ${r.limitante}. ${r.nota}</text>`);
+    out.push(`    <text x="${ox - PW / 2 + 22}" y="${base + 36}" class="tiny">Limita: ${r.limitante}.</text>`);
+    out.push(`    <text x="${ox - PW / 2 + 22}" y="${base + 52}" class="tiny">${r.nota}</text>`);
     out.push(`  </g>`);
   });
   out.push(`  <text x="24" y="${H - 22}" class="tiny">Estimativa geométrica para escolher a geometria. Alturas, tolerâncias, fixação dos aros, juntas dos braços, deformação e resistência ficam para o CAD 3D e os ensaios.</text>`);

@@ -2,7 +2,7 @@
 
 Área reservada para material de hardware **à medida que for produzido e verificado**: esquemas, pinagens medidas, desenhos mecânicos, listas de ligação e fotos revisadas.
 
-Estado em 18/12/2026. O [primeiro estudo de posicionamento do Spectre](drone/layout-preliminar.svg) registra a hipótese inicial. A [comparação de geometrias e resistência](drone/geometrias-frame.svg) inclui as solicitações posteriores sobre aros e suporte da câmera. CAD paramétrico, desenhos de fabricação e medições físicas estão pendentes. A seleção de componentes está em [docs/01-drone.md](../docs/01-drone.md), [docs/02-netrunner.md](../docs/02-netrunner.md) e [docs/05-inventario-orcamento.md](../docs/05-inventario-orcamento.md).
+Estado em 18/12/2026. O [primeiro estudo de posicionamento do Spectre](drone/layout-preliminar.svg) registra a hipótese inicial. A [comparação de geometrias e resistência](drone/geometrias-frame.svg) inclui as solicitações posteriores sobre aros e suporte da câmera. A [prancha de geometrias dimensionadas](drone/geometrias-dimensionadas.svg) é gerada por `node scripts/spectre-geometria.mjs --svg`, com cotas hipotéticas marcadas até a medição das peças. CAD paramétrico, desenhos de fabricação e medições físicas estão pendentes. A seleção de componentes está em [docs/01-drone.md](../docs/01-drone.md), [docs/02-netrunner.md](../docs/02-netrunner.md) e [docs/05-inventario-orcamento.md](../docs/05-inventario-orcamento.md).
 
 Organização sugerida quando houver conteúdo:
 
