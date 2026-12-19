@@ -376,8 +376,7 @@
       "FER-03": "Amortecedores e parafusos M2 da Cube (furação 26 x 26 na placa do meio).",
       "FER-08": "Parafusos M2 do berço do EU2 na furação 20 x 20 do JeNo.",
       "ELE-08": "Cabo flat do sensor: comprimento e rota dependem da placa recebida.",
-      "BAT-02": "Cintas da bateria: representadas pelos rasgos da placa superior do JeNo.",
-      "FER-07": "Fita dupla face e abraçadeira do regulador de 5 V sob a placa de cima (pelos rasgos da cinta); regulador de 12 V e antenas presos por interferência na mochila."
+      "BAT-02": "Cintas da bateria: representadas pelos rasgos da placa superior do JeNo."
     },
     "gaps": [
       {

@@ -395,6 +395,9 @@ O JeNo é da WE are FPV (nochamo e Jérôme "Jéjé FPV"), https://github.com/WE
   - CG centrado com a bateria no mesmo lugar (y = +16);
   - traseira ~15 mm mais curta, flexível e barata de reimprimir;
   - antenas e reguladores mais longe do GPS.
+- **CONFIRMADO pelo autor em 19/12/2026:** este é o formato do frame.
+- **Pacote de orçamento (19/12/2026):** DXF, STEP, STL e PDF em escala 1:1 em [`hardware/drone/fabricacao/spectre-rev-j/`](../hardware/drone/fabricacao/spectre-rev-j/LEIA-ME.md). São 10 peças de carbono em 4 espessuras e 2 impressas. Serve para pedir preço; o corte espera as medidas reais.
+- **Vão da frente (ESTIMATIVA):** ~28 mm entre a MC800S e a câmera, dos quais ~10 mm até os espaçadores dianteiros. **PROPOSTA:** estudar ali o regulador de 5 V em pé, o que aliviaria a mochila e deixaria a bateria recuar ~5 mm. Falta conferir a passagem do flat da câmera.
 
 ### Resistência estrutural
 

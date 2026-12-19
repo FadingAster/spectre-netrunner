@@ -58,6 +58,14 @@ if "capa/capa_d" in nos:   # rev. H: 2 metades; corte a 25 mm de altura (paredes
                     d.line([P(v.X, v.Y) for v in (e.position_at(t/20) for t in range(21))], fill=(0,170,190), width=2)
     caixa_bb("capa/capota_cauda", (220,30,150), 2)
     extras.append("ciano: capa (corte a 25 mm); magenta: capota da cauda")
+if "estrutura/mochila" in nos:   # rev. J; corte a 25 mm de altura (bolsos e anéis) e luvas das antenas
+    for z, cor in ((25, (0,170,190)), (6, (150,215,225))):
+        fatia = nos["estrutura/mochila"] & (bd.Pos(0, 0, z) * bd.Box(400, 400, 0.2))
+        for f in fatia.faces():
+            if f.normal_at().Z > 0.9:
+                for e in f.edges():
+                    d.line([P(v.X, v.Y) for v in (e.position_at(t/20) for t in range(21))], fill=cor, width=2)
+    extras.append("ciano: mochila (cortes a 6 e 25 mm)")
 titulo = sys.argv[3] if len(sys.argv) > 3 else "Spectre - planta"
 d.text((10, 10), titulo + " (cinza: placa inferior; preto: bracos; verde: batente; vermelho: placa superior; laranja: espacadores; azul: helices)", fill="black")
 d.text((10, 26), "frente para cima; escala 5 px/mm" + ("; " + "; ".join(extras) if extras else ""), fill="black")

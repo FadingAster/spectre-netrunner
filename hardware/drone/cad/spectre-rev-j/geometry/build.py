@@ -53,7 +53,7 @@ ESPACADORES_JENO = [(-6.6, 34.32), (6.6, 34.32), (-13.83, -16.62), (13.83, -16.6
 # ------------------------------------------------------------------ mudanças (rev. I)
 Y_ESPACADOR_MEIO = -19.3       # mudança 2: era -16,62; livra a MC800S (0,57 mm) e deixa o EU2 atrás
 ESPACADORES = [(x, Y_ESPACADOR_MEIO if abs(y + 16.62) < 0.01 else y) for x, y in ESPACADORES_JENO]
-BOSS_R = 4.1                   # material em volta do furo M3 movido (1,6 + 2,5)
+BOSS_R = 4.05                  # material em volta do furo M3 movido; 4,1 invadia 0,006 mm dos furos Ø1,6 vizinhos
 CUBE_FUROS = 26.0              # mudança 3: era 25,5 (CATÁLOGO da Cube: 26 x 26, M2 a conferir)
 M2_FURO, M3_FURO = 2.2, 3.2
 ESPACADOR_D = 5.0              # alumínio M3 (o JeNo recomenda Ø5)

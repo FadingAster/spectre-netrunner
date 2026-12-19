@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 — Spectre: pacote de orçamento do frame (rev. J)
+
+- Novo `hardware/drone/fabricacao/spectre-rev-j/`: DXF por peça, prancha com o jogo completo, STEP, STL e PDF em escala 1:1 para pedir preço. Somente para orçamento.
+- Novo `hardware/drone/cad/fabricacao.py`: gera o pacote e confere tamanho, furos e contornos fechados de cada DXF.
+- Rev. J: reforço dos espaçadores do meio de Ø8,2 para Ø8,1 mm (invadia dois furos vizinhos), lista de peças corrigida e planta com o contorno da mochila. 107 verificações aprovadas.
+- Cache do Python (`__pycache__/`) fora do Git.
+
 ## 2026-12-19 — Spectre: sem cauda, com mochila de TPU (rev. J)
 
 - Novo `hardware/drone/cad/spectre-rev-j/`: placa de baixo com o contorno do JeNo e mochila de TPU nos espaçadores traseiros, com os reguladores de 12 V e de 5 V em pé e luvas para as antenas. GPS 4,5 mm à frente. 107 verificações aprovadas.

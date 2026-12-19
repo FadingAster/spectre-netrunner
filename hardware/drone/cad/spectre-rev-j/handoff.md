@@ -6,7 +6,7 @@ Decisões do autor em 19/12/2026: tirar a cauda e prender as antenas num suporte
 
 ## Diferenças em relação à rev. I
 
-As mudanças 1, 2, 3, 5 e 6 sobre o JeNo continuam as da [rev. I](../spectre-rev-i/handoff.md). A mudança 4 agora é esta:
+As mudanças 1, 2, 3, 5 e 6 sobre o JeNo continuam as da rev. I (`hardware/drone/cad/spectre-rev-i/handoff.md`). A mudança 4 agora é esta:
 
 - **Sem cauda de carbono.** A placa de baixo volta ao contorno traseiro do JeNo.
 - **Mochila de TPU** abraça os dois espaçadores traseiros acima do EU2:
@@ -35,4 +35,12 @@ As mudanças 1, 2, 3, 5 e 6 sobre o JeNo continuam as da [rev. I](../spectre-rev
 - Medir a temperatura dos reguladores e do EU2 na bancada.
 - Conferir no GPS a contagem de satélites com o vídeo ligado e desligado.
 - Pesar as peças e reajustar a bateria.
-- A planta (`planta_png.py`) ainda não desenha o contorno da mochila.
+- Estudar o regulador de 5 V no vão da frente (PROPOSTA, 19/12/2026), entre a Cube e os espaçadores dianteiros. Conferir a passagem do flat.
+
+## Pacote de orçamento (19/12/2026)
+
+- `hardware/drone/fabricacao/spectre-rev-j/`, gerado por `hardware/drone/cad/fabricacao.py` a partir da entrega `local/cad/spectre-rev-j-002` (107 verificações aprovadas).
+- O reforço dos espaçadores do meio passou de Ø8,2 para Ø8,1 mm. Com 8,2 ele invadia 0,006 mm de dois furos de Ø1,6 vizinhos.
+- Escareados no pacote: 6 M3 na placa superior, como no JeNo, e 4 M2 na furação da Cube, por baixo da placa do meio, porque os braços passam logo abaixo.
+- Os rebaixos decorativos e de alívio do JeNo (0,5 e 1,2 mm) ficaram de fora para simplificar o corte.
+- Das peças de carbono, as laterais da câmera são as que dependem da altura da MC800S.

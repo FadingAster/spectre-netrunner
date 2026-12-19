@@ -44,3 +44,7 @@ desktop.ini
 .vscode/
 .idea/
 node_modules/
+
+# Cache do Python
+__pycache__/
+*.pyc
