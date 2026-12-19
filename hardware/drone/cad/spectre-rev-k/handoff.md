@@ -43,6 +43,7 @@ A foto do anúncio da MC800S mostrou que a placa do sensor também tem 38 × 38 
 ## Pendências
 
 - Medir a MC800S: furação, espaçador, conectores e lente. Só o nariz (impresso) depende dessas medidas; a largura de 38 mm afeta a folga com as hélices.
+- Com a MC800S na mão, medir a altura dos componentes entre as placas e testar espaçadores mais curtos, de nylon (PROPOSTA): encurta e alivia o nariz sem trocar o flat.
 - Conferir a furação de 26 × 26 mm da Cube antes de cortar o carbono.
 - Testar o nariz em TPU: se o bloco balançar e tremer a imagem, engrossar as hastes ou usar TPU mais duro.
 - Medir a temperatura dos reguladores, do EU2 e da MC800S na bancada.
