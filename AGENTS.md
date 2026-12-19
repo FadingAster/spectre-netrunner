@@ -34,6 +34,7 @@ Preserve a documentação em `docs/`; acrescente `hardware/`, `firmware/`, `soft
 - Fonte de verdade: `README.md`, `AGENTS.md` e `docs/*.md`. O dossiê consolidado que os originou está em `docs/arquivo/`, somente leitura.
 - Site: HTML/CSS/JS puros, sem dependências nem build. `index.html` resume os documentos; `doc.html?f=<chave>` renderiza os Markdown (lista de permissão em `site/js/manifest.js`). Publicação prevista: GitHub Pages "deploy from branch", `main`, `/ (root)`, com `.nojekyll`.
 - Preview: `node scripts/serve.mjs`. Verificação (links, âncoras, manifesto, privacidade): `node scripts/check-site.mjs`.
+- **Não publicar (decisão do autor, 19/12/2026):** o desenho do painel e o acabamento externo da maleta NETRUNNER. Ficam em `local/netrunner/`; não descrever em `docs/`, site, CHANGELOG nem mensagens de commit.
 - Área privada `local/` (capturas, backups, logs) é ignorada pelo Git e bloqueada no servidor local.
 - **Nomes:** a aeronave se chama **Spectre**; **NETRUNNER** é a estação terrestre. Não usar um nome pelo outro.
 - **Decisões de publicação (15/12/2026):** repositório público; sem licença por ora (todos os direitos reservados); valores do orçamento podem aparecer no site.

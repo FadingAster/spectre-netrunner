@@ -4,6 +4,21 @@
 
 Cyberdeck de campo modular, estética **Netrunner** (cyberpunk técnica, assimétrica, módulos aparentes). Identidade anterior preto/violeta industrial foi substituída pela direção Netrunner. Não é uma rádio comercial convencional: o controle Xbox USB é a entrada de pilotagem escolhida. O computador para vídeo é independente do caminho crítico de controle.
 
+## Uso em campo e etapas da maleta (19/12/2026)
+
+**CONFIRMADO** pelo autor: a maleta abre no porta-malas do carro, o controle Xbox entra no USB e o drone é pilotado por ela. A tela de 3,5″ mostra um radar com a posição do drone em relação à maleta. Um controle próprio fica para depois.
+
+1. **Básico:** energia, controle, radar e receptor de vídeo, com a imagem num notebook com Linux ao lado.
+2. **Tela de ~7″ na tampa** e computador Linux pequeno dentro da maleta.
+3. **Antena móvel** com os motores da câmera FH8810, fora do carro (teto ou tripé), porque a lataria bloqueia o sinal. A maleta já nasce com a saída e o espaço para ela.
+4. **Controle próprio** e bateria interna.
+
+**PROPOSTA:** a posição da maleta vem do ponto de decolagem, com o drone saindo ao lado, sem GPS próprio. **Pendente:** medir a maleta por dentro e identificar as peças recebidas. A maleta ainda não chegou (informado pelo autor em 19/12/2026).
+
+**CONFIRMADO** pelo autor (19/12/2026): a maleta não será furada. O desenho do painel e o acabamento externo estão definidos e não são publicados.
+
+**Informado pelo autor (19/12/2026):** a maleta é de ABS.
+
 ## Arquitetura
 
 ```mermaid
@@ -63,4 +78,15 @@ flowchart LR
 
 ## Módulo futuro: Antenna Tracker
 
-**ADIADO por decisão expressa.** Guardar os dois motores e engrenagens pan/tilt da câmera FH8810, junto com cabos. Conceito: módulo externo removível que orienta antena direcional a partir do GPS/telemetria do drone. Torque, alimentação, posição, precisão e controle ainda não identificados. Não comprar peças nem desenvolver nesta fase.
+**Atualização de 19/12/2026:** entra como etapa 3 da [maleta](#uso-em-campo-e-etapas-da-maleta-19-12-2026). Continua sem compras nem desenvolvimento até o básico funcionar; por agora só se reservam a saída e o espaço.
+
+- **CONFIRMADO** pelo autor (19/12/2026): a antena móvel é ligada na maleta e usa o mecanismo da câmera Wi-Fi FH8810, que gira para os lados e para cima e para baixo. O giro de 360° é informado pelo autor e falta medir.
+- **PROPOSTA:** aproveitar a base e a cabeça da câmera como módulo, com a antena leve no lugar da lente. Os motores seriam comandados pela maleta, por uma plaquinha de acionamento, e não pela placa da câmera, que continua na bancada.
+- **Motor (inscrição ditada pelo autor em 19/12/2026):** Maintex `W24BYJ`, 5 V DC. A ficha desse modelo não foi encontrada. **HIPÓTESE:** motor de passo com redução, da mesma família do 28BYJ-48 ([ficha genérica](https://cdn.shopify.com/s/files/1/0015/7571/4865/files/datasheet_28BYJ-48.pdf)). Com 5 fios, o acionamento usual é um ULN2003 por motor; com 4 fios, o acionador é outro.
+- **CONFIRMADO no backup do firmware** (leitura offline de `board.cfg` em 19/12/2026): cada motor usa 4 sinais próprios da placa, ligados em sequência de 8 meios-passos. Giro lateral nos GPIO 6, 14, 12 e 13; cima e baixo nos GPIO 39, 40, 44 e 45. Cursos configurados: 448 e 140.
+- **HIPÓTESE:** com a redução típica de 1:64 e uma unidade de curso igual a 8 meios-passos (512 por volta), os cursos dariam ~315° para os lados e ~98° para cima e para baixo. Mais engrenagens no caminho mudam essa conta. Quatro sinais mais o comum de 5 V dão 5 fios por motor, o que combina com o ULN2003.
+- **Informado pelo autor:** há um cabo solto de 5 vias com conector nas duas pontas (azul em cima, branco embaixo), e os motores não têm encaixe de 5 pinos. A placa do sensor, na cabeça, tem um encaixe de 5 pinos com a inscrição "motor" (observado pelo autor em 19/12/2026).
+- **HIPÓTESE:** esse cabo leva um dos motores até o encaixe "motor" da placa do sensor, e os sinais sobem da placa de baixo pelo flat. Falta ver se a placa de baixo tem um encaixe igual, para o outro motor, e onde fica o chip acionador.
+- **Pendente:** contar os fios de cada motor, ver se há batente de fim de giro e deixar folga no cabo da antena, para ele não enrolar.
+
+**ADIADO por decisão expressa** (registro de 15/12/2026). Guardar os dois motores e engrenagens pan/tilt da câmera FH8810, junto com cabos. Conceito: módulo externo removível que orienta antena direcional a partir do GPS/telemetria do drone. Torque, alimentação, posição, precisão e controle ainda não identificados. Não comprar peças nem desenvolver nesta fase.

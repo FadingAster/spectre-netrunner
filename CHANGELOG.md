@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 — NETRUNNER: uso em campo e etapas da maleta
+
+- `docs/02-netrunner.md`: uso no porta-malas, radar na tela de 3,5″, vídeo por etapas e antena móvel como etapa 3.
+
 ## 2026-12-19 — Spectre: bloco da câmera no nariz e corpo baixo (rev. K)
 
 - Novo `hardware/drone/cad/spectre-rev-k/`: MC800S em bloco num nariz de TPU, braços 2,5 mm mais longos, corpo de 20 mm e suporte traseiro no lugar da mochila. 111 verificações aprovadas.
