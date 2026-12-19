@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 // Quanto das hélices e motores aparece na imagem da câmera FPV do Spectre, sem dependências.
-// Uso: node scripts/spectre-visao.mjs [--lente 2.1|2.8] [--incl 30 --y 54 --z 24]
+// Uso: node scripts/spectre-visao.mjs [--lente 2.1|2.8] [--incl 30 --y 54 --z 24] [--R 80.67 --ang 53.83]
 //
 // Para cada pixel de uma grade da imagem, traça o raio a partir da lente e verifica se ele
 // atravessa o envelope de uma hélice (disco Ø89,5 × 6 mm) ou de um motor (Ø18,25 × 18,5 mm).
 // Resultado: porcentagem da imagem coberta. ESTIMATIVA: lentes modeladas pela ficha
 // (2,8 mm retilínea ~90° H; 2,1 mm Commonlands 129° H em projeção equidistante, que dá
 // ~148° na diagonal, um pouco mais que os 142° da ficha, portanto conservador).
-// Geometria da rev. C (R = 83,3 mm, hélices de z 25,5 a 31,5 mm, motores de 6 a 24,5 mm).
+// Geometria padrão da rev. C (R = 83,3 mm, braços a 55°, hélices de z 25,5 a 31,5 mm, motores de 6 a 24,5 mm).
+// Rev. I (base JeNo 3,5"): --R 80.67 --ang 53.83 (y medido a partir do centro dos motores).
 
-const R = 83.3, ANG = [55, 125, 235, 305];
+const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, l) => (x.startsWith("--") ? [...a, [x.slice(2), l[i + 1]]] : a), []));
+const R = +(args.R ?? 83.3), A0 = +(args.ang ?? 55), ANG = [A0, 180 - A0, 180 + A0, 360 - A0];
 const rad = (g) => (g * Math.PI) / 180;
 const motores = ANG.map((a) => [R * Math.sin(rad(a)), R * Math.cos(rad(a))]);
 const obst = [
@@ -70,7 +72,6 @@ export function cobertura(lente, incl, y, z, N = 96) {
   return { helice: (100 * hel) / tot, motor: (100 * mot) / tot };
 }
 
-const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, l) => (x.startsWith("--") ? [...a, [x.slice(2), l[i + 1]]] : a), []));
 const f = (v) => (v < 0.05 ? "0" : v.toFixed(1).replace(".", ","));
 if (args.incl) {
   const L = LENTES[args.lente || "2.1"];

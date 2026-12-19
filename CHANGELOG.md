@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 — Spectre: base JeNo 3,5" (rev. I) e estudo da rev. H
+
+- Novo `hardware/drone/cad/spectre-rev-i/`: placas, braços, chave e placas laterais da câmera lidos do DXF do JeNo 3/3,5" v1.2.1 (WE are FPV, CC BY 4.0; original e crédito em `inputs/`), com seis mudanças para as nossas peças. 91 verificações aprovadas.
+- Novo `hardware/drone/cad/perfil_braco_jeno.py`: perfil do braço tirado do DXF. `spectre-queda.mjs` ganhou as seções da rev. H e da rev. I.
+- `spectre-visao.mjs` aceita `--R` e `--ang` para outras geometrias.
+- Novo `hardware/drone/cad/spectre-rev-h/`: estudo parado (frame arredondado com alívios e capa de TPU em 2 metades). `planta_png.py` desenha a capa da rev. H.
+
 ## 2026-12-19 — Spectre: capa modular com visual cyberpunk (rev. G)
 
 - Novo `hardware/drone/cad/spectre-rev-g/`: capa de TPU removível (paredes facetadas, bochechas, fendas inclinadas, presilhas em C nos espaçadores) e capota da cauda sobre os reguladores. 119 verificações aprovadas; ~8,4 g estimados fora do total da estrutura.

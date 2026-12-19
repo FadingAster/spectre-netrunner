@@ -29,6 +29,7 @@ const massa = {
 const k = { horizontal: 34.4, vertical: 43.5 };
 
 const g = 9.81;
+const DENS_CARBONO = 1.6; // g/cm³, HIPÓTESE (igual ao build.py)
 const viga = (b, t) => ({ I_fora: (b * t ** 3) / 12, c_fora: t / 2, I_plano: (t * b ** 3) / 12, c_plano: b / 2 });
 // Energia que o braço absorve até romper: E = σ² (I/c²) L / (6 E). Para seção retangular, I/c² = b·t/3
 // nas duas direções, então a energia é proporcional ao volume do trecho livre.
@@ -109,5 +110,73 @@ console.log(linhas.join("\n"));
   for (const w of [6, 8]) {
     s.push(`  - Lingueta de ${w} mm: cisalhamento ~${n1(Fl / (w * T), 0)} MPa (carbono no plano, HIPÓTESE ~100–150 MPa); contato no batente ~${n1(Fl / (c.lingueta[1] * T), 0)} MPa.`);
   }
+  console.log(s.join("\n"));
+}
+
+// ------------------------------------------------------------------ rev. H
+// Braço afinado (hardware/drone/cad/spectre-rev-h): 14 mm na borda da aba (r = 51) até BRACO_PONTA
+// no início da ponta do motor (r = 71,3), com os rasgos de abraçadeira dos fios. Viga de seção variável,
+// carga no eixo do motor; a ruptura acontece na seção com maior σ = M·c/I. Massa total estimada de 278 g.
+{
+  const R0 = 51, RP = R - 12, Lh = R - R0, W = 1.5, LEN = 3;  // RP: início da ponta de 24 mm
+  const variantes = [
+    { nome: "Rev. G: 14 mm reto, rasgos em r 62 e 68 a 3,5 mm do eixo", bp: 14, o: 3.5, rasgos: [62, 68] },
+    { nome: "Afinado até 10 mm, rasgos como na rev. G", bp: 10, o: 3.5, rasgos: [62, 68] },
+    { nome: "Rev. H: afinado até 11 mm, rasgos em r 64 e 69 a 2,5 mm do eixo", bp: 11, o: 2.5, rasgos: [64, 69] },
+    { nome: "Rasgo de alívio de 6 mm no meio (r 54 a 68), 14 mm reto", bp: 14, o: 3.5, rasgos: [62, 68], miolo: [54, 68, 6] },
+  ];
+  const s = ["", `Rev. H: braço afinado (trecho livre ${n1(Lh)} mm; massa total 278 g, ESTIMATIVA)`];
+  s.push("", "| Variante | Seção que rompe | Força na ponta | Energia | Queda sobre um motor | Batida lateral | Massa tirada por braço |", "|---|---|---:|---:|---|---|---:|");
+  let base = null;
+  for (const v of variantes) {
+    const n = 1300, dx = Lh / n, sec = [];
+    for (let i = 1; i <= n; i++) {
+      const x = i * dx, r = R - x;
+      let b = r >= RP ? 24 : 14 - (14 - v.bp) * (r - R0) / (RP - R0), vao = 0, vaoIn = 0;
+      for (const rc of v.rasgos) if (Math.abs(r - rc) <= LEN / 2) { vao += 2 * W; vaoIn += (2 * v.o + W) ** 3 - (2 * v.o - W) ** 3; }
+      if (v.miolo && r >= v.miolo[0] && r <= v.miolo[1]) { vao += v.miolo[2]; vaoIn += v.miolo[2] ** 3; }
+      sec.push({ x, r, b, Io: (b - vao) * T ** 3 / 12, Ii: T * (b ** 3 - vaoIn) / 12, A: b - vao });
+    }
+    const ruptura = (I, c) => sec.reduce((m, q) => { const F = mat.sigma * q[I] / (c(q) * q.x); return F < m.F ? { F, r: q.r } : m; }, { F: Infinity });
+    const ro = ruptura("Io", () => T / 2), ri = ruptura("Ii", (q) => q.b / 2);
+    const en = (F, I) => sec.reduce((a, q) => a + (F * q.x) ** 2 / (2 * mat.E * q[I]) * dx, 0) / 1000;
+    const Eo = en(ro.F, "Io"), Ei = en(ri.F, "Ii");
+    const vol = sec.filter((q) => q.r < RP).reduce((a, q) => a + q.A * T * dx, 0);
+    base ??= vol;
+    const queda = altura(vel(Eo, meff(278, R, k.horizontal))), lat = vel(Ei, meff(278, R, k.vertical));
+    s.push(`| ${v.nome} | r ≈ ${n1(ro.r, 0)} mm${Math.abs(ro.r - R0) < 1 ? " (raiz)" : ""} | ${n1(ro.F, 0)} N | ${n1(Eo, 2)} J | ~${n1(queda, 2)} m | ${n1(lat)} m/s | ${n1((base - vol) * DENS_CARBONO / 1000, 2)} g |`);
+  }
+  s.push("", "Leitura: o rasgo no meio vira a seção que rompe e derruba a queda. O afinado mantém a ruptura na raiz (mesma força, então a junta e a aba não mudam) e absorve mais energia, porque flete mais. Abaixo de 11 mm, a seção dos rasgos de abraçadeira passa a romper antes da raiz.");
+  console.log(s.join("\n"));
+}
+
+// ------------------------------------------------------------------ rev. I
+// Braço de 3,5" do JeNo (hardware/drone/cad/spectre-rev-i): perfil real tirado do DXF por
+// hardware/drone/cad/perfil_braco_jeno.py (largura e inércia no plano a cada 0,25 mm de raio).
+// Trecho livre a partir da borda da placa do meio (para a força para cima no motor, é ela que segura).
+// Massa total estimada de 254 g (reviews/massa_estimada.json da rev. I). Raios de giração da rev. B (ESTIMATIVA).
+{
+  const { readFileSync } = await import("node:fs");
+  const p = JSON.parse(readFileSync(new URL("../hardware/drone/cad/spectre-rev-i/perfil_braco.json", import.meta.url)));
+  const Ri = p.r_motor, Tb = 4.0, MASSA_I = 254;
+  const s = ["", `Rev. I: braço do JeNo 3,5" (${Tb} mm; motor a ${Ri} mm; massa total ${MASSA_I} g, ESTIMATIVA)`];
+  s.push(`- Placas cobrem o braço até r = ${n1(p.cobertura_ate_r.placa_meio, 2)} mm (placa do meio) e ${n1(p.cobertura_ate_r.placa_inferior, 2)} mm (placa inferior).`);
+  const linha = (r0, rotulo) => {
+    const dx = p.passo_r;
+    const sec = p.secoes.filter((q) => q.r > r0 && q.r <= Ri).map((q) => {
+      const x = Ri - q.r;                                      // braço de alavanca até o motor
+      return { x, r: q.r, b: q.b, Io: (q.b * Tb ** 3) / 12, Ii: q.Ii_por_t * Tb, ci: Math.sqrt((3 * q.Ii_por_t) / q.b) };
+    }).filter((q) => q.x > 0.5);
+    const ruptura = (I, c) => sec.reduce((m, q) => { const F = (mat.sigma * q[I]) / (c(q) * q.x); return F < m.F ? { F, r: q.r, b: q.b } : m; }, { F: Infinity });
+    const ro = ruptura("Io", () => Tb / 2), ri = ruptura("Ii", (q) => q.ci);
+    const en = (F, I) => sec.reduce((a, q) => a + ((F * q.x) ** 2 / (2 * mat.E * q[I])) * dx, 0) / 1000;
+    const Eo = en(ro.F, "Io"), Ei = en(ri.F, "Ii");
+    const queda = altura(vel(Eo, meff(MASSA_I, Ri, k.horizontal))), lat = vel(Ei, meff(MASSA_I, Ri, k.vertical));
+    s.push(`| ${rotulo} | r ≈ ${n1(ro.r, 0)} mm (${n1(ro.b)} mm de largura) | ${n1(ro.F, 0)} N | ${n1(Eo, 2)} J | ~${n1(queda, 2)} m | ${n1(lat)} m/s (~${n1(lat * 3.6, 0)} km/h) |`);
+  };
+  s.push("", "| Trecho livre a partir de | Seção que rompe | Força na ponta | Energia | Queda sobre um motor | Batida lateral |", "|---|---|---:|---:|---|---|");
+  linha(p.cobertura_ate_r.placa_meio, "borda da placa do meio");
+  linha(p.cobertura_ate_r.placa_inferior, "borda da placa inferior");
+  s.push("", "Leitura: o braço do JeNo afina de ~11 mm (junto às placas) até 8 mm (r 57 a 64), quase acompanhando o momento, então rompe junto à borda da placa com metade da força do braço de 14 mm (menos esforço na junta) e absorve mais energia, porque o trecho livre é longo e flete mais. Fica acima da rev. H (~1,9 m), com massa total menor. Mesmas HIPÓTESES de material; a queda real depende do ângulo e do chão.");
   console.log(s.join("\n"));
 }

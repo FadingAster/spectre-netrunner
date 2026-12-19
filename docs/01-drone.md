@@ -340,6 +340,43 @@ Resultado do builder (`assembly-build` e `assembly-verify`, 39 verificações):
 - **Massa e CG.** A capa fica fora do total da estrutura (~81,9 g) e do voo normal. Com ela, o conjunto vai a ~287 g estimados, e o CG passa a ~0,2 mm atrás do centro dos motores.
 - **Risco (mantido da proposta).** Temperatura do EU2 e da MC800S com a capa: medir na bancada com e sem ela antes de voar com a capa. É para chuvisco leve.
 
+#### Base JeNo 3,5" adaptada às nossas peças rev. I (19/12/2026)
+
+**ESTIMATIVA em CAD.** Decisões do autor em 19/12/2026:
+- deixar a capa de lado por enquanto;
+- usar como base o **JeNo 3/3,5"** v1.2.1, versão 3,5" multi plates, e modificar só o necessário para caber as nossas peças.
+
+O JeNo é da WE are FPV (nochamo e Jérôme "Jéjé FPV"), https://github.com/WE-are-FPV/JeNo-3-3.5, sob licença CC BY 4.0. O DXF original vai sem alteração em `inputs/`, com o crédito. Fonte: [`hardware/drone/cad/spectre-rev-i/`](../hardware/drone/cad/spectre-rev-i/handoff.md). [Planta](../hardware/drone/spectre-rev-i-planta.png) · [Vista 3D](../hardware/drone/spectre-rev-i.png)
+
+- **Fica como no JeNo:**
+  - braços de 4 mm, separados, presos por porca de pressão e encaixados na chave central;
+  - contornos e recortes das placas;
+  - placa de cima com os rasgos da cinta;
+  - placas laterais da câmera de 25°.
+- **Mudanças para as nossas peças:**
+  1. Corpo de 31 mm em vez de 20 mm, para a Cube e a MC800S empilhadas. As placas laterais da câmera ficam 11 mm mais altas.
+  2. Espaçadores do meio recuados 2,7 mm para livrar a MC800S.
+  3. Furação de 26 × 26 na placa do meio para a Cube.
+  4. Cauda na placa de baixo para os reguladores e as antenas, como na rev. E.
+  5. Berço impresso para o EU2, que não tem furação de fixação. É preso na furação 20 × 20 do JeNo e segura a placa pelas bordas.
+  6. Câmera com gaiola de 19 mm entre as placas laterais.
+- **O que muda em relação às revisões A a G:**
+  - A câmera passa a ter **inclinação fixa de 25°**. O suporte de 0° a 50° sai.
+  - A folga entre hélices vizinhas fica em **5,7 mm**, a do JeNo, contra os ~6 mm decididos em 18/12.
+  - A bateria vai para y = +16 mm, um pouco à frente, para centrar o CG.
+- **Verificações:** 91 aprovadas (entrega `spectre-rev-i-001`). As folgas mais apertadas dependem de envelopes que são hipótese:
+  - espaçador do meio a 0,57 mm da MC800S;
+  - EU2 a 0,59 mm dos espaçadores;
+  - câmera a 0,55 mm das placas laterais.
+  - Uma primeira tentativa falhou com o berço encostando nos espaçadores. Ele ganhou recortes e o EU2 foi centralizado, sem mexer nos limites.
+- **Massa e CG (estimativa):**
+  - estrutura de ~53,9 g (rev. G: ~81,9 g);
+  - total de ~254 g com a LiPo de 850 mAh, sem fios e parafusos;
+  - CG a 0,1 mm do centro dos motores.
+- **Câmera:** a lente fica acima do disco das hélices. `spectre-visao.mjs` (agora com `--R` e `--ang`) dá 0% de hélices na imagem com a lente de 2,1 mm de 20° a 30°.
+- **Queda:** com o perfil real do braço, tirado do DXF, a conta estima ~2,3–2,4 m sobre um motor, contra ~1,9 m da rev. H. Detalhes em [Resistência estrutural](#resistencia-estrutural).
+- **Rev. H (estudo parado).** A versão arredondada com capa de TPU em 2 metades ficou registrada em [`spectre-rev-h/`](../hardware/drone/cad/spectre-rev-h/handoff.md), sem continuidade por decisão do autor.
+
 ### Resistência estrutural
 
 #### Estimativa de queda e impacto nos braços (rev. B, 18/12/2026)
@@ -357,6 +394,19 @@ Resultado do builder (`assembly-build` e `assembly-verify`, 39 verificações):
 - **Junta, no plano (achado).** Numa batida lateral, o braço transmite ~78 N·m à junta. Com os parafusos a 12 mm um do outro, cada um recebe ~6,5 kN, acima do cisalhamento estimado de um M3 classe 8.8 (~4,8 kN em cisalhamento duplo) e do esmagamento do furo do braço (~4,5 kN). Com 20 mm entre os parafusos, ~3,9 kN, ainda perto do limite.
 - **Leitura.** Pela modularidade, o braço (peça barata e fácil de trocar) deveria quebrar antes da placa (peça cara, que exige desmontar a pilha). Hoje é o contrário. *Aplicado na [rev. C](#junta-reforcada-rev-c-18-12-2026).* **PROPOSTAS originais para a rev. C:** placa de fixação de 3 mm (~+7 g); parafusos da junta mais afastados (~20 mm) ou um batente que trave o giro do braço no plano, por exemplo as raízes dos braços encostando num bloco central; aba com menos balanço além do parafuso externo.
 
+
+#### Braço afinado (rev. H) e braço do JeNo (rev. I), 19/12/2026
+
+**ESTIMATIVA** por `node scripts/spectre-queda.mjs`, viga de seção variável com a força no eixo do motor. As hipóteses de material são as mesmas acima.
+
+- **Rev. H (estudo parado).**
+  - O braço de 14 mm afinado até 11 mm continua rompendo na raiz e aguenta ~1,9 m sobre um motor, contra ~1,7 m do braço reto.
+  - Um rasgo de alívio de 6 mm no meio derrubaria para ~0,7 m, então ficou de fora.
+- **Rev. I (braço do JeNo, 4 mm).** O perfil foi tirado do DXF por `hardware/drone/cad/perfil_braco_jeno.py`.
+  - A largura vai de ~11 mm junto às placas até 8 mm entre r 57 e 64 mm.
+  - Pela conta, ele rompe junto à borda da placa do meio (r ≈ 29 mm) com ~340 N na ponta, metade da força do braço de 14 mm. Isso alivia a junta.
+  - Absorve ~0,9 J: **~2,3–2,4 m** sobre um motor, com ~254 g, e ~23 km/h numa batida lateral.
+  - O ensaio de bancada com um braço de reserva continua valendo mais que a conta.
 
 - **Braços e transições.** Modelar a abertura para o motor, a ligação ao corpo, o perfil de largura ao longo do vão e as transições arredondadas. Um braço em balanço com força na ponta tem momento de flexão crescente até a raiz, aproximadamente `M = F × L` na junção. O alargamento local, inclusive no trecho intermediário, a orientação das fibras e as aberturas podem influenciar rigidez à flexão e torção, distribuição de tensões e modos de vibração. [Teoria de vigas](https://mechanics.ju.se/SolidMechanics/BeamTheory.html)
 - **Largura e espessura.** Para uma seção retangular idealizada, o momento de área para flexão fora do plano é `I = b × t³ / 12`, sendo `b` a largura e `t` a espessura da placa. A rigidez elástica depende de `EI` nesse modelo. Um braço de laminado de carbono exige as propriedades e orientações das camadas reais. [Teoria de vigas](https://mechanics.ju.se/SolidMechanics/BeamTheory.html) · [Propriedades dos laminados](https://www.mdpi.com/2079-6439/14/3/29)

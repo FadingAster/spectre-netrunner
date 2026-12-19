@@ -21,15 +21,15 @@ Decisão do autor em 19/12/2026: usar o JeNo 3,5" como base e só modificar o ne
 
 ## Mudanças, e só estas
 
-1. **Espaçadores do corpo de 20 para 25 mm,** para a Cube e a MC800S empilhadas. As placas laterais da câmera ficam 5 mm mais altas.
-2. **Espaçadores do meio recuados de y = −16,62 para y ≈ −19,5,** nas placas de baixo e de cima, para livrar a MC800S. O envelope dela (38 × 38) é HIPÓTESE.
+1. **Espaçadores do corpo de 20 para 31 mm,** para a Cube e a MC800S empilhadas. As placas laterais da câmera ficam 11 mm mais altas. *(Correção de 19/12/2026: o rascunho dizia 25 mm; a pilha Cube + MC800S pede 31 mm.)*
+2. **Espaçadores do meio recuados de y = −16,62 para y = −19,3,** nas placas de baixo e de cima, para livrar a MC800S. O envelope dela (38 × 38) é HIPÓTESE.
 3. **Furação de 26 × 26 na placa do meio** para a Cube, no lugar da de 25,5.
 4. **Cauda na placa de baixo** para os reguladores e as antenas, como na rev. E: rasgos de abraçadeira e janela.
 5. **Berço impresso para o EU2** sobre a placa de baixo, atrás, entre os espaçadores.
    - A placa não tem furação de fixação: o autor viu um furo só, na foto do anúncio.
    - O berço segura a placa pelas bordas.
    - Os u.FL ficam para trás e o J3 para a frente.
-6. **Câmera:** gaiola micro de 19 mm entre as placas laterais.
+6. **Câmera:** gaiola micro de 19 mm entre as placas laterais, na inclinação fixa de 25° das placas do JeNo.
 
 Fica como no JeNo: braços, chave, contornos, recortes, chanfros, placa de cima, rasgos da cinta e furos M3. A bateria vai em cima, e a posição dela acerta o CG.
 

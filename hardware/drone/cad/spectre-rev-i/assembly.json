@@ -1,0 +1,777 @@
+{
+  "schema": 1,
+  "id": "spectre-rev-i",
+  "mechanical_only": true,
+  "include_inputs": true,
+  "display": {
+    "title": "Spectre rev. I",
+    "subtitle": "Base JeNo 3,5\" (WE are FPV, CC BY 4.0) adaptada às nossas peças (estudo)",
+    "camera": {
+      "yaw_deg": 330,
+      "elevation_deg": 25,
+      "zoom": 1.05
+    },
+    "focus": "estrutura",
+    "focus_label": "Estrutura",
+    "explode": {
+      "bateria": 1,
+      "eletronica": 0.4,
+      "ferragens": 0.2
+    }
+  },
+  "bom": {
+    "title": "Spectre rev. I (base JeNo 3,5\")",
+    "scopes": [
+      "Instalado",
+      "Bancada"
+    ]
+  },
+  "inspection": {
+    "parts": {
+      "EST-01": [
+        {
+          "node": "estrutura/placa_inferior",
+          "center_mm": [
+            0.001,
+            -16.322,
+            1
+          ],
+          "component": "components/placa_inferior.step"
+        }
+      ],
+      "EST-02": [
+        {
+          "node": "estrutura/braco_fd",
+          "center_mm": [
+            40.468,
+            32.806,
+            4
+          ],
+          "component": "components/braco_fd.step"
+        },
+        {
+          "node": "estrutura/braco_td",
+          "center_mm": [
+            40.451,
+            -27.289,
+            4
+          ]
+        },
+        {
+          "node": "estrutura/braco_te",
+          "center_mm": [
+            -40.468,
+            -27.266,
+            4
+          ]
+        },
+        {
+          "node": "estrutura/braco_fe",
+          "center_mm": [
+            -40.451,
+            32.829,
+            4
+          ]
+        }
+      ],
+      "EST-03": [
+        {
+          "node": "estrutura/placa_meio",
+          "center_mm": [
+            0.033,
+            2.76,
+            7
+          ],
+          "component": "components/placa_meio.step"
+        }
+      ],
+      "EST-04": [
+        {
+          "node": "estrutura/placa_superior",
+          "center_mm": [
+            0,
+            -9.888,
+            34
+          ],
+          "component": "components/placa_superior.step"
+        }
+      ],
+      "EST-05": [
+        {
+          "node": "estrutura/lateral_cam_d",
+          "center_mm": [
+            11.3,
+            49.009,
+            21.933
+          ],
+          "component": "components/lateral_cam_d.step"
+        }
+      ],
+      "EST-07": [
+        {
+          "node": "estrutura/lateral_cam_e",
+          "center_mm": [
+            -11.3,
+            49.009,
+            21.933
+          ],
+          "component": "components/lateral_cam_e.step"
+        }
+      ],
+      "EST-06": [
+        {
+          "node": "estrutura/chave",
+          "center_mm": [
+            -0.033,
+            2.74,
+            3.5
+          ],
+          "component": "components/chave.step"
+        }
+      ],
+      "EST-10": [
+        {
+          "node": "estrutura/berco_eu2",
+          "center_mm": [
+            0,
+            -38.385,
+            4
+          ],
+          "component": "components/berco_eu2.step",
+          "print": "print/berco_eu2.stl"
+        }
+      ],
+      "FER-05": [
+        {
+          "node": "ferragens/espacador_0",
+          "center_mm": [
+            -6.6,
+            34.32,
+            17.5
+          ]
+        },
+        {
+          "node": "ferragens/espacador_1",
+          "center_mm": [
+            6.6,
+            34.32,
+            17.5
+          ]
+        },
+        {
+          "node": "ferragens/espacador_2",
+          "center_mm": [
+            -13.83,
+            -19.3,
+            17.5
+          ]
+        },
+        {
+          "node": "ferragens/espacador_3",
+          "center_mm": [
+            13.83,
+            -19.3,
+            17.5
+          ]
+        },
+        {
+          "node": "ferragens/espacador_4",
+          "center_mm": [
+            -8.62,
+            -57.47,
+            17.5
+          ]
+        },
+        {
+          "node": "ferragens/espacador_5",
+          "center_mm": [
+            8.62,
+            -57.47,
+            17.5
+          ]
+        }
+      ],
+      "MOT-01": [
+        {
+          "node": "propulsao/motor_fd",
+          "center_mm": [
+            65.122,
+            50.38,
+            15.25
+          ]
+        },
+        {
+          "node": "propulsao/motor_td",
+          "center_mm": [
+            65.122,
+            -44.84,
+            15.25
+          ]
+        },
+        {
+          "node": "propulsao/motor_te",
+          "center_mm": [
+            -65.122,
+            -44.84,
+            15.25
+          ]
+        },
+        {
+          "node": "propulsao/motor_fe",
+          "center_mm": [
+            -65.122,
+            50.38,
+            15.25
+          ]
+        }
+      ],
+      "HEL-01": [
+        {
+          "node": "propulsao/helice_fd",
+          "center_mm": [
+            65.122,
+            50.38,
+            28.5
+          ]
+        },
+        {
+          "node": "propulsao/helice_td",
+          "center_mm": [
+            65.122,
+            -44.84,
+            28.5
+          ]
+        },
+        {
+          "node": "propulsao/helice_te",
+          "center_mm": [
+            -65.122,
+            -44.84,
+            28.5
+          ]
+        },
+        {
+          "node": "propulsao/helice_fe",
+          "center_mm": [
+            -65.122,
+            50.38,
+            28.5
+          ]
+        }
+      ],
+      "ELE-01": [
+        {
+          "node": "eletronica/cube_g4",
+          "center_mm": [
+            0,
+            2.77,
+            14
+          ]
+        }
+      ],
+      "ELE-02": [
+        {
+          "node": "eletronica/mc800s",
+          "center_mm": [
+            0,
+            2.77,
+            26
+          ]
+        }
+      ],
+      "ELE-03": [
+        {
+          "node": "eletronica/camera",
+          "center_mm": [
+            0,
+            66.622,
+            32.178
+          ]
+        }
+      ],
+      "ELE-04": [
+        {
+          "node": "eletronica/eu2",
+          "center_mm": [
+            0,
+            -38.385,
+            9
+          ]
+        }
+      ],
+      "ELE-05": [
+        {
+          "node": "eletronica/gps",
+          "center_mm": [
+            0,
+            -52,
+            37.25
+          ]
+        }
+      ],
+      "ELE-06": [
+        {
+          "node": "eletronica/reg_5v",
+          "center_mm": [
+            0,
+            -78,
+            4.75
+          ]
+        }
+      ],
+      "ELE-09": [
+        {
+          "node": "eletronica/reg_12v",
+          "center_mm": [
+            0,
+            -78,
+            14.5
+          ]
+        }
+      ],
+      "ELE-07": [
+        {
+          "node": "eletronica/antena_d",
+          "center_mm": [
+            29.697,
+            -104.5,
+            16.697
+          ]
+        },
+        {
+          "node": "eletronica/antena_e",
+          "center_mm": [
+            -29.697,
+            -104.5,
+            16.697
+          ]
+        }
+      ],
+      "BAT-01": [
+        {
+          "node": "bateria/bateria",
+          "center_mm": [
+            0,
+            16,
+            53.5
+          ]
+        }
+      ]
+    },
+    "unmodeled": {
+      "FER-01": "Parafusos M2 dos motores: comprimento depende da rosca útil do motor (braço de 4 mm).",
+      "FER-02": "Parafusos M3, porcas de pressão (4 dos braços e 1 da placa do meio, como no JeNo) e escareados da placa de cima: representados pelos furos.",
+      "FER-03": "Amortecedores e parafusos M2 da Cube (furação 26 x 26 na placa do meio).",
+      "FER-08": "Parafusos M2 do berço do EU2 na furação 20 x 20 do JeNo.",
+      "ELE-08": "Cabo flat do sensor: comprimento e rota dependem da placa recebida.",
+      "BAT-02": "Cintas da bateria: representadas pelos rasgos da placa superior do JeNo.",
+      "FER-07": "Abraçadeiras dos reguladores e das antenas: representadas pelos 8 rasgos da cauda."
+    },
+    "gaps": [
+      {
+        "id": "helices-vizinhas-laterais",
+        "nodes": [
+          "propulsao/helice_fd",
+          "propulsao/helice_td"
+        ],
+        "min_mm": 5,
+        "max_mm": 7
+      },
+      {
+        "id": "helices-dianteiras",
+        "nodes": [
+          "propulsao/helice_fd",
+          "propulsao/helice_fe"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-camera",
+        "nodes": [
+          "propulsao/helice_fd",
+          "eletronica/camera"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-dianteira-camera-esquerda",
+        "nodes": [
+          "propulsao/helice_fe",
+          "eletronica/camera"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-lateral-cam",
+        "nodes": [
+          "propulsao/helice_fd",
+          "estrutura/lateral_cam_d"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-mc800s",
+        "nodes": [
+          "propulsao/helice_fd",
+          "eletronica/mc800s"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-cube",
+        "nodes": [
+          "propulsao/helice_fd",
+          "eletronica/cube_g4"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-dianteira-bateria",
+        "nodes": [
+          "propulsao/helice_fd",
+          "bateria/bateria"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-traseira-bateria",
+        "nodes": [
+          "propulsao/helice_td",
+          "bateria/bateria"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-dianteira-placa-superior",
+        "nodes": [
+          "propulsao/helice_fd",
+          "estrutura/placa_superior"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-traseira-placa-superior",
+        "nodes": [
+          "propulsao/helice_td",
+          "estrutura/placa_superior"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-placa-meio",
+        "nodes": [
+          "propulsao/helice_td",
+          "estrutura/placa_meio"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-espacador-traseiro",
+        "nodes": [
+          "propulsao/helice_td",
+          "ferragens/espacador_5"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-eu2",
+        "nodes": [
+          "propulsao/helice_td",
+          "eletronica/eu2"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-gps",
+        "nodes": [
+          "propulsao/helice_td",
+          "eletronica/gps"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-antena-direita",
+        "nodes": [
+          "propulsao/helice_td",
+          "eletronica/antena_d"
+        ],
+        "min_mm": 5,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-antena-esquerda",
+        "nodes": [
+          "propulsao/helice_te",
+          "eletronica/antena_e"
+        ],
+        "min_mm": 5,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-regulador-12v",
+        "nodes": [
+          "propulsao/helice_td",
+          "eletronica/reg_12v"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-traseira-regulador-5v",
+        "nodes": [
+          "propulsao/helice_td",
+          "eletronica/reg_5v"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "helice-cauda",
+        "nodes": [
+          "propulsao/helice_td",
+          "estrutura/placa_inferior"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "espacador-meio-mc800s",
+        "nodes": [
+          "ferragens/espacador_3",
+          "eletronica/mc800s"
+        ],
+        "min_mm": 0.5,
+        "max_mm": 200
+      },
+      {
+        "id": "espacador-meio-eu2",
+        "nodes": [
+          "ferragens/espacador_3",
+          "eletronica/eu2"
+        ],
+        "min_mm": 0.5,
+        "max_mm": 200
+      },
+      {
+        "id": "espacador-traseiro-eu2",
+        "nodes": [
+          "ferragens/espacador_5",
+          "eletronica/eu2"
+        ],
+        "min_mm": 0.5,
+        "max_mm": 200
+      },
+      {
+        "id": "espacador-meio-cube",
+        "nodes": [
+          "ferragens/espacador_3",
+          "eletronica/cube_g4"
+        ],
+        "min_mm": 1,
+        "max_mm": 200
+      },
+      {
+        "id": "espacador-dianteiro-mc800s",
+        "nodes": [
+          "ferragens/espacador_1",
+          "eletronica/mc800s"
+        ],
+        "min_mm": 0.5,
+        "max_mm": 200
+      },
+      {
+        "id": "espacador-dianteiro-camera",
+        "nodes": [
+          "ferragens/espacador_1",
+          "eletronica/camera"
+        ],
+        "min_mm": 1,
+        "max_mm": 200
+      },
+      {
+        "id": "espacador-meio-braco",
+        "nodes": [
+          "ferragens/espacador_3",
+          "estrutura/braco_td"
+        ],
+        "min_mm": 0.3,
+        "max_mm": 200
+      },
+      {
+        "id": "espacador-meio-placa-meio",
+        "nodes": [
+          "ferragens/espacador_3",
+          "estrutura/placa_meio"
+        ],
+        "min_mm": 0.3,
+        "max_mm": 200
+      },
+      {
+        "id": "braco-motor-vizinho",
+        "nodes": [
+          "estrutura/braco_fd",
+          "estrutura/braco_td"
+        ],
+        "min_mm": 1,
+        "max_mm": 200
+      },
+      {
+        "id": "camera-laterais",
+        "nodes": [
+          "eletronica/camera",
+          "estrutura/lateral_cam_d"
+        ],
+        "min_mm": 0.3,
+        "max_mm": 1
+      },
+      {
+        "id": "lateral-cam-mc800s",
+        "nodes": [
+          "estrutura/lateral_cam_d",
+          "eletronica/mc800s"
+        ],
+        "min_mm": 0.5,
+        "max_mm": 200
+      },
+      {
+        "id": "camera-placa-superior",
+        "nodes": [
+          "eletronica/camera",
+          "estrutura/placa_superior"
+        ],
+        "min_mm": 1,
+        "max_mm": 200
+      },
+      {
+        "id": "camera-bateria",
+        "nodes": [
+          "eletronica/camera",
+          "bateria/bateria"
+        ],
+        "min_mm": 1,
+        "max_mm": 200
+      },
+      {
+        "id": "mc800s-placa-superior",
+        "nodes": [
+          "eletronica/mc800s",
+          "estrutura/placa_superior"
+        ],
+        "min_mm": 1,
+        "max_mm": 3
+      },
+      {
+        "id": "eu2-placa-meio",
+        "nodes": [
+          "eletronica/eu2",
+          "estrutura/placa_meio"
+        ],
+        "min_mm": 0.5,
+        "max_mm": 200
+      },
+      {
+        "id": "berco-espacador-meio",
+        "nodes": [
+          "estrutura/berco_eu2",
+          "ferragens/espacador_3"
+        ],
+        "min_mm": 0.3,
+        "max_mm": 200
+      },
+      {
+        "id": "berco-braco-traseiro",
+        "nodes": [
+          "estrutura/berco_eu2",
+          "estrutura/braco_td"
+        ],
+        "min_mm": 0.3,
+        "max_mm": 200
+      },
+      {
+        "id": "reguladores-vao-de-ar",
+        "nodes": [
+          "eletronica/reg_5v",
+          "eletronica/reg_12v"
+        ],
+        "min_mm": 1.5,
+        "max_mm": 3
+      },
+      {
+        "id": "regulador-12v-eu2",
+        "nodes": [
+          "eletronica/reg_12v",
+          "eletronica/eu2"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "regulador-12v-gps",
+        "nodes": [
+          "eletronica/reg_12v",
+          "eletronica/gps"
+        ],
+        "min_mm": 10,
+        "max_mm": 200
+      },
+      {
+        "id": "antena-regulador-12v",
+        "nodes": [
+          "eletronica/antena_d",
+          "eletronica/reg_12v"
+        ],
+        "min_mm": 3,
+        "max_mm": 200
+      },
+      {
+        "id": "antena-regulador-5v",
+        "nodes": [
+          "eletronica/antena_d",
+          "eletronica/reg_5v"
+        ],
+        "min_mm": 1,
+        "max_mm": 200
+      },
+      {
+        "id": "antena-cauda",
+        "nodes": [
+          "eletronica/antena_e",
+          "estrutura/placa_inferior"
+        ],
+        "min_mm": 0.2,
+        "max_mm": 2
+      },
+      {
+        "id": "regulador-5v-espacador-traseiro",
+        "nodes": [
+          "eletronica/reg_5v",
+          "ferragens/espacador_5"
+        ],
+        "min_mm": 1,
+        "max_mm": 200
+      }
+    ],
+    "fits": [
+      {
+        "id": "visao-lente-2p8mm",
+        "fixed": "features/obstaculos_visao.step",
+        "moving": "features/fov_2p8mm.step",
+        "min_mm": 1
+      }
+    ]
+  }
+}
