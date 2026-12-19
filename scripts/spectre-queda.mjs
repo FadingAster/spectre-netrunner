@@ -180,3 +180,30 @@ console.log(linhas.join("\n"));
   s.push("", "Leitura: o braço do JeNo afina de ~11 mm (junto às placas) até 8 mm (r 57 a 64), quase acompanhando o momento, então rompe junto à borda da placa com metade da força do braço de 14 mm (menos esforço na junta) e absorve mais energia, porque o trecho livre é longo e flete mais. Fica acima da rev. H (~1,9 m), com massa total menor. Mesmas HIPÓTESES de material; a queda real depende do ângulo e do chão.");
   console.log(s.join("\n"));
 }
+
+// ------------------------------------------------------------------ rev. K
+// Braço da rev. I com 2,5 mm a mais no trecho reto (r = 60). Massa total de 258 g (reviews/massa_estimada.json da rev. K).
+{
+  const { readFileSync } = await import("node:fs");
+  const p = JSON.parse(readFileSync(new URL("../hardware/drone/cad/spectre-rev-k/perfil_braco.json", import.meta.url)));
+  const Ri = p.r_motor, Tb = 4.0, MASSA_I = 258;
+  const s = ["", `Rev. K: braço do JeNo 3,5" alongado 2,5 mm (${Tb} mm; motor a ${Ri} mm; massa total ${MASSA_I} g, ESTIMATIVA)`];
+  s.push(`- Placas cobrem o braço até r = ${n1(p.cobertura_ate_r.placa_meio, 2)} mm (placa do meio) e ${n1(p.cobertura_ate_r.placa_inferior, 2)} mm (placa inferior).`);
+  const linha = (r0, rotulo) => {
+    const dx = p.passo_r;
+    const sec = p.secoes.filter((q) => q.r > r0 && q.r <= Ri).map((q) => {
+      const x = Ri - q.r;                                      // braço de alavanca até o motor
+      return { x, r: q.r, b: q.b, Io: (q.b * Tb ** 3) / 12, Ii: q.Ii_por_t * Tb, ci: Math.sqrt((3 * q.Ii_por_t) / q.b) };
+    }).filter((q) => q.x > 0.5);
+    const ruptura = (I, c) => sec.reduce((m, q) => { const F = (mat.sigma * q[I]) / (c(q) * q.x); return F < m.F ? { F, r: q.r, b: q.b } : m; }, { F: Infinity });
+    const ro = ruptura("Io", () => Tb / 2), ri = ruptura("Ii", (q) => q.ci);
+    const en = (F, I) => sec.reduce((a, q) => a + ((F * q.x) ** 2 / (2 * mat.E * q[I])) * dx, 0) / 1000;
+    const Eo = en(ro.F, "Io"), Ei = en(ri.F, "Ii");
+    const queda = altura(vel(Eo, meff(MASSA_I, Ri, k.horizontal))), lat = vel(Ei, meff(MASSA_I, Ri, k.vertical));
+    s.push(`| ${rotulo} | r ≈ ${n1(ro.r, 0)} mm (${n1(ro.b)} mm de largura) | ${n1(ro.F, 0)} N | ${n1(Eo, 2)} J | ~${n1(queda, 2)} m | ${n1(lat)} m/s (~${n1(lat * 3.6, 0)} km/h) |`);
+  };
+  s.push("", "| Trecho livre a partir de | Seção que rompe | Força na ponta | Energia | Queda sobre um motor | Batida lateral |", "|---|---|---:|---:|---|---|");
+  linha(p.cobertura_ate_r.placa_meio, "borda da placa do meio");
+  linha(p.cobertura_ate_r.placa_inferior, "borda da placa inferior");
+  console.log(s.join("\n"));
+}

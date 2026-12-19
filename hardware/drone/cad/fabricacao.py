@@ -1,5 +1,5 @@
-# Pacote de orçamento/fabricação das peças de carbono a partir de uma entrega do plugin (rev. J).
-# Uso no WSL: <runtime>/bin/python fabricacao.py <entrega> <pasta de saída>
+# Pacote de orçamento/fabricação das peças de carbono a partir de uma entrega do plugin (rev. J em diante).
+# Uso no WSL: <runtime>/bin/python fabricacao.py <entrega> <pasta de saída> ["Spectre rev. K"]
 # Gera: dxf/ (uma peça por arquivo e uma prancha com todas), step/, stl/ e o PDF em escala 1:1.
 import math
 import shutil
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 
 ENT, OUT = Path(sys.argv[1]), Path(sys.argv[2])
-TITULO = "Spectre rev. J"
+TITULO = sys.argv[3] if len(sys.argv) > 3 else "Spectre"
 CREDITO = ('Adaptado do JeNo 3/3,5" v1.2.1 (nochamo e Jérôme "Jéjé FPV", WE are FPV), CC BY 4.0 '
            "(creativecommons.org/licenses/by/4.0). Com modificações.")
 AVISO = "SOMENTE PARA ORÇAMENTO. Não cortar: faltam medidas das peças reais."
@@ -32,6 +32,9 @@ PECAS = [
     ("chave", "Chave central", 1, 3.0, None),
     ("braco_fd", "Braço", 4, 4.0, None),
 ]
+PECAS = [p for p in PECAS if (ENT / "components" / f"{p[0]}.step").exists()]   # a rev. K não tem laterais da câmera
+TOTAL_PECAS = sum(p[2] for p in PECAS)
+ESPESSURAS = sorted({p[3] for p in PECAS})
 br = lambda v, n=1: f"{v:.{n}f}".replace(".", ",")
 
 
@@ -183,7 +186,7 @@ TOTAL = len(dados) + 1
 with PdfPages(OUT / "desenhos-1-para-1.pdf") as pdf:
     fig, ax = pagina("Orçamento: corte CNC em fibra de carbono", 1, TOTAL)
     y = 268
-    for t in ("Frame de drone FPV de 3,5 polegadas. Um jogo completo tem 10 peças planas.",
+    for t in (f"Frame de drone FPV de 3,5 polegadas. Um jogo completo tem {TOTAL_PECAS} peças planas.",
               "Material: placa de fibra de carbono 3K (twill ou lisa), acabamento fosco ou acetinado.",
               "Processo: fresamento CNC. Medidas em milímetros. Tolerância desejada: ±0,1 mm."):
         ax.text(15, y, t, fontsize=10); y -= 6
@@ -200,7 +203,7 @@ with PdfPages(OUT / "desenhos-1-para-1.pdf") as pdf:
         y -= 6.5
     y -= 5
     ax.text(15, y, "Favor cotar", fontsize=11, weight="bold"); y -= 7
-    for t in ("1. Um jogo completo (10 peças).",
+    for t in (f"1. Um jogo completo ({TOTAL_PECAS} peças).",
               "2. Um jogo completo mais 4 braços de reserva.",
               "3. Se houver diferença, o preço sem os escareados.",
               "4. Frete, prazo e pedido mínimo."):
@@ -209,7 +212,7 @@ with PdfPages(OUT / "desenhos-1-para-1.pdf") as pdf:
     ax.text(15, y, "Perguntas para o fornecedor", fontsize=11, weight="bold"); y -= 7
     rm = min(p["rmin"] for p in dados if p["rmin"])
     for t in (f"• O menor raio dos desenhos é {br(rm, 2)} mm. Qual é a menor fresa que vocês usam?",
-              "• Vocês têm as quatro espessuras: 2,0, 2,5, 3,0 e 4,0 mm?",
+              f"• Vocês têm todas as espessuras: {', '.join(br(e) for e in ESPESSURAS[:-1])} e {br(ESPESSURAS[-1])} mm?",
               "• As bordas vêm lixadas ou com leve chanfro?",
               "• Vocês aceitam DXF em milímetros? As camadas são CORTE e ESCAREADO."):
         ax.text(18, y, t, fontsize=10); y -= 6

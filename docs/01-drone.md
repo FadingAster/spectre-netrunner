@@ -399,6 +399,23 @@ O JeNo é da WE are FPV (nochamo e Jérôme "Jéjé FPV"), https://github.com/WE
 - **Pacote de orçamento (19/12/2026):** DXF, STEP, STL e PDF em escala 1:1 em [`hardware/drone/fabricacao/spectre-rev-j/`](../hardware/drone/fabricacao/spectre-rev-j/LEIA-ME.md). São 10 peças de carbono em 4 espessuras e 2 impressas. Serve para pedir preço; o corte espera as medidas reais.
 - **Vão da frente (ESTIMATIVA):** ~28 mm entre a MC800S e a câmera, dos quais ~10 mm até os espaçadores dianteiros. **PROPOSTA:** estudar ali o regulador de 5 V em pé, o que aliviaria a mochila e deixaria a bateria recuar ~5 mm. Falta conferir a passagem do flat da câmera.
 
+#### Bloco da câmera no nariz e corpo baixo rev. K (19/12/2026)
+
+**ESTIMATIVA em CAD.** Fonte: [`hardware/drone/cad/spectre-rev-k/`](../hardware/drone/cad/spectre-rev-k/handoff.md). [Planta](../hardware/drone/spectre-rev-k-planta.png) · [Vistas 3D](../hardware/drone/spectre-rev-k.png) · [Pacote de orçamento](../hardware/drone/fabricacao/spectre-rev-k/LEIA-ME.md)
+
+- **Motivo.** A placa do sensor da MC800S também tem 38 × 38 mm (foto do anúncio enviada pelo autor). A frente da rev. J, para um sensor de 19 mm, não serve. *A rev. J fica superada.*
+- **O que mudou:**
+  - MC800S em bloco num nariz de TPU, a 25°, sem as placas laterais de carbono;
+  - braços 2,5 mm mais longos, para o bloco passar entre as hélices dianteiras;
+  - corpo de 20 mm em vez de 31 mm;
+  - suporte traseiro de TPU pequeno, com os dois reguladores e as antenas, no lugar da mochila.
+- **Câmera:** ponta da lente 7,4 mm atrás da linha da frente das hélices; 0% de hélices na imagem com as lentes de 2,8 e de 2,1 mm.
+- **Folgas:** bloco da câmera a 3,4 mm das hélices (mínimo 3); hélices vizinhas a 8,7 mm; LiPo e Li-ion a pelo menos 5,4 mm.
+- **Massa e CG:** estrutura de ~57,5 g, total de ~258 g com a LiPo de 850 mAh, CG a 0,2 mm do centro.
+- **Verificações:** 111 aprovadas (entrega `spectre-rev-k-001`).
+- **Carbono:** 8 peças em 3 espessuras. Nenhuma depende mais da altura da MC800S. Antes de cortar, conferir a furação da Cube e a largura de 38 mm do bloco.
+- **Medidas do bloco:** espaçador, furação, conectores e lente são ESTIMATIVA pela foto. Afetam o nariz impresso.
+
 ### Resistência estrutural
 
 #### Estimativa de queda e impacto nos braços (rev. B, 18/12/2026)

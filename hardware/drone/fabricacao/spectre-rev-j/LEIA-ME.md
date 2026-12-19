@@ -1,5 +1,7 @@
 # Frame de drone 3,5" (Spectre rev. J): pedido de orçamento
 
+**SUPERADO em 19/12/2026 pela [rev. K](../spectre-rev-k/LEIA-ME.md). Não usar este pacote.**
+
 **Somente para orçamento. Não cortar ainda:** faltam medidas das peças reais, e os desenhos podem mudar.
 
 ## Corte CNC em fibra de carbono (10 peças)

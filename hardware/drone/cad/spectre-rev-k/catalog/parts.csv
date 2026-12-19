@@ -1,0 +1,31 @@
+ID,Scope,Group,Part,Qty,Unit,Supply,Specification,Source
+EST-01,Instalado,Estrutura,Placa inferior (base JeNo 3.5 v1.2.1 (WE are FPV; CC BY 4.0)),1,ea,CNC carbono (proposta),2 mm; contorno e furação do JeNo 3.5 multi plates; espaçadores do meio recuados para y = -19.3 com reforço Ø8.1; 2 furos M3 para o nariz em (±11.5; 43.5); sem cauda (contorno traseiro do JeNo),components/placa_inferior.step
+EST-02,Instalado,Estrutura,Braço 3.5 (JeNo alongado 2.5 mm),4,ea,CNC carbono (proposta),4 mm; desenho do JeNo 3.5 com +2.5 mm no trecho reto (r = 60); motor a 83.17 mm do centro.,components/braco_fd.step
+EST-03,Instalado,Estrutura,Placa do meio (base JeNo),1,ea,CNC carbono (proposta),2 mm; furação da pilha trocada de 25.5 para 26 x 26 (Cube); passagem dos espaçadores do meio recuados.,components/placa_meio.step
+EST-04,Instalado,Estrutura,Placa superior (base JeNo),1,ea,CNC carbono (proposta),2 mm; rasgos da cinta do JeNo; furos dos espaçadores do meio recuados com reforço Ø8.1.,components/placa_superior.step
+EST-06,Instalado,Estrutura,Chave central (JeNo sem alteração),1,ea,CNC carbono 3 mm (proposta),Encaixe das raízes dos 4 braços.,components/chave.step
+EST-10,Instalado,Estrutura,Berço do EU2,1,ea,Impressão PETG (proposta),Base de 1 mm presa na furação 20 x 20 do JeNo e paredes de 1.2 x 3 mm em volta da placa; aberto na frente (J3) e atrás (u.FL). HIPÓTESE até medir o EU2.,print/berco_eu2.stl
+EST-11,Instalado,Estrutura,Suporte traseiro de TPU (reguladores e antenas),1,ea,Impressão TPU (proposta),Presilhas nos 2 espaçadores traseiros; 2 bolsos para os reguladores em pé (5 V na frente; 12 V atrás); 2 luvas para as antenas em V. Desenho nosso.,print/suporte_traseiro.stl
+EST-12,Instalado,Estrutura,Nariz de TPU (bloco da MC800S),1,ea,Impressão TPU (proposta),Moldura com 4 furos M2 (34 x 34 ESTIMATIVA) e grade em volta da lente; 25°; 2 porcas M3 na base. HIPÓTESE até medir a MC800S. Desenho nosso.,print/nariz.stl
+MOT-01,Instalado,Propulsão,DarwinFPV 1504 3600KV,4,ea,No carrinho,Corpo Ø18.25 x 18.5 mm; furação 9 x 9 mm M2 (catálogo).,https://darwinfpv.com/
+HEL-01,Instalado,Propulsão,Envelope da hélice de 3.5 pol.,4,ea,Selecionado,Disco Ø89.5 mm (Gemfan 3520-3 maior candidata) x 6 mm de espessura (HIPÓTESE). HQProp T3.5x2x3 selecionada.,https://www.gemfanhobby.com/3520-hurricane-pc-3-blade-t-mount.html
+ELE-01,Instalado,Eletrônica,BETAFPV Cube G4 2-4S 30 A 3IN1,1,ea,No carrinho,33.2 x 33.2 mm (catálogo); altura instalada 8 mm HIPÓTESE.,https://betafpv.com/products/cube-2-4s-brushless-flight-controller
+ELE-02,Instalado,Eletrônica,MC800S em bloco (processador SSC338Q + sensor IMX415),1,ea,Selecionado,38 x 38 x 20.2 mm: 38 x 38 informado pelo autor; profundidade e furação ESTIMATIVA pela foto do anúncio; medir a peça recebida.,
+ELE-03,Instalado,Eletrônica,Lente M12 e base com IR-cut (kit MC800S),1,ea,Selecionado (kit MC800S),2.8 mm; Ø14 x 23 mm ESTIMATIVA pela foto; inclinação fixa de 25°.,
+ELE-04,Instalado,Eletrônica,LB-LINK BL-M8812EU2 com dissipador,1,ea,No carrinho,32 x 32 x 3.4 mm (catálogo); 12 mm com dissipador e ventoinha HIPÓTESE.,https://www.lb-link.com/M8812EU2-2T2R-802-11a-n-ac-WiFi-Module-pd548696668.html
+ELE-05,Instalado,Eletrônica,Flywoo GM10 Nano V3.1,1,ea,Selecionado,12 x 16 x 4.5 mm; 2.5 g (catálogo).,https://flywoo.net/products/goku-gm10-nano-v3.1-gps
+ELE-06,Instalado,Eletrônica,Regulador 5 V do EU2 (Matek BEC12S-PRO ou equivalente),1,ea,A comprar (AliExpress / Mercado Livre / Amazon),Envelope 35 x 24 x 5.5 mm (catálogo Matek); 5.2 V; >= 3 A contínuos; entrada >= 9-25 V. Critérios em docs/01-drone.md; em pé no bolso da frente do suporte traseiro.,https://www.readymaderc.com/products/details/matek-bec12s-pro
+ELE-07,Instalado,Eletrônica,Antena dipolo linear 5.8 GHz u.FL do EU2,2,ea,A comprar,Envelope Ø5 x 40 mm HIPÓTESE (conferir o anúncio); em V a 90° e 30° para trás; presas nas luvas do suporte traseiro.,https://www.getfpv.com/hglrc-5-8ghz-u-fl-linear-dipole-antenna.html
+ELE-08,Instalado,Eletrônica,Cabo flat do sensor,1,ea,Kit MC800S,O que vem no bloco.,
+ELE-09,Instalado,Eletrônica,Regulador 12 V buck-boost da MC800S (Pololu S13V25F12 ou equivalente),1,ea,A comprar; pendente da leitura do conversor da MC800S,Em pé no bolso de trás do suporte traseiro; envelope 23 x 23 x 10 mm (catálogo Pololu 22.9 x 22.9 x 9.7); entrada 2.8-22 V; parede de 1.2 mm até o regulador de 5 V.,https://www.pololu.com/product/4984/specs
+BAT-01,Instalado,Energia,Baia da bateria (envelope),1,ea,Decisão 18/12,37 x 65 x 37 mm: LiPo 4S 850 mAh ou 18650 4S1P 2x2.,
+BAT-02,Instalado,Energia,Cinta e batentes da bateria,1,lot,A definir,Ajustáveis para os dois packs.,
+FER-01,Instalado,Ferragens,Parafuso M2 do motor,16,ea,A definir,Comprimento conforme braço e rosca útil.,
+FER-03,Instalado,Ferragens,Amortecedores da Cube,4,ea,A definir,Para furação 26 x 26 mm. Rev. F: 2 buchas M2 de 4 mm nos furos dianteiros (fora do batente).,
+BAN-01,Bancada,Medição,Paquímetro,1,ea,Bancada,Medir MC800S e sensor recebidos.,
+BAN-02,Bancada,Medição,Balança 0.1 g,1,ea,Bancada,Pesar peças para o balanço de massa.,
+FER-05,Instalado,Ferragens,Espaçador M3 Ø5 x 20 mm,6,ea,A definir,Corpo de 20 mm; como no JeNo.,
+FER-02,Instalado,Ferragens,Parafusos M3 e porcas de pressão,1,lot,A definir,Como no JeNo: 5 porcas de pressão (4 dos braços + 1 da placa do meio) e M3 x 10; 6 M3 escareados na placa de cima; M3 x 8 embaixo.,
+FER-08,Instalado,Ferragens,Parafusos M2 do berço do EU2,4,ea,A definir,M2 x 6 na furação 20 x 20.,
+FER-09,Instalado,Ferragens,Parafuso M3 x 8 e porca do nariz,2,ea,A definir,Por baixo da placa inferior; porca embutida no nariz.,
+FER-10,Instalado,Ferragens,Parafuso M2 da moldura do nariz,4,ea,A definir,Nos espaçadores da MC800S; medir a rosca.,

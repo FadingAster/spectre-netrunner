@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-19 — Spectre: bloco da câmera no nariz e corpo baixo (rev. K)
+
+- Novo `hardware/drone/cad/spectre-rev-k/`: MC800S em bloco num nariz de TPU, braços 2,5 mm mais longos, corpo de 20 mm e suporte traseiro no lugar da mochila. 111 verificações aprovadas.
+- Novo `hardware/drone/fabricacao/spectre-rev-k/`: pacote de orçamento com 8 peças de carbono. O da rev. J fica marcado como superado.
+- Novo `hardware/drone/cad/vista_png.py`: vistas 3D com as cores pretendidas. `spectre-queda.mjs` ganhou o braço da rev. K.
+
 ## 2026-12-19 — Spectre: pacote de orçamento do frame (rev. J)
 
 - Novo `hardware/drone/fabricacao/spectre-rev-j/`: DXF por peça, prancha com o jogo completo, STEP, STL e PDF em escala 1:1 para pedir preço. Somente para orçamento.
