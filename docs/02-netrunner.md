@@ -73,7 +73,7 @@ flowchart LR
 
 ## Antenas
 
-- Duas antenas compradas (3 dBi e 5 dBi conforme usuário); confirmar faixa, conectores, impedância e função antes de usar. Ganho informado não é medida.
+- As antenas de 3 dBi e 5 dBi **não foram compradas** (correção do autor em 19/12/2026). O E28 precisa de uma antena de 2,4 GHz antes de ser energizado. Ao escolher, confirmar faixa, conectores, impedância e função antes de usar. Ganho informado não é medida.
 - Direcional terrestre é opção futura para o vídeo; antena compacta no drone. Separar enlaces de controle e vídeo, medir interferência e desempenho.
 
 ## Módulo futuro: Antenna Tracker

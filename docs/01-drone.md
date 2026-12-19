@@ -490,7 +490,7 @@ O JeNo é da WE are FPV (nochamo e Jérôme "Jéjé FPV"), https://github.com/WE
 
 **Antenas do EU2.** O módulo é 2T2R, com duas saídas u.FL (IPEX MHF1), só em 5 GHz. A faixa não se sobrepõe ao ELRS de 2,4 GHz.
 
-- **Tipo:** dois dipolos de 5 GHz (5,1–5,9 GHz) com cabo e plugue u.FL, de ~1–2 g cada (estimativa). As antenas de 3 dBi e 5 dBi já compradas são da estação, e a faixa delas ainda está para confirmar ([02-netrunner.md](02-netrunner.md)).
+- **Tipo:** dois dipolos de 5 GHz (5,1–5,9 GHz) com cabo e plugue u.FL, de ~1–2 g cada (estimativa). As antenas da estação ainda não foram compradas ([02-netrunner.md](02-netrunner.md)).
 - **Posição:** na traseira, com as pontas para fora do frame, em "V" a ~90° entre si (uma para cada lado, inclinadas para baixo). As polarizações diferentes ajudam nas curvas e o "V" reduz pontos cegos. Manter longe do carbono, que é condutor e faz sombra, e fora do disco das hélices traseiras. Prender com tubo termorretrátil ou suporte impresso nos espaçadores traseiros.
 - **Segurança e regulamentação:** nunca ligar o EU2 sem as duas antenas ou carga de 50 Ω, porque o amplificador pode queimar ([Rotorama](https://www.rotorama.com/product/bl-m8812eu2-wi-fi-modul-rtl8812eu)). Canal, largura (5, 10 ou 20 MHz para transmissão no OpenIPC) e potência só depois de conferir a regulamentação aplicável. Os 29 dBm do módulo não são potência autorizada. Na bancada, usar a menor potência.
 

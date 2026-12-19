@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 — Inventário corrigido e orçamento do Spectre
+
+- `docs/05-inventario-orcamento.md`: só a primeira compra da NETRUNNER foi feita (R$ 314,17). Novo orçamento estimado do Spectre, em duas partes. Página inicial atualizada.
+
 ## 2026-12-19 — NETRUNNER: uso em campo e etapas da maleta
 
 - `docs/02-netrunner.md`: uso no porta-malas, radar na tela de 3,5″, vídeo por etapas e antena móvel como etapa 3.

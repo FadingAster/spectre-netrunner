@@ -2,6 +2,47 @@
 
 Valores em reais, registros históricos de dezembro de 2026. Não são cotações atuais. Os status refletem conversas, não comprovantes fiscais. Não somar cenários alternativos nem somar o subtotal do carrinho aos itens que já o compõem.
 
+## Correção de 19/12/2026 — só a primeira compra foi feita
+
+**CONFIRMADO** pelo autor: a única compra feita foi a primeira da NETRUNNER, de **R$ 314,17**. O segundo carrinho, de R$ 465,00, **não foi comprado**. Com isso:
+
+- O EU2, a tela, o INA226, os LEDs, as teclas e as antenas de 3 e 5 dBi **não foram comprados**. Os relatos anteriores em contrário ficam superados.
+- O desembolso real do projeto em peças é de R$ 314,17, e não R$ 779,17.
+- **Próxima compra pretendida:** BETAFPV Cube G4 3IN1.
+- **Consequência:** o rádio E28 está sem antena. Não energizar o transmissor até ter uma de 2,4 GHz com o conector certo.
+
+## Orçamento do Spectre (19/12/2026)
+
+**ESTIMATIVA** em reais, já com impostos, para a rev. K. Dólar a R$ 5,77 (fechamento de 16/12/2026). Regra usada: até US$ 50, só ICMS de 17%; acima disso, imposto federal de 60% menos US$ 30, mais ICMS. Ela reproduz os ~R$ 85 de taxa que o autor viu na Cube. Frete só entra onde indicado.
+
+| Item | Faixa (R$) | Base |
+|---|---:|---|
+| BETAFPV Cube G4 3IN1 | 400 | Preço visto pelo autor em 18/12, com taxas |
+| 4 motores DarwinFPV 1504 3600KV | 283–382 | Preço listado com ICMS; o maior é o total visto no carrinho de 14/12 |
+| 20 hélices HQProp T3.5×2×3 | 74–113 | Idem |
+| Bateria LiPo 4S 850 mAh (1) | 190–280 | Lojas brasileiras |
+| Carregador balanceado | 142–200 | Lojas brasileiras |
+| Multímetro | 22–60 | Lojas brasileiras |
+| Corte do frame em carbono | 250–500 | **HIPÓTESE**, sem cotação. É o item mais incerto |
+| Impressão 3D (TPU e PETG) | 50–120 | **HIPÓTESE**, sem cotação |
+| Parafusos, cinta, fios, capacitor | 60–120 | **HIPÓTESE** |
+| **Parte 1: voar sem vídeo** | **1.471–2.175** | |
+| MC800S | 547 | R$ 392 antes de impostos, acima de US$ 50 |
+| BL-M8812EU2 (só o do drone) | 153–177 | R$ 127,95–147,18 antes de impostos |
+| GPS GM10 Nano V3.1 | 132–188 | US$ 18,99–27 |
+| Regulador de 5 V (Matek BEC12S-PRO) | 132–160 | US$ 18,99–22,99 |
+| Regulador de 12 V (Pololu S13V25F12) | 132–180 | US$ 18,95; frete por **HIPÓTESE** na faixa maior |
+| 2 antenas de 5,8 GHz u.FL | 42–111 | US$ 2,99–8 cada |
+| **Parte 2: vídeo e GPS** | **1.138–1.363** | |
+| **Total do Spectre** | **2.609–3.538** | Nada disto foi comprado |
+
+- **Fora da conta:** segunda bateria, peças de reserva e a estação, que precisa de outro EU2, de tela, de antenas e do restante da interface.
+- **Se a MC800S aceitar 5 V**, o regulador de 12 V sai. Conferir a placa quando ela chegar.
+- **Mudança prevista para 1º/01/2027:** a CBS passa a incidir também nas compras de até US$ 50. Estimativas de 9% a 11%; a alíquota final não foi confirmada nesta pesquisa.
+- **Limite de US$ 50:** vale ~R$ 288 neste câmbio. A Cube está pouco acima: com cupom que a traga até esse valor, o total cairia de ~R$ 400 para ~R$ 347.
+
+Fontes: [câmbio](https://brasil61.com/n/preco-do-dolar-fecha-em-r-5-77-e-euro-encerra-a-r-6-15-bras2617642) · [regra atual](https://forbes.com.br/forbes-money/2026/09/taxa-das-blusinhas-veja-como-ficam-as-compras-internacionais/) · [CBS em 2027](https://www.cnnbrasil.com.br/economia/macroeconomia/compras-abaixo-de-us-50-voltarao-a-ser-tributadas-em-2027-com-cbs/) · [BEC12S-PRO](https://www.racedayquads.com/products/matek-bec12s-pro-9-55v-to-5-8-12v-5a) · [antena HGLRC](https://www.getfpv.com/hglrc-5-8ghz-u-fl-linear-dipole-antenna.html) · [multímetro](https://www.buscape.com.br/instrumentos-de-medicao/multimetro-digital-dt-830b-058-0830)
+
 ## Atualização de 16/12/2026 — pedidos e carrinho
 
 O autor conferiu os pedidos e ditou o carrinho atual. **COMPRADO/REGISTRADO** indica presença nos pedidos. A entrega, a identificação física e os preços atuais seguem por conferir.
@@ -82,23 +123,25 @@ Outro carrinho recuperado (14/12), ainda não comprovado como compra: motores R$
 
 O usuário informou não ter termorretrátil disponível durante o teste FH8810; compra registrada não equivale a material entregue/em mãos. Confirmar entregas antes de planejar montagem.
 
-## NETRUNNER: segundo carrinho (relato anterior)
+## NETRUNNER: segundo carrinho (não comprado)
+
+**SUPERADO em 19/12/2026:** o autor confirmou que este carrinho não foi comprado. A lista fica como referência de preço.
 
 Valor total relatado R$465,00. Lista recuperada parcialmente: não é possível reconciliar cada linha com total sem comprovantes.
 
 | Item | Referência de valor ou estado |
 |---|---|
-| BL-M8812EU2 | R$127,95–147,18 em estimativas; usuário relata ter pegado EU2 |
+| BL-M8812EU2 | R$127,95–147,18 em estimativas; não comprado |
 | TFT 3,5″ | R$71,47 |
 | WS2812B | R$37,36 |
 | INA226 | R$24,56 |
 | PCB perfurada preta 7×9 | R$20,40 (5, carrinho anterior) |
 | Suportes magnéticos | R$16,78 (8, carrinho anterior) |
 | XL4015, JST, stick analógico, switches/keycaps, bornes, fios, buzzer | Presentes no relato de carrinho; preços/quantidades finais não recuperados |
-| Antenas | 2 adquiridas conforme usuário: 3 dBi e 5 dBi; preço, faixa e entrega a confirmar |
+| Antenas | 3 dBi e 5 dBi; não compradas |
 | Encoder, 3 teclas, chave protegida, barra de LED | Escolhidos para interface; conferir itens exatos e evitar duplicação |
 
-Acumulado do cenário histórico: R$314,17 + R$465,00 = **R$779,17**. Estimativa histórica do restante R$238–430; projeção do total da estação R$1.017,17–1.209,17. O desembolso atual aguarda conciliação com os pedidos. Os valores cobrem apenas a estação.
+**SUPERADO em 19/12/2026** (o desembolso real é R$ 314,17). Acumulado do cenário histórico: R$314,17 + R$465,00 = **R$779,17**. Estimativa histórica do restante R$238–430; projeção do total da estação R$1.017,17–1.209,17. O desembolso atual aguarda conciliação com os pedidos. Os valores cobrem apenas a estação.
 
 Itens restantes/validar: bateria interna+BMS (se adotada), carregador, acrílico 3 mm, fusível, conector de carga, controladora LCD compatível e suportes. Power bank como opção inicial. Fios/jumpers 20–26 AWG foram adiados em um momento; conferir se incluídos depois. Ferro de solda comprado e usado; não há multímetro disponível. Capacitores e cabos pendentes conforme integração.
 
