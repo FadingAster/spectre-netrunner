@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-19 — Spectre: capa modular com visual cyberpunk (rev. G)
+
+- Novo `hardware/drone/cad/spectre-rev-g/`: capa de TPU removível (paredes facetadas, bochechas, fendas inclinadas, presilhas em C nos espaçadores) e capota da cauda sobre os reguladores. 119 verificações aprovadas; ~8,4 g estimados fora do total da estrutura.
+- `planta_png.py` desenha a capa e a capota.
+
 ## 2026-12-18 — Spectre: "X" recuado para centralizar o CG (rev. F)
 
 - Novo `hardware/drone/cad/spectre-rev-f/`: braços, motores, hélices e batente recuam 9 mm em relação ao corpo; um espaçador traseiro central no lugar dos dois laterais; buchas M2 nos furos dianteiros da Cube. 93 verificações aprovadas.

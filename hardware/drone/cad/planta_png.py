@@ -41,6 +41,14 @@ if "eletronica/reg_5v" in nos:   # rev. E
 for i in [i for i in range(8) if f"ferragens/espacador_{i}" in nos]:
     c = nos[f"ferragens/espacador_{i}"].center(); x, y = P(c.X, c.Y)
     d.ellipse([x-12, y-12, x+12, y+12], outline=(200,120,0), width=3)
+if "capa/capa" in nos:   # rev. G
+    cp = nos["capa/capa"]; zt = cp.bounding_box().max.Z
+    for f in cp.faces():
+        if abs(f.center().Z - zt) < 0.01:
+            for e in f.edges():
+                d.line([P(v.X, v.Y) for v in (e.position_at(t/20) for t in range(21))], fill=(0,170,190), width=2)
+    caixa_bb("capa/capota_cauda", (220,30,150), 2)
+    extras.append("ciano: capa; magenta: capota da cauda")
 titulo = sys.argv[3] if len(sys.argv) > 3 else "Spectre - planta"
 d.text((10, 10), titulo + " (cinza: placa inferior; preto: bracos; verde: batente; vermelho: placa superior; laranja: espacadores; azul: helices)", fill="black")
 d.text((10, 26), "frente para cima; escala 5 px/mm" + ("; " + "; ".join(extras) if extras else ""), fill="black")

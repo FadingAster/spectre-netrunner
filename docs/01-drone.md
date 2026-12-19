@@ -320,6 +320,26 @@ Resultado do builder (`assembly-build` e `assembly-verify`, 39 verificações):
   - calço central a 1,6 mm do batente.
 - **Massa da estrutura (estimativa):** ~81,9 g.
 
+#### Capa modular contra chuvisco com visual cyberpunk rev. G (19/12/2026)
+
+**ESTIMATIVA em CAD.** Pedido do autor: capa nas laterais, na frente e na cauda, com um visual meio cyberpunk e futurista. Alívios de massa ficam para depois de pesar as peças (decisão do autor). Fonte: [`hardware/drone/cad/spectre-rev-g/`](../hardware/drone/cad/spectre-rev-g/handoff.md). [Planta](../hardware/drone/spectre-rev-g-planta.png) · [Vista 3D](../hardware/drone/spectre-rev-g.png)
+
+- **Capa principal (TPU, ~6,1 g).**
+  - Paredes facetadas de 1,2 mm em volta da pilha. São mais largas no meio (±22,5 mm) e estreitas na frente e atrás (±20 mm), onde as hélices passam mais perto.
+  - Na frente, "bochechas" diagonais ao lado do nariz. Sobre o EU2, três fendas inclinadas de cada lado.
+  - Aberta embaixo e atrás, para o EU2 ventilar.
+  - Presa por presilhas em C que encaixam por pressão nos 3 espaçadores, logo abaixo da placa superior. Tira e põe sem desmontar.
+- **Capota da cauda (TPU, ~2,3 g).** Teto em duas águas com aleta central e saias laterais sobre os reguladores. É presa pelas mesmas abraçadeiras, que passam por rasgos no teto.
+- **Visual.** O cyberpunk vem das facetas, das bochechas, das fendas inclinadas, da aleta e da cor do TPU (no render, ciano e magenta). LEDs ficam como ideia futura; ainda não foram desenhados nem estimados.
+- **Verificações:** 119 aprovadas (entrega `spectre-rev-g-001`), entre elas:
+  - capa a 3,5 mm das hélices traseiras e 5,7 mm das dianteiras;
+  - capa a 0,3 mm da MC800S (envelope de 38 mm, hipótese) e a 2,7 mm do EU2;
+  - capa a 0,37 mm do nariz; curso da câmera de 0° a 50° sem mudança (2,4 mm);
+  - capota a 1,1 mm do regulador de 12 V e a 4,6 mm das antenas.
+  - Uma primeira tentativa falhou com a capa a 0,2 mm da MC800S e a bochecha encostando no nariz. As peças foram corrigidas sem mexer nos limites.
+- **Massa e CG.** A capa fica fora do total da estrutura (~81,9 g) e do voo normal. Com ela, o conjunto vai a ~287 g estimados, e o CG passa a ~0,2 mm atrás do centro dos motores.
+- **Risco (mantido da proposta).** Temperatura do EU2 e da MC800S com a capa: medir na bancada com e sem ela antes de voar com a capa. É para chuvisco leve.
+
 ### Resistência estrutural
 
 #### Estimativa de queda e impacto nos braços (rev. B, 18/12/2026)
@@ -450,6 +470,6 @@ A lista da montagem precisa indicar, por ligação, origem, destino, conector, p
 2. **Geometria modular.** *Concluído em 18/12/2026: Wide X escolhido.* Com esses envelopes, comparar True X, Wide X, Stretch X, Deadcat, H e Plus pelos critérios de [modularidade](#modularidade), e depois por visão, espaço, manobrabilidade e resistência. Calcular a menor distância entre motores com e sem aros.
 3. **Disposição e alimentação.** Escolher a disposição do conjunto e a alimentação do vídeo, a validar em bancada. *Primeira disposição modelada em 18/12/2026 ([rev. A](#modelo-3d-de-envelopes-rev-a-18-12-2026)): Cube no centro, placa do processador acima, EU2 atrás, GPS na traseira da placa superior e sensor no nariz.*
 4. **Revisão B do CAD.** *Esqueleto feito em 18/12/2026 ([rev. B](#esqueleto-estrutural-rev-b-18-12-2026)); pendentes abaixo.* Braços de 4 mm (CONFIRMADO em 18/12/2026); parafusos M3 na junta e nos espaçadores e M2 nos motores e na Cube (recomendação registrada em [decisões](07-decisoes.md)). Posição dos furos da junta dos braços, alívios das placas, rota do flat, das antenas e dos fios dos motores, espaço do regulador e medição da MC800S e do sensor quando chegarem.
-5. **Proteção contra chuvisco (PROPOSTA, conversa com o autor em 18/12/2026).** Verniz de placa (conformal coating) em todas as placas, aplicado só depois dos testes de bancada, porque a gravação do OpenIPC pode precisar da UART da MC800S. Massa estimada de 1 a 3 g. Não cobrir conectores, USB, IPEX, o dissipador e a ventoinha do EU2, a lente, os botões e um eventual barômetro da Cube. Complemento: **capa modular** removível, usada só com tempo duvidoso. Fechada em cima e na frente, aberta embaixo e atrás com bordas viradas para baixo, para ventilar. Presa por clipes ou 2 parafusos nos espaçadores da placa superior. Massa estimada de 6 a 10 g em TPU ou PETG. A bateria em cima já cobre a pilha contra a chuva que cai de cima. **Risco:** o EU2 pode passar de 9 W. Reservar o espaço da capa na rev. B e fechar o desenho só depois de medir na bancada a temperatura do EU2 e da MC800S com e sem capa. É para chuvisco leve: com chuva de verdade, pousar, tirar a bateria e secar antes de religar.
+5. **Proteção contra chuvisco (PROPOSTA, conversa com o autor em 18/12/2026).** Verniz de placa (conformal coating) em todas as placas, aplicado só depois dos testes de bancada, porque a gravação do OpenIPC pode precisar da UART da MC800S. Massa estimada de 1 a 3 g. Não cobrir conectores, USB, IPEX, o dissipador e a ventoinha do EU2, a lente, os botões e um eventual barômetro da Cube. Complemento: **capa modular** removível, usada só com tempo duvidoso. Fechada em cima e na frente, aberta embaixo e atrás com bordas viradas para baixo, para ventilar. Presa por clipes ou 2 parafusos nos espaçadores da placa superior. Massa estimada de 6 a 10 g em TPU ou PETG. A bateria em cima já cobre a pilha contra a chuva que cai de cima. **Risco:** o EU2 pode passar de 9 W. Reservar o espaço da capa na rev. B e fechar o desenho só depois de medir na bancada a temperatura do EU2 e da MC800S com e sem capa. É para chuvisco leve: com chuva de verdade, pousar, tirar a bateria e secar antes de religar. *Desenhada na [rev. G](#capa-modular-contra-chuvisco-com-visual-cyberpunk-rev-g-19-12-2026) (19/12/2026).*
 
 A câmera do iPhone e o gravador não entram nesta revisão (adiados em 18/12/2026).
