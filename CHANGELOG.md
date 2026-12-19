@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 — Spectre: sem cauda, com mochila de TPU (rev. J)
+
+- Novo `hardware/drone/cad/spectre-rev-j/`: placa de baixo com o contorno do JeNo e mochila de TPU nos espaçadores traseiros, com os reguladores de 12 V e de 5 V em pé e luvas para as antenas. GPS 4,5 mm à frente. 107 verificações aprovadas.
+
 ## 2026-12-19 — Spectre: base JeNo 3,5" (rev. I) e estudo da rev. H
 
 - Novo `hardware/drone/cad/spectre-rev-i/`: placas, braços, chave e placas laterais da câmera lidos do DXF do JeNo 3/3,5" v1.2.1 (WE are FPV, CC BY 4.0; original e crédito em `inputs/`), com seis mudanças para as nossas peças. 91 verificações aprovadas.

@@ -377,6 +377,25 @@ O JeNo é da WE are FPV (nochamo e Jérôme "Jéjé FPV"), https://github.com/WE
 - **Queda:** com o perfil real do braço, tirado do DXF, a conta estima ~2,3–2,4 m sobre um motor, contra ~1,9 m da rev. H. Detalhes em [Resistência estrutural](#resistencia-estrutural).
 - **Rev. H (estudo parado).** A versão arredondada com capa de TPU em 2 metades ficou registrada em [`spectre-rev-h/`](../hardware/drone/cad/spectre-rev-h/handoff.md), sem continuidade por decisão do autor.
 
+#### Sem cauda, com mochila de TPU rev. J (19/12/2026)
+
+**ESTIMATIVA em CAD.** Pedido do autor: tirar a cauda ("bunda") e prender as antenas num suporte de TPU nos espaçadores traseiros, como os suportes de TPU do JeNo. Fonte: [`hardware/drone/cad/spectre-rev-j/`](../hardware/drone/cad/spectre-rev-j/handoff.md). [Planta](../hardware/drone/spectre-rev-j-planta.png) · [Vista 3D](../hardware/drone/spectre-rev-j.png)
+
+- **Placa de baixo com o contorno do JeNo**, sem a cauda de carbono.
+- **Mochila de TPU** (~6,6 g, desenho nosso) presa nos dois espaçadores traseiros:
+  - regulador de 12 V em pé na frente, regulador de 5 V em pé atrás;
+  - duas luvas para as antenas do EU2 em "V";
+  - janelas para ventilar.
+- **Por que os dois reguladores foram para a mochila:** sob a placa de cima, o de 5 V ficaria a 2,87 mm da hélice traseira (mínimo 3 mm) e, girado, batia nos espaçadores. Empilhar os dois sobre o EU2 deixaria só 0,5 mm de ar para ele.
+- **GPS 4,5 mm à frente**, a 10,8 mm do regulador de 12 V e a 16 mm das antenas.
+- **MC800S de 38 × 38 mm** (informado pelo autor em 19/12/2026; a altura continua hipótese). Por isso ela não cabe atrás da Cube, entre espaçadores a ~33 mm, e o corpo de 31 mm continua.
+- **Verificações:** 107 aprovadas (entrega `spectre-rev-j-001`). Antenas a 7 mm das hélices; mochila a 5,8 mm das hélices e a 1 mm do EU2; EU2 com ~18 mm livres acima.
+- **Comparação com a rev. I:**
+  - estrutura de ~56,9 g, ~3 g a mais;
+  - CG centrado com a bateria no mesmo lugar (y = +16);
+  - traseira ~15 mm mais curta, flexível e barata de reimprimir;
+  - antenas e reguladores mais longe do GPS.
+
 ### Resistência estrutural
 
 #### Estimativa de queda e impacto nos braços (rev. B, 18/12/2026)
