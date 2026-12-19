@@ -182,11 +182,11 @@ console.log(linhas.join("\n"));
 }
 
 // ------------------------------------------------------------------ rev. K
-// Braço da rev. I com 2,5 mm a mais no trecho reto (r = 60). Massa total de 258 g (reviews/massa_estimada.json da rev. K).
+// Braço da rev. I com 2,5 mm a mais no trecho reto (r = 60). Massa total de 272 g (reviews/massa_estimada.json da rev. K).
 {
   const { readFileSync } = await import("node:fs");
   const p = JSON.parse(readFileSync(new URL("../hardware/drone/cad/spectre-rev-k/perfil_braco.json", import.meta.url)));
-  const Ri = p.r_motor, Tb = 4.0, MASSA_I = 258;
+  const Ri = p.r_motor, Tb = 4.0, MASSA_I = 272;
   const s = ["", `Rev. K: braço do JeNo 3,5" alongado 2,5 mm (${Tb} mm; motor a ${Ri} mm; massa total ${MASSA_I} g, ESTIMATIVA)`];
   s.push(`- Placas cobrem o braço até r = ${n1(p.cobertura_ate_r.placa_meio, 2)} mm (placa do meio) e ${n1(p.cobertura_ate_r.placa_inferior, 2)} mm (placa inferior).`);
   const linha = (r0, rotulo) => {

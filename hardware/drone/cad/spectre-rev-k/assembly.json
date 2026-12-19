@@ -342,7 +342,7 @@
           "node": "bateria/bateria",
           "center_mm": [
             0,
-            7,
+            -1.3,
             42.5
           ]
         }

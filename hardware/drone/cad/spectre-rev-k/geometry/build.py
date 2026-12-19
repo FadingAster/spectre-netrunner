@@ -76,7 +76,7 @@ BERCO_FUROS = [(sx * 10.0, y) for sx in (-1, 1) for y in (-26.58, -46.58)]   # f
 GPS = (16.0, 12.0, 4.5)        # CATÁLOGO Flywoo GM10 Nano V3.1 (16 mm na transversal)
 GPS_Y = -48.5                  # atrás da bateria, a >= 10 mm dos reguladores
 BATERIA = (37.0, 65.0, 37.0)   # DECISÃO 18/12: baia para LiPo 850 e 18650 4S1P 2x2
-BATERIA_Y = 7.0                # ESTIMATIVA: posição na placa de cima que centra o CG (ajustar após pesar)
+BATERIA_Y = -1.3               # ESTIMATIVA: posição na placa de cima que centra o CG (ajustar após pesar)
 
 # Níveis em z (corpo de 20 mm, como no JeNo)
 Z_BRACO = ESP["placa_inferior"]                 # 2
@@ -431,8 +431,9 @@ for nome, (h, v) in FOV.items():
 material = {**{s.label: "carbono" for s in estrutura}, "berco_eu2": "petg", "nariz": "tpu", "suporte_traseiro": "tpu"}
 massa = {n: round(pecas[n].volume / 1000 * DENS[m], 2) for n, m in material.items()}
 massa_ferr = round(sum(s.volume for s in ferragens) / 1000 * DENS["aluminio"], 2)
+# Bloco da MC800S: 32 g (23 placas + 9 lente), soma das partes; faixa de 27 a 38 g (ESTIMATIVA, pesar)
 MASSAS = {
-    "cube_g4": 6.8, "mc800s": 13.0, "eu2": 8.0, "gps": 2.5, "camera": 6.0, "reg_5v": 5.0, "reg_12v": 3.8,
+    "cube_g4": 6.8, "mc800s": 23.0, "eu2": 8.0, "gps": 2.5, "camera": 9.0, "reg_5v": 5.0, "reg_12v": 3.8,
     "antena_d": 1.5, "antena_e": 1.5, "bateria": 102.0,
     **{"motor_" + k: 9.1 for k in ANGULOS}, **{"helice_" + k: 2.5 for k in ANGULOS},
 }

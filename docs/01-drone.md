@@ -410,8 +410,8 @@ O JeNo é da WE are FPV (nochamo e Jérôme "Jéjé FPV"), https://github.com/WE
   - corpo de 20 mm em vez de 31 mm;
   - suporte traseiro de TPU pequeno, com os dois reguladores e as antenas, no lugar da mochila.
 - **Câmera:** ponta da lente 7,4 mm atrás da linha da frente das hélices; 0% de hélices na imagem com as lentes de 2,8 e de 2,1 mm.
-- **Folgas:** bloco da câmera a 3,4 mm das hélices (mínimo 3); hélices vizinhas a 8,7 mm; LiPo e Li-ion a pelo menos 5,4 mm.
-- **Massa e CG:** estrutura de ~57,5 g, total de ~258 g com a LiPo de 850 mAh, CG a 0,2 mm do centro.
+- **Folgas:** bloco da câmera a 3,4 mm das hélices (mínimo 3); hélices vizinhas a 8,7 mm; LiPo e Li-ion a pelo menos 5,5 mm.
+- **Massa e CG:** estrutura de ~57,5 g, total de ~271 g com a LiPo de 850 mAh, CG no centro dos motores com a bateria em y = −1,3. O bloco da câmera entra com 32 g (ESTIMATIVA por soma das partes, faixa de 27 a 38 g); a primeira conta usava 19 g.
 - **Verificações:** 111 aprovadas (entrega `spectre-rev-k-001`).
 - **Carbono:** 8 peças em 3 espessuras. Nenhuma depende mais da altura da MC800S. Antes de cortar, conferir a furação da Cube e a largura de 38 mm do bloco.
 - **Medidas do bloco:** espaçador, furação, conectores e lente são ESTIMATIVA pela foto. Afetam o nariz impresso.
