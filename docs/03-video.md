@@ -24,6 +24,7 @@
 
 - **1080p a 120 fps na grande-angular:** não existe entre os modos de fábrica. O relato do autor combina com a câmera principal.
 - **Limite com o sensor reprogramado (ESTIMATIVA):** o OV13B10 lê ~95 mil linhas por segundo nos modos encontrados. Isso daria 1080 linhas a ~86 fps, ~766 a 120 fps e ~370 a 240 fps. O [driver do Linux](https://github.com/torvalds/linux/blob/master/drivers/media/i2c/ov13b10.c) traz 1364 × 768 a 120 fps, usando ~66% da largura do sensor.
+- **CONFIRMADO** pelo autor (20/12/2026): se a rota do Xiaomi 12 seguir, a grande-angular pilota em 720p a 120 fps. O ponto de partida é o modo de 1364 × 768 do driver do Linux. Esse modo não vem no aparelho e colocá-lo é **HIPÓTESE** a testar, com 60 fps de fábrica como reserva.
 - **Rádio:** o [devourer](https://github.com/OpenIPC/devourer), do OpenIPC, informa transmissão com o BL-M8812EU2 (47–51 Mbps em 5 GHz) e funcionamento no Android sem root. Não foi encontrado exemplo de um celular como transmissor de vídeo com ele.
 - **Onde fica o atraso:** no projeto DualPhoneFPV, o trecho da câmera ao codificador domina, e o total equivale a ~4,4 quadros a 30 fps. Mantida essa proporção, seriam ~75 ms a 60 fps e ~40 ms a 120 fps. **HIPÓTESE:** parte do atraso é fixa e não cai com os quadros.
 - **Trocar o Android por Linux:** o suporte às câmeras desse chip (SM8450) ainda [não está no Linux oficial](https://github.com/omnipha/linux-qualcomm-sm8450/issues/25). Um [projeto com outro aparelho](https://github.com/aaronsb/sm-x800-linux/issues/27) já captura imagem bruta.

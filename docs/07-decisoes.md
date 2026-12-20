@@ -59,6 +59,7 @@ Datas aproximadas do histórico recuperado, todas de dezembro de 2026. Nenhum it
 | 19/12 | **CONFIRMADO** pelo autor: o desenho do painel e o acabamento externo da NETRUNNER não são publicados | Ficam só na área local, fora do Git. Os documentos públicos descrevem o uso e a arquitetura. |
 | 19/12 | **CONFIRMADO** pelo autor: só a primeira compra da NETRUNNER foi feita (R$ 314,17); o segundo carrinho não foi comprado. A próxima compra pretendida é a Cube G4 | Inventário corrigido. Orçamento do Spectre estimado em R$ 2.609–3.538. [Orçamento](05-inventario-orcamento.md#orcamento-do-spectre-19-12-2026) |
 | 20/12 | **PROPOSTA** do autor: substituir a MC800S pela placa e pelas câmeras de um Xiaomi 12 | Nada comprado. Medir o atraso com um celular existente antes de decidir; a MC800S segue selecionada e o corte do frame espera a escolha da câmera. [Estudo](03-video.md#estudo-placa-e-cameras-de-um-xiaomi-12-no-lugar-da-mc800s-20-12-2026) |
+| 20/12 | **CONFIRMADO** pelo autor: na rota do Xiaomi 12, a grande-angular pilota em 720p a 120 fps | Exige acrescentar um modo que não vem no aparelho; 60 fps de fábrica fica como reserva. Continua dependendo do teste de atraso. [Estudo](03-video.md#estudo-placa-e-cameras-de-um-xiaomi-12-no-lugar-da-mc800s-20-12-2026) |
 
 ## Opções descartadas ou adiadas
 
