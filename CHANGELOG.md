@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 — NETRUNNER: ligações do controle
+
+- `docs/02-netrunner.md`: proposta de como as peças se ligam, com tabela de fios e ordem de montagem. Novo desenho `hardware/netrunner/ligacoes-controle.svg`.
+
 ## 2026-12-20 — Spectre: estudo da placa do Xiaomi 12 Pro
 
 - `docs/03-video.md`: o que fica, o que sai, massa estimada e posição proposta. Novo `scripts/spectre-placa-celular.mjs`, que confere a placa contra as hélices.

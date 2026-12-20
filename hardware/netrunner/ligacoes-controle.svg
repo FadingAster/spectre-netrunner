@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" font-family="Segoe UI, Arial, sans-serif">
+<title>NETRUNNER: ligações do controle (proposta)</title>
+<rect width="1600" height="960" fill="#f6f5f2"/>
+<text x="50" y="58" font-size="32" font-weight="600" fill="#1d1d1b">NETRUNNER: como as peças do controle se ligam</text>
+<text x="50" y="90" font-size="19" fill="#5d5b56">Proposta de 20/12/2026. Nada montado nem medido. Conferir a inscrição de cada placa antes de soldar.</text>
+<g fill="#fff" stroke="#c9c6bf" stroke-width="2">
+<rect x="40" y="125" width="400" height="690" rx="10"/><rect x="520" y="125" width="440" height="690" rx="10"/><rect x="1040" y="125" width="520" height="690" rx="10"/></g>
+<g font-size="22" font-weight="600" fill="#1d1d1b"><text x="64" y="164">1. Energia</text><text x="544" y="164">2. Cérebro</text><text x="1064" y="164">3. Rádio</text></g>
+<g fill="none" stroke-width="5" stroke="#b3261e">
+<path d="M240 265V300M240 370V405M240 475V510"/>
+<path d="M380 545H480V290H560"/><path d="M480 545H560"/><path d="M480 545V850H1000V290H1080"/><path d="M240 580V650"/></g>
+<path d="M380 700H410V880H1325V770" fill="none" stroke="#c77700" stroke-width="5"/>
+<g fill="none" stroke="#1f5fa8" stroke-width="5"><path d="M740 345V470"/><path d="M920 590H1020V345H1080"/><path d="M1230 400V590"/></g>
+<path d="M1440 640H1490V520" fill="none" stroke="#1d1d1b" stroke-width="4"/>
+<path d="M1490 520l-22 -34h44z" fill="none" stroke="#1d1d1b" stroke-width="4"/>
+<g fill="#ecebe6" stroke="#4a4844" stroke-width="2">
+<rect x="100" y="195" width="280" height="70" rx="6"/><rect x="100" y="300" width="280" height="70" rx="6"/><rect x="100" y="405" width="280" height="70" rx="6"/><rect x="100" y="510" width="280" height="70" rx="6"/><rect x="100" y="650" width="280" height="100" rx="6"/>
+<rect x="560" y="235" width="360" height="110" rx="6"/><rect x="560" y="470" width="360" height="200" rx="6"/>
+<rect x="1080" y="235" width="300" height="165" rx="6"/><rect x="1080" y="590" width="360" height="180" rx="6"/></g>
+<g font-size="20" font-weight="600" fill="#1d1d1b">
+<text x="118" y="226">Power bank, 5 V</text><text x="118" y="331">Entrada USB-C</text><text x="118" y="436">Fusível e chave</text><text x="118" y="541">Trilho de 5 V</text><text x="118" y="682">Conversor (1 dos 5)</text>
+<text x="578" y="268">USB-A fêmea: Xbox</text><text x="578" y="503">ESP32-S3</text><text x="1098" y="268">ESP32 comum</text><text x="1098" y="623">Rádio E28</text></g>
+<g font-size="17" fill="#4a4844">
+<text x="118" y="251">pelo menos 2 A</text><text x="118" y="356">plaquinha já comprada</text><text x="118" y="461">falta comprar</text><text x="118" y="566">alimenta as placas e o Xbox</text><text x="118" y="708">ajustar para 3,3 V com multímetro</text><text x="118" y="732">ANTES de ligar no rádio</text>
+<text x="578" y="294">conector já comprado</text><text x="578" y="322">5 V, GND, D- e D+</text>
+<text x="578" y="531">D- no GPIO 19, D+ no GPIO 20</text><text x="578" y="559">lê o Xbox e monta os comandos</text><text x="578" y="596">GPIO 17: fio até o outro ESP32</text><text x="578" y="640">Depois: tela, chaves, botões e som</text>
+<text x="1098" y="294">roda o ExpressLRS pronto</text><text x="1098" y="350">GPIO 13: fio que vem do S3</text><text x="1098" y="378">9 fios para o rádio, na tabela</text>
+<text x="1098" y="651">só aceita 3,3 V: 5 V pode queimar</text><text x="1098" y="679">capacitor cerâmico junto do VCC</text><text x="1098" y="707">conferir qual antena está ativa</text><text x="1098" y="735">antes de transmitir</text>
+<text x="1410" y="462">para a Cube</text><text x="1410" y="440" font-weight="600">2,4 GHz</text>
+<text x="752" y="415">USB</text><text x="1246" y="500">9 fios (SPI e</text><text x="1246" y="523">controle)</text></g>
+<g font-size="18" fill="#1d1d1b"><g stroke-width="6"><path d="M60 925h50" stroke="#b3261e"/><path d="M250 925h50" stroke="#c77700"/><path d="M460 925h50" stroke="#1f5fa8"/></g><text x="122" y="931">5 V</text><text x="312" y="931">3,3 V</text><text x="522" y="931">sinais</text><text x="650" y="931">O GND de todas as peças é ligado junto. O vídeo fica separado: receptor no USB do notebook.</text></g>
+</svg>

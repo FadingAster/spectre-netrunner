@@ -56,6 +56,53 @@ flowchart LR
 - Óculos FPV e segundo receptor/segunda visualização foram discutidos para expansão. Não são itens obrigatórios nesta fase.
 - Monitor externo removível; notebook Samsung antigo desmontado, prata, aproximadamente 2012, CPU i3/i5 incerta. Placa-mãe e tela disponíveis, estado desconhecido. Conceito visual citava tela 13,3″ Samsung Series 5 Ultra (~294×166 mm), mas modelo real/pinagem e funcionamento da tela ainda precisam ser verificados. Controladora LCD depende do painel; não comprar sem part number. Reaproveitar placa-mãe pode aumentar consumo e não elimina os ESP32 dedicados.
 
+## Ligações do controle (proposta de 20/12/2026)
+
+**PROPOSTA.** Nada foi montado nem medido. [Desenho das ligações](../hardware/netrunner/ligacoes-controle.svg). São três blocos, cada um numa plaquinha, para montar, testar e trocar em separado.
+
+| De | Para | Observação |
+|---|---|---|
+| Power bank de 5 V | Entrada USB-C, fusível, chave e trilho de 5 V | Pelo menos 2 A (**ESTIMATIVA**). Conferir se a plaquinha USB-C recebe 5 V de um cabo C–C |
+| Trilho de 5 V | ESP32-S3, ESP32-WROOM-32 e USB-A do Xbox | Não ligar o trilho e o USB do PC na mesma placa ao mesmo tempo antes de conferir a proteção dela |
+| Trilho de 5 V | Um conversor, ajustado para 3,3 V | Ajustar com multímetro antes de ligar o E28 |
+| Conversor de 3,3 V | VCC do E28 (pino 1) | O E28 aceita 2,5–3,6 V e consome 580 mA típicos ao transmitir. Capacitor cerâmico junto do pino |
+| USB-A fêmea: D−, D+ | GPIO 19 e 20 do S3 | O conector próprio dá 5 V ao Xbox sem depender da porta da placa, que em muitas placas só recebe |
+| GPIO 17 do S3 | GPIO 13 do WROOM | CRSF num fio só: comandos vão e telemetria volta |
+| GND | Todas as peças | Comum |
+
+**WROOM para o E28.** GPIO do alvo oficial `DIY ESP32 E28 2.4GHz TX` do ExpressLRS e pinos da ficha da EBYTE:
+
+| Sinal | GPIO do WROOM | Pino do E28 |
+|---|---:|---:|
+| MISO | 19 | 3 |
+| MOSI | 23 | 4 |
+| SCK | 18 | 5 |
+| NSS | 5 | 6 |
+| RX_EN | 27 | 8 |
+| TX_EN | 26 | 9 |
+| NRESET | 14 | 11 |
+| BUSY | 21 | 12 |
+| DIO1 | 4 | 13 |
+| GND | GND | 2, 7, 10 e 16 |
+
+**Ordem, com um teste por etapa:**
+
+1. Energia: medir 5 V e 3,3 V sem nada ligado.
+2. Xbox no S3: ver os comandos na tela do PC.
+3. WROOM e E28: gravar o ExpressLRS, conferir a antena e só então transmitir, na potência mínima.
+4. S3 + rádio + Cube: ver os canais no Betaflight, sem hélices, e testar a perda de sinal.
+5. Tela, chaves, botões e som.
+6. Vídeo, em separado, pelo USB do notebook.
+
+**Riscos e pendências:**
+
+- **Xbox por fio no S3 é a parte mais incerta.** Não foi encontrado um projeto pronto e confirmado. O S3 tem USB host, mas falta o suporte ao protocolo do Xbox, que varia por geração. Plano B: Bluetooth LE, nos controles que têm, ou ler o Xbox no notebook durante os testes.
+- **Antena do E28:** a ficha cita antena na própria placa e também IPEX. **HIPÓTESE:** pode ser preciso mudar um resistor para usar a externa; isso apareceu num resumo de busca e a fonte não foi confirmada. Olhar o módulo recebido antes de comprar a antena ou transmitir.
+- Conferir se o módulo recebido é mesmo o E28-2G4M27S, por causa do sufixo `JKS`, e se as placas expõem esses GPIO.
+- Falta comprar: multímetro, fusível, fios, placa perfurada e capacitores. Ferro de solda a confirmar.
+
+Fontes: [pinagem do alvo E28](https://github.com/ExpressLRS/targets/blob/master/TX/DIY%202400%20E28.json) · [gravação do ExpressLRS](https://www.expresslrs.org/quick-start/transmitters/diy2400/) · [pinos do E28](https://www.cdebyte.com/products/E28-2G4M27S/2) · [parâmetros do E28](https://www.cdebyte.com/products/E28-2G4M27S/1) · [5 V na porta USB do S3](https://esp32.com/viewtopic.php?t=27826) · [gerações do controle Xbox](https://github.com/mattiasbrandt/protoArtoo/issues/312)
+
 ## Mecânica e layout
 
 - Maleta rígida preta, 250×200 mm; altura nominal 76 mm em compra/conceitos e 66 mm em discussão posterior. Medir dimensões úteis internas, especialmente altura, antes de cortar a base.
