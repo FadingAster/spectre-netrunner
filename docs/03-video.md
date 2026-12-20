@@ -14,8 +14,20 @@
 
 - **A favor:** o Xiaomi 12 tem [suporte oficial do LineageOS](https://wiki.lineageos.org/devices/cupid/). Uma [placa de Mi 8 já voou sem tela](https://circuitdigest.com/news/a-23-used-phones-motherboard-becomes-the-4g-video-and-control-link-for-this-rc-plane) num aeromodelo, com modificação do sistema e 400–500 ms de atraso pelo 4G.
 - **Atraso:** não foi encontrada medição de celular com Android transmitindo por WFB-ng. Um [projeto de FPV entre dois celulares](https://github.com/rtyfghvbnlndl/DualPhoneFPV) relata ~146 ms em 720p30. O [OpenIPC](https://openipc.org/low-latency) declara cerca de 30 ms em hardware compatível. São valores dos próprios projetos.
-- **Quadros por segundo:** 1080p a 120 fps na grande-angular foi informado pelo autor e não foi confirmado. 240 fps com modificação é **HIPÓTESE** sem fonte. O modelo do sensor não foi confirmado.
-- **Pendente:** driver do EU2 em modo de transmissão no Android, uso das duas câmeras ao mesmo tempo, partida sem tela, alimentação sem a bateria original, calor, massa da placa e um nariz novo.
+- **Sensores identificados** pela [lista de arquivos do LineageOS](https://github.com/LineageOS/android_device_xiaomi_cupid): grande-angular OmniVision OV13B10 e principal Sony IMX766 (há também arquivos para o IMX707).
+- **Modos de fábrica** (leitura offline das tabelas de modos dos arquivos de câmera do aparelho, em 20/12/2026; não medido em um aparelho):
+
+| Câmera | Modos |
+|---|---|
+| Grande-angular OV13B10 | 4208 × 3120 e 4208 × 2368 a 30 fps; 2104 × 1560 a 60 fps; 3296 × 2472 a 24 fps (calculado) |
+| Principal IMX766 | 4096 × 2304 a 60 fps; 1920 × 1080 a 120 e a 240 fps |
+
+- **1080p a 120 fps na grande-angular:** não existe entre os modos de fábrica. O relato do autor combina com a câmera principal.
+- **Limite com o sensor reprogramado (ESTIMATIVA):** o OV13B10 lê ~95 mil linhas por segundo nos modos encontrados. Isso daria 1080 linhas a ~86 fps, ~766 a 120 fps e ~370 a 240 fps. O [driver do Linux](https://github.com/torvalds/linux/blob/master/drivers/media/i2c/ov13b10.c) traz 1364 × 768 a 120 fps, usando ~66% da largura do sensor.
+- **Rádio:** o [devourer](https://github.com/OpenIPC/devourer), do OpenIPC, informa transmissão com o BL-M8812EU2 (47–51 Mbps em 5 GHz) e funcionamento no Android sem root. Não foi encontrado exemplo de um celular como transmissor de vídeo com ele.
+- **Onde fica o atraso:** no projeto DualPhoneFPV, o trecho da câmera ao codificador domina, e o total equivale a ~4,4 quadros a 30 fps. Mantida essa proporção, seriam ~75 ms a 60 fps e ~40 ms a 120 fps. **HIPÓTESE:** parte do atraso é fixa e não cai com os quadros.
+- **Trocar o Android por Linux:** o suporte às câmeras desse chip (SM8450) ainda [não está no Linux oficial](https://github.com/omnipha/linux-qualcomm-sm8450/issues/25). Um [projeto com outro aparelho](https://github.com/aaronsb/sm-x800-linux/issues/27) já captura imagem bruta.
+- **Pendente:** uso das duas câmeras ao mesmo tempo, partida sem tela, alimentação sem a bateria original, calor, massa da placa e um nariz novo.
 - **Próximo passo (PROPOSTA):** medir o atraso com um celular que o autor já tenha, transmitindo por Wi-Fi de 5 GHz ao computador, antes de qualquer compra.
 
 ## Arquitetura de pilotagem e filmagem
