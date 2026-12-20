@@ -97,6 +97,7 @@ flowchart LR
 **Riscos e pendências:**
 
 - **Xbox por fio no S3 é a parte mais incerta.** Não foi encontrado um projeto pronto e confirmado. O S3 tem USB host, mas falta o suporte ao protocolo do Xbox, que varia por geração. Plano B: Bluetooth LE, nos controles que têm, ou ler o Xbox no notebook durante os testes.
+- **Informado pelo autor (20/12/2026):** o controle é um Xbox One e o ESP32-S3 ainda não chegou. O [programa de teste](../firmware/netrunner/teste-xbox/README.md) já compila, mas nunca rodou em placa.
 - **Antena do E28:** a ficha cita antena na própria placa e também IPEX. **HIPÓTESE:** pode ser preciso mudar um resistor para usar a externa; isso apareceu num resumo de busca e a fonte não foi confirmada. Olhar o módulo recebido antes de comprar a antena ou transmitir.
 - Conferir se o módulo recebido é mesmo o E28-2G4M27S, por causa do sufixo `JKS`, e se as placas expõem esses GPIO.
 - Falta comprar: multímetro, fusível, fios, placa perfurada e capacitores. Ferro de solda a confirmar.

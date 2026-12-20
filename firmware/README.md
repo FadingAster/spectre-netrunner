@@ -2,7 +2,7 @@
 
 Área reservada para **firmware próprio** do projeto (por exemplo, o código dos ESP32 da NETRUNNER) e para configurações exportadas de firmware aberto (Betaflight/INAV, ExpressLRS, OpenIPC) quando existirem.
 
-Estado em 15/12/2026: **vazio**. Nenhum firmware foi desenvolvido ou configurado ainda.
+Estado em 20/12/2026: só o [teste do Xbox One no ESP32-S3](netrunner/teste-xbox/README.md), que compila mas ainda não rodou em placa.
 
 Regras:
 

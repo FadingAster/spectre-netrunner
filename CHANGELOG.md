@@ -3,6 +3,7 @@
 ## 2026-12-20 — NETRUNNER: ligações do controle
 
 - `docs/02-netrunner.md`: proposta de como as peças se ligam, com tabela de fios e ordem de montagem. Novo desenho `hardware/netrunner/ligacoes-controle.svg`.
+- `firmware/netrunner/teste-xbox/`: programa que lê o Xbox One por fio no ESP32-S3. Compila e passa no teste de PC; falta rodar na placa.
 
 ## 2026-12-20 — Spectre: estudo da placa do Xiaomi 12 Pro
 
