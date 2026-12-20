@@ -58,6 +58,7 @@ Datas aproximadas do histórico recuperado, todas de dezembro de 2026. Nenhum it
 | 19/12 | **CONFIRMADO** pelo autor: uso da NETRUNNER a partir do porta-malas do carro, com Xbox no USB, radar do drone na tela de 3,5″ e tudo numa maleta só. Vídeo por etapas: notebook primeiro, tela de ~7″ na tampa depois | A maleta reserva o lugar da tela e a saída da antena móvel. A antena móvel volta ao plano como etapa 3, fora do carro, e só começa depois que o básico funcionar. [Maleta](02-netrunner.md#uso-em-campo-e-etapas-da-maleta-19-12-2026) |
 | 19/12 | **CONFIRMADO** pelo autor: o desenho do painel e o acabamento externo da NETRUNNER não são publicados | Ficam só na área local, fora do Git. Os documentos públicos descrevem o uso e a arquitetura. |
 | 19/12 | **CONFIRMADO** pelo autor: só a primeira compra da NETRUNNER foi feita (R$ 314,17); o segundo carrinho não foi comprado. A próxima compra pretendida é a Cube G4 | Inventário corrigido. Orçamento do Spectre estimado em R$ 2.609–3.538. [Orçamento](05-inventario-orcamento.md#orcamento-do-spectre-19-12-2026) |
+| 20/12 | **PROPOSTA** do autor: substituir a MC800S pela placa e pelas câmeras de um Xiaomi 12 | Nada comprado. Medir o atraso com um celular existente antes de decidir; a MC800S segue selecionada e o corte do frame espera a escolha da câmera. [Estudo](03-video.md#estudo-placa-e-cameras-de-um-xiaomi-12-no-lugar-da-mc800s-20-12-2026) |
 
 ## Opções descartadas ou adiadas
 

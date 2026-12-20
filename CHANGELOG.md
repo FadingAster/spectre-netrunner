@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 — Estudo do Xiaomi 12 como câmera do Spectre
+
+- `docs/03-video.md`: proposta do autor de pilotar e filmar com a placa e as câmeras de um Xiaomi 12, com o que falta validar. A MC800S continua selecionada.
+
 ## 2026-12-19 — Inventário corrigido e orçamento do Spectre
 
 - `docs/05-inventario-orcamento.md`: só a primeira compra da NETRUNNER foi feita (R$ 314,17). Novo orçamento estimado do Spectre, em duas partes. Página inicial atualizada.
