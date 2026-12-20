@@ -14,13 +14,15 @@
 
 - **Quadros por segundo:** a [OpenFPV](https://openfpv.com.ua/en/hardware/vtx/sigmastar-ssc30kq) lista, para SSC30KQ + IMX335, 1920 × 1080 a 60 fps e 1280 × 720 a 120 fps, com atraso de ~60 ms em 720p a 60 fps. São valores da página, não medidos aqui.
 - **Preço:** resultados de busca entre ~US$ 22 e US$ 127, sem saber a que variante cada um se refere. As páginas não abriram para conferência.
-- **SUPERADO no mesmo dia:** o autor encontrou a versão de 19 × 19 mm por R$ 800 a 900, e a de 38 × 38 mm com SSC30KQ a partir de R$ 300. A pequena sai por preço. A MC800S continua selecionada.
+- **SUPERADO no mesmo dia:** o autor encontrou a versão de 19 × 19 mm por R$ 800 a 900, e a de 38 × 38 mm com SSC30KQ a partir de R$ 300. A pequena sai por preço. A MC800S continuava selecionada naquele momento.
 - **Risco da SSC30KQ:** a página do [OpenIPC](https://openipc.org/cameras/vendors/sigmastar/socs/ssc30kq) diz que o WFB mal roda no núcleo único dela. Os 720p a 120 fps da OpenFPV não foram confirmados com o rádio em uso.
 - **Conferir:** versão com SSC338Q (dois núcleos), o que mede 19 × 19 mm, sensor e lente incluídos, tensão, USB para o EU2, comprimento do flat e qualidade da gravação no cartão.
 
 ## Estudo: placa e câmeras de um Xiaomi 12 no lugar da MC800S (20/12/2026)
 
-**PROPOSTA** do autor: comprar um Xiaomi 12 usado (~R$ 650, valor informado), retirar a tela, alimentar a placa pela bateria do drone, pilotar pela grande-angular e gravar pela câmera principal. **Nada foi comprado.** A MC800S continua como componente selecionado até um teste de atraso.
+**PROPOSTA** do autor: comprar um Xiaomi 12 usado (~R$ 650, valor informado), retirar a tela, alimentar a placa pela bateria do drone, pilotar pela grande-angular e gravar pela câmera principal. **Nada foi comprado.** Ver a decisão abaixo.
+
+**SELECIONADO** pelo autor (20/12/2026): **Xiaomi 12 Pro**, para pilotar e filmar, assumindo o risco de a rota precisar de mais desenvolvimento. A MC800S passa a plano B. Ordem de trabalho (**PROPOSTA**): testar o aparelho inteiro, pedir o desbloqueio, medir atraso e calor ainda montado e só então desmontar, pesar e redesenhar o nariz.
 
 - **A favor:** o Xiaomi 12 tem [suporte oficial do LineageOS](https://wiki.lineageos.org/devices/cupid/). Uma [placa de Mi 8 já voou sem tela](https://circuitdigest.com/news/a-23-used-phones-motherboard-becomes-the-4g-video-and-control-link-for-this-rc-plane) num aeromodelo, com modificação do sistema e 400–500 ms de atraso pelo 4G.
 - **Atraso:** não foi encontrada medição de celular com Android transmitindo por WFB-ng. Um [projeto de FPV entre dois celulares](https://github.com/rtyfghvbnlndl/DualPhoneFPV) relata ~146 ms em 720p30. O [OpenIPC](https://openipc.org/low-latency) declara cerca de 30 ms em hardware compatível. São valores dos próprios projetos.

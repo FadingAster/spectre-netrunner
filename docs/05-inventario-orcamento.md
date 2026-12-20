@@ -37,6 +37,7 @@ Valores em reais, registros históricos de dezembro de 2026. Não são cotaçõe
 | **Total do Spectre** | **2.609–3.538** | Nada disto foi comprado |
 
 - **Fora da conta:** segunda bateria, peças de reserva e a estação, que precisa de outro EU2, de tela, de antenas e do restante da interface.
+- **Mudança de 20/12/2026:** a câmera selecionada passou a ser um Xiaomi 12 Pro usado, anunciado por R$ 650 (R$ 620 com cupom, informado pelo autor; não comprado). Ele entraria no lugar da MC800S. O regulador dele ainda não foi escolhido, e os totais acima não foram refeitos.
 - **Se a MC800S aceitar 5 V**, o regulador de 12 V sai. Conferir a placa quando ela chegar.
 - **Mudança prevista para 1º/01/2027:** a CBS passa a incidir também nas compras de até US$ 50. Estimativas de 9% a 11%; a alíquota final não foi confirmada nesta pesquisa.
 - **Limite de US$ 50:** vale ~R$ 288 neste câmbio. A Cube está pouco acima: com cupom que a traga até esse valor, o total cairia de ~R$ 400 para ~R$ 347.
