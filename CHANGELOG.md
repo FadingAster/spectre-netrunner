@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-20 — Spectre: estudo da placa do Xiaomi 12 Pro
+
+- `docs/03-video.md`: o que fica, o que sai, massa estimada e posição proposta. Novo `scripts/spectre-placa-celular.mjs`, que confere a placa contra as hélices.
+
 ## 2026-12-20 — Estudo do Xiaomi 12 como câmera do Spectre
 
 - `docs/03-video.md`: proposta do autor de pilotar e filmar com a placa e as câmeras de um Xiaomi 12, com os limites dos sensores e o que falta validar. No fim do dia, o autor selecionou o Xiaomi 12 Pro e a MC800S passou a plano B. Página inicial, orçamento e `AGENTS.md` atualizados.
