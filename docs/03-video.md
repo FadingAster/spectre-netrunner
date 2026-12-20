@@ -47,16 +47,17 @@
 
 ### O que fica do Xiaomi 12 Pro e onde vai (20/12/2026)
 
-**ESTIMATIVA**, sem nada medido. Não foram encontrados o tamanho nem o peso da placa principal.
+**ESTIMATIVA**, sem nada medido no aparelho. O tamanho da placa saiu das fotos; o peso não foi encontrado.
 
 - **Encontrado:** aparelho de 163,6 × 74,6 × 8,16 mm e 205 g. Grande-angular e teleobjetiva são módulos separados, de [3 g cada](https://www.fixshop.eu/spare-parts-xiaomi-others-xiaomi-12-pro-2201122c-2201122g/xiaomi-12-pro-2201122c-2201122g-rear-camera-module-50mp-uw-41020000bh5y-genuine-service-pack/) segundo uma loja de peças. Bateria BP45 de 87 × 62 × 4 mm e 55 g em um [anúncio](https://www.amazon.in/Voopick-Original%C2%AE-2201122C-2201122G-Warranty/dp/B0DHNFWLFY). A placa fica em cima, a bateria no meio e uma placa pequena, com o USB, embaixo ([desmontagem](https://vrm24.com/instructions/how-to-disassemble-xiaomi-12-pro)).
-- **Tamanho da placa:** pelo espaço que sobra acima da bateria, até ~70 × 50 mm. **Peso:** 15 a 30 g (**HIPÓTESE**).
+- **Tamanho da placa:** ~68 × 46 mm, medido nas [fotos da desmontagem](https://vrm24.com/instructions/how-to-disassemble-xiaomi-12-pro) usando a largura do aparelho como escala (erro estimado de ~2 mm). Tem recortes grandes para as câmeras e o alto-falante, que não podem virar apoio. Câmera principal: ~20 × 21 mm; as outras duas, ~10 × 11 mm cada. **Peso:** 15 a 30 g (**HIPÓTESE**).
 - **Fica:** placa principal, grande-angular, câmera principal, placa do USB e o cabo dela, botão de ligar e, até prova em contrário, a plaquinha de proteção da bateria.
 - **Sai:** tela, moldura de metal, tampa, células da bateria, carga sem fio, alto-falantes, motor de vibração e leitor de digital. Teleobjetiva e câmera frontal saem só se o sistema ligar sem elas.
 - **Entra:** dissipador, regulador de ~4 V e suporte. A câmara de vapor sai com a moldura.
 - **Massa:** o conjunto ficaria em ~40 a 70 g, contra ~37 g da MC800S com o regulador de 12 V. Drone de ~275 a 305 g, contra ~271 g da rev. K.
 - **Lugar (PROPOSTA):** placa deitada no comprimento, acima da Cube e deslocada para a frente, com as duas câmeras num nariz pequeno. O corpo subiria ~8 a 10 mm. Pela conta de `scripts/spectre-placa-celular.mjs`, uma placa de 50 × 70 mm nessa posição praticamente não cobre as hélices.
-- **Flat:** quanto mais à frente a placa, menor o prolongamento, de ~2 a 4 cm. Precisa do conector exato e de trilhas para sinal rápido. Testar primeiro as câmeras com os cabos originais.
+- **Flat:** quanto mais à frente a placa, menor o prolongamento, de ~2 a 4 cm. Nas fotos, as câmeras ficam coladas à placa, com flats de poucos milímetros, então os originais **não alcançam** o nariz. O prolongamento precisa do conector exato e de trilhas para sinal rápido.
+- **Câmara de vapor:** ~2.900 mm² segundo a [Xiaomi](https://www.mi.com/ng/product/xiaomi-12-pro/). Fica na moldura do meio, sob a placa e a bateria. **HIPÓTESE:** pode ser reaproveitada se sair inteira, sem dobrar nem furar. Plano B: chapa fina de cobre ou dissipador de alumínio. Não ligar a placa por muito tempo sem um dos dois.
 
 ## Arquitetura de pilotagem e filmagem
 
