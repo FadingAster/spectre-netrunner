@@ -14,6 +14,8 @@
 
 - **Quadros por segundo:** a [OpenFPV](https://openfpv.com.ua/en/hardware/vtx/sigmastar-ssc30kq) lista, para SSC30KQ + IMX335, 1920 × 1080 a 60 fps e 1280 × 720 a 120 fps, com atraso de ~60 ms em 720p a 60 fps. São valores da página, não medidos aqui.
 - **Preço:** resultados de busca entre ~US$ 22 e US$ 127, sem saber a que variante cada um se refere. As páginas não abriram para conferência.
+- **SUPERADO no mesmo dia:** o autor encontrou a versão de 19 × 19 mm por R$ 800 a 900, e a de 38 × 38 mm com SSC30KQ a partir de R$ 300. A pequena sai por preço. A MC800S continua selecionada.
+- **Risco da SSC30KQ:** a página do [OpenIPC](https://openipc.org/cameras/vendors/sigmastar/socs/ssc30kq) diz que o WFB mal roda no núcleo único dela. Os 720p a 120 fps da OpenFPV não foram confirmados com o rádio em uso.
 - **Conferir:** versão com SSC338Q (dois núcleos), o que mede 19 × 19 mm, sensor e lente incluídos, tensão, USB para o EU2, comprimento do flat e qualidade da gravação no cartão.
 
 ## Estudo: placa e câmeras de um Xiaomi 12 no lugar da MC800S (20/12/2026)
