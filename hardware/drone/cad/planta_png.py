@@ -38,6 +38,18 @@ if "eletronica/reg_5v" in nos:   # rev. E
     for k in ("reg_5v", "reg_12v"): caixa_bb(f"eletronica/{k}", (230,140,0), 2)
     for k in ("antena_d", "antena_e"): arestas(f"eletronica/{k}", (220,40,150), 2)
     extras.append("amarelo: reguladores; rosa: antenas")
+if "eletronica/placa_celular" in nos:   # rev. L
+    caixa_bb("eletronica/placa_celular", (0,140,90), 3)
+    caixa_bb("eletronica/dissipador", (150,150,150), 2)
+    for k in ("camera_principal", "camera_grande_angular"): caixa_bb(f"eletronica/{k}", (30,90,170), 2)
+    for k in ("placa_energia", "placa_usb"): caixa_bb(f"eletronica/{k}", (230,140,0), 2)
+    for k in ("antena_d", "antena_e"): arestas(f"eletronica/{k}", (220,40,150), 2)
+    fatia = nos["estrutura/nariz"] & (bd.Pos(0, 0, 3) * bd.Box(400, 400, 0.2))
+    for f in fatia.faces():
+        if f.normal_at().Z > 0.9:
+            for e in f.edges():
+                d.line([P(q.X, q.Y) for q in (e.position_at(t/20) for t in range(21))], fill=(230,170,0), width=2)
+    extras.append("verde: placa do celular; cinza claro: dissipador; azul escuro: cameras; amarelo: placa de energia e USB; ouro: base do nariz")
 for i in [i for i in range(8) if f"ferragens/espacador_{i}" in nos]:
     c = nos[f"ferragens/espacador_{i}"].center(); x, y = P(c.X, c.Y)
     d.ellipse([x-12, y-12, x+12, y+12], outline=(200,120,0), width=3)

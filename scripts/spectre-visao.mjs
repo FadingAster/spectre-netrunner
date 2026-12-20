@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Quanto das hélices e motores aparece na imagem da câmera FPV do Spectre, sem dependências.
-// Uso: node scripts/spectre-visao.mjs [--lente 2.1|2.8] [--incl 30 --y 54 --z 24] [--R 80.67 --ang 53.83]
+// Uso: node scripts/spectre-visao.mjs [--lente 2.1|2.8|ga12pro] [--incl 30 --x 0 --y 54 --z 24] [--R 80.67 --ang 53.83]
 //
 // Para cada pixel de uma grade da imagem, traça o raio a partir da lente e verifica se ele
 // atravessa o envelope de uma hélice (disco Ø89,5 × 6 mm) ou de um motor (Ø18,25 × 18,5 mm).
@@ -24,6 +24,9 @@ const LENTES = {
   // HIPÓTESE sem ficha: uma 1,8 mm para sensor 1/2,8" ficaria por volta de 160° H. Conferir a ficha
   // (FOV e círculo de imagem ≥ 6,4 mm) antes de usar; só para comparação.
   "1.8": { nome: "1,8 mm (HIPÓTESE ~160° H, sem ficha)", proj: "equi", hH: 80 },
+  // Grande-angular do Xiaomi 12 Pro: 115° na diagonal (Xiaomi), imagem corrigida (retilínea), vídeo 16:9
+  // recortado do sensor 4:3 -> ~103° H x ~71° V. ESTIMATIVA.
+  "ga12pro": { nome: "grande-angular do 12 Pro (~103° H, retilínea)", proj: "reti", hH: Math.atan(Math.tan(rad(57.5)) * 0.8) * 180 / Math.PI, hV: Math.atan(Math.tan(rad(57.5)) * 0.45) * 180 / Math.PI },
 };
 const W = 16, H = 9; // proporção 16:9 do IMX415
 
@@ -56,7 +59,7 @@ function bate(o, d, ob, alcance = 400) {
   return Math.hypot(px + k * sx - ob.x, py + k * sy - ob.y) <= ob.r;
 }
 
-export function cobertura(lente, incl, y, z, N = 96) {
+export function cobertura(lente, incl, y, z, N = 96, x = 0) {
   const c = Math.cos(rad(incl)), s = Math.sin(rad(incl));
   let hel = 0, mot = 0, tot = 0;
   const M = Math.round((N * H) / W);
@@ -65,7 +68,7 @@ export function cobertura(lente, incl, y, z, N = 96) {
     const [dx, dy, dz] = raio(lente, u, v);
     const d = [dx, dy * c - dz * s, dy * s + dz * c]; // inclina para cima em torno de x
     tot++;
-    const o = [0, y, z];
+    const o = [x, y, z];
     if (obst.some((ob) => ob.tipo === "helice" && bate(o, d, ob))) hel++;
     else if (obst.some((ob) => ob.tipo === "motor" && bate(o, d, ob))) mot++;
   }
@@ -75,8 +78,8 @@ export function cobertura(lente, incl, y, z, N = 96) {
 const f = (v) => (v < 0.05 ? "0" : v.toFixed(1).replace(".", ","));
 if (args.incl) {
   const L = LENTES[args.lente || "2.1"];
-  const r = cobertura(L, +args.incl, +(args.y ?? 54), +(args.z ?? 24));
-  console.log(`${L.nome}, incl. ${args.incl}°, lente em y = ${args.y ?? 54}, z = ${args.z ?? 24}: hélices ${f(r.helice)}%, motores ${f(r.motor)}% da imagem`);
+  const r = cobertura(L, +args.incl, +(args.y ?? 54), +(args.z ?? 24), 96, +(args.x ?? 0));
+  console.log(`${L.nome}, incl. ${args.incl}°, lente em x = ${args.x ?? 0}, y = ${args.y ?? 54}, z = ${args.z ?? 24}: hélices ${f(r.helice)}%, motores ${f(r.motor)}% da imagem`);
 } else {
   for (const k of [args.lente || "2.1"]) {
     const L = LENTES[k];

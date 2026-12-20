@@ -416,6 +416,24 @@ O JeNo é da WE are FPV (nochamo e Jérôme "Jéjé FPV"), https://github.com/WE
 - **Carbono:** 8 peças em 3 espessuras. Nenhuma depende mais da altura da MC800S. Antes de cortar, conferir a furação da Cube e a largura de 38 mm do bloco.
 - **Medidas do bloco:** espaçador, furação, conectores e lente são ESTIMATIVA pela foto. Afetam o nariz impresso.
 
+#### Frame adaptado à placa do Xiaomi 12 Pro rev. L (20/12/2026)
+
+**ESTIMATIVA em CAD, só para reservar espaço.** Fonte: [`hardware/drone/cad/spectre-rev-l/`](../hardware/drone/cad/spectre-rev-l/handoff.md). [Planta](../hardware/drone/spectre-rev-l-planta.png) · [Vistas 3D](../hardware/drone/spectre-rev-l.png)
+
+- **Motivo.** O autor selecionou o Xiaomi 12 Pro como câmera (ver [vídeo](03-video.md)) e pediu o frame adaptado à placa. O celular ainda não foi comprado; placa e câmeras foram medidas em fotos. Não serve para cortar.
+- **Pedidos do autor:** placa bem ventilada por baixo; mudanças seguindo as curvas do JeNo; placas com bastante carbono, sem janelas grandes; folha de grafite sobre o processador a avaliar.
+- **O que mudou:**
+  - placa do celular (~46 × 68 mm) deitada entre a Cube e a placa de cima, com dissipador por cima. Fica 1 mm de ar sobre a Cube, e ~65% da parte de baixo da placa fica sem nada embaixo, com laterais abertas;
+  - espaçadores do meio nas laterais, em orelhas arredondadas, e os da frente adiantados, com frente arredondada nova na placa de cima. Os do JeNo cairiam dentro da placa do celular;
+  - corpo de 25 mm (rev. K: 20 mm) e braços +1 mm, para dar folga aos cantos da placa;
+  - nariz de TPU novo, com as duas câmeras do celular em pé a 25°, entrando por trás;
+  - suporte traseiro com a nossa placa de energia, que substitui os dois reguladores da MC800S, e a plaquinha do USB do celular.
+- **Folgas:** placa do celular a 4,1 mm das hélices (mínimo 3); é a folga que mais depende da medida real. Nariz a 3,9 mm; hélices vizinhas a 9,9 mm.
+- **Câmera:** a grande-angular (~103° × 71° estimados) fica com 0% de hélices na imagem. Com o nariz 8 mm mais atrás, as hélices cobriam ~1%.
+- **Massa e CG:** estrutura de ~62 g e total de ~285 g com a LiPo de 850 mAh (rev. K: ~271 g). O CG fica no centro dos motores com a bateria em y = +12,2.
+- **Verificações:** 134 aprovadas (entrega `spectre-rev-l-001`).
+- **Pendências:** medir placa, câmeras e lado do processador; definir a fixação da placa e o lado do dissipador; desenhar a placa de energia; medir o calor filmando.
+
 ### Resistência estrutural
 
 #### Estimativa de queda e impacto nos braços (rev. B, 18/12/2026)

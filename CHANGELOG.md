@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-20 — Spectre: frame adaptado à placa do celular (rev. L)
+
+- Novo `hardware/drone/cad/spectre-rev-l/`: estudo com a placa do Xiaomi 12 Pro deitada entre a Cube e a placa de cima, ventilada por baixo. Espaçadores do meio em orelhas laterais arredondadas, frente nova na placa de cima, corpo de 25 mm, braços +1 mm, nariz de TPU com as duas câmeras em pé e suporte traseiro para a placa de energia. 134 verificações aprovadas. Medidas do celular tiradas de fotos; não serve para cortar.
+- `scripts/spectre-visao.mjs`: lente da grande-angular do 12 Pro e posição lateral da lente (`--x`).
+- `hardware/drone/cad/planta_png.py` e `vista_png.py`: desenham as peças da rev. L.
+
 ## 2026-12-20 — NETRUNNER: ligações do controle
 
 - `docs/02-netrunner.md`: proposta de como as peças se ligam, com tabela de fios e ordem de montagem. Novo desenho `hardware/netrunner/ligacoes-controle.svg`.

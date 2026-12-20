@@ -8,7 +8,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-CORES = {"estrutura": (.10, .10, .12), "ferragens": (.95, .72, .05), "bateria": (.22, .23, .27), "motor": (.45, .46, .50),
+CORES = {"placa_celular": (.08, .30, .16), "dissipador": (.72, .72, .75), "placa_energia": (.05, .35, .22),
+         "placa_usb": (.05, .35, .22), "estrutura": (.10, .10, .12), "ferragens": (.95, .72, .05), "bateria": (.22, .23, .27), "motor": (.45, .46, .50),
          "cube": (.10, .28, .60), "mc800s": (.05, .33, .18), "camera": (.04, .04, .05), "eu2": (.55, .57, .60), "gps": (.85, .85, .82),
          "reg_": (.05, .35, .22), "antena": (.05, .05, .06), "nariz": (1.0, .76, .05), "suporte_traseiro": (1.0, .76, .05),
          "berco": (.2, .2, .22)}
