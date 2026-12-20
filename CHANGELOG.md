@@ -4,6 +4,7 @@
 
 - `docs/02-netrunner.md`: proposta de como as peças se ligam, com tabela de fios e ordem de montagem. Novo desenho `hardware/netrunner/ligacoes-controle.svg`.
 - `firmware/netrunner/teste-xbox/`: programa que lê o Xbox One por fio no ESP32-S3. Compila e passa no teste de PC; falta rodar na placa.
+- Controle Xbox One medido no PC: analógico direito com defeito na vertical. Novo `tests/medir-xbox.ps1`, que mede analógicos, gatilhos, botões e quedas no Windows.
 
 ## 2026-12-20 — Spectre: estudo da placa do Xiaomi 12 Pro
 
