@@ -27,6 +27,7 @@ Roteiro para o dia em que o celular chegar. Copie os resultados para um registro
    - no celular, toque em "Rodar todos os testes" e deixe ele parado por ~2 min;
    - `powershell -ExecutionPolicy Bypass -File software\spectre-camera-teste\celular.ps1 puxar`.
    - Ele testa 720p a 120 e a 60 fps, 4K a 60 com o estabilizador ligado e desligado, as duas câmeras juntas e separadas, e grava o giroscópio junto.
+   - **Atraso pelo Wi-Fi:** celular e PC na mesma rede de 5 GHz. No PC, `powershell -ExecutionPolicy Bypass -File software\spectre-camera-teste\pc\receber.ps1 -Relogio`. No app, digitar o IP que o script mostrar e tocar "Wi-Fi: começar". Rodar 1 min de cada: 60 fps; 120 fps; 60 fps com exposição 2000 µs; e, se a grande-angular não aparecer, "pela lógica". Em cada um, anotar o tempo câmera→codificador da tela e tirar ~10 prints do relógio com o vídeo ao lado. Não copiar o IP para a ficha.
 6. **Câmeras no app da Xiaomi**, para comparar:
    - 1 min com a **grande-angular** em 1080p a 60 fps;
    - 1 min com a **principal** em 4K a 60 fps.

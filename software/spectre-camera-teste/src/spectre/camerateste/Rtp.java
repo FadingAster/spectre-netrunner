@@ -1,0 +1,112 @@
+package spectre.camerateste;
+
+import java.io.IOException;
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.net.InetAddress;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Empacota um quadro comprimido (H.264 ou H.265, formato Annex B com 00 00 01) em pacotes RTP
+ * de até 1200 bytes: RFC 6184 (H.264, FU-A) e RFC 7798 (H.265, FU). Sem dependência do Android,
+ * para poder ser testado no PC (ver teste/RtpTeste.java).
+ */
+class Rtp {
+    private final DatagramSocket sock;
+    private final InetAddress destino;
+    private final int porta;
+    private final boolean hevc;
+    private int seq = (int) (Math.random() * 65535);
+    private final int ssrc = (int) (Math.random() * Integer.MAX_VALUE);
+    private final byte[] pacote = new byte[1500];
+    private static final int CARGA = 1200;
+    long pacotes;
+
+    Rtp(DatagramSocket sock, InetAddress destino, int porta, boolean hevc) {
+        this.sock = sock;
+        this.destino = destino;
+        this.porta = porta;
+        this.hevc = hevc;
+    }
+
+    void enviarUnidade(byte[] au, long ptsUs) throws IOException {
+        int ts = (int) (ptsUs * 90 / 1000);
+        List<int[]> nals = new ArrayList<>();
+        int n = au.length, i = 0, ini = -1;
+        while (i + 3 <= n) {
+            if (au[i] == 0 && au[i + 1] == 0 && (au[i + 2] == 1 || (i + 3 < n && au[i + 2] == 0 && au[i + 3] == 1))) {
+                int sc = au[i + 2] == 1 ? 3 : 4;
+                if (ini >= 0) nals.add(new int[]{ini, i});
+                i += sc;
+                ini = i;
+            } else {
+                i++;
+            }
+        }
+        if (ini >= 0) nals.add(new int[]{ini, n});
+        else nals.add(new int[]{0, n});
+        for (int k = 0; k < nals.size(); k++) {
+            int a = nals.get(k)[0], b = nals.get(k)[1];
+            while (b > a && au[b - 1] == 0) b--; // zeros de enchimento antes do próximo início
+            enviarNal(au, a, b - a, ts, k == nals.size() - 1);
+        }
+    }
+
+    private void enviarNal(byte[] d, int off, int len, int ts, boolean ultimo) throws IOException {
+        if (len <= 0) return;
+        if (len <= CARGA) {
+            int p = cabecalho(ultimo, ts);
+            System.arraycopy(d, off, pacote, p, len);
+            mandar(p + len);
+            return;
+        }
+        int hdr = hevc ? 2 : 1;
+        int tipo;
+        byte fuInd0, fuInd1 = 0;
+        if (hevc) {
+            tipo = (d[off] >> 1) & 0x3f;
+            fuInd0 = (byte) ((d[off] & 0x81) | (49 << 1));
+            fuInd1 = d[off + 1];
+        } else {
+            tipo = d[off] & 0x1f;
+            fuInd0 = (byte) ((d[off] & 0xe0) | 28);
+        }
+        int pos = off + hdr, fim = off + len;
+        boolean primeiro = true;
+        while (pos < fim) {
+            int pedaco = Math.min(CARGA - hdr - 1, fim - pos);
+            boolean fimNal = pos + pedaco >= fim;
+            int p = cabecalho(ultimo && fimNal, ts);
+            pacote[p++] = fuInd0;
+            if (hevc) pacote[p++] = fuInd1;
+            pacote[p++] = (byte) ((primeiro ? 0x80 : 0) | (fimNal ? 0x40 : 0) | tipo);
+            System.arraycopy(d, pos, pacote, p, pedaco);
+            mandar(p + pedaco);
+            pos += pedaco;
+            primeiro = false;
+        }
+    }
+
+    private int cabecalho(boolean marcador, int ts) {
+        pacote[0] = (byte) 0x80;
+        pacote[1] = (byte) ((marcador ? 0x80 : 0) | 96);
+        pacote[2] = (byte) (seq >> 8);
+        pacote[3] = (byte) seq;
+        seq = (seq + 1) & 0xffff;
+        pacote[4] = (byte) (ts >> 24);
+        pacote[5] = (byte) (ts >> 16);
+        pacote[6] = (byte) (ts >> 8);
+        pacote[7] = (byte) ts;
+        pacote[8] = (byte) (ssrc >> 24);
+        pacote[9] = (byte) (ssrc >> 16);
+        pacote[10] = (byte) (ssrc >> 8);
+        pacote[11] = (byte) ssrc;
+        return 12;
+    }
+
+    private void mandar(int len) throws IOException {
+        sock.send(new DatagramPacket(pacote, len, destino, porta));
+        pacotes++;
+    }
+}

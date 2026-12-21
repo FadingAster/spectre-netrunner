@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Spectre: relógio para medir atraso</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: Consolas, monospace; }
+  #t { font-size: 18vw; text-align: center; padding-top: 8vh; letter-spacing: .02em; }
+  p { text-align: center; color: #aaa; font-size: 1.1rem; margin: 2vh 6vw; }
+</style>
+</head>
+<body>
+<div id="t">0.000</div>
+<p>Aponte a câmera do celular para este número e deixe a janela do vídeo ao lado.
+Tire um print da tela do PC (Win + Shift + S): o atraso total é este número menos o número que aparece dentro do vídeo.
+Faça uns 10 prints e use a média. Some ~8 a 16 ms de erro do próprio monitor.</p>
+<script>
+  // Milissegundos desde que a página abriu, atualizados a cada quadro do monitor.
+  const t = document.getElementById('t'), t0 = performance.now();
+  function passo(agora) { t.textContent = ((agora - t0) / 1000).toFixed(3); requestAnimationFrame(passo); }
+  requestAnimationFrame(passo);
+</script>
+</body>
+</html>

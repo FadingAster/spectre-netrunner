@@ -7,6 +7,10 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Giroscópio acima de 200 Hz (permissão normal, sem pedido na tela). -->
     <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
+    <!-- Teste de atraso: manda o vídeo de pilotar por UDP para o PC na mesma rede Wi-Fi. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application android:label="Spectre câmeras" android:allowBackup="false">
         <activity android:name=".MainActivity" android:exported="true"

@@ -52,6 +52,12 @@ import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
+import android.content.SharedPreferences;
+import android.net.wifi.WifiManager;
+import android.os.PowerManager;
+import android.text.InputType;
+import android.widget.CheckBox;
+import android.widget.EditText;
 
 /**
  * Spectre: teste das câmeras do Xiaomi 12 Pro.
@@ -74,6 +80,10 @@ public class MainActivity extends Activity {
     private Handler camHandler;
     private Executor camExec;
     private final Map<String, Info> cams = new LinkedHashMap<>();
+    private Transmissor tx;
+    private WifiManager.WifiLock wifiLock;
+    private PowerManager.WakeLock wakeLock;
+    private Button btWifi;
 
     /** Dados de uma câmera (listada, física ou oculta). */
     static class Info {
@@ -104,6 +114,7 @@ public class MainActivity extends Activity {
         ScrollView sv = new ScrollView(this);
         sv.addView(tela);
         col.addView(bt);
+        col.addView(linhaWifi());
         col.addView(sv);
         setContentView(col);
 
@@ -125,6 +136,141 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.CAMERA}, 1);
         }
         escreverTela("Pronto. Toque no botão. O celular deve ficar parado e apontado para algo com detalhes.\n");
+    }
+
+    // ---------------------------------------------------------------- atraso pelo Wi-Fi
+
+    private EditText edIp, edFps, edExp;
+    private CheckBox cbHevc, cbZoom;
+
+    private LinearLayout linhaWifi() {
+        SharedPreferences p = getSharedPreferences("wifi", MODE_PRIVATE);
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.HORIZONTAL);
+        edIp = new EditText(this);
+        edIp.setHint("IP do PC");
+        edIp.setText(p.getString("ip", ""));
+        edIp.setInputType(InputType.TYPE_CLASS_PHONE);
+        edIp.setEms(8);
+        edFps = new EditText(this);
+        edFps.setText(p.getString("fps", "60"));
+        edFps.setInputType(InputType.TYPE_CLASS_NUMBER);
+        edFps.setEms(3);
+        edExp = new EditText(this);
+        edExp.setHint("exp µs");
+        edExp.setText(p.getString("exp", ""));
+        edExp.setInputType(InputType.TYPE_CLASS_NUMBER);
+        edExp.setEms(4);
+        cbHevc = new CheckBox(this);
+        cbHevc.setText("H.265");
+        cbHevc.setChecked(p.getBoolean("hevc", false));
+        cbZoom = new CheckBox(this);
+        cbZoom.setText("pela lógica (zoom 0,6)");
+        btWifi = new Button(this);
+        btWifi.setText("Wi-Fi: começar");
+        l.addView(edIp);
+        l.addView(edFps);
+        l.addView(edExp);
+        l.addView(cbHevc);
+        l.addView(cbZoom);
+        l.addView(btWifi);
+        btWifi.setOnClickListener(v -> {
+            if (tx != null) { pararWifi(); return; }
+            if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.CAMERA}, 1);
+                return;
+            }
+            final String ip = edIp.getText().toString().trim();
+            final int fps;
+            try { fps = Integer.parseInt(edFps.getText().toString().trim()); } catch (NumberFormatException e) { escreverTela("fps inválido\n"); return; }
+            if (ip.isEmpty()) { escreverTela("Digite o IP do PC (o receber.ps1 mostra qual é).\n"); return; }
+            final boolean hevc = cbHevc.isChecked(), zoom = cbZoom.isChecked();
+            final String expTxt = edExp.getText().toString().trim();
+            final int exp;
+            try { exp = expTxt.isEmpty() ? 0 : Integer.parseInt(expTxt); } catch (NumberFormatException e) { escreverTela("exposição inválida\n"); return; }
+            p.edit().putString("ip", ip).putString("fps", String.valueOf(fps)).putBoolean("hevc", hevc).putString("exp", expTxt).apply();
+            btWifi.setText("Wi-Fi: parar");
+            new Thread(() -> comecarWifi(ip, fps, hevc, zoom, exp), "wifi").start();
+        });
+        return l;
+    }
+
+    private void comecarWifi(String ip, int fps, boolean hevc, boolean pelaLogica, int expUs) {
+        String nome = "wifi-" + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(new Date());
+        pasta = new File(getExternalFilesDir(null), nome);
+        //noinspection ResultOfMethodCallIgnored
+        pasta.mkdirs();
+        try {
+            log = new BufferedWriter(new FileWriter(new File(pasta, "resultado.txt")));
+        } catch (IOException e) {
+            escreverTela("Não consegui criar o arquivo de resultado: " + e + "\n");
+        }
+        L("Atraso pelo Wi-Fi — " + nome + " — " + Build.MODEL + ", Android " + Build.VERSION.RELEASE);
+        try {
+            if (cams.isEmpty()) preencherSemDescrever();
+            String piloto = escolherPiloto();
+            if (piloto == null) throw new Exception("não achei a câmera de pilotar");
+            Info c = cams.get(piloto);
+            String abrir = piloto, fisica = null;
+            Float zoom = null;
+            if (pelaLogica) {
+                // Caminho sem as câmeras físicas: abre a lógica e pede zoom < 1, como o app da Xiaomi faz.
+                abrir = "0";
+                zoom = 0.6f;
+                L("Pela câmera lógica 0 com zoom 0,6 (cai na grande-angular se o sistema deixar)");
+            } else {
+                // Câmera que não aparece na lista só abre por dentro da lógica que a contém.
+                String logica = acharLogica(piloto, piloto);
+                if (!Arrays.asList(cm.getCameraIdList()).contains(piloto) && logica != null) {
+                    abrir = logica; fisica = piloto;
+                }
+            }
+            Integer ts = c.ch.get(CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE);
+            boolean realtime = ts != null && ts == CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME;
+            L(String.format(Locale.US, "Câmera de pilotar: %s (%.0f° diagonal), relógio %s", piloto, c.fovDiag, realtime ? "REALTIME" : "UNKNOWN"));
+            boolean alta = fps > 60;
+            int bitrate = alta ? 12_000_000 : 8_000_000;
+            WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+            wifiLock = wm.createWifiLock(Build.VERSION.SDK_INT >= 29 ? WifiManager.WIFI_MODE_FULL_LOW_LATENCY : WifiManager.WIFI_MODE_FULL_HIGH_PERF, "spectre");
+            wifiLock.acquire();
+            wakeLock = ((PowerManager) getSystemService(Context.POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "spectre:wifi");
+            wakeLock.acquire(30 * 60 * 1000L);
+            tx = new Transmissor(cm, camHandler, camExec, this::L);
+            tx.iniciar(abrir, fisica, zoom, 1280, 720, fps, alta, hevc, bitrate, ip, 5600, realtime, pasta, expUs, 800);
+            L("Abra no PC: software\\spectre-camera-teste\\pc\\receber.ps1" + (hevc ? " -Hevc" : ""));
+        } catch (Throwable e) {
+            L("ERRO: " + e);
+            pararWifi();
+        }
+    }
+
+    private void pararWifi() {
+        if (tx != null) { tx.parar(); tx = null; }
+        if (wifiLock != null && wifiLock.isHeld()) wifiLock.release();
+        if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
+        wifiLock = null; wakeLock = null;
+        try { if (log != null) log.close(); } catch (IOException ignored) { }
+        log = null;
+        runOnUiThread(() -> btWifi.setText("Wi-Fi: começar"));
+    }
+
+    @Override
+    protected void onDestroy() {
+        pararWifi();
+        super.onDestroy();
+    }
+
+    /** Mesma lista do inventário, sem escrever a descrição de cada câmera. */
+    private void preencherSemDescrever() throws Exception {
+        for (String id : cm.getCameraIdList()) adicionar(id, "listada");
+        for (String id : new ArrayList<>(cams.keySet())) {
+            for (String f : cams.get(id).fisicas) if (!cams.containsKey(f)) adicionar(f, "física de " + id);
+        }
+        for (int i = 0; i < 20; i++) {
+            String id = String.valueOf(i);
+            if (cams.containsKey(id)) continue;
+            try { adicionar(id, "oculta"); } catch (Exception ignored) { }
+        }
     }
 
     private void escreverTela(String s) {

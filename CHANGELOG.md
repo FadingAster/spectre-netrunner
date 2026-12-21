@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — Spectre: teste de atraso pelo Wi-Fi no app de câmera
+
+- `software/spectre-camera-teste/`: modo Wi-Fi (câmera de pilotar → codificador do chip → RTP/UDP para o PC), com medida por quadro do tempo câmera→codificador, ajustes de baixo atraso e exposição fixa opcional. `pc/receber.ps1` e `pc/relogio.html` para ver e medir no PC; `teste/rtp-teste.sh` testa o empacotamento sem celular (aprovado em H.264 e H.265).
+- `docs/03-video.md`: projetos abertos olhados (devourer com o EU2, PixelPilot, DualPhoneFPV), portes do app oficial da Xiaomi para o LineageOS e pendência de licença (GPL) para usar o devourer no app.
+- `tests/celular-12pro-chegada.md`: passo do teste de atraso.
+
 ## 2026-12-21 — Spectre: preparação para a chegada do celular
 
 - `docs/02-netrunner.md` e `docs/07-decisoes.md`: gravação no celular comandada pela NETRUNNER pelo link de vídeo; proposta dos dois apps.
