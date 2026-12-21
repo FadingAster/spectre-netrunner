@@ -2,6 +2,7 @@
 
 ## 2026-12-21 — Spectre: câmeras no nariz e lente extra
 
+- `docs/03-video.md`: modo de 120 fps com o sensor inteiro (binning) como rota, e teste do estabilizador mecânico desligado como prioridade.
 - `docs/03-video.md` e `docs/07-decisoes.md`: câmera de filmar em cima e de pilotar embaixo; lente extra Kenko Real Pro 0,4x selecionada; placas de energia e do USB protegidas dentro do corpo (proposta para a próxima revisão).
 
 ## 2026-12-21 — Spectre: celular comprado
