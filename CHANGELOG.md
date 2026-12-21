@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21 — Spectre rev. M: velcros em cruz e bandeja de PETG
+
+- `hardware/drone/cad/spectre-rev-m/`: dois velcros da bateria presos na placa de cima (no comprido entre fendas na frente e atrás; de lado em orelhas novas), desenhados como passam; casca com recortes para os velcros e furos da chave nos parafusos do meio; borrachinha em 4 tiras; bandeja e apoios em PETG. Imagens atualizadas.
+- `docs/01-drone.md`, `docs/07-decisoes.md`: velcros em cruz, onde a casca é parafusada e bandeja de PETG.
+
 ## 2026-12-21 — Spectre rev. M: casca feita depois
 
 - `docs/01-drone.md`, `docs/07-decisoes.md`: a casca vira peça separada, feita depois de o drone estar montado; peças de TPU vão junto com o frame; fixação da bateria sem a casca fica pendente.

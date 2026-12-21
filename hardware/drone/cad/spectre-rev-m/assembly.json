@@ -178,7 +178,7 @@
      "center_mm": [
       0,
       -9,
-      29.266
+      29.248
      ],
      "component": "components/casco.step"
     }
@@ -195,11 +195,35 @@
    ],
    "EST-13": [
     {
-     "node": "estrutura/borracha_bateria",
+     "node": "estrutura/borracha_bateria/borracha_1",
      "center_mm": [
-      0,
-      -8.5,
-      44.417
+      -14.8,
+      -21.05,
+      44.179
+     ]
+    },
+    {
+     "node": "estrutura/borracha_bateria/borracha_2",
+     "center_mm": [
+      14.8,
+      -21.05,
+      44.179
+     ]
+    },
+    {
+     "node": "estrutura/borracha_bateria/borracha_3",
+     "center_mm": [
+      -14.8,
+      26.05,
+      44.87
+     ]
+    },
+    {
+     "node": "estrutura/borracha_bateria/borracha_4",
+     "center_mm": [
+      14.8,
+      26.05,
+      44.87
      ]
     }
    ],
@@ -448,12 +472,30 @@
       57.75
      ]
     }
+   ],
+   "BAT-02": [
+    {
+     "node": "bateria/velcro_comprido",
+     "center_mm": [
+      0,
+      -5.25,
+      56.25
+     ]
+    },
+    {
+     "node": "bateria/velcro_lado",
+     "center_mm": [
+      0,
+      13.5,
+      57
+     ]
+    }
    ]
   },
   "unmodeled": {
    "ELE-12": "Receptor ELRS ainda não escolhido; massa somada como HIPÓTESE (25 g com fios e parafusos) no centro do corpo.",
    "ELE-13": "Flats prolongadores das câmeras (~2 a 4 cm), da frente da placa do celular ao nariz, pelo vão central entre os espaçadores da frente.",
-   "BAT-02": "Velcro no comprido por cima da bateria, preso nas 2 fendas da casca (na frente e atrás da bateria, fora da placa do celular); velcro antiderrapante embaixo da bateria.",
+   "BAT-03": "Velcro antiderrapante embaixo da bateria (fino, não desenhado).",
    "FER-02": "Parafusos e porcas de pressão do JeNo: representados pelos furos.",
    "FER-03": "Amortecedores e parafusos da pilha: furação 30,5 x 30,5 da placa do meio.",
    "FER-04": "Parafusos dos motores: furação 16 x 16 dos braços.",
@@ -1009,6 +1051,204 @@
     ],
     "min_mm": 1,
     "max_mm": 50
+   },
+   {
+    "id": "velcro_comprido-placa-celular",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "eletronica/placa_celular"
+    ],
+    "min_mm": 1.5,
+    "max_mm": 50
+   },
+   {
+    "id": "velcro_comprido-bandeja",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "estrutura/bandeja"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 50
+   },
+   {
+    "id": "velcro_comprido-casco",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "estrutura/casco"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 50
+   },
+   {
+    "id": "velcro_comprido-borracha",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "estrutura/borracha_bateria"
+    ],
+    "min_mm": 0.2,
+    "max_mm": 50
+   },
+   {
+    "id": "velcro_comprido-nariz",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "estrutura/nariz"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 80
+   },
+   {
+    "id": "velcro_comprido-placa-energia",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "eletronica/placa_energia"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 80
+   },
+   {
+    "id": "velcro_comprido-placa-usb",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "eletronica/placa_usb"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 80
+   },
+   {
+    "id": "velcro_comprido-helice-1",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "propulsao/helice_1"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_comprido-helice-2",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "propulsao/helice_2"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_comprido-helice-3",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "propulsao/helice_3"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_comprido-helice-4",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "propulsao/helice_4"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado-placa-celular",
+    "nodes": [
+     "bateria/velcro_lado",
+     "eletronica/placa_celular"
+    ],
+    "min_mm": 1.5,
+    "max_mm": 50
+   },
+   {
+    "id": "velcro_lado-bandeja",
+    "nodes": [
+     "bateria/velcro_lado",
+     "estrutura/bandeja"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 50
+   },
+   {
+    "id": "velcro_lado-casco",
+    "nodes": [
+     "bateria/velcro_lado",
+     "estrutura/casco"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 50
+   },
+   {
+    "id": "velcro_lado-borracha",
+    "nodes": [
+     "bateria/velcro_lado",
+     "estrutura/borracha_bateria"
+    ],
+    "min_mm": 0.2,
+    "max_mm": 50
+   },
+   {
+    "id": "velcro_lado-nariz",
+    "nodes": [
+     "bateria/velcro_lado",
+     "estrutura/nariz"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 80
+   },
+   {
+    "id": "velcro_lado-placa-energia",
+    "nodes": [
+     "bateria/velcro_lado",
+     "eletronica/placa_energia"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 80
+   },
+   {
+    "id": "velcro_lado-placa-usb",
+    "nodes": [
+     "bateria/velcro_lado",
+     "eletronica/placa_usb"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 80
+   },
+   {
+    "id": "velcro_lado-helice-1",
+    "nodes": [
+     "bateria/velcro_lado",
+     "propulsao/helice_1"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado-helice-2",
+    "nodes": [
+     "bateria/velcro_lado",
+     "propulsao/helice_2"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado-helice-3",
+    "nodes": [
+     "bateria/velcro_lado",
+     "propulsao/helice_3"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado-helice-4",
+    "nodes": [
+     "bateria/velcro_lado",
+     "propulsao/helice_4"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
    },
    {
     "id": "borracha-bateria",
