@@ -72,6 +72,17 @@
 - **CONFIRMADO** pelo autor: a pilotagem quer 720p a 120 fps **com o ângulo inteiro** (~150° com a lente extra). Um modo de 120 fps que recorte o centro do sensor fecharia o ângulo (no Xiaomi 12, o modo do Linux usa ~66% da largura). **Rota escolhida:** criar o modo "juntando pixels" (binning) no sensor inteiro, a partir dos modos que o aparelho já traz, e ajustar por tentativa. Depende do desbloqueio. Até lá, pilotar no modo de fábrica de 60 fps; conferir no primeiro teste se ele usa o sensor inteiro.
 - **Prioridade no primeiro teste (CONFIRMADO pelo autor):** ver se o estabilizador mecânico (OIS) da câmera principal pode ser desligado pelo sistema de câmera do Android. **HIPÓTESE:** desligado, ele segura a lente no centro, e a estabilização passa a ser eletrônica ou feita depois, pelo giroscópio. Com a câmera fechada, a lente do OIS costuma ficar solta, então o apoio macio da câmera de filmar vale de qualquer forma.
 
+### Leitura offline dos arquivos de câmera do 12 Pro (21/12/2026)
+
+Arquivos de câmera do 12 Pro publicados num repositório de arquivos de fornecedor usado pelo LineageOS, **não lidos do aparelho do autor**. São proprietários: cópia só em `local/`, fora do Git. Nada foi executado nem gravado em aparelho.
+
+- **Câmera de pilotar (grande-angular):** Samsung **S5KJN1**, módulo Sunny. Tem só memória de calibração: **sem motor de foco e sem estabilizador mecânico**. Nada se mexe dentro dela, o que é bom para a vibração.
+- **Câmera de filmar (principal):** Sony **IMX707**, módulo Semco, com motor de foco (AK7314) e **estabilizador mecânico (BU24618)**.
+- **Desligar o estabilizador:** a configuração de estabilização eletrônica tem as opções `EISv3DisableOIS` e `EISv2DisableOIS`, hoje em 0. Ligá-las exige editar arquivo do sistema, ou seja, o desbloqueio. **HIPÓTESE:** fazem o estabilizador mecânico parar quando a estabilização eletrônica está ativa. O teste pelo app, sem desbloqueio, continua sendo o primeiro passo. Há também uma opção de gravar o giroscópio da estabilização (`EISv3GyroDumpEnabled`), a investigar para estabilizar o vídeo depois.
+- **Vídeo com estabilização de fábrica:** 720p e 1080p a 30 fps, 1080p a 60, 4K a 60 e 8K a 24.
+- **Modos da grande-angular (parcial):** o arquivo do sensor lista, entre outras, 4080 × 3072 (sensor inteiro, pixels juntados de 4 em 4) e **4080 × 2296**, que é 16:9 com **a largura inteira do sensor**. **HIPÓTESE:** é o modo de vídeo, sem corte lateral, o que preserva os 115°. Os fps de cada modo ainda não foram decodificados: o formato é binário, com campos numerados.
+- **Referências públicas do mesmo sensor:** os drivers abertos (Linux e Rockchip) trazem só 4080 × 3072 a 30 fps e 8128 × 6144 a 10 fps. Servem de base de registradores, mas não existe receita pública de 120 fps. Pelo modo de 30 fps desses drivers, cada linha leva ~8,2 µs. Para 120 fps em 16:9 juntando mais 2 × 2 (~1.150 linhas úteis), cada linha precisaria de ~6,9 µs (ESTIMATIVA): exige leitura de linha mais rápida que no modo de 30 fps, plausível com metade das colunas, a confirmar.
+
 ## Arquitetura de pilotagem e filmagem
 
 **ADIADO no Spectre · 18/12/2026.** O autor decidiu tirar a câmera do iPhone e o gravador do drone por agora, porque o desenvolvimento vai demorar muito mais que o resto. O objetivo e a arquitetura abaixo continuam como trilha de pesquisa em paralelo, sem encaixe reservado no frame. O Spectre segue só com o FPV da IMX335, e o nariz modular permite acrescentar a segunda câmera depois. [Decisões](07-decisoes.md)
