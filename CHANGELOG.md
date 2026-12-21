@@ -2,6 +2,7 @@
 
 ## 2026-12-21 — Spectre: preparação para a chegada do celular
 
+- `docs/02-netrunner.md` e `docs/07-decisoes.md`: gravação no celular comandada pela NETRUNNER pelo link de vídeo; proposta dos dois apps.
 - Novo `software/spectre-camera-teste/`: app Android de teste das câmeras (fps, 4K60, 720p120, estabilizador, duas câmeras juntas, giroscópio). Compila sem Gradle no WSL; ainda não rodou em aparelho.
 - `tests/celular-12pro-chegada.md`: ficha do dia da chegada (conferência, desbloqueio, câmeras, calor, desmontagem e medidas).
 - `tests/celular-cameras.ps1`: lê pelo adb, só leitura, os modos, o ângulo e o estabilizador de cada câmera; `-Calor N` registra a temperatura.
