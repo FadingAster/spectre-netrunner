@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 — Spectre: classe 5" de 6S
+
+- `docs/01-drone.md`, `docs/07-decisoes.md`, `docs/05-inventario-orcamento.md`, `index.html` e `AGENTS.md`: o Spectre passa a 5" de 6S com base no JeNo 5.1; motores Emax ECO II 2207 1700KV, SpeedyBee F405 V4 + ESC BLS 55A, LiPo 6S 1.100 mAh e receptor ELRS à parte. Orçamento novo, comprando um item por pedido. As peças do 3,5" (não compradas) ficam como histórico.
+
 ## 2026-12-21 — Spectre: valor do celular e classe do drone
 
 - `docs/05-inventario-orcamento.md`, `docs/03-video.md`, `docs/07-decisoes.md`: valor final do celular confirmado (R$ 650 + R$ 43 de garantia).

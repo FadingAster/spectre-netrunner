@@ -15,7 +15,25 @@ Valores em reais, registros históricos de dezembro de 2026. Não são cotaçõe
 
 **COMPRADO/REGISTRADO** (informado pelo autor): Xiaomi 12 Pro usado, câmera do Spectre no lugar da MC800S. Aguardando entrega. Valor final **CONFIRMADO** pelo autor em 21/12/2026: 3 × R$ 231 = **R$ 693**, sendo R$ 650 do celular e R$ 43 da garantia. Com ele, o desembolso em peças passa de R$ 314,17 para ~R$ 1.007,17. A MC800S (R$ 547 estimados) sai do orçamento, mas o regulador do celular e o flat prolongador ainda não têm preço.
 
+## Orçamento do Spectre 5" de 6S (21/12/2026)
+
+**ESTIMATIVA** com preços vistos pelo autor no AliExpress e preços de lojas americanas convertidos pela regra abaixo, comprando **um item por pedido** para ficar abaixo de US$ 50 (~R$ 288 com o frete). Nos carrinhos que o autor mostrou, o imposto estimado foi de ~20% abaixo desse limite (R$ 49,57 sobre R$ 241,99) e de ~40% acima dele (R$ 171,10 sobre R$ 423,99). Nada comprado ainda.
+
+| Item | Como comprar | R$ (com imposto) | Base |
+|---|---|---:|---|
+| 4 × Emax ECO II 2207 1700KV | 2 + 2 ou um por pedido | ~400–445 | ~US$ 16 cada; o autor viu o 1700KV e o 2400KV pelo mesmo preço |
+| SpeedyBee F405 V4 (controladora) | pedido próprio | ~259 | R$ 216 + ~20%, visto pelo autor |
+| SpeedyBee BLS 55A (ESC) | pedido próprio | ~228 | R$ 190 + ~20%, visto pelo autor |
+| Receptor ELRS | pedido próprio | ~172 | visto antes (SuperX Nano), não escolhido |
+| 2 × LiPo 6S 1.100 mAh | uma por pedido | ~460 | CNHL ~US$ 33 cada |
+| **Total com 2 baterias** | | **~1.520–1.565** | |
+| + 2 baterias | uma por pedido | +460 | |
+
+Fora da conta: frame (carbono a cotar), hélices, carregador de 6S e limitador de corrente. A parte de vídeo (celular, EU2, placa de energia) é a mesma de antes. Comprando tudo junto, o imposto federal de 60% entra em cada pedido acima de US$ 50; as 4 baterias juntas, por exemplo, iriam de ~R$ 920 para ~R$ 1.260.
+
 ## Orçamento do Spectre (19/12/2026)
+
+> Classe de 3,5" de 4S, **substituída em 21/12/2026** pela de 5" de 6S. Fica como histórico.
 
 **ESTIMATIVA** em reais, já com impostos, para a rev. K. Dólar a R$ 5,77 (fechamento de 16/12/2026). Regra usada: até US$ 50, só ICMS de 17%; acima disso, imposto federal de 60% menos US$ 30, mais ICMS. Ela reproduz os ~R$ 85 de taxa que o autor viu na Cube. Frete só entra onde indicado.
 

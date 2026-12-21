@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spectre / NETRUNNER — Projeto FPV</title>
-  <meta name="description" content="Documentação técnica de um projeto pessoal em desenvolvimento: Spectre, aeronave FPV digital de 3,5 polegadas, e NETRUNNER, sua estação terrestre. Metas não são resultados medidos.">
+  <meta name="description" content="Documentação técnica de um projeto pessoal em desenvolvimento: Spectre, aeronave FPV digital de 5 polegadas, e NETRUNNER, sua estação terrestre. Metas não são resultados medidos.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0a0d11">
   <link rel="icon" href="site/img/favicon.svg" type="image/svg+xml">
@@ -101,7 +101,7 @@
           <div class="panel cyan">
             <p class="panel-title">Subsistemas</p>
             <ul class="clean">
-              <li><strong>Spectre</strong> é a aeronave FPV de 3,5″ com frame próprio em planejamento para freestyle leve, filmagem e autonomia. A meta de massa é flexível.</li>
+              <li><strong>Spectre</strong> é a aeronave FPV de 5″ e 6S, com frame adaptado do JeNo 5.1, em planejamento para freestyle leve, filmagem e autonomia. A meta de massa é flexível.</li>
               <li><strong>NETRUNNER V1</strong> — estação terrestre modular de estética cyberpunk assimétrica, controle Xbox via USB, rádio ExpressLRS dedicado e expansão de vídeo digital e processamento Linux.</li>
               <li><strong>FH8810-Lab</strong> — bancada de engenharia reversa de uma câmera IP reaproveitada. Já inicializou e oferece uma API de vídeo HTTP, mas não é a câmera de voo definitiva.</li>
               <li><strong>Antenna Tracker</strong> — proposta de módulo futuro; fora do escopo imediato.</li>
@@ -127,7 +127,7 @@
       <section class="sec" id="estado" aria-labelledby="t-estado">
         <div class="sec-head"><span class="sec-idx">§01</span><h2 id="t-estado">Estado do projeto</h2><span class="sec-src">fonte: <a href="doc.html?f=readme">README.md</a></span></div>
         <div class="status-board">
-          <article class="status-card"><h3>Aeronave Spectre</h3><span class="tag t-conf">Frame próprio</span> <span class="tag t-pend">Plano em revisão</span><p>Cube G4 e quatro motores no carrinho. CAD e integração a desenvolver.</p></article>
+          <article class="status-card"><h3>Aeronave Spectre</h3><span class="tag t-conf">Frame próprio</span> <span class="tag t-pend">Plano em revisão</span><p>Classe mudada para 5″ de 6S em 21/12/2026: base JeNo 5.1, SpeedyBee F405 V4 e motores 2207 selecionados. Nada comprado ainda.</p></article>
           <article class="status-card"><h3>Controle terrestre</h3><span class="tag t-comp">Comprado</span> <span class="tag t-pend">Integração</span><p>Dois ESP32 e módulo RF selecionados, compras registradas; integração não validada.</p></article>
           <article class="status-card"><h3>Vídeo digital</h3><span class="tag t-prop">Proposta</span><p>Arquitetura modular definida; implementação e latência pendentes.</p></article>
           <article class="status-card"><h3>FH8810-Lab</h3><span class="tag t-conf">Confirmado</span> <span class="tag t-pend">Elétrica</span><p>Shell de root, inventário e backup integral de 8 MiB (verificado) concluídos; sensor SC1145 identificado. Verificação elétrica e isolamento do cabo seguem pendentes.</p></article>
@@ -170,12 +170,12 @@
           <table>
             <thead><tr><th>Elemento</th><th>Modelo</th><th>Estado / observação</th></tr></thead>
             <tbody>
-              <tr><td>Frame</td><td>Projeto próprio em CAD para 3,5″, geometria Wide X</td><td><span class="tag t-conf">Decisão</span> de 16/12/2026. Carbono CNC é a preferência inicial.</td></tr>
-              <tr><td>Motores</td><td>4 × DarwinFPV 1504 3600KV</td><td><span class="tag t-sel">No carrinho</span> Versão 4S com furação de 9 × 9 mm para M2 em catálogo. Conferir terminação dos fios do lote.</td></tr>
-              <tr><td>Hélices</td><td>HQProp T3.5×2×3, lote de 20</td><td><span class="tag t-sel">Selecionado</span> conferir montagem e sentido de giro</td></tr>
-              <tr><td>Controladora</td><td>BETAFPV Cube G4 2–4S 30 A 3IN1</td><td><span class="tag t-sel">No carrinho</span> A ficha informa placa de 33,2 × 33,2 mm e furação de 26 × 26 mm. Mantida depois da comparação com a SpeedyBee F405 AIO V2 (18/12/2026). Confirmar SKU e firmware.</td></tr>
-              <tr><td>GPS</td><td>Flywoo GM10 Nano V3.1 (12 × 16 × 4,5 mm, 2,5 g em catálogo)</td><td><span class="tag t-sel">Selecionado</span> 18/12/2026 · UART da Cube a confirmar</td></tr>
-              <tr><td>Bateria</td><td>LiPo 4S (GNB 850/550 mAh) e Li-ion 4S1P 18650 em comparação</td><td><span class="tag t-prop">Proposta</span> baia para os dois formatos · Li-ion 1P limitada a cruzeiro pela corrente de catálogo</td></tr>
+              <tr><td>Frame</td><td>JeNo 5.1 da WE are FPV (CC BY 4.0) adaptado às nossas peças, geometria Wide X</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026 como base · estudo de CAD rev. M · carbono CNC</td></tr>
+              <tr><td>Motores</td><td>4 × Emax ECO II 2207 1700KV</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026 · substituem os DarwinFPV 1504, não comprados</td></tr>
+              <tr><td>Hélices</td><td>5″ a 5,1″</td><td><span class="tag t-pend">A escolher</span> as HQProp de 3,5″ saíram com a mudança de classe</td></tr>
+              <tr><td>Controladora e ESC</td><td>SpeedyBee F405 V4 + ESC BLS 55A (30,5 × 30,5), receptor ELRS à parte</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026 · compra em pedidos separados · a Cube G4 (até 4S, 30 A) saiu sem ter sido comprada</td></tr>
+              <tr><td>GPS</td><td>Flywoo GM10 Nano V3.1 (12 × 16 × 4,5 mm, 2,5 g em catálogo)</td><td><span class="tag t-sel">Selecionado</span> 18/12/2026 · UART da controladora a confirmar</td></tr>
+              <tr><td>Bateria</td><td>LiPo 6S 1.100 mAh (75 × 35 × 39,5 mm, ~211 g na CNHL)</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026 o formato · uma bateria por pedido, pelo imposto</td></tr>
               <tr><td>Vídeo FPV e filmagem</td><td>Xiaomi 12 Pro: placa e câmeras, com rádio BL-M8812EU2</td><td><span class="tag t-comp">Comprado</span> 21/12/2026 · aguardando entrega · atraso, calor, massa e alimentação a validar</td></tr>
               <tr><td>Vídeo FPV (plano B)</td><td>Anjoy MC800S (SSC338Q + IMX415, lente de 2,8 mm), rádio BL-M8812EU2, OpenIPC/WFB-ng</td><td><span class="tag t-sel">Selecionado</span> 18/12/2026 · R&nbsp;392 antes de impostos · firmware do EU2, reguladores e modos de vídeo a validar. Sensor separado da placa, ligado por flat (informado pelo autor). Ver <a href="#video">§04 Vídeo</a></td></tr>
               <tr><td>Gravador local</td><td>Módulo de câmera do iPhone, host dedicado e armazenamento a bordo</td><td><span class="tag t-adi">Adiado</span> fora do frame atual; poderá entrar depois por um nariz modular.</td></tr>
@@ -817,6 +817,7 @@ curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
             <li><span class="when">18/12</span><span class="what">Câmera do iPhone e gravador adiados no Spectre</span><span class="then">Frame, massa e montagem consideram só o FPV da IMX335. Pesquisa segue em paralelo.</span></li>
             <li><span class="when">18/12</span><span class="what">Componentes de volume antes da geometria; modularidade como critério principal</span><span class="then">Braços substituíveis, aros removíveis e nariz como módulo. Tamanho do frame livre.</span></li>
             <li><span class="when">18/12</span><span class="what">Vídeo com MC800S (SSC338Q + IMX415) e BL-M8812EU2; geometria Wide X</span><span class="then">Wide X deixa a imagem livre dos aros com a lente de 2,8 mm e mantém o senso de direção. Distância final no CAD.</span></li>
+            <li><span class="when">21/12</span><span class="what">Spectre passa a 5″ de 6S, acima de 250 g, com base no JeNo 5.1</span><span class="then">Motores 2207 1700KV, SpeedyBee F405 V4 + ESC 55A e LiPo 6S selecionados. Nada do 3,5″ tinha sido comprado. Frame novo: rev. M.</span></li>
             <li><span class="when">18/12</span><span class="what">Braços entre placas; sensor da MC800S separado por flat; aros retirados pela massa</span><span class="then">Modelo 3D rev. A sem aros: 80,7 mm do centro a cada motor, 39 verificações aprovadas.</span></li>
           </ol>
           <div class="panel">

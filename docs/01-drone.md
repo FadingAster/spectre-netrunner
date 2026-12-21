@@ -4,6 +4,25 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 
 **Revisão de projeto · 16/12/2026.** Este documento reúne o plano atual do Spectre, do posicionamento das placas à ordem de montagem. O autor confirmou em 16/12 que o frame será desenhado em CAD no projeto. O Crux35 fica como referência histórica da seleção original. A plataforma de 3,5″ segue como base da revisão. Carbono cortado em CNC é a preferência inicial para a estrutura, com geometria, construção e material a validar.
 
+## Classe 5" de 6S (21/12/2026)
+
+**SELECIONADO** pelo autor em 21/12/2026: o Spectre deixa de ser um 3,5" de 4S e passa a ser um **5" de 6S**, aceitando passar de 250 g e fazer o registro. Referência do autor: um 5" de 6S com 635 g visto em vídeo. Nenhuma peça do 3,5" tinha sido comprada. O que está abaixo sobre a classe de 3,5" (componentes, hélices, revisões A a L) fica como histórico.
+
+| Elemento | Modelo | Estado |
+|---|---|---|
+| Frame | **JeNo 5.1** v1.6.0 da WE are FPV (CC BY 4.0) como base, adaptado às nossas peças | **SELECIONADO** pelo autor como base. Estudo de CAD: rev. M. |
+| Motores | 4 × **Emax ECO II 2207 1700KV** (furação 16 mm, eixo M5) | **SELECIONADO.** ~US$ 16 cada em loja americana. Empuxo máximo de ~1,98 kg pela ficha de uma revenda, não verificado. Diâmetro e altura da ECO II não publicados; o CAD usa os da ECO original (Ø27,45 mm) como HIPÓTESE. |
+| Hélices | 5" a 5,1" | Modelo a escolher. |
+| Controladora | **SpeedyBee F405 V4** (41,6 × 39,4 × 7,8 mm, 10,5 g, furação 30,5 × 30,5) | **SELECIONADO.** O autor achou por R$ 216 + imposto, em loja com 427 vendidos e 4,9 estrelas. Comprada separada do ESC para ficar abaixo de US$ 50 por pedido. |
+| ESC | **SpeedyBee BLS 55A** 4 em 1, 30,5 × 30,5 (45,6 × 44 × 8 mm, 23,5 g) | **SELECIONADO.** R$ 190 + imposto. Os motores 2207 de 6S pesquisados puxam ~35 a 40 A no máximo, pelos fabricantes. Um anúncio barato da pilha completa foi descartado pelas reclamações de peça chegando ruim. |
+| Receptor | ELRS 2,4 GHz à parte | A escolher (a Cube tinha embutido). |
+| Bateria | LiPo **6S 1.100 mAh** (referência CNHL Black Series: 75 × 35 × 39,5 mm, ~211 g) | **SELECIONADO** o formato. 1700KV com 6S no lugar de 2400KV com 4S: rotação parecida, menos corrente e calor; a placa de energia do celular passa a receber até 25,2 V. |
+| GPS, vídeo | Flywoo GM10 Nano V3.1; Xiaomi 12 Pro + BL-M8812EU2 | Mantidos. |
+
+- **Massa estimada:** ~600 a 700 g com a bateria (ESTIMATIVA, a pesar). Acima de 250 g exige cadastro na ANAC; regras do espaço aéreo e dos rádios a conferir antes de voar.
+- **Orçamento:** [05-inventario-orcamento.md](05-inventario-orcamento.md#orcamento-do-spectre-5-de-6s-21-12-2026).
+- **Ligar a primeira vez com limitador de corrente** ("smoke stopper"), como já previsto para a Cube.
+
 ## Objetivos
 
 | Requisito | Meta de projeto | Estado |
@@ -28,12 +47,12 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 
 | Elemento | Modelo ou referência | Estado em 16/12/2026 |
 |---|---|---|
-| Frame | Projeto próprio em CAD para hélices de 3,5″, geometria **Wide X** | **CONFIRMADO** o desenho próprio (16/12) e a geometria Wide X (18/12/2026). Proporção, distância entre motores e espessuras a fechar no CAD. |
-| Motores | 4 × DarwinFPV 1504 3600KV | **No carrinho.** Conferir furação, eixo, parafusos, fios, plugues e corrente com a hélice escolhida. |
-| Hélices | HQProp T3.5×2×3 | **SELECIONADO.** Conferir versão, montagem no eixo e pares CW/CCW. |
-| Controle e propulsão | BETAFPV Cube G4 2–4S 30 A **3IN1**, uma placa com FC, ESC e RX ELRS 2,4 GHz | **No carrinho.** Confirmar versão do anúncio, revisão, acessórios e firmware da placa recebida. |
+| Frame | Projeto próprio em CAD para hélices de 3,5″, geometria **Wide X** | **CONFIRMADO** o desenho próprio (16/12) e a geometria Wide X (18/12/2026). **Substituído em 21/12/2026** pela base JeNo 5.1 ([classe 5"](#classe-5-de-6s-21-12-2026)). |
+| Motores | 4 × DarwinFPV 1504 3600KV | **Substituído em 21/12/2026** (não comprado) pelos ECO II 2207. Antes: **No carrinho.** Conferir furação, eixo, parafusos, fios, plugues e corrente com a hélice escolhida. |
+| Hélices | HQProp T3.5×2×3 | **Substituído em 21/12/2026** (hélices de 5"). Antes: **SELECIONADO.** Conferir versão, montagem no eixo e pares CW/CCW. |
+| Controle e propulsão | BETAFPV Cube G4 2–4S 30 A **3IN1**, uma placa com FC, ESC e RX ELRS 2,4 GHz | **Substituído em 21/12/2026** (não comprado; só aguenta até 4S e 30 A) pela SpeedyBee F405 V4 + ESC 55A. Antes: **No carrinho.** Confirmar versão do anúncio, revisão, acessórios e firmware da placa recebida. |
 | Navegação | 1 módulo GPS/GNSS serial | **CONFIRMADO** incluir. Modelo, tensão, sinais e dimensões a definir. |
-| Bateria | LiPo 4S compacta como referência de manobras. Li-ion 4S como candidata para autonomia. | **PROPOSTA.** Capacidade, formato e conector precisam de confirmação. |
+| Bateria | LiPo 4S compacta como referência de manobras. Li-ion 4S como candidata para autonomia. | **Substituído em 21/12/2026** pela LiPo 6S 1.100 mAh. Antes: **PROPOSTA.** Capacidade, formato e conector precisam de confirmação. |
 | Vídeo FPV | IMX335, placa processadora de vídeo e módulo RF | Xiaomi 12 Pro (placa e câmeras), **SELECIONADO** em 20/12/2026 e **COMPRADO/REGISTRADO** em 21/12/2026, aguardando entrega. Plano B: MC800S (SSC338Q + IMX415)/OpenIPC com WFB-ng, selecionada em 18/12/2026. Rádio BL-M8812EU2 **SELECIONADO**. Placa exata, lado de uso e quantidades pendentes. [Estudo de vídeo](03-video.md) |
 | Filmagem local | Módulo de câmera reaproveitado do iPhone, host Rockchip dedicado (modelo e marca exata a confirmar) com MIPI e armazenamento a bordo | **ADIADO** no Spectre em 18/12/2026. Fora do frame, da massa e da montagem atuais. Pesquisa em paralelo; poderá entrar depois por um nariz modular. |
 
