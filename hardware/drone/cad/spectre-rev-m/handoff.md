@@ -1,0 +1,45 @@
+# Spectre rev. M: 5" de 6S com a placa do Xiaomi 12 Pro (estudo)
+
+**Créditos.** A estrutura de carbono é uma adaptação do **JeNo 5.1** v1.6.0. Autores: nochamo e Jérôme (Jéjé FPV), da WE are FPV. Projeto: https://github.com/WE-are-FPV/JeNo-5.1. Licença: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Os arquivos originais ficam em `inputs/` sem alteração; as mudanças são nossas. Nariz, bandeja, apoios, berço e presilha são desenho nosso.
+
+**Estudo de CAD, não é desenho de corte.** A placa e as câmeras do celular foram medidas por fotos; o celular ainda não chegou. Não cortar nem imprimir antes de medir as peças.
+
+## Pedidos e decisões do autor (21/12/2026)
+
+- Classe 5" de 6S, com o JeNo 5.1 como base.
+- Placa do celular dentro do corpo, protegida, sem perder o ar ("modo 1": espaçadores nas laterais).
+- Bandeja para a placa: meta de fundo em fibra de vidro (FR4) com laterais de TPU; **por ora tudo em TPU**.
+- A placa fica montada de vez; manutenção pelo cabo USB.
+- Dissipador fora do plano até o celular chegar.
+
+## Diferenças em relação ao JeNo 5.1
+
+- **Espaçadores do meio:** os 4 do JeNo, em (±15,3; ±26,6), cairiam dentro da placa do celular. Saem; entram 2 laterais em (±30; -3), em orelhas arredondadas nas placas de baixo e de cima. Os braços não dependem deles: cada braço tem 2 parafusos próprios pela placa de baixo, braço e placa do meio (conferido no STEP). Mais para trás não cabem (encostariam na placa do meio e nos braços).
+- **Corpo de 35 mm** (JeNo: 30) para a placa do celular sobre a pilha da controladora: 1 mm de ar embaixo e ~3 mm em cima.
+- **Placa de cima de 3 mm** (JeNo: 2). Com 6 espaçadores em vez de 8, o trecho livre mais longo vai de ~53 para ~66 mm. Na conta de viga com a bateria, 2,5 mm ainda ficava 9% mais tensionada e 36% mais flexível que o JeNo; com 3 mm fica abaixo do JeNo (ver `reviews/estimativas.json`).
+- **Nariz de TPU** no lugar das placas de câmera do JeNo: câmera principal em cima, grande-angular com a Kenko 0,4x embaixo, as duas a 25°; borda de 1 mm à frente da Kenko; anéis nos espaçadores da frente, apertados pela placa de cima; base sobre a placa de baixo.
+- **Bandeja de TPU** da placa do celular: moldura por baixo só fora da controladora, paredes de 1,2 mm com fendas, frente e trás abertas no meio para os cabos; orelhas com anel nos espaçadores laterais. Dois tubos de TPU por baixo definem a altura; a placa de cima aperta tudo. Nada pesa sobre os amortecedores da controladora.
+- **Traseira:** berço do EU2 na furação traseira do JeNo, plaquinha do USB deitada sobre o EU2 com a entrada virada para trás, presilha das antenas nos espaçadores de trás.
+- **Frente do corpo:** nossa placa de energia deitada na placa de baixo, entre a pilha e o nariz.
+
+## Ajustes ao montar
+
+- Os anéis e tubos de TPU estão desenhados 0,2 mm abaixo da placa de cima. Na peça real, imprimir uns 0,3 mm mais altos para ficarem pré-apertados; testar na primeira impressão.
+- Furos da placa do celular na bandeja e tampinhas originais dos conectores: só com a placa na mão.
+
+## Medidas usadas
+
+| Peça | Valor | Nível |
+|---|---|---|
+| Placa principal do celular | 46 × 68 × 3,5 mm, 22 g | Tamanho: ESTIMATIVA pelas fotos; espessura e massa: HIPÓTESE |
+| Câmeras | principal 22 × 20 × 8; grande-angular 11 × 11 × 6 | Frente pelas fotos; profundidade HIPÓTESE |
+| Kenko KCL-040W | Ø26 × 14,8 mm, 14 g | CATÁLOGO |
+| Pilha SpeedyBee | ESC 45,6 × 44 × 8; FC 41,6 × 39,4 × 7,8; 18,3 mm | CATÁLOGO; amortecedor de 0,5 mm HIPÓTESE |
+| Motor ECO II 2207 | Ø27,45; sino de 22 mm; 33,5 g | Ø da ECO original; altura HIPÓTESE |
+| Hélice | Ø129,5 (5,1"), envelope de 6 mm | Espessura HIPÓTESE |
+| Bateria 6S 1.100 | 75 × 35 × 39,5 mm, 211 g | CATÁLOGO (CNHL Black) |
+| Placa de energia | 22 × 30 × 8 mm | RESERVA (nossa, a projetar) |
+| Plaquinha do USB | 23 × 23 × 10 mm | RESERVA até medir |
+| Fios, parafusos, receptor | 25 g | HIPÓTESE |
+
+Os resultados (massa, CG, posição da bateria, hélice na imagem, placa de cima comparada ao JeNo) estão em `reviews/estimativas.json` da entrega e em `docs/01-drone.md`.

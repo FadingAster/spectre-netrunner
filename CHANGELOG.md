@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21 — Spectre rev. M (base JeNo 5.1)
+
+- `hardware/drone/cad/spectre-rev-m/`: estudo de CAD do 5" de 6S sobre o JeNo 5.1 (CC BY 4.0, arquivos originais em `inputs/`): espaçadores laterais, corpo de 35 mm, placa de cima de 3 mm, bandeja de TPU da placa do celular, nariz de TPU com as duas câmeras e a Kenko, berço do EU2 e presilha das antenas. Imagens em `hardware/drone/spectre-rev-m*.png`.
+- `docs/01-drone.md`, `docs/03-video.md`, `docs/07-decisoes.md` e `tests/celular-12pro-chegada.md`: rev. M, bandeja (TPU agora, FR4 depois), câmara de vapor provavelmente presa à moldura e dissipador adiado.
+
 ## 2026-12-21 — Spectre: classe 5" de 6S
 
 - `docs/01-drone.md`, `docs/07-decisoes.md`, `docs/05-inventario-orcamento.md`, `index.html` e `AGENTS.md`: o Spectre passa a 5" de 6S com base no JeNo 5.1; motores Emax ECO II 2207 1700KV, SpeedyBee F405 V4 + ESC BLS 55A, LiPo 6S 1.100 mAh e receptor ELRS à parte. Orçamento novo, comprando um item por pedido. As peças do 3,5" (não compradas) ficam como histórico.

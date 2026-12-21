@@ -23,6 +23,32 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 - **Orçamento:** [05-inventario-orcamento.md](05-inventario-orcamento.md#orcamento-do-spectre-5-de-6s-21-12-2026).
 - **Ligar a primeira vez com limitador de corrente** ("smoke stopper"), como já previsto para a Cube.
 
+## Spectre rev. M: base JeNo 5.1 (21/12/2026)
+
+**Estudo de CAD, não é desenho de corte.** A placa e as câmeras do celular foram medidas por fotos; o celular ainda não chegou. Receita em `hardware/drone/cad/spectre-rev-m/`, com os arquivos originais do JeNo 5.1 em `inputs/` e os créditos em `handoff.md`. 106 verificações do plugin de CAD aprovadas (folgas, posições, peças e lista).
+
+![Spectre rev. M em 3D](../hardware/drone/spectre-rev-m.png)
+
+![Spectre rev. M vista de cima](../hardware/drone/spectre-rev-m-planta.png)
+
+- **Base:** JeNo 5.1 v1.6.0 da WE are FPV (CC BY 4.0). Braços, placa do meio, chave e a placa de baixo seguem o JeNo; motores a 111,9 mm do centro.
+- **Espaçadores:** os 4 do meio do JeNo cairiam dentro da placa do celular. Saem e entram 2 laterais em (±30; −3), em orelhas arredondadas; mais para trás eles batem na placa do meio e nos braços. Ficam 6 espaçadores de 35 mm (JeNo: 8 de 30 mm). Os braços têm parafusos próprios e não dependem deles.
+- **Placa de cima de 3 mm** (JeNo: 2 mm). **ESTIMATIVA** por conta de viga com a bateria: 0,76 da tensão e 0,79 da flexão do JeNo original; com 2,5 mm ficava acima do JeNo.
+- **Placa do celular** deitada sobre a pilha da controladora, câmeras para a frente e processador para cima: 1 mm de ar embaixo e 3,2 mm em cima (medidos no CAD). Fica numa **bandeja de TPU** com grades de fendas nas laterais, presa nos espaçadores laterais e apertada pela placa de cima; nada pesa nos amortecedores da controladora.
+- **Nariz de TPU:** principal em cima, grande-angular com a Kenko 0,4x embaixo, as duas a 25°; borda de 1 mm à frente da Kenko; anéis nos espaçadores da frente.
+- **Traseira:** EU2 num berço na furação traseira do JeNo, plaquinha do USB por cima com a entrada virada para trás, antenas numa presilha atrás dos espaçadores de trás.
+- **Frente do corpo:** nossa placa de energia (reserva de 22 × 30 × 8 mm) deitada entre a pilha e o nariz.
+
+| Resultado (ESTIMATIVA) | Valor |
+|---|---|
+| Massa com a bateria 6S 1.100 | ~645 g (estrutura ~147 g; 25 g de fios, parafusos e receptor como HIPÓTESE) |
+| Bateria para centrar o CG | 10 mm atrás do centro; CG ~1,4 mm abaixo do meio das hélices |
+| Hélice na imagem | grande-angular de ~150°: ~2,5% (pontinha nos cantos); principal: 0% |
+| Folga entre as hélices do mesmo lado | 3,5 mm (5,1"); com hélice de 5" fica ~6 mm |
+| Nariz (TPU maciço) | ~22 g; impresso com preenchimento menor deve pesar menos |
+
+**A medir quando o celular chegar:** furos e espessura da placa, câmeras, flats, peso. **Depois:** dissipador, se o teste de calor pedir; fundo da bandeja em FR4.
+
 ## Objetivos
 
 | Requisito | Meta de projeto | Estado |

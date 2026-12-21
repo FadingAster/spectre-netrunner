@@ -53,6 +53,8 @@ Roteiro para o dia em que o celular chegar. Copie os resultados para um registro
    - câmeras.
 3. **Conectores das câmeras.** Fotos com a lente **macro** (ou o zoom de outro celular), com a régua junto. Contar os contatos de cada um e medir largura e altura.
 4. **Medidas da placa principal:** comprimento, largura, a parte mais alta de cada lado e em que lado fica o processador (lado com blindagem e pasta térmica).
+   - Posição de cada furo de parafuso da placa e das tampinhas que seguram os conectores flat, com a régua na foto. A bandeja da rev. M do frame copia esses furos.
+   - **Câmara de vapor:** ver se ela sai solta da moldura do meio ou se faz parte dela. Pelas fotos de uma desmontagem, parece fazer parte (HIPÓTESE). Não cortar a moldura.
 5. **Medidas das câmeras:**
    - largura, altura e profundidade de cada módulo;
    - comprimento do flat original até o conector.

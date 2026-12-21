@@ -1,1 +1,3 @@
 *.sh text eol=lf
+# Arquivos de terceiros em inputs/ ficam byte a byte como o original (sem conversão de fim de linha)
+hardware/drone/cad/*/inputs/** -text
