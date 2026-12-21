@@ -7,6 +7,8 @@ import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 import android.hardware.camera2.CameraMetadata;
 import android.hardware.camera2.CaptureRequest;
+import android.hardware.camera2.CaptureResult;
+import android.hardware.camera2.TotalCaptureResult;
 import android.hardware.camera2.params.OutputConfiguration;
 import android.hardware.camera2.params.SessionConfiguration;
 import android.media.MediaCodec;
@@ -33,6 +35,8 @@ import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.ConcurrentSkipListMap;
+import java.util.Map;
 
 /**
  * Núcleo do vídeo de pilotar: câmera -> codificador do chip (sem cópia) -> RTP/UDP.
@@ -64,12 +68,48 @@ class Transmissor {
     private boolean hevc;
     private boolean relogioRealtime;
     private BufferedWriter csv;
+    private Telemetria tele;
+    private long periodoNs;
+
+    /** Quadros que o sistema de câmera já terminou, pelo início da exposição: {pronto, exposição, leitura}. */
+    private final ConcurrentSkipListMap<Long, long[]> prontos = new ConcurrentSkipListMap<>();
+    private long sensorAnterior;
+    private int puladosCamera, perdidosCompressor;
 
     // estatísticas
     private final Object trava = new Object();
     private int quadros, quadrosTotal;
     private long bytes;
-    private final List<Double> atrasos = new ArrayList<>();
+    private final Est estSensor = new Est(), estProc = new Est(), estComp = new Est(), estTotal = new Est();
+
+    /** Média e 95% de uma etapa no último segundo. */
+    static class Est {
+        final List<Double> v = new ArrayList<>();
+        void por(double ms) { if (ms > -500 && ms < 2000) v.add(ms); }
+        String texto() {
+            if (v.isEmpty()) return "?";
+            List<Double> a = new ArrayList<>(v);
+            Collections.sort(a);
+            double soma = 0;
+            for (double x : a) soma += x;
+            v.clear();
+            return String.format(Locale.US, "%.1f (95%%: %.1f)", soma / a.size(), a.get((int) (a.size() * 0.95)));
+        }
+    }
+
+    private long agora() { return relogioRealtime ? SystemClock.elapsedRealtimeNanos() : System.nanoTime(); }
+
+    /** Guarda quando a câmera terminou cada quadro, com a exposição e a leitura do sensor. */
+    private final CameraCaptureSession.CaptureCallback aoTerminar = new CameraCaptureSession.CaptureCallback() {
+        @Override public void onCaptureCompleted(CameraCaptureSession s, CaptureRequest r, TotalCaptureResult res) {
+            long t = agora();
+            Long ts = res.get(CaptureResult.SENSOR_TIMESTAMP);
+            if (ts == null) return;
+            Long exp = res.get(CaptureResult.SENSOR_EXPOSURE_TIME);
+            Long skew = res.get(CaptureResult.SENSOR_ROLLING_SHUTTER_SKEW);
+            prontos.put(ts, new long[]{t, exp == null ? 0 : exp, skew == null ? 0 : skew});
+        }
+    };
     private Handler relogioStats;
     private long tStats;
 
@@ -96,8 +136,10 @@ class Transmissor {
         sock.setTrafficClass(0x10); // IPTOS_LOWDELAY
         sock.setSendBufferSize(1 << 20);
         rtp = new Rtp(sock, InetAddress.getByName(host), porta, usarHevc);
+        tele = new Telemetria(sock, InetAddress.getByName(host), porta + 1, this::agora);
+        periodoNs = 1_000_000_000L / fps;
         csv = new BufferedWriter(new FileWriter(new File(pasta, "wifi-atraso-por-quadro.csv")));
-        csv.write("quadro,pts_us,camera_ate_codificador_ms,bytes\n");
+        csv.write("quadro,pts_us,exposicao_ms,leitura_ms,processamento_ms,compressor_ms,saida_ms,camera_ate_compressor_ms,bytes,pacotes\n");
 
         encThread = new HandlerThread("codificador", android.os.Process.THREAD_PRIORITY_URGENT_DISPLAY);
         encThread.start();
@@ -137,9 +179,9 @@ class Transmissor {
         }
         if (altaVelocidade) {
             List<CaptureRequest> burst = ((CameraConstrainedHighSpeedCaptureSession) sessao).createHighSpeedRequestList(b.build());
-            sessao.setRepeatingBurst(burst, null, camHandler);
+            sessao.setRepeatingBurst(burst, aoTerminar, camHandler);
         } else {
-            sessao.setRepeatingRequest(b.build(), null, camHandler);
+            sessao.setRepeatingRequest(b.build(), aoTerminar, camHandler);
         }
         log.L(String.format(Locale.US, "Transmitindo %dx%d a %d fps (%s, %.1f Mbps) para %s:%d — câmera %s%s%s",
                 w, h, fps, hevc ? "H.265" : "H.264", bitrate / 1e6, host, porta, abrirId,
@@ -188,7 +230,7 @@ class Transmissor {
         @Override public void onInputBufferAvailable(MediaCodec c, int i) { }
 
         @Override public void onOutputBufferAvailable(MediaCodec c, int i, MediaCodec.BufferInfo info) {
-            long agora = relogioRealtime ? SystemClock.elapsedRealtimeNanos() : System.nanoTime();
+            long comprimido = agora();
             ByteBuffer bb = c.getOutputBuffer(i);
             byte[] dados = null;
             if (bb != null && info.size > 0) {
@@ -199,21 +241,48 @@ class Transmissor {
             c.releaseOutputBuffer(i, false);
             if (dados == null) return;
             boolean config = (info.flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0;
+            int pacotes = 0;
             try {
-                rtp.enviarUnidade(dados, info.presentationTimeUs);
+                pacotes = rtp.enviarUnidade(dados, info.presentationTimeUs);
             } catch (IOException e) {
                 log.L("envio: " + e);
             }
+            long enviado = agora();
             if (config) return;
-            double ms = (agora - info.presentationTimeUs * 1000L) / 1e6;
+
+            // O horário do quadro no compressor é o início da exposição (em µs); acha o mesmo quadro na câmera.
+            long sensor = info.presentationTimeUs * 1000L;
+            long[] cam = null;
+            Map.Entry<Long, long[]> e = prontos.ceilingEntry(sensor - 1_000_000L);
+            if (e != null && Math.abs(e.getKey() - sensor) <= 1_000_000L) { cam = e.getValue(); sensor = e.getKey(); }
+            // Os que ficaram para trás entraram na câmera e não saíram do compressor.
+            Map<Long, long[]> velhos = prontos.headMap(sensor - periodoNs / 2);
+            perdidosCompressor += velhos.size();
+            velhos.clear();
+            prontos.remove(sensor);
+            if (sensorAnterior > 0) {
+                long pulo = Math.round((sensor - sensorAnterior) / (double) periodoNs) - 1;
+                if (pulo > 0) puladosCamera += (int) pulo;
+            }
+            sensorAnterior = sensor;
+
+            long exp = cam == null ? 0 : cam[1], skew = cam == null ? 0 : cam[2], pronto = cam == null ? 0 : cam[0];
+            double msSensor = (exp + skew) / 1e6;
+            double msProc = pronto == 0 ? Double.NaN : (pronto - sensor - exp - skew) / 1e6;
+            double msComp = pronto == 0 ? Double.NaN : (comprimido - pronto) / 1e6;
+            double msTotal = (comprimido - sensor) / 1e6;
             synchronized (trava) {
                 quadros++;
                 quadrosTotal++;
                 bytes += dados.length;
-                if (ms > 0 && ms < 2000) atrasos.add(ms);
+                if (cam != null) { estSensor.por(msSensor); estProc.por(msProc); estComp.por(msComp); }
+                estTotal.por(msTotal);
             }
+            tele.quadro(quadrosTotal, Rtp.carimbo(info.presentationTimeUs), sensor, exp, skew, pronto, comprimido, enviado,
+                    dados.length, pacotes, puladosCamera, perdidosCompressor);
             try {
-                csv.write(quadrosTotal + "," + info.presentationTimeUs + "," + String.format(Locale.US, "%.2f", ms) + "," + dados.length + "\n");
+                csv.write(String.format(Locale.US, "%d,%d,%.2f,%.2f,%.2f,%.2f,%.2f,%.2f,%d,%d\n", quadrosTotal, info.presentationTimeUs,
+                        exp / 1e6, skew / 1e6, msProc, msComp, (enviado - comprimido) / 1e6, msTotal, dados.length, pacotes));
             } catch (IOException ignored) { }
         }
 
@@ -226,21 +295,14 @@ class Transmissor {
         long agora = SystemClock.elapsedRealtime();
         double dt = (agora - tStats) / 1000.0;
         tStats = agora;
-        int q;
-        long by;
-        List<Double> a;
+        String t;
         synchronized (trava) {
-            q = quadros; by = bytes; a = new ArrayList<>(atrasos);
-            quadros = 0; bytes = 0; atrasos.clear();
+            t = String.format(Locale.US, "%.0f fps · %.1f Mbps · ms: sensor %s, processamento %s, compressor %s = câmera→compressor %s · pulados %d, perdidos %d",
+                    quadros / dt, bytes * 8 / dt / 1e6, estSensor.texto(), estProc.texto(), estComp.texto(), estTotal.texto(),
+                    puladosCamera, perdidosCompressor);
+            quadros = 0; bytes = 0;
         }
-        String lat = "sem quadros";
-        if (!a.isEmpty()) {
-            Collections.sort(a);
-            double soma = 0;
-            for (double v : a) soma += v;
-            lat = String.format(Locale.US, "câmera→codificador média %.1f ms, 95%% abaixo de %.1f ms", soma / a.size(), a.get((int) (a.size() * 0.95)));
-        }
-        log.L(String.format(Locale.US, "%.0f fps · %.1f Mbps · %s", q / dt, by * 8 / dt / 1e6, lat));
+        log.L(t);
         if (relogioStats != null) relogioStats.postDelayed(this::relatar, 1000);
     }
 
@@ -272,6 +334,7 @@ class Transmissor {
 
     void parar() {
         relogioStats = null;
+        if (tele != null) tele.parar();
         try { if (sessao != null) { sessao.stopRepeating(); sessao.close(); } } catch (Exception ignored) { }
         try { if (dev != null) dev.close(); } catch (Exception ignored) { }
         try { if (codec != null) { codec.stop(); codec.release(); } } catch (Exception ignored) { }

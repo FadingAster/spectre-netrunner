@@ -22,6 +22,9 @@ class Rtp {
     private final byte[] pacote = new byte[1500];
     private static final int CARGA = 1200;
     long pacotes;
+    /** Só para teste: joga fora 1 de cada N pacotes (0 = nenhum), para simular perda no Wi-Fi. */
+    int descartarCada;
+    private int noQuadro;
 
     Rtp(DatagramSocket sock, InetAddress destino, int porta, boolean hevc) {
         this.sock = sock;
@@ -30,8 +33,13 @@ class Rtp {
         this.hevc = hevc;
     }
 
-    void enviarUnidade(byte[] au, long ptsUs) throws IOException {
-        int ts = (int) (ptsUs * 90 / 1000);
+    /** Carimbo RTP (90 kHz) do quadro com esse horário. */
+    static int carimbo(long ptsUs) { return (int) (ptsUs * 90 / 1000); }
+
+    /** Manda o quadro e devolve quantos pacotes ele ocupou. */
+    int enviarUnidade(byte[] au, long ptsUs) throws IOException {
+        noQuadro = 0;
+        int ts = carimbo(ptsUs);
         List<int[]> nals = new ArrayList<>();
         int n = au.length, i = 0, ini = -1;
         while (i + 3 <= n) {
@@ -51,6 +59,7 @@ class Rtp {
             while (b > a && au[b - 1] == 0) b--; // zeros de enchimento antes do próximo início
             enviarNal(au, a, b - a, ts, k == nals.size() - 1);
         }
+        return noQuadro;
     }
 
     private void enviarNal(byte[] d, int off, int len, int ts, boolean ultimo) throws IOException {
@@ -106,7 +115,9 @@ class Rtp {
     }
 
     private void mandar(int len) throws IOException {
-        sock.send(new DatagramPacket(pacote, len, destino, porta));
         pacotes++;
+        noQuadro++;
+        if (descartarCada > 0 && pacotes % descartarCada == 0) return;
+        sock.send(new DatagramPacket(pacote, len, destino, porta));
     }
 }

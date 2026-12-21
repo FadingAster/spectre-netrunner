@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — Spectre: atraso dividido por etapa
+
+- `software/spectre-camera-teste/`: o app manda os horários de cada quadro e acerta o relógio com o PC; o novo receptor `pc/receber.mjs` divide o atraso (exposição, leitura, processamento, compressor, saída, Wi-Fi) e conta quadros e pacotes perdidos em cada parte. Testado no PC com um celular falso (`teste/rtp-teste.sh`).
+- `docs/07-decisoes.md`: devourer no celular para controlar o EU2 (selecionado); LineageOS com o processamento da Xiaomi como proposta, com o estudo mantido fora do repositório.
+- `docs/03-video.md`: perda de 2% dos pacotes estragou ~27% dos quadros no teste, o que mostra a necessidade de correção de erro no rádio.
+
 ## 2026-12-21 — Spectre: teste de atraso pelo Wi-Fi no app de câmera
 
 - `software/spectre-camera-teste/`: modo Wi-Fi (câmera de pilotar → codificador do chip → RTP/UDP para o PC), com medida por quadro do tempo câmera→codificador, ajustes de baixo atraso e exposição fixa opcional. `pc/receber.ps1` e `pc/relogio.html` para ver e medir no PC; `teste/rtp-teste.sh` testa o empacotamento sem celular (aprovado em H.264 e H.265).
