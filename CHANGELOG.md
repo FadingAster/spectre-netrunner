@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 — Spectre: LineageOS selecionado
+
+- `docs/07-decisoes.md` e `tests/celular-12pro-chegada.md`: LineageOS no celular do drone, instalado depois das medidas de atraso no sistema de fábrica.
+
 ## 2026-12-21 — Spectre: atraso dividido por etapa
 
 - `software/spectre-camera-teste/`: o app manda os horários de cada quadro e acerta o relógio com o PC; o novo receptor `pc/receber.mjs` divide o atraso (exposição, leitura, processamento, compressor, saída, Wi-Fi) e conta quadros e pacotes perdidos em cada parte. Testado no PC com um celular falso (`teste/rtp-teste.sh`).

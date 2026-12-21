@@ -62,6 +62,7 @@ Roteiro para o dia em que o celular chegar. Copie os resultados para um registro
 
 ## C. Com os resultados
 
+- **LineageOS (SELECIONADO pelo autor, 21/12/2026):** só depois de A, com as medidas de atraso do HyperOS salvas, que servem de comparação. Depende do desbloqueio, que apaga o celular. Seguir o guia oficial do LineageOS para o zeus na hora de instalar. Depois, repetir o mesmo teste de atraso e comparar etapa por etapa.
 - Rev. M do frame: nariz com as câmeras em pé, encaixe macio da câmera de filmar, encaixe da Kenko, placa de energia na frente da Cube, plaquinha do USB sobre o EU2.
 - Identificação do conector das câmeras → amostras do prolongador genérico ou flat sob medida.
 - Esquema da placa de energia (~4 V para o celular, 5 V para o EU2, liga automático).
