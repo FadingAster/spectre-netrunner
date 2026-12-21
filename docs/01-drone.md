@@ -35,20 +35,22 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 - **Espaçadores:** os 4 do meio do JeNo cairiam dentro da placa do celular. Saem e entram 2 laterais em (±30; −3), em orelhas arredondadas; mais para trás eles batem na placa do meio e nos braços. Ficam 6 espaçadores de 35 mm (JeNo: 8 de 30 mm). Os braços têm parafusos próprios e não dependem deles.
 - **Placa de cima de 3 mm** (JeNo: 2 mm). **ESTIMATIVA** por conta de viga com a bateria: 0,76 da tensão e 0,79 da flexão do JeNo original; com 2,5 mm ficava acima do JeNo.
 - **Placa do celular** deitada sobre a pilha da controladora, câmeras para a frente e processador para cima: 1 mm de ar embaixo e 3,2 mm em cima (medidos no CAD). Fica numa **bandeja de TPU** com grades de fendas nas laterais, presa nos espaçadores laterais e apertada pela placa de cima; nada pesa nos amortecedores da controladora.
-- **Nariz de TPU:** principal em cima, grande-angular com a Kenko 0,4x embaixo, as duas a 25°; borda de 1 mm à frente da Kenko; anéis nos espaçadores da frente.
-- **Traseira:** EU2 num berço na furação traseira do JeNo, plaquinha do USB por cima com a entrada virada para trás, antenas numa presilha atrás dos espaçadores de trás.
+- **Nariz de TPU (21/12, segunda versão):** arredondado e mais fino, seguindo as curvas do JeNo; principal em cima, grande-angular com a Kenko 0,4x embaixo, as duas a 25°. Em volta da Kenko, um aro com **borda pequena em pétalas**: a altura muda em cada direção para não entrar na imagem (0,8 mm nos lados, 0,5 nos cantos, 2,4 em cima e embaixo; conferido no CAD com 72 raios a partir da borda do vidro, que é HIPÓTESE de Ø22). Quilha estreita por baixo e pontes até os anéis dos espaçadores da frente.
+- **Traseira:** EU2 num berço na furação traseira do JeNo, plaquinha do USB por cima com a entrada virada para trás. **Cauda de TPU** (no lugar da presilha) presa nos espaçadores de trás, com as duas antenas espetadas para cima, para trás e abertas para os lados (35°).
+- **Estilo das peças de TPU:** nariz, bandeja e cauda seguem o mesmo desenho, mas continuam **peças separadas e abertas**; capa fechada descartada pelo autor por causa do calor. Sem escrita "SPECTRE"; um detalhe assimétrico fica para depois, junto com a cor (amarelo com detalhe magenta é a proposta; nada decidido).
 - **Frente do corpo:** nossa placa de energia (reserva de 22 × 30 × 8 mm) deitada entre a pilha e o nariz.
 
 | Resultado (ESTIMATIVA) | Valor |
 |---|---|
-| Massa com a bateria 6S 1.100 | ~645 g (estrutura ~147 g; 25 g de fios, parafusos e receptor como HIPÓTESE) |
-| Bateria para centrar o CG | 10 mm atrás do centro; CG ~1,4 mm abaixo do meio das hélices |
+| Massa com a bateria 6S 1.100 | ~643 g (estrutura ~146 g; 25 g de fios, parafusos e receptor como HIPÓTESE) |
+| Bateria para centrar o CG | ~8 mm atrás do centro; CG ~1,4 mm abaixo do meio das hélices |
 | Hélice na imagem (hélice de 5") | grande-angular de ~150°: ~2% (pontinha nos cantos); principal: 0% |
 | Folga entre as hélices do mesmo lado | 6,0 mm com 5" (escolha); 3,5 mm com 5,1", o padrão do JeNo 5.1 |
-| Folga das hélices até as peças | nariz e cantos da placa de cima ~7,4 mm; presilha 8,3; bandeja 9,0; antenas 9,0; bateria 11,9 |
-| Nariz (TPU maciço) | ~22 g; impresso com preenchimento menor deve pesar menos |
+| Folga das hélices até as peças | nariz e cantos da placa de cima ~7,4 mm; cauda 8,2; bandeja 9,0; antenas 9,0; bateria 12,6 |
+| Nariz e cauda (TPU maciço) | nariz ~17,5 g (era ~22); cauda ~5,3 g. Com preenchimento menor devem pesar menos |
+| Passagem de ar em volta da placa do celular | vão sobre a placa ~147 mm²; fendas laterais ~84 mm² de cada lado; frente e trás da bandeja ~140 mm² cada. Só a área desenhada: a temperatura será medida com a placa |
 
-**A medir quando o celular chegar:** furos e espessura da placa, câmeras, flats, peso. **Depois:** dissipador, se o teste de calor pedir; fundo da bandeja em FR4.
+**A medir quando o celular chegar:** furos e espessura da placa, câmeras, flats, peso, diâmetro do vidro da Kenko. **A conversar:** desenho da grade lateral da bandeja e cor do TPU. **Depois:** dissipador, se o teste de calor pedir; fundo da bandeja em FR4.
 
 ## Objetivos
 

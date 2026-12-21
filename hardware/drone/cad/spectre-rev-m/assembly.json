@@ -109,8 +109,8 @@
      "node": "estrutura/nariz",
      "center_mm": [
       0,
-      69.022,
-      28.892
+      69.623,
+      28.96
      ],
      "component": "components/nariz.step",
      "print": "print/nariz.stl"
@@ -162,14 +162,14 @@
    ],
    "EST-10": [
     {
-     "node": "estrutura/presilha_antenas",
+     "node": "estrutura/cauda",
      "center_mm": [
       0,
-      -73.946,
-      30.4
+      -76.3,
+      32.831
      ],
-     "component": "components/presilha_antenas.step",
-     "print": "print/presilha_antenas.stl"
+     "component": "components/cauda.step",
+     "print": "print/cauda.stl"
     }
    ],
    "FER-01": [
@@ -413,7 +413,7 @@
      "node": "bateria/bateria",
      "center_mm": [
       0,
-      -10.3,
+      -7.7,
       57.75
      ]
     }
@@ -611,10 +611,10 @@
     "max_mm": 200
    },
    {
-    "id": "helice-traseira-d-presilha",
+    "id": "helice-traseira-d-cauda",
     "nodes": [
      "propulsao/helice_2",
-     "estrutura/presilha_antenas"
+     "estrutura/cauda"
     ],
     "min_mm": 5,
     "max_mm": 200
@@ -836,18 +836,18 @@
     "max_mm": 20
    },
    {
-    "id": "presilha-usb",
+    "id": "cauda-usb",
     "nodes": [
-     "estrutura/presilha_antenas",
+     "estrutura/cauda",
      "eletronica/placa_usb"
     ],
     "min_mm": 1,
     "max_mm": 20
    },
    {
-    "id": "presilha-placa-cima",
+    "id": "cauda-placa-cima",
     "nodes": [
-     "estrutura/presilha_antenas",
+     "estrutura/cauda",
      "estrutura/placa_cima"
     ],
     "min_mm": 0.1,

@@ -75,6 +75,7 @@ Datas aproximadas do histórico recuperado, todas de dezembro de 2026. Nenhum it
 | 21/12 | **SELECIONADO** pelo autor: bandeja da placa do celular com meta de fundo em fibra de vidro (FR4) e laterais de TPU; **por ora toda em TPU** | Carbono descartado para a bandeja: conduz eletricidade, só sai plano e passa a pancada direto. A bandeja copia os furos da moldura do celular quando a placa for medida. |
 | 21/12 | Dissipador da placa do celular fora do plano até o celular chegar (decisão do autor) | Câmara de vapor parece fazer parte da moldura do meio (HIPÓTESE pelas fotos); se for, não serve. O CAD deixa ~3 mm de ar sobre a placa. |
 | 21/12 | Placa de cima da rev. M em 3 mm (ESTIMATIVA) | Com 6 espaçadores, 2,5 mm ficava 9% mais tensionada e 36% mais flexível que o JeNo na conta de viga; 3 mm fica abaixo do JeNo (0,76 e 0,79). |
+| 21/12 | **SELECIONADO** pelo autor: nariz, bandeja e cauda de TPU no **mesmo estilo, mas separados e abertos**; sem capa fechada; sem escrita "SPECTRE" | Medo de a capa esquentar a placa do celular. Passagem de ar calculada, sem regra no CAD; temperatura a testar com a placa. Nariz arredondado pelas curvas do JeNo, borda pequena na Kenko fora da imagem e cauda das antenas feitos na rev. M. Cor e grade lateral ainda a decidir. |
 | 21/12 | **SELECIONADO** pelo autor: hélice de **5"** no Spectre; o padrão do JeNo 5.1 é **5,1"** | Folga entre as hélices do mesmo lado de 3,5 para 6,0 mm (CAD da rev. M), contra hélices se tocando depois de um braço empenado. Modelo a escolher. |
 
 ## Opções descartadas ou adiadas

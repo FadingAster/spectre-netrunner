@@ -7,7 +7,8 @@ Mudanças (ver handoff.md):
   2. espaçadores de 35 mm (JeNo: 30) e placa de cima de 3 mm (JeNo: 2);
   3. saem as placas da câmera do JeNo; entra um nariz de TPU com as duas câmeras do celular, uma sobre a outra, a 25°;
   4. bandeja de TPU com grades nas laterais para a placa do celular, presa nos espaçadores laterais;
-  5. berço do EU2 na furação traseira do JeNo, plaquinha do USB por cima, presilha das antenas nos espaçadores de trás.
+  5. berço do EU2 na furação traseira do JeNo, plaquinha do USB por cima, cauda de TPU com as antenas nos espaçadores de trás;
+  6. nariz arredondado (contorno da Kenko + principal) com borda em pétala que não entra na imagem e quilha embaixo.
 Rebaixos e gravações das placas modificadas não são modelados (massa um pouco maior que a real).
 
 Eixos do STEP do JeNo: x para a direita, y para a frente, z para cima; z = 0 na face de cima da placa de baixo.
@@ -18,6 +19,7 @@ import sys
 from pathlib import Path
 
 import build123d as bd
+from OCP.BRepTools import BRepTools
 import numpy as np
 
 OUT = Path(sys.argv[1])
@@ -188,44 +190,96 @@ def cone_local(h, v, y0, z0, alcance, extra=0.0):
     return bd.Pos(0, y0, z0) * bd.Rot(-90, 0, 0) * bd.loft([base, topo])
 
 
+R_VIDRO = 11.0          # raio útil do vidro da frente da Kenko (HIPÓTESE: corpo Ø26, vidro ~Ø22; medir)
+MARGEM_BORDA = 0.8      # a borda usa só 80% da altura que ainda não entraria na imagem
+Y_FRENTE = Y_KENKO0 + KENKO[1]                  # face da frente da Kenko e do nariz (y local 15,3)
+
+
+def theta_borda(phi):
+    """Ângulo, a partir do eixo, da borda da imagem da grande-angular na direção phi (olho de peixe equidistante)."""
+    c, s = abs(math.cos(phi)), abs(math.sin(phi))
+    return math.radians(min(FOV_GA[0] / 2 / c if c > 1e-9 else 999, FOV_GA[1] / 2 / s if s > 1e-9 else 999, 89.0))
+
+
+def altura_borda(phi, r_int):
+    """Maior altura da borda em phi sem cortar o raio que entra pela beira do vidro no limite da imagem."""
+    return MARGEM_BORDA * (r_int - R_VIDRO) / math.tan(theta_borda(phi))
+
+
+def borda_petala(r_int, r_ext, n=48):
+    """Borda em pétala em volta da Kenko, em coordenadas locais (sai da face da frente para +y)."""
+    pecas = []
+    for k in range(n):
+        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+        h = min(altura_borda(a0 + (a1 - a0) * t / 4, r_int) for t in range(5))
+        if h < 0.2:
+            continue
+        arco = [a0 + (a1 - a0) * t / 6 for t in range(7)]
+        pts = [(r_ext * math.cos(a), r_ext * math.sin(a)) for a in arco] + [(r_int * math.cos(a), r_int * math.sin(a)) for a in reversed(arco)]
+        f = bd.make_face(bd.Polyline(*pts, close=True))
+        pecas.append(bd.Pos(0, Y_FRENTE, 0) * bd.Rot(-90, 0, 0) * bd.extrude(f, h, dir=(0, 0, 1)))
+    s = pecas[0]
+    for p in pecas[1:]:
+        s = s + p
+    return s
+
+
 def nariz():
+    """Nariz arredondado: contorno de frente = envoltória do círculo da Kenko e do retângulo arredondado da principal."""
     kr = KENKO[0] / 2
-    z_baixo, z_topo = -(kr + 1.6), Z_PRINC + CAM_PRINC[2] / 2 + FOLGA_CAM + 1.25
+    r_int, r_ext = kr + 0.2, kr + 0.2 + 1.4
+    w_p = CAM_PRINC[0] / 2 + FOLGA_CAM + 1.4
+    zp0, zp1 = Z_PRINC - CAM_PRINC[2] / 2 - FOLGA_CAM - 1.4, Z_PRINC + CAM_PRINC[2] / 2 + FOLGA_CAM + 1.4
+    contorno = bd.make_hull(bd.Circle(r_ext).edges() + (bd.Pos(0, (zp0 + zp1) / 2) * bd.RectangleRounded(2 * w_p, zp1 - zp0, 5.0)).edges())
     y_tras = -(CAM_GA[1] + 1.5)
-    baixo = bd.Pos(0, (y_tras + Y_GUARDA) / 2, (z_baixo + kr + 1.5) / 2) * bd.Box(2 * NX, Y_GUARDA - y_tras, kr + 1.5 - z_baixo)
     y_cima0 = Y_PRINC - CAM_PRINC[1] - 1.5
-    cima = bd.Pos(0, (y_cima0 + Y_PRINC + 1.35) / 2, (kr + z_topo) / 2) * bd.Box(2 * NX, Y_PRINC + 1.35 - y_cima0, z_topo - kr)
-    s = baixo + cima
+    # extrusão de y_tras até a face da frente; Rot(90) leva o z local do contorno para y negativo
+    s = bd.Pos(0, Y_FRENTE, 0) * bd.Rot(90, 0, 0) * bd.extrude(contorno, Y_FRENTE - y_tras, dir=(0, 0, 1))
+    s = s - bd.Pos(0, (y_tras - 5 + y_cima0) / 2, (kr + 1.5 + 60) / 2) * bd.Box(60, y_cima0 - y_tras + 5, 60 - kr - 1.5)   # atrás da principal
+    for sx in (-1, 1):                                                                          # atrás da Kenko só o bloco da grande-angular
+        s = s - bd.Pos(sx * (8.0 + 15), (y_tras - 5 - 0.8) / 2, 0) * bd.Box(30, -y_tras + 5 - 0.8, 60)
     try:
-        s = bd.fillet(s.edges().filter_by(bd.Axis.Y), 3.0)
+        s = bd.fillet(s.edges().filter_by(bd.Axis.Y), 1.5)
     except Exception:
         pass
     vazios = [
         bd.Pos(0, (y_tras - 2 + FOLGA_CAM) / 2, 0) * bd.Box(CAM_GA[0] + 2 * FOLGA_CAM, -y_tras + 2 + FOLGA_CAM, CAM_GA[2] + 2 * FOLGA_CAM),
-        bd.Pos(0, Y_KENKO0 - 0.3, 0) * bd.Rot(-90, 0, 0) * bd.extrude(bd.Circle(kr + 0.2), 30, dir=(0, 0, 1)),
+        bd.Pos(0, Y_KENKO0 - 0.3, 0) * bd.Rot(-90, 0, 0) * bd.extrude(bd.Circle(r_int), 30, dir=(0, 0, 1)),
         bd.Pos(0, (y_cima0 - 3 + Y_PRINC + FOLGA_CAM) / 2, Z_PRINC) * bd.Box(CAM_PRINC[0] + 2 * FOLGA_CAM, Y_PRINC + FOLGA_CAM - y_cima0 + 3, CAM_PRINC[2] + 2 * FOLGA_CAM),
         cone_local(*FOV_PRINC, Y_PRINC, Z_PRINC, 20.0, extra=4.0),
     ]
+    s = s + borda_petala(r_int, r_ext)
     for v in vazios:
         s = s - v
+    # conferência da borda: raios da beira do vidro no limite da imagem não podem tocar o nariz
+    for k in range(72):
+        phi = 2 * math.pi * k / 72
+        th = theta_borda(phi)
+        o = (R_VIDRO * math.cos(phi), Y_FRENTE, -R_VIDRO * math.sin(phi))        # mesma convenção da pétala (z = -y 2D)
+        d = (math.sin(th) * math.cos(phi), math.cos(th), -math.sin(th) * math.sin(phi))
+        raio = bd.Solid.make_cylinder(0.03, 6.0, bd.Plane(origin=o, z_dir=d))
+        toque = s & raio
+        if toque is not None and toque.volume > 1e-6:
+            sys.exit(f"borda da Kenko entra na imagem em phi = {math.degrees(phi):.0f}°")
+    global BORDA_ALTURAS
+    BORDA_ALTURAS = {"lados": round(altura_borda(0, r_int), 2), "cantos": round(altura_borda(math.atan2(FOV_GA[1], FOV_GA[0]), r_int), 2),
+                     "cima_e_baixo": round(altura_borda(math.pi / 2, r_int), 2)}
     s = no_nariz(s)
-    # base sobre a placa de baixo, duas bochechas até o nariz e anéis nos espaçadores da frente
+    # base sobre a placa de baixo, quilha central (protege a Kenko por baixo) e anéis nos espaçadores da frente
     yb0, yb1, zb = 60.0, 84.0, 2.2
-    s = s + bd.Pos(0, (yb0 + yb1) / 2, zb / 2) * bd.Box(2 * NX, yb1 - yb0, zb)
-    yr, zr = ponto_nariz(y_tras + 0.5, z_baixo + 0.5)
-    yf, zf = ponto_nariz(Y_GUARDA - 0.5, z_baixo + 0.5)
+    s = s + bd.Pos(0, (yb0 + yb1) / 2, zb / 2) * bd.Box(2 * r_ext, yb1 - yb0, zb)
+    yr, zr = ponto_nariz(y_tras + 0.5, -r_ext + 1.1)
+    yf, zf = ponto_nariz(Y_FRENTE - 0.5, -r_ext + 1.1)
     zfim = zr + (yb1 - yr) / (yf - yr) * (zf - zr)
     perfil = [(yb0, 0.0), (yb1, 0.0), (yb1, zfim), (yr, zr), (yb0, zb)]
-    for sx in (-1, 1):
-        x0 = NX - 3.0 if sx > 0 else -NX
-        f = bd.make_face(bd.Polyline(*[(x0, y, z) for y, z in perfil], close=True))
-        s = s + bd.extrude(f, 3.0, dir=(1, 0, 0))
+    f = bd.make_face(bd.Polyline(*[(-4.0, y, z) for y, z in perfil], close=True))
+    s = s + bd.extrude(f, 8.0, dir=(1, 0, 0))
     global NARIZ_CORPO
     NARIZ_CORPO = bd.Solid(solido_unico(s, "corpo do nariz").wrapped)   # sem anéis: folga até a placa de cima
     for x, y in ESP_FRENTE:
         sx = 1 if x > 0 else -1
         anel = bd.Pos(x, y, (Z_SUP - FOLGA_TUBO) / 2) * bd.Cylinder(TUBO_R, Z_SUP - FOLGA_TUBO)
-        ponte = bd.Pos(sx * (NX - 1.0), (y + 64.0) / 2, 21.0) * bd.Box(6.0, 64.0 - y, 18.0)
+        ponte = bd.Pos(sx * 13.6, (y + 68.0) / 2, 21.0) * bd.Box(6.0, 68.0 - y, 18.0)
         s = s + anel + ponte
         s = s - bd.Pos(x, y, Z_SUP / 2) * bd.Cylinder(ESPACADOR_D / 2 + FOLGA_TUBO, Z_SUP + 2)
     s = s - no_nariz(vazios[1])                 # a ponte não pode fechar o furo da lente
@@ -297,20 +351,25 @@ def ao_longo(sx, comp, diam, inicio=0.0):
     return bd.Pos(x0 + d[0] * meio, y0 + d[1] * meio, z0 + d[2] * meio) * bd.Rot(0, ry, 0) * bd.Rot(rx, 0, 0) * bd.Cylinder(diam / 2, comp)
 
 
-def presilha_antenas():
+def cauda():
+    """Cauda de TPU: presa nos espaçadores de trás, com as luvas das antenas; mesmo estilo arredondado do nariz."""
     z0, z1 = 26.0, Z_SUP - FOLGA_TUBO
-    s = bd.Pos(0, ESP_TRAS[0][1], (z0 + z1) / 2) * bd.Box(2 * abs(ESP_TRAS[0][0]), 5.0, z1 - z0)
-    for x, y in ESP_TRAS:
-        sx = 1 if x > 0 else -1
-        s = s + bd.Pos(x, y, (z0 + z1) / 2) * bd.Cylinder(TUBO_R, z1 - z0)
-        s = s + bd.Pos(sx * (abs(x) + ANTENA_BASE[0]) / 2, (y + ANTENA_BASE[1]) / 2, (z0 + z1) / 2) * bd.Box(abs(ANTENA_BASE[0] - abs(x)) + 6, abs(ANTENA_BASE[1] - y) + 6, z1 - z0)
+    xb, yb = ANTENA_BASE[0], ANTENA_BASE[1]
+    planta = contorno_redondo(*[((x, y), TUBO_R) for x, y in ESP_TRAS], ((-xb, yb), 5.0), ((xb, yb), 5.0), ((0.0, yb - 8.0), 4.0))
+    s = bd.Pos(0, 0, z0) * bd.extrude(planta, z1 - z0, dir=(0, 0, 1))
+    try:
+        s = bd.fillet(s.edges().group_by(bd.Axis.Z)[-1], 2.0)
+    except Exception:
+        pass
+    for sx in (-1, 1):
         s = s + ao_longo(sx, 9.0, 8.0, -2.0)
+    s = s - bd.Pos(0, ESP_TRAS[0][1] - 0.5, z0 + 2.4) * bd.Box(2 * abs(ESP_TRAS[0][0]) - 2 * TUBO_R - 2.4, 9.0, 4.8)   # alívio por baixo
+    s = s - bd.Pos(0, (-74.0 + -30.0) / 2, z1 + 25) * bd.Box(100, 44.0, 50)    # nada sobe embaixo da placa de cima
     for x, y in ESP_TRAS:
         s = s - bd.Pos(x, y, 20) * bd.Cylinder(ESPACADOR_D / 2 + FOLGA_TUBO, 40)
     for sx in (-1, 1):
         s = s - ao_longo(sx, 30.0, ANTENA_D, 0.0)
-    s = s - bd.Pos(0, -60, z1 + 25) * bd.Box(100, 60, 50)     # nada acima do topo dos espaçadores
-    return rotulo(solido_unico(s, "presilha_antenas"), "presilha_antenas", AMARELO)
+    return rotulo(solido_unico(s, "cauda"), "cauda", AMARELO)
 
 
 # ------------------------------------------------------------------ montagem
@@ -318,7 +377,7 @@ bracos = [rotulo(SOL[i], f"braco_{k}", PRETO) for k, i in enumerate(IDX["bracos"
 placa_baixo = rotulo(placa_modificada(18, 0.0, -2.5, 2.5, "placa_baixo"), "placa_baixo", PRETO)
 placa_cima = rotulo(placa_modificada(19, Z_SUP_JENO, Z_SUP, ESP_SUP, "placa_cima"), "placa_cima", CINZA)
 estrutura = [placa_baixo, rotulo(SOL[0], "placa_meio", PRETO), rotulo(SOL[1], "chave", PRETO), *bracos, placa_cima,
-             nariz(), bandeja(), *apoios_bandeja(), berco_eu2(), presilha_antenas()]
+             nariz(), bandeja(), *apoios_bandeja(), berco_eu2(), cauda()]
 ferragens = [tubo(f"espacador_{i}", x, y, 0.0, ALTURA, ESPACADOR_D / 2, M3 / 2 - 0.1, (0.75, 0.22, 0.2))
              for i, (x, y) in enumerate(ESPACADORES, start=1)]
 motores, helices = [], []
@@ -349,7 +408,7 @@ MASSAS = {"esc": 23.5, "controladora": 10.5, "placa_celular": 22.0, "camera_gran
 EXTRA = {"receptor ELRS, fios, parafusos e cinta (HIPÓTESE)": (25.0, (0.0, 0.0, 15.0))}
 M_BAT = 211.0
 material = {**{s.label: "carbono" for s in estrutura}, "nariz": "tpu", "bandeja": "tpu", "apoio_bandeja_1": "tpu",
-            "apoio_bandeja_2": "tpu", "berco_eu2": "petg", "presilha_antenas": "tpu"}
+            "apoio_bandeja_2": "tpu", "berco_eu2": "petg", "cauda": "tpu"}
 pecas = {s.label: s for s in estrutura}
 massa_estr = {n: round(pecas[n].volume / 1000 * DENS[m], 2) for n, m in material.items()}
 itens = [(massa_estr[n], pecas[n].center(bd.CenterOf.MASS)) for n in massa_estr]
@@ -375,15 +434,17 @@ assembly = bd.Compound(label="spectre", children=[
 
 for d in ("components", "print", "features", "reviews"):
     (OUT / d).mkdir(parents=True, exist_ok=True)
-bd.export_step(assembly, OUT / "assembly.step")
-bd.export_gltf(assembly, OUT / "assembly.glb", binary=True)
-for nome in ("nariz", "bandeja", "apoio_bandeja_1", "berco_eu2", "presilha_antenas"):
+for nome in ("nariz", "bandeja", "apoio_bandeja_1", "berco_eu2", "cauda"):
     p = solto(pecas[nome])
+    BRepTools.Clean_s(p.wrapped)  # malha nova: com 0,01 mm as cunhas da borda da Kenko deixavam arestas abertas na STL
     bd.export_step(p, OUT / "components" / f"{nome}.step")
     bb = p.bounding_box()
-    bd.export_stl(bd.Pos(-(bb.min.X + bb.max.X) / 2, -(bb.min.Y + bb.max.Y) / 2, -bb.min.Z) * p, OUT / "print" / f"{nome}.stl")
+    bd.export_stl(bd.Pos(-(bb.min.X + bb.max.X) / 2, -(bb.min.Y + bb.max.Y) / 2, -bb.min.Z) * p, OUT / "print" / f"{nome}.stl", tolerance=0.05, angular_tolerance=0.2)
 for nome in ("placa_baixo", "placa_cima"):
     bd.export_step(solto(pecas[nome]), OUT / "components" / f"{nome}.step")
+# a malha da vista 3D vem depois das STL: reaproveitar a malha dela deixava arestas abertas na STL do nariz
+bd.export_step(assembly, OUT / "assembly.step")
+bd.export_gltf(assembly, OUT / "assembly.glb", binary=True)
 
 # campos de visão (para as verificações de folga)
 fov_p = no_nariz(cone_local(*FOV_PRINC, Y_PRINC, Z_PRINC, 160.0))
@@ -457,6 +518,13 @@ def viga(apoios, t, n=400):
 FOLGA_NARIZ = NARIZ_CORPO.distance_to(solto(placa_cima))
 if FOLGA_NARIZ < 1.0:
     sys.exit(f"corpo do nariz a {FOLGA_NARIZ:.2f} mm da placa de cima (mínimo 1 mm)")
+# passagem de ar (ESTIMATIVA pelas medidas desenhadas; não é regra)
+_fendas = 5 * 6.0 * 2.8
+PASSAGEM_AR = {"nivel": "ESTIMATIVA pelas aberturas desenhadas",
+               "vao_sobre_a_placa_do_celular": round(CELULAR[0] * (Z_SUP - Z_CEL - CELULAR[2]), 1),
+               "fendas_laterais_por_lado": _fendas,
+               "abertura_da_frente_da_bandeja": round(28.0 * (Z_CEL + CELULAR[2] + 1.5 - Z_CEL), 1),
+               "abertura_de_tras_da_bandeja": round(28.0 * (Z_CEL + CELULAR[2] + 1.5 - Z_CEL), 1)}
 tens_m, flecha_m = viga([51.3, ESP_LATERAL[0][1], -69.3], ESP_SUP)
 tens_j, flecha_j = viga([51.3, 26.6, -26.6, -69.3], ESP_SUP_JENO)
 
@@ -469,6 +537,8 @@ tens_j, flecha_j = viga([51.3, 26.6, -26.6, -69.3], ESP_SUP_JENO)
     "massa_pecas_g": massa_estr, "total_estrutura_g": round(sum(massa_estr.values()), 1),
     "espacadores_aluminio_g": round(sum(s.volume for s in ferragens) / 1000 * DENS["aluminio"], 1),
     "folga_corpo_do_nariz_placa_de_cima_mm": round(FOLGA_NARIZ, 2),
+    "borda_da_kenko_mm": {"nivel": "altura em cada direção; vidro de Ø22 HIPÓTESE", **BORDA_ALTURAS},
+    "passagem_de_ar_mm2": PASSAGEM_AR,
     "helice_na_imagem_pct": {"grande_angular_150_graus": hel_ga, "principal": hel_p},
     "placa_de_cima_vs_jeno": {
         "nivel": "ESTIMATIVA: viga simples sobre os espaçadores, carga da bateria; razão rev. M / JeNo original",
