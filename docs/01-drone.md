@@ -31,6 +31,8 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 
 ![Spectre rev. M vista de cima](../hardware/drone/spectre-rev-m-planta.png)
 
+[Ver o Spectre rev. M em 3D](../hardware/drone/spectre-rev-m-3d.html) (gira com o mouse).
+
 - **Base:** JeNo 5.1 v1.6.0 da WE are FPV (CC BY 4.0). Braços, placa do meio, chave e a placa de baixo seguem o JeNo; motores a 111,9 mm do centro.
 - **Espaçadores:** os 4 do meio do JeNo cairiam dentro da placa do celular. Saem e entram 2 laterais em (±30; −3), em orelhas arredondadas; mais para trás eles batem na placa do meio e nos braços. Ficam 6 espaçadores de 35 mm (JeNo: 8 de 30 mm). Os braços têm parafusos próprios e não dependem deles.
 - **Placa de cima de 3 mm** (JeNo: 2 mm). **ESTIMATIVA** por conta de viga com a bateria: 0,76 da tensão e 0,79 da flexão do JeNo original; com 2,5 mm ficava acima do JeNo.
