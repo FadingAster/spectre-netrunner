@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — Spectre: valor do celular e classe do drone
+
+- `docs/05-inventario-orcamento.md`, `docs/03-video.md`, `docs/07-decisoes.md`: valor final do celular confirmado (R$ 650 + R$ 43 de garantia).
+- `tests/celular-12pro-chegada.md`: não abrir nem desbloquear antes de decidir ficar com o celular.
+- `docs/07-decisoes.md`: proposta de passar de 250 g para ganhar velocidade e manobra.
+
 ## 2026-12-21 — Spectre: LineageOS selecionado
 
 - `docs/07-decisoes.md` e `tests/celular-12pro-chegada.md`: LineageOS no celular do drone, instalado depois das medidas de atraso no sistema de fábrica.

@@ -40,6 +40,9 @@ Roteiro para o dia em que o celular chegar. Copie os resultados para um registro
 
 ## B. Desmontagem (só depois de A)
 
+> **Antes de abrir ou desbloquear:** fazer toda a parte A dentro do prazo de devolução e da garantia, com vídeo da abertura da caixa. Abrir o celular e desbloquear o bootloader podem acabar com a devolução e a garantia. Só seguir para cá depois de decidir ficar com ele.
+
+
 1. **Bateria primeiro.**
    - Desligue o celular e abra a tampa.
    - Antes de qualquer outra peça, **solte o conector da bateria**. Não fure nem dobre a bateria.

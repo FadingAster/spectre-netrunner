@@ -13,7 +13,7 @@ Valores em reais, registros históricos de dezembro de 2026. Não são cotaçõe
 
 ## Compra de 21/12/2026 — Xiaomi 12 Pro
 
-**COMPRADO/REGISTRADO** (informado pelo autor): Xiaomi 12 Pro usado, câmera do Spectre no lugar da MC800S. Aguardando entrega. Valor combinado antes da compra: 3 × R$ 231 (R$ 693); conferir o valor final. Com ele, o desembolso em peças passa de R$ 314,17 para ~R$ 1.007,17. A MC800S (R$ 547 estimados) sai do orçamento, mas o regulador do celular e o flat prolongador ainda não têm preço.
+**COMPRADO/REGISTRADO** (informado pelo autor): Xiaomi 12 Pro usado, câmera do Spectre no lugar da MC800S. Aguardando entrega. Valor final **CONFIRMADO** pelo autor em 21/12/2026: 3 × R$ 231 = **R$ 693**, sendo R$ 650 do celular e R$ 43 da garantia. Com ele, o desembolso em peças passa de R$ 314,17 para ~R$ 1.007,17. A MC800S (R$ 547 estimados) sai do orçamento, mas o regulador do celular e o flat prolongador ainda não têm preço.
 
 ## Orçamento do Spectre (19/12/2026)
 
