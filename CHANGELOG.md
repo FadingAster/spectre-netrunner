@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 — Spectre: câmeras no nariz e lente extra
+
+- `docs/03-video.md` e `docs/07-decisoes.md`: câmera de filmar em cima e de pilotar embaixo; lente extra Kenko Real Pro 0,4x selecionada; placas de energia e do USB protegidas dentro do corpo (proposta para a próxima revisão).
+
 ## 2026-12-21 — Spectre: celular comprado
 
 - Xiaomi 12 Pro registrado como comprado, aguardando entrega, em `docs/03-video.md`, `docs/05-inventario-orcamento.md`, `docs/07-decisoes.md`, `docs/01-drone.md` e no site.
