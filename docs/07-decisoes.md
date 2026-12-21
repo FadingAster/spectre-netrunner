@@ -67,7 +67,7 @@ Datas aproximadas do histórico recuperado, todas de dezembro de 2026. Nenhum it
 | 21/12 | **CONFIRMADO** pelo autor: o celular grava no drone e a NETRUNNER comanda a gravação pelo link de vídeo (EU2 nos dois sentidos); o ELRS fica só com o controle e a telemetria | Precisa de um programa nosso na maleta e do app no celular. [NETRUNNER](02-netrunner.md#video-e-computacao) |
 | 21/12 | **SELECIONADO** pelo autor: lente extra Kenko Real Pro 0,4x (KCL-040W, Ø26 mm, 14 g) sobre a grande-angular | Não comprada. ~150° estimados; o teste decide. Apexel de 37 mm descartada para voo pelo tamanho. [Vídeo](03-video.md#cameras-no-nariz-e-lente-extra-21-12-2026) |
 | 21/12 | **SELECIONADO** pelo autor: o celular controla o EU2 direto pelo USB com o devourer (driver do rádio dentro do app, sem root) | Licença GPL do devourer: sem obrigação enquanto o app for só de uso próprio; se o app for distribuído, o código vai junto sob GPL. [Vídeo](03-video.md#app-do-drone-o-que-ja-existe-e-teste-de-atraso-pelo-wi-fi-21-12-2026) |
-| 21/12 | **PROPOSTA** do autor: LineageOS com o processamento de imagem da Xiaomi | O estudo dessa parte fica privado, fora do repositório (decisão do autor). Não publicar arquivos, nomes internos nem resultados dele. |
+| 21/12 | ~~**PROPOSTA** do autor: LineageOS com o processamento de imagem da Xiaomi~~ **Descartado** pelo autor no mesmo dia | Os algoritmos extras da Xiaomi são de foto; o vídeo depende do ajuste da câmera e da estabilização da Qualcomm, que ficam no aparelho com qualquer sistema. Reabrir só se o aparelho mostrar algum algoritmo de vídeo. O estudo feito fica privado, fora do repositório. |
 
 ## Opções descartadas ou adiadas
 
