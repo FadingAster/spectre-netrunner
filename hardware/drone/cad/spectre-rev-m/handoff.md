@@ -1,6 +1,6 @@
 # Spectre rev. M: 5" de 6S com a placa do Xiaomi 12 Pro (estudo)
 
-**Créditos.** A estrutura de carbono é uma adaptação do **JeNo 5.1** v1.6.0. Autores: nochamo e Jérôme (Jéjé FPV), da WE are FPV. Projeto: https://github.com/WE-are-FPV/JeNo-5.1. Licença: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Os arquivos originais ficam em `inputs/` sem alteração; as mudanças são nossas. Nariz, bandeja, apoios, berço e cauda são desenho nosso.
+**Créditos.** A estrutura de carbono é uma adaptação do **JeNo 5.1** v1.6.0. Autores: nochamo e Jérôme (Jéjé FPV), da WE are FPV. Projeto: https://github.com/WE-are-FPV/JeNo-5.1. Licença: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Os arquivos originais ficam em `inputs/` sem alteração; as mudanças são nossas. Nariz, bandeja, apoios, berço, cauda e casco são desenho nosso.
 
 **Estudo de CAD, não é desenho de corte.** A placa e as câmeras do celular foram medidas por fotos; o celular ainda não chegou. Não cortar nem imprimir antes de medir as peças.
 
@@ -14,7 +14,7 @@
 - Nariz arredondado e mais fino, seguindo as curvas do JeNo; borda pequena na Kenko que não entre na imagem; cauda de TPU para as antenas.
 - Nariz, bandeja e cauda no mesmo estilo, mas separados e abertos (sem capa fechada, por causa do calor). Sem escrita "SPECTRE". Passagem de ar só calculada, sem regra no CAD; a temperatura será testada.
 - Cores: TPU azul-escuro, carbono preto.
-- Próxima iteração: guelras diagonais na grade lateral; casco por cima do corpo, entre a placa de cima e a bateria.
+- Casco de fibra de vidro numa peça só (capa da bateria e saia), laminado sobre molde de papelão; curvo com vinco no topo; faixa magenta só do lado esquerdo; o casco segura a bateria (entra por trás; tira de velcro na traseira); frente com fendas de entrada de ar; guelras diagonais na saia. Fabricar só depois do teste de calor com o molde.
 
 ## Diferenças em relação ao JeNo 5.1
 
@@ -24,6 +24,7 @@
 - **Nariz de TPU** no lugar das placas de câmera do JeNo: contorno arredondado (círculo do aro da Kenko unido a um retângulo de cantos de 5 mm), câmera principal em cima, grande-angular com a Kenko 0,4x embaixo, as duas a 25°. Aro da Kenko com borda em pétalas (48 setores), cada uma com a altura que não entra no campo de 150° da grande-angular; o build confere com 72 raios saindo da borda do vidro e para se algum tocar. Quilha de 8 mm por baixo, pontes até os anéis dos espaçadores da frente (apertados pela placa de cima) e base sobre a placa de baixo. O corpo, sem os anéis, fica a 4,3 mm da placa de cima.
 - **Bandeja de TPU** da placa do celular: moldura por baixo só fora da controladora, paredes de 1,2 mm com fendas, frente e trás abertas no meio para os cabos; orelhas com anel nos espaçadores laterais. Dois tubos de TPU por baixo definem a altura; a placa de cima aperta tudo. Nada pesa sobre os amortecedores da controladora.
 - **Traseira:** berço do EU2 na furação traseira do JeNo, plaquinha do USB deitada sobre o EU2 com a entrada virada para trás, **cauda de TPU** nos espaçadores de trás, com as antenas para cima, para trás e abertas 35° para os lados.
+- **Casco de fibra de vidro:** capa da bateria feita por seções transversais (laterais retas, ombros de raio 6 mm e vinco vivo no topo), com a frente em quarto de elipse até a placa de cima; saia com contorno curvo em planta, de 10 mm de altura do corpo até o topo da placa de cima, aberta na frente e atrás. Parede de 0,8 mm (HIPÓTESE). Assenta 0,2 mm acima da placa de cima e prende nos parafusos de cima dos espaçadores da frente e laterais. GPS em cima do casco.
 - **Frente do corpo:** nossa placa de energia deitada na placa de baixo, entre a pilha e o nariz.
 
 ## Ajustes ao montar
@@ -31,6 +32,7 @@
 - Os anéis e tubos de TPU estão desenhados 0,2 mm abaixo da placa de cima. Na peça real, imprimir uns 0,3 mm mais altos para ficarem pré-apertados; testar na primeira impressão.
 - Furos da placa do celular na bandeja e tampinhas originais dos conectores: só com a placa na mão.
 - Borda da Kenko: calculada com vidro de Ø22 mm (HIPÓTESE). Medir o vidro e refazer antes de imprimir.
+- Casco: o molde de papelão serve primeiro para o teste de calor na bancada e, se aprovado, para laminar a fibra. Arruelas largas nos 4 parafusos do casco. Abrir as fendas e guelras com micro-retífica depois de curar (é fácil abrir mais; impossível fechar). Resina e fibra: luva, máscara e lugar ventilado.
 - As STL saem com tolerância de 0,05 mm: com 0,01 mm a malha das pétalas da borda ficava aberta.
 
 ## Medidas usadas
@@ -48,5 +50,6 @@
 | Plaquinha do USB | 23 × 23 × 10 mm | RESERVA até medir |
 | Fios, parafusos, receptor | 25 g | HIPÓTESE |
 | Vidro da Kenko (para a borda) | Ø22 mm | HIPÓTESE |
+| Casco de fibra de vidro | parede de 0,8 mm; 1,7 g/cm³ | HIPÓTESE (3 camadas de tecido fino, laminação à mão) |
 
 Os resultados (massa, CG, posição da bateria, hélice na imagem, placa de cima comparada ao JeNo) estão em `reviews/estimativas.json` da entrega e em `docs/01-drone.md`.

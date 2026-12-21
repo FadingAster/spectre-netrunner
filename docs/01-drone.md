@@ -38,20 +38,24 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 - **Nariz de TPU (21/12, segunda versão):** arredondado e mais fino, seguindo as curvas do JeNo; principal em cima, grande-angular com a Kenko 0,4x embaixo, as duas a 25°. Em volta da Kenko, um aro com **borda pequena em pétalas**: a altura muda em cada direção para não entrar na imagem (0,8 mm nos lados, 0,5 nos cantos, 2,4 em cima e embaixo; conferido no CAD com 72 raios a partir da borda do vidro, que é HIPÓTESE de Ø22). Quilha estreita por baixo e pontes até os anéis dos espaçadores da frente.
 - **Traseira:** EU2 num berço na furação traseira do JeNo, plaquinha do USB por cima com a entrada virada para trás. **Cauda de TPU** (no lugar da presilha) presa nos espaçadores de trás, com as duas antenas espetadas para cima, para trás e abertas para os lados (35°).
 - **Estilo das peças de TPU:** nariz, bandeja e cauda seguem o mesmo desenho, mas continuam **peças separadas e abertas**; capa fechada descartada pelo autor por causa do calor. Sem escrita "SPECTRE". **Cores (escolha do autor, 21/12):** TPU azul-escuro e carbono preto. Detalhe assimétrico para depois.
-- **Próxima iteração:** grade lateral em **guelras diagonais** (escolhida pelo autor) e um **casco por cima do corpo** no estilo da DJI, entre a placa de cima e a bateria, aberto na frente e atrás (ADIADO pelo autor para a próxima iteração).
+- **Casco de fibra de vidro (21/12, estudo; escolhas do autor):** uma peça só, laminada à mão sobre um molde de papelão. A capa da bateria é curva, com um vinco vivo no meio do topo; a bateria entra por trás e fica presa pelo próprio casco, com velcro antiderrapante embaixo e uma tira de velcro fechando a traseira. A frente da capa desce em curva até a placa de cima, com 6 fendas de entrada de ar. A saia curva cobre as laterais do corpo e a controladora, com 6 guelras diagonais de cada lado. A faixa magenta, diagonal e só do lado esquerdo, é o detalhe assimétrico. O casco é preso pelos parafusos de cima dos 2 espaçadores da frente e dos 2 laterais. O GPS fica em cima do casco, perto da traseira.
+  - Os rasgos de cinta do JeNo ficam sem uso: a cinta passaria por baixo da placa de cima, a ~3 mm da placa do celular, tapando o ar dela.
+  - **Fabricação só depois do teste de calor na bancada:** sem hélices, com um ventilador na frente, comparar o drone sem casco e com o molde de papelão. O mesmo molde, se aprovado, serve para laminar a fibra.
+  - Fibra de vidro em vez de TPU: escolha do autor pela leveza e por não ter impressora (o casco em TPU seria a maior peça do pedido de impressão). A fibra não bloqueia o sinal do GPS nem do rádio; carbono bloquearia. Numa queda forte pode trincar; conserta com remendo por dentro.
 - **Frente do corpo:** nossa placa de energia (reserva de 22 × 30 × 8 mm) deitada entre a pilha e o nariz.
 
 | Resultado (ESTIMATIVA) | Valor |
 |---|---|
-| Massa com a bateria 6S 1.100 | ~643 g (estrutura ~146 g; 25 g de fios, parafusos e receptor como HIPÓTESE) |
-| Bateria para centrar o CG | ~8 mm atrás do centro; CG ~1,4 mm abaixo do meio das hélices |
+| Massa com a bateria 6S 1.100 | ~670 g (estrutura ~173 g, sendo ~27 g do casco com 0,8 mm de fibra, HIPÓTESE; 25 g de fios, parafusos e receptor como HIPÓTESE) |
+| Bateria e CG | bateria ~7 mm atrás do centro, limitada pela capa (o ideal seria ~9 mm); CG ~0,5 mm à frente do centro dos motores e na altura do meio das hélices |
 | Hélice na imagem (hélice de 5") | grande-angular de ~150°: ~2% (pontinha nos cantos); principal: 0% |
 | Folga entre as hélices do mesmo lado | 6,0 mm com 5" (escolha); 3,5 mm com 5,1", o padrão do JeNo 5.1 |
-| Folga das hélices até as peças | nariz e cantos da placa de cima ~7,4 mm; cauda 8,2; bandeja 9,0; antenas 9,0; bateria 12,6 |
+| Folga das hélices até as peças | casco ~5,4 mm (a menor; mínimo do CAD: 5); nariz e cantos da placa de cima ~7,4; cauda 8,2; bandeja 9,0; antenas 9,0 |
+| Casco | bateria a ~1,5 mm da capa; saia a 1,5 mm da placa do meio e a 4 mm dos braços; capa a 3,4 mm do nariz |
 | Nariz e cauda (TPU maciço) | nariz ~17,5 g (era ~22); cauda ~5,3 g. Com preenchimento menor devem pesar menos |
-| Passagem de ar em volta da placa do celular | vão sobre a placa ~147 mm²; fendas laterais ~84 mm² de cada lado; frente e trás da bandeja ~140 mm² cada. Só a área desenhada: a temperatura será medida com a placa |
+| Passagem de ar em volta da placa do celular | vão sobre a placa ~147 mm²; fendas laterais ~84 mm² de cada lado; frente e trás da bandeja ~140 mm² cada; fendas da frente do casco ~406 mm²; guelras do casco ~324 mm² de cada lado. Só a área desenhada: a temperatura será medida |
 
-**A medir quando o celular chegar:** furos e espessura da placa, câmeras, flats, peso, diâmetro do vidro da Kenko. **Próxima iteração:** guelras diagonais na grade lateral e casco por cima. **Depois:** dissipador, se o teste de calor pedir; fundo da bandeja em FR4.
+**A medir quando o celular chegar:** furos e espessura da placa, câmeras, flats, peso, diâmetro do vidro da Kenko. **Antes de fabricar o casco:** teste de calor com o molde de papelão; gabaritos do molde tirados do CAD. **Depois:** dissipador, se o teste de calor pedir; fundo da bandeja em FR4.
 
 ## Objetivos
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21 — Spectre rev. M: casco de fibra de vidro (estudo)
+
+- `hardware/drone/cad/spectre-rev-m/`: casco numa peça só (capa curva da bateria com vinco, frente com fendas de entrada de ar, saia curva com guelras diagonais, faixa magenta do lado esquerdo), GPS em cima do casco e bateria presa pelo casco. 125 verificações do plugin aprovadas. Imagens atualizadas.
+- `docs/01-drone.md`, `docs/07-decisoes.md`: casco de fibra de vidro sobre molde de papelão, fabricação só depois do teste de calor na bancada.
+
 ## 2026-12-21 — Spectre rev. M: nariz arredondado e cauda das antenas
 
 - `hardware/drone/cad/spectre-rev-m/`: nariz de TPU mais fino e arredondado (~17,5 g em vez de ~22), borda em pétalas na Kenko conferida para não entrar na imagem, cauda de TPU para as antenas no lugar da presilha e estimativa da passagem de ar em volta da placa do celular. 106 verificações do plugin aprovadas. Imagens atualizadas.

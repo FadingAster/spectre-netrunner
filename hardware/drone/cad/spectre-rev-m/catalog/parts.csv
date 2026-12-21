@@ -9,6 +9,8 @@ EST-07,Instalado,Estrutura,Bandeja de TPU da placa do celular,1,ea,Impressão TP
 EST-08,Instalado,Estrutura,Tubo de apoio da bandeja (TPU),2,ea,Impressão TPU (proposta),Ø8.4 x 27.4 mm em volta dos espaçadores laterais; define a altura da bandeja.,print/apoio_bandeja_1.stl
 EST-09,Instalado,Estrutura,Berço do EU2,1,ea,Impressão PETG (proposta),Base de 1 mm na furação traseira do JeNo e paredes de 1.2 x 3 mm; aberto na frente e atrás.,print/berco_eu2.stl
 EST-10,Instalado,Estrutura,Cauda de TPU com as antenas,1,ea,Impressão TPU (proposta),Presa nos espaçadores de trás e apertada pela placa de cima; luvas das antenas a 35° para fora e 35° para trás; mesmo estilo arredondado do nariz.,print/cauda.stl
+EST-11,Instalado,Estrutura,Casco de fibra de vidro (capa da bateria e saia lateral),1,ea,Fibra de vidro laminada à mão sobre molde de papelão (proposta),Peça única de ~0.8 mm (HIPÓTESE): capa curva com vinco no topo; bateria entra por trás e fica presa pelo casco e por tira de velcro; frente com 6 fendas de entrada de ar; saia curva com 6 guelras diagonais por lado; presa nos parafusos de cima dos 2 espaçadores da frente e dos 2 laterais. Fabricar só depois do teste de calor com o molde de papelão.,components/casco.step
+EST-12,Instalado,Estrutura,Faixa magenta (detalhe assimétrico),1,ea,Pintura ou vinil (proposta),Faixa diagonal de 7 mm só no lado esquerdo da capa; 0.3 mm no CAD.,
 FER-01,Instalado,Ferragens,Espaçador M3 Ø5 x 35 mm,6,ea,Comprar,Alumínio; 2 na frente e 2 atrás como no JeNo; 2 nas laterais.,
 PRO-01,Instalado,Propulsão,Emax ECO II 2207 1700KV,4,ea,Selecionado,Ø27.45 da ECO original (catálogo); altura do sino 22 mm HIPÓTESE; furação 16 x 16; eixo M5.,https://emax-usa.com/
 PRO-02,Instalado,Propulsão,Envelope da hélice de 5 pol.,4,ea,Selecionado (modelo a escolher),Disco Ø127 x 6 mm (HIPÓTESE da espessura girando). Padrão do JeNo 5.1: 5.1 pol. (Ø129.5); 5 pol. escolhida pela folga entre hélices.,
@@ -21,12 +23,12 @@ ELE-06,Instalado,Eletrônica,Kenko Real Pro 0.4x (KCL-040W) sem o clipe,1,ea,Sel
 ELE-07,Instalado,Eletrônica,Placa de energia do Spectre (nossa; 6S -> ~4 V do celular),1,ea,A projetar,Reserva de 22 x 30 x 8 mm deitada na frente da pilha.,
 ELE-08,Instalado,Eletrônica,LB-LINK BL-M8812EU2 com dissipador,1,ea,Selecionado,32 x 32 x 3.4 mm (catálogo); 12 mm com dissipador e ventoinha HIPÓTESE.,
 ELE-09,Instalado,Eletrônica,Plaquinha do USB do celular,1,ea,Do celular,Reserva de 23 x 23 x 10 mm deitada sobre o EU2; entrada virada para trás.,
-ELE-10,Instalado,Eletrônica,Flywoo GM10 Nano V3.1,1,ea,Selecionado,16 x 12 x 4.5 mm; 2.5 g (catálogo).,https://flywoo.net/products/goku-gm10-nano-v3.1-gps
+ELE-10,Instalado,Eletrônica,Flywoo GM10 Nano V3.1,1,ea,Selecionado,16 x 12 x 4.5 mm; 2.5 g (catálogo). Em cima do casco perto da traseira.,https://flywoo.net/products/goku-gm10-nano-v3.1-gps
 ELE-11,Instalado,Eletrônica,Antena 5.8 GHz u.FL do EU2,2,ea,A comprar,Envelope Ø5 x 40 mm HIPÓTESE.,
 ELE-12,Instalado,Eletrônica,Receptor ELRS 2.4 GHz,1,ea,A escolher,Não desenhado; massa somada como HIPÓTESE.,
 ELE-13,Instalado,Eletrônica,Flats prolongadores das câmeras,2,ea,A pesquisar,~2 a 4 cm; macho e fêmea; não cortar os originais.,
 BAT-01,Instalado,Energia,LiPo 6S 1100 mAh (referência CNHL Black),1,ea,Selecionado (formato),75 x 35 x 39.5 mm; ~211 g (catálogo).,
-BAT-02,Instalado,Energia,Cinta da bateria,1,ea,A definir,Pelos rasgos da placa de cima do JeNo.,
+BAT-02,Instalado,Energia,Tira de velcro da traseira e velcro antiderrapante,1,lot,A comprar,Tira pelas 2 fendas da traseira do casco; os rasgos de cinta do JeNo ficam sem uso (a cinta passaria sobre a placa do celular).,
 FER-02,Instalado,Ferragens,Parafusos e porcas de pressão do JeNo,1,lot,Comprar,Conforme a lista do JeNo 5.1 (braços e placas).,source/design/inputs/LEIA-ME.md
 FER-03,Instalado,Ferragens,Amortecedores e parafusos M3 da pilha,1,lot,Vem com a SpeedyBee,Furação 30.5 x 30.5.,
 FER-04,Instalado,Ferragens,Parafusos dos motores,16,ea,Comprar,Comprimento conforme braço de 6 mm e rosca do motor.,
