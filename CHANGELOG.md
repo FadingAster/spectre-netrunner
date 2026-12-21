@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — Spectre rev. M: casca adiada e velcro de lado atrás
+
+- `hardware/drone/cad/spectre-rev-m/`: casca fora da montagem principal (guardada no `build.py`, `COM_CASCO`); GPS de volta em cima da placa de cima; segundo velcro de lado atrás dos espaçadores do meio, com orelhas novas e parede da bandeja rebaixada. Imagens atualizadas.
+- `docs/01-drone.md`, `docs/07-decisoes.md`: casca adiada; três velcros na bateria.
+- `index.html`: página inicial atualizada para o 5″ de 6S (rev. M): estado, requisitos, componentes, figura, diagrama, energia, massa estimada, orçamento de 21/12 e linha do tempo; revisões A a L recolhidas como histórico. Âncora da rev. M corrigida.
+
 ## 2026-12-21 — Spectre rev. M: velcros em cruz e bandeja de PETG
 
 - `hardware/drone/cad/spectre-rev-m/`: dois velcros da bateria presos na placa de cima (no comprido entre fendas na frente e atrás; de lado em orelhas novas), desenhados como passam; casca com recortes para os velcros e furos da chave nos parafusos do meio; borrachinha em 4 tiras; bandeja e apoios em PETG. Imagens atualizadas.

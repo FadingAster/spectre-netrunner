@@ -172,61 +172,6 @@
      "print": "print/cauda.stl"
     }
    ],
-   "EST-11": [
-    {
-     "node": "estrutura/casco",
-     "center_mm": [
-      0,
-      -9,
-      29.248
-     ],
-     "component": "components/casco.step"
-    }
-   ],
-   "EST-12": [
-    {
-     "node": "estrutura/faixa_magenta",
-     "center_mm": [
-      -29.55,
-      4.36,
-      29.696
-     ]
-    }
-   ],
-   "EST-13": [
-    {
-     "node": "estrutura/borracha_bateria/borracha_1",
-     "center_mm": [
-      -14.8,
-      -21.05,
-      44.179
-     ]
-    },
-    {
-     "node": "estrutura/borracha_bateria/borracha_2",
-     "center_mm": [
-      14.8,
-      -21.05,
-      44.179
-     ]
-    },
-    {
-     "node": "estrutura/borracha_bateria/borracha_3",
-     "center_mm": [
-      -14.8,
-      26.05,
-      44.87
-     ]
-    },
-    {
-     "node": "estrutura/borracha_bateria/borracha_4",
-     "center_mm": [
-      14.8,
-      26.05,
-      44.87
-     ]
-    }
-   ],
    "FER-01": [
     {
      "node": "ferragens/espacador_1",
@@ -440,8 +385,8 @@
      "node": "eletronica/gps",
      "center_mm": [
       0,
-      -57,
-      48.865
+      -64,
+      40.25
      ]
     }
    ],
@@ -483,10 +428,18 @@
      ]
     },
     {
-     "node": "bateria/velcro_lado",
+     "node": "bateria/velcro_lado_frente",
      "center_mm": [
       0,
       13.5,
+      57
+     ]
+    },
+    {
+     "node": "bateria/velcro_lado_tras",
+     "center_mm": [
+      0,
+      -25.5,
       57
      ]
     }
@@ -500,7 +453,10 @@
    "FER-03": "Amortecedores e parafusos da pilha: furação 30,5 x 30,5 da placa do meio.",
    "FER-04": "Parafusos dos motores: furação 16 x 16 dos braços.",
    "FER-05": "Retenção do nariz (abraçadeiras) e das câmeras: a definir com as câmeras na mão.",
-   "FER-06": "Parafusos e tampinhas originais da placa do celular: furos da bandeja só depois de medir a placa."
+   "FER-06": "Parafusos e tampinhas originais da placa do celular: furos da bandeja só depois de medir a placa.",
+   "EST-11": "ADIADA: peça da casca, feita depois do drone montado e do teste de calor. Desenho guardado no build.py (COM_CASCO = True).",
+   "EST-12": "ADIADA: peça da casca, feita depois do drone montado e do teste de calor. Desenho guardado no build.py (COM_CASCO = True).",
+   "EST-13": "ADIADA: peça da casca, feita depois do drone montado e do teste de calor. Desenho guardado no build.py (COM_CASCO = True)."
   },
   "gaps": [
    {
@@ -936,123 +892,6 @@
     "max_mm": 30
    },
    {
-    "id": "helice-1-casco",
-    "nodes": [
-     "propulsao/helice_1",
-     "estrutura/casco"
-    ],
-    "min_mm": 5,
-    "max_mm": 200
-   },
-   {
-    "id": "helice-2-casco",
-    "nodes": [
-     "propulsao/helice_2",
-     "estrutura/casco"
-    ],
-    "min_mm": 5,
-    "max_mm": 200
-   },
-   {
-    "id": "helice-3-casco",
-    "nodes": [
-     "propulsao/helice_3",
-     "estrutura/casco"
-    ],
-    "min_mm": 5,
-    "max_mm": 200
-   },
-   {
-    "id": "helice-4-casco",
-    "nodes": [
-     "propulsao/helice_4",
-     "estrutura/casco"
-    ],
-    "min_mm": 5,
-    "max_mm": 200
-   },
-   {
-    "id": "faixa-helice-4",
-    "nodes": [
-     "estrutura/faixa_magenta",
-     "propulsao/helice_4"
-    ],
-    "min_mm": 5,
-    "max_mm": 200
-   },
-   {
-    "id": "casco-bateria",
-    "nodes": [
-     "estrutura/casco",
-     "bateria/bateria"
-    ],
-    "min_mm": 0.5,
-    "max_mm": 4
-   },
-   {
-    "id": "casco-placa-cima",
-    "nodes": [
-     "estrutura/casco",
-     "estrutura/placa_cima"
-    ],
-    "min_mm": 0.1,
-    "max_mm": 0.5
-   },
-   {
-    "id": "casco-bandeja",
-    "nodes": [
-     "estrutura/casco",
-     "estrutura/bandeja"
-    ],
-    "min_mm": 1,
-    "max_mm": 20
-   },
-   {
-    "id": "casco-apoio-bandeja",
-    "nodes": [
-     "estrutura/casco",
-     "estrutura/apoio_bandeja_1"
-    ],
-    "min_mm": 1,
-    "max_mm": 20
-   },
-   {
-    "id": "casco-placa-meio",
-    "nodes": [
-     "estrutura/casco",
-     "estrutura/placa_meio"
-    ],
-    "min_mm": 1,
-    "max_mm": 20
-   },
-   {
-    "id": "casco-braco-frente",
-    "nodes": [
-     "estrutura/casco",
-     "estrutura/braco_1"
-    ],
-    "min_mm": 2,
-    "max_mm": 50
-   },
-   {
-    "id": "casco-braco-tras",
-    "nodes": [
-     "estrutura/casco",
-     "estrutura/braco_3"
-    ],
-    "min_mm": 2,
-    "max_mm": 50
-   },
-   {
-    "id": "casco-nariz",
-    "nodes": [
-     "estrutura/casco",
-     "estrutura/nariz"
-    ],
-    "min_mm": 1,
-    "max_mm": 50
-   },
-   {
     "id": "velcro_comprido-placa-celular",
     "nodes": [
      "bateria/velcro_comprido",
@@ -1068,24 +907,6 @@
      "estrutura/bandeja"
     ],
     "min_mm": 0.5,
-    "max_mm": 50
-   },
-   {
-    "id": "velcro_comprido-casco",
-    "nodes": [
-     "bateria/velcro_comprido",
-     "estrutura/casco"
-    ],
-    "min_mm": 0.3,
-    "max_mm": 50
-   },
-   {
-    "id": "velcro_comprido-borracha",
-    "nodes": [
-     "bateria/velcro_comprido",
-     "estrutura/borracha_bateria"
-    ],
-    "min_mm": 0.2,
     "max_mm": 50
    },
    {
@@ -1152,157 +973,175 @@
     "max_mm": 200
    },
    {
-    "id": "velcro_lado-placa-celular",
+    "id": "velcro_lado_frente-placa-celular",
     "nodes": [
-     "bateria/velcro_lado",
+     "bateria/velcro_lado_frente",
      "eletronica/placa_celular"
     ],
     "min_mm": 1.5,
     "max_mm": 50
    },
    {
-    "id": "velcro_lado-bandeja",
+    "id": "velcro_lado_frente-bandeja",
     "nodes": [
-     "bateria/velcro_lado",
+     "bateria/velcro_lado_frente",
      "estrutura/bandeja"
     ],
     "min_mm": 0.5,
     "max_mm": 50
    },
    {
-    "id": "velcro_lado-casco",
+    "id": "velcro_lado_frente-nariz",
     "nodes": [
-     "bateria/velcro_lado",
-     "estrutura/casco"
-    ],
-    "min_mm": 0.3,
-    "max_mm": 50
-   },
-   {
-    "id": "velcro_lado-borracha",
-    "nodes": [
-     "bateria/velcro_lado",
-     "estrutura/borracha_bateria"
-    ],
-    "min_mm": 0.2,
-    "max_mm": 50
-   },
-   {
-    "id": "velcro_lado-nariz",
-    "nodes": [
-     "bateria/velcro_lado",
+     "bateria/velcro_lado_frente",
      "estrutura/nariz"
     ],
     "min_mm": 0.5,
     "max_mm": 80
    },
    {
-    "id": "velcro_lado-placa-energia",
+    "id": "velcro_lado_frente-placa-energia",
     "nodes": [
-     "bateria/velcro_lado",
+     "bateria/velcro_lado_frente",
      "eletronica/placa_energia"
     ],
     "min_mm": 0.5,
     "max_mm": 80
    },
    {
-    "id": "velcro_lado-placa-usb",
+    "id": "velcro_lado_frente-placa-usb",
     "nodes": [
-     "bateria/velcro_lado",
+     "bateria/velcro_lado_frente",
      "eletronica/placa_usb"
     ],
     "min_mm": 0.5,
     "max_mm": 80
    },
    {
-    "id": "velcro_lado-helice-1",
+    "id": "velcro_lado_frente-helice-1",
     "nodes": [
-     "bateria/velcro_lado",
+     "bateria/velcro_lado_frente",
      "propulsao/helice_1"
     ],
     "min_mm": 5,
     "max_mm": 200
    },
    {
-    "id": "velcro_lado-helice-2",
+    "id": "velcro_lado_frente-helice-2",
     "nodes": [
-     "bateria/velcro_lado",
+     "bateria/velcro_lado_frente",
      "propulsao/helice_2"
     ],
     "min_mm": 5,
     "max_mm": 200
    },
    {
-    "id": "velcro_lado-helice-3",
+    "id": "velcro_lado_frente-helice-3",
     "nodes": [
-     "bateria/velcro_lado",
+     "bateria/velcro_lado_frente",
      "propulsao/helice_3"
     ],
     "min_mm": 5,
     "max_mm": 200
    },
    {
-    "id": "velcro_lado-helice-4",
+    "id": "velcro_lado_frente-helice-4",
     "nodes": [
-     "bateria/velcro_lado",
+     "bateria/velcro_lado_frente",
      "propulsao/helice_4"
     ],
     "min_mm": 5,
     "max_mm": 200
    },
    {
-    "id": "borracha-bateria",
+    "id": "velcro_lado_tras-placa-celular",
     "nodes": [
-     "estrutura/borracha_bateria",
-     "bateria/bateria"
+     "bateria/velcro_lado_tras",
+     "eletronica/placa_celular"
     ],
-    "min_mm": 0.1,
-    "max_mm": 0.5
-   },
-   {
-    "id": "casco-cauda",
-    "nodes": [
-     "estrutura/casco",
-     "estrutura/cauda"
-    ],
-    "min_mm": 1,
+    "min_mm": 1.5,
     "max_mm": 50
    },
    {
-    "id": "casco-antena",
+    "id": "velcro_lado_tras-bandeja",
     "nodes": [
-     "estrutura/casco",
-     "eletronica/antena_d"
+     "bateria/velcro_lado_tras",
+     "estrutura/bandeja"
     ],
-    "min_mm": 2,
+    "min_mm": 0.5,
     "max_mm": 50
    },
    {
-    "id": "casco-espacador-lateral",
+    "id": "velcro_lado_tras-nariz",
     "nodes": [
-     "estrutura/casco",
-     "ferragens/espacador_3"
+     "bateria/velcro_lado_tras",
+     "estrutura/nariz"
     ],
-    "min_mm": 1,
-    "max_mm": 10
+    "min_mm": 0.5,
+    "max_mm": 80
    },
    {
-    "id": "casco-espacador-frente",
+    "id": "velcro_lado_tras-placa-energia",
     "nodes": [
-     "estrutura/casco",
-     "ferragens/espacador_1"
+     "bateria/velcro_lado_tras",
+     "eletronica/placa_energia"
     ],
-    "min_mm": 1,
-    "max_mm": 10
+    "min_mm": 0.5,
+    "max_mm": 80
    },
    {
-    "id": "gps-casco",
+    "id": "velcro_lado_tras-placa-usb",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "eletronica/placa_usb"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 80
+   },
+   {
+    "id": "velcro_lado_tras-helice-1",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "propulsao/helice_1"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-helice-2",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "propulsao/helice_2"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-helice-3",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "propulsao/helice_3"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-helice-4",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "propulsao/helice_4"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "gps-velcro-comprido",
     "nodes": [
      "eletronica/gps",
-     "estrutura/casco"
+     "bateria/velcro_comprido"
     ],
-    "min_mm": 0.1,
-    "max_mm": 0.5
+    "min_mm": 1,
+    "max_mm": 50
    },
    {
     "id": "principal-kenko",
@@ -1324,12 +1163,6 @@
    {
     "id": "borda-da-kenko-fora-da-imagem",
     "fixed": "features/nariz.step",
-    "moving": "features/fov_grande_angular_perto.step",
-    "min_mm": 0.2
-   },
-   {
-    "id": "casco-fora-da-imagem-grande-angular",
-    "fixed": "components/casco.step",
     "moving": "features/fov_grande_angular_perto.step",
     "min_mm": 0.2
    }

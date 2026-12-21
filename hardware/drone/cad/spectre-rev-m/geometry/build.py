@@ -6,12 +6,12 @@ Mudanças (ver handoff.md):
   1. os 4 espaçadores do meio saem; entram 2 laterais em (±30; -3), com orelhas nas placas de baixo e de cima;
   2. espaçadores de 35 mm (JeNo: 30) e placa de cima de 3 mm (JeNo: 2);
   3. saem as placas da câmera do JeNo; entra um nariz de TPU com as duas câmeras do celular, uma sobre a outra, a 25°;
-  4. bandeja de TPU com grades nas laterais para a placa do celular, presa nos espaçadores laterais;
+  4. bandeja de PETG com grades nas laterais para a placa do celular, presa nos espaçadores laterais;
   5. berço do EU2 na furação traseira do JeNo, plaquinha do USB por cima, cauda de TPU com as antenas nos espaçadores de trás;
   6. nariz arredondado (contorno da Kenko + principal) com borda em pétala que não entra na imagem e quilha embaixo;
-  7. casco de fibra de vidro em gota lisa e baixa sobre o corpo, com encaixe da bateria (que apoia na placa de cima e
-     sai por cima), guelras diagonais na saia, preso nos parafusos de cima dos 6 espaçadores; velcro no comprido preso
-     em fendas na frente e atrás da bateria; faixa magenta só do lado esquerdo; GPS em cima da casca;
+  7. bateria presa por dois velcros em cruz na placa de cima (laços em barrinhas entre fendas e em orelhas novas);
+     casco de fibra de vidro em gota ADIADO (peça separada, feita depois): desenho guardado, entra com COM_CASCO = True
+     (encaixe da bateria com borrachinha, guelras, faixa magenta, GPS em cima da casca);
   8. grade de TPU no nariz fechando a frente do corpo por baixo da placa de cima, com fendas de ar e passagem dos flats.
 Rebaixos e gravações das placas modificadas não são modelados (massa um pouco maior que a real).
 
@@ -323,6 +323,9 @@ def bandeja():
         s = s + bd.Pos(sx * (xe + abs(x)) / 2, y, (z0 + z1) / 2) * bd.Box(abs(x) - xe + 1.0, 7.0, z1 - z0)
         s = s + bd.Pos(x, y, (z0 + Z_SUP - FOLGA_TUBO) / 2) * bd.Cylinder(TUBO_R, Z_SUP - FOLGA_TUBO - z0)
         s = s - bd.Pos(x, y, 20) * bd.Cylinder(ESPACADOR_D / 2 + FOLGA_TUBO, 40)
+    _, (ya, yb), _, _ = LADOS[1]                    # parede rebaixada embaixo do laço do velcro de lado de trás
+    for sx in (-1, 1):
+        s = s - bd.Pos(sx * (xe + 1.0) / 2 + sx * (xi - 1.0) / 2, (ya + yb) / 2, BANDEJA_REBAIXO_Z + 5) * bd.Box(xe - xi + 2.0, yb - ya + 2.0, 10)
     return rotulo(solido_unico(s, "bandeja"), "bandeja", AZUL_TPU)
 
 
@@ -412,13 +415,17 @@ BORRACHA_FUNDO = 3.0                # a borracha desce 3 mm por baixo da pele da
 VELCRO_E = 1.5                      # espessura da tira (HIPÓTESE)
 COMPRIDO_X = 10.0                   # velcro no comprido: 20 mm de largura
 COMPRIDO_FENDAS = ((35.5, 38.5), (41.5, 44.5), (-49.0, -46.0), (-55.0, -52.0))   # frente A, frente B, trás A, trás B
-LADO_Y = (6.0, 21.0)                # velcro de lado: 15 mm de largura, na frente das orelhas dos espaçadores do meio
-LADO_FENDA_X = (25.5, 28.5)         # fenda da orelha; o laço dá a volta na borda da orelha (x = 32)
-ORELHA_VELCRO = (14.0, 32.0, 2.5, 24.5)                # x0, x1, y0, y1 de cada orelha nova da placa de cima
+# Velcros de lado (15 mm): um na frente e um atrás das orelhas dos espaçadores do meio (pedido do autor). Cada um com
+# fenda numa orelha nova da placa de cima e laço na borda dela. O de trás fica mais para dentro para manter 5 mm das
+# hélices de trás; a parede da bandeja é rebaixada embaixo do laço dele.
+LADOS = [("velcro_lado_frente", (6.0, 21.0), (25.5, 28.5), (14.0, 32.0, 2.5, 24.5)),
+         ("velcro_lado_tras", (-33.0, -18.0), (21.5, 24.5), (14.0, 28.0, -36.5, -14.5))]   # nome, y, fenda x, orelha
+BANDEJA_REBAIXO_Z = 32.8            # topo da parede da bandeja embaixo do laço do velcro de lado de trás
 FUROS_FECHADOS = ((-5.0, 5.0, 20.8, 38.8), (5.6, 9.1, -54.3, -29.3), (-9.1, -5.6, -54.3, -29.3))  # furos do JeNo nas fendas novas
 ACESSO_D = 7.0                      # furos da chave na casca sobre os parafusos dos espaçadores do meio
 GUELRAS_Y, GUELRA, GUELRA_INCL = [-26.0, -16.0, -6.0, 4.0, 14.0, 24.0], (3.0, 18.0), 35.0
-GPS_Y = -57.0
+COM_CASCO = False                   # casca adiada pelo autor (21/12): fica fora da montagem; True para estudá-la
+GPS_Y = -57.0 if COM_CASCO else -64.0   # sem casca: GPS em cima da placa de cima, atrás (como antes da casca)
 
 
 def secao_gota(y, desloca=0.0):
@@ -506,18 +513,18 @@ def caixa_xyz(x0, x1, y0, y1, z0, z1, f=0.0):
 def placa_velcro(p):
     """Orelhas do velcro de lado, furos do JeNo que cairiam nas fendas fechados e as 6 fendas dos velcros."""
     z0, z1 = Z_SUP, Z_TOPO
-    x0, x1, y0, y1 = ORELHA_VELCRO
-    for sx in (-1, 1):
-        f = bd.Face(bd.Wire.make_polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], close=True))
-        f = f.fillet_2d(3.0, [v for v in f.vertices() if v.X > x0 + 1])
-        p = p + bd.Pos(0, 0, z0) * bd.extrude(bd.mirror(f, bd.Plane.YZ) if sx < 0 else f, ESP_SUP, dir=(0, 0, 1))
+    for _, _, _, (x0, x1, y0, y1) in LADOS:
+        for sx in (-1, 1):
+            f = bd.Face(bd.Wire.make_polygon([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], close=True))
+            f = f.fillet_2d(3.0, [v for v in f.vertices() if v.X > x0 + 1])
+            p = p + bd.Pos(0, 0, z0) * bd.extrude(bd.mirror(f, bd.Plane.YZ) if sx < 0 else f, ESP_SUP, dir=(0, 0, 1))
     for a, b, c, d in FUROS_FECHADOS:
         p = p + caixa_xyz(a - 0.5, b + 0.5, c - 0.5, d + 0.5, z0, z1)
     for a, b in COMPRIDO_FENDAS:
         p = p - caixa_xyz(-COMPRIDO_X - 1.0, COMPRIDO_X + 1.0, a, b, z0 - 1, z1 + 1)
-    for sx in (-1, 1):
-        a, b = LADO_FENDA_X
-        p = p - caixa_xyz(min(sx * a, sx * b), max(sx * a, sx * b), LADO_Y[0] - 1.0, LADO_Y[1] + 1.0, z0 - 1, z1 + 1)
+    for _, (ya, yb), (a, b), _ in LADOS:
+        for sx in (-1, 1):
+            p = p - caixa_xyz(min(sx * a, sx * b), max(sx * a, sx * b), ya - 1.0, yb + 1.0, z0 - 1, z1 + 1)
     return solido_unico(p, "placa_cima")
 
 
@@ -540,15 +547,17 @@ def velcros(f=0.0):
     comprido = c[0]
     for k in c[1:]:
         comprido = comprido + k
-    ya, yb = LADO_Y
-    fx0, fx1 = LADO_FENDA_X
-    borda = ORELHA_VELCRO[1]
-    lado = caixa_xyz(-bx - e, bx + e, ya, yb, zb + e, zb + 2 * e, f)
-    for sx in (-1, 1):
-        for x0, x1, z0, z1 in ((bx, bx + e, zt, zb + 2 * e), (bx, fx1, zt, zt + e), (fx1 - e, fx1, zs - e, zt + e),
-                               (fx1 - e, borda + e, zs - e, zs), (borda, borda + e, zs - e, zt + e), (fx1 - e, borda + e, zt, zt + e)):
-            lado = lado + caixa_xyz(min(sx * x0, sx * x1), max(sx * x0, sx * x1), ya, yb, z0, z1, f)
-    return solido_unico(comprido, "velcro_comprido"), solido_unico(lado, "velcro_lado")
+    tiras = [solido_unico(comprido, "velcro_comprido")]
+    for nome, (ya, yb), (fx0, fx1), orelha in LADOS:
+        borda = orelha[1]
+        lado = caixa_xyz(-bx - e, bx + e, ya, yb, zb + e, zb + 2 * e, f)
+        for sx in (-1, 1):
+            for x0, x1, z0, z1 in ((bx, bx + e, zt, zb + 2 * e), (bx, fx1, zt, zt + e), (fx1 - e, fx1, zs - e, zt + e),
+                                   (fx1 - e, borda + e, zs - e, zs), (borda, borda + e, zs - e, zt + e),
+                                   (fx1 - e, borda + e, zt, zt + e)):
+                lado = lado + caixa_xyz(min(sx * x0, sx * x1), max(sx * x0, sx * x1), ya, yb, z0, z1, f)
+        tiras.append(solido_unico(lado, nome))
+    return tiras
 
 
 def borracha_bateria():
@@ -558,10 +567,10 @@ def borracha_bateria():
             - bd.Pos(0, BAT_Y_CASCO, 60) * bd.Box(BATERIA[0] + 2 * FOLGA_BORRACHA, BATERIA[1] + 2 * FOLGA_BORRACHA, 130))
     faixa = loft_gota() - loft_gota(-BORRACHA_FUNDO, BAT_Y_CASCO - 45.0, BAT_Y_CASCO + 45.0)
     faixa = faixa - bd.Pos(0, 0, CASCO_Z0 - 50) * bd.Box(200, 300, 100)   # só a borda de cima, não o fundo da gota
-    r = anel & faixa - velcros(0.3)[0] - velcros(0.3)[1]          # os velcros cortam a borracha em 4 tiras
+    r = anel & faixa
+    for v in velcros(0.3):                                          # os velcros cortam a borracha em tiras
+        r = r - v
     pedacos = sorted(r.solids(), key=lambda p: (p.center().Y, p.center().X))
-    if len(pedacos) != 4:
-        sys.exit(f"borracha_bateria com {len(pedacos)} partes")
     filhos = []
     for k, p in enumerate(pedacos, start=1):
         f = bd.Solid(p.wrapped)
@@ -571,6 +580,7 @@ def borracha_bateria():
 
 
 Z_CASCO_TOPO = max(float(TOPO(GPS_Y + d)) for d in (-6.0, 0.0, 6.0))   # GPS num calço, no ponto mais alto embaixo dele
+Z_GPS = Z_CASCO_TOPO + 0.2 if COM_CASCO else Z_TOPO
 
 
 # ------------------------------------------------------------------ montagem
@@ -578,7 +588,8 @@ bracos = [rotulo(SOL[i], f"braco_{k}", PRETO) for k, i in enumerate(IDX["bracos"
 placa_baixo = rotulo(placa_modificada(18, 0.0, -2.5, 2.5, "placa_baixo"), "placa_baixo", PRETO)
 placa_cima = rotulo(placa_velcro(placa_modificada(19, Z_SUP_JENO, Z_SUP, ESP_SUP, "placa_cima")), "placa_cima", PRETO)
 estrutura = [placa_baixo, rotulo(SOL[0], "placa_meio", PRETO), rotulo(SOL[1], "chave", PRETO), *bracos, placa_cima,
-             nariz(), bandeja(), *apoios_bandeja(), berco_eu2(), cauda(), casco(), faixa_magenta(), borracha_bateria()]
+             nariz(), bandeja(), *apoios_bandeja(), berco_eu2(), cauda(),
+             *([casco(), faixa_magenta(), borracha_bateria()] if COM_CASCO else [])]
 ferragens = [tubo(f"espacador_{i}", x, y, 0.0, ALTURA, ESPACADOR_D / 2, M3 / 2 - 0.1, (0.75, 0.22, 0.2))
              for i, (x, y) in enumerate(ESPACADORES, start=1)]
 motores, helices = [], []
@@ -597,7 +608,7 @@ eletronica = [
     caixa("placa_energia", *ENERGIA, 0, ENERGIA_Y, ENERGIA_Z, (0.95, 0.6, 0.1)),
     caixa("eu2", *EU2, 0, EU2_Y, 1.0, (0.7, 0.3, 0.1)),
     caixa("placa_usb", *USB, 0, EU2_Y, 1.0 + EU2[2] + 0.5, (0.95, 0.8, 0.2)),
-    caixa("gps", *GPS, 0, GPS_Y, Z_CASCO_TOPO + 0.2, (0.9, 0.9, 0.9)),
+    caixa("gps", *GPS, 0, GPS_Y, Z_GPS, (0.9, 0.9, 0.9)),
     rotulo(ao_longo(1, ANTENA_L, ANTENA_D, 4.0), "antena_d", (0.9, 0.2, 0.6)),
     rotulo(ao_longo(-1, ANTENA_L, ANTENA_D, 4.0), "antena_e", (0.9, 0.2, 0.6)),
 ]
@@ -612,7 +623,7 @@ material = {**{s.label: "carbono" for s in estrutura}, "nariz": "tpu", "bandeja"
             "apoio_bandeja_2": "petg", "berco_eu2": "petg", "cauda": "tpu", "casco": "fibra",
             "borracha_bateria": "borracha"}
 pecas = {s.label: s for s in estrutura}
-massa_estr = {n: round(pecas[n].volume / 1000 * DENS[m], 2) for n, m in material.items()}
+massa_estr = {n: round(pecas[n].volume / 1000 * DENS[m], 2) for n, m in material.items() if n in pecas}
 itens = [(massa_estr[n], pecas[n].center(bd.CenterOf.MASS)) for n in massa_estr]
 itens += [(s.volume / 1000 * DENS["aluminio"], s.center(bd.CenterOf.MASS)) for s in ferragens]
 for s in eletronica + motores + helices:
@@ -624,9 +635,8 @@ y_sem = sum(m * c.Y for m, c in itens) / m_sem
 y_bat = -m_sem * y_sem / M_BAT
 y_min = y_max = BAT_Y_CASCO                        # a bateria fica no encaixe da casca
 BAT_Y = round(min(max(y_bat, y_min), y_max), 1)
-vc, vl = velcros()
-bateria = [caixa("bateria", *BATERIA, 0, BAT_Y, Z_TOPO, (0.8, 0.1, 0.2)),
-           rotulo(vc, "velcro_comprido", (0.1, 0.1, 0.1)), rotulo(vl, "velcro_lado", (0.1, 0.1, 0.1))]
+bateria = [caixa("bateria", *BATERIA, 0, BAT_Y, Z_TOPO, (0.8, 0.1, 0.2))]
+bateria += [rotulo(v, n, (0.1, 0.1, 0.1)) for v, n in zip(velcros(), ["velcro_comprido"] + [l[0] for l in LADOS])]
 itens.append((M_BAT, bateria[0].center(bd.CenterOf.BOUNDING_BOX)))
 mt = sum(m for m, _ in itens)
 cg = [sum(m * getattr(c, ax) for m, c in itens) / mt for ax in ("X", "Y", "Z")]
@@ -646,7 +656,8 @@ for nome in ("nariz", "bandeja", "apoio_bandeja_1", "berco_eu2", "cauda"):
     bd.export_stl(bd.Pos(-(bb.min.X + bb.max.X) / 2, -(bb.min.Y + bb.max.Y) / 2, -bb.min.Z) * p, OUT / "print" / f"{nome}.stl", tolerance=0.05, angular_tolerance=0.2)
 for nome in ("placa_baixo", "placa_cima"):
     bd.export_step(solto(pecas[nome]), OUT / "components" / f"{nome}.step")
-bd.export_step(solto(pecas["casco"]), OUT / "components" / "casco.step")
+if COM_CASCO:
+    bd.export_step(solto(pecas["casco"]), OUT / "components" / "casco.step")
 # a malha da vista 3D vem depois das STL: reaproveitar a malha dela deixava arestas abertas na STL do nariz
 bd.export_step(assembly, OUT / "assembly.step")
 bd.export_gltf(assembly, OUT / "assembly.glb", binary=True)
@@ -656,7 +667,7 @@ fov_p = no_nariz(cone_local(*FOV_PRINC, Y_PRINC, Z_PRINC, 160.0))
 fov_g = no_nariz(cone_local(*FOV_GA, Y_GUARDA - 1.0, 0.0, 12.0))
 bd.export_step(fov_p, OUT / "features" / "fov_principal.step")
 bd.export_step(fov_g, OUT / "features" / "fov_grande_angular_perto.step")
-obst = bd.Compound([solto(s) for s in (*helices, *motores, *bracos, pecas["nariz"], placa_cima, pecas["casco"])])
+obst = bd.Compound([solto(s) for s in (*helices, *motores, *bracos, pecas["nariz"], placa_cima, *([pecas["casco"]] if COM_CASCO else []))])
 bd.export_step(obst, OUT / "features" / "obstaculos_principal.step")
 bd.export_step(solto(pecas["nariz"]), OUT / "features" / "nariz.step")
 
@@ -731,8 +742,8 @@ PASSAGEM_AR = {"nivel": "ESTIMATIVA pelas aberturas desenhadas",
                "abertura_da_frente_da_bandeja": round(28.0 * (Z_CEL + CELULAR[2] + 1.5 - Z_CEL), 1),
                "abertura_de_tras_da_bandeja": round(28.0 * (Z_CEL + CELULAR[2] + 1.5 - Z_CEL), 1),
                "grade_da_frente_do_corpo": round(4 * 30.0 * 2.4 + 24.0 * 5.5, 1),
-               "guelras_do_casco_por_lado": round(len(GUELRAS_Y) * GUELRA[0] * GUELRA[1], 1),
-               "saida_de_tras_por_baixo_da_placa": round(2 * (float(LARG(CASCO_TRAS)) - CASCO_ESP) * (Z_SUP - SAIA_Z0), 1)}
+               **({"guelras_do_casco_por_lado": round(len(GUELRAS_Y) * GUELRA[0] * GUELRA[1], 1)} if COM_CASCO else {}),
+               **({"saida_de_tras_por_baixo_da_placa": round(2 * (float(LARG(CASCO_TRAS)) - CASCO_ESP) * (Z_SUP - SAIA_Z0), 1)} if COM_CASCO else {})}
 tens_m, flecha_m = viga([51.3, ESP_LATERAL[0][1], -69.3], ESP_SUP)
 tens_j, flecha_j = viga([51.3, 26.6, -26.6, -69.3], ESP_SUP_JENO)
 
