@@ -109,7 +109,7 @@
      "node": "estrutura/nariz",
      "center_mm": [
       0,
-      69.623,
+      69.573,
       28.96
      ],
      "component": "components/nariz.step",
@@ -176,9 +176,9 @@
     {
      "node": "estrutura/casco",
      "center_mm": [
-      0.001,
-      4.15,
-      47.1
+      0,
+      -9,
+      29.39
      ],
      "component": "components/casco.step"
     }
@@ -187,9 +187,9 @@
     {
      "node": "estrutura/faixa_magenta",
      "center_mm": [
-      -10.4,
-      21.645,
-      61.85
+      -28.85,
+      4.286,
+      29.801
      ]
     }
    ],
@@ -406,8 +406,8 @@
      "node": "eletronica/gps",
      "center_mm": [
       0,
-      -36,
-      86.65
+      -57,
+      48.865
      ]
     }
    ],
@@ -434,7 +434,7 @@
      "node": "bateria/bateria",
      "center_mm": [
       0,
-      -7.3,
+      -8.5,
       57.75
      ]
     }
@@ -443,7 +443,7 @@
   "unmodeled": {
    "ELE-12": "Receptor ELRS ainda não escolhido; massa somada como HIPÓTESE (25 g com fios e parafusos) no centro do corpo.",
    "ELE-13": "Flats prolongadores das câmeras (~2 a 4 cm), da frente da placa do celular ao nariz, pelo vão central entre os espaçadores da frente.",
-   "BAT-02": "Tira de velcro que fecha a traseira da capa: passa pelas 2 fendas da traseira do casco, atrás da bateria. Velcro antiderrapante embaixo da bateria.",
+   "BAT-02": "Velcro no comprido por cima da bateria, preso nas 2 fendas da casca (na frente e atrás da bateria, fora da placa do celular); velcro antiderrapante embaixo da bateria.",
    "FER-02": "Parafusos e porcas de pressão do JeNo: representados pelos furos.",
    "FER-03": "Amortecedores e parafusos da pilha: furação 30,5 x 30,5 da placa do meio.",
    "FER-04": "Parafusos dos motores: furação 16 x 16 dos braços.",
@@ -934,7 +934,7 @@
      "estrutura/casco",
      "bateria/bateria"
     ],
-    "min_mm": 0.5,
+    "min_mm": 0.2,
     "max_mm": 3
    },
    {

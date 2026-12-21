@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21 — Spectre rev. M: casca em gota
+
+- `hardware/drone/cad/spectre-rev-m/`: a capa alta sobre a bateria vira uma casca de fibra em gota lisa e baixa, com encaixe da bateria (que fica em cima, fora da casca), guelras na saia e faixa magenta; grade de TPU no nariz fecha a frente do corpo; velcro no comprido preso na frente e atrás da bateria. 125 verificações do plugin aprovadas. Imagens atualizadas.
+- `docs/01-drone.md`, `docs/07-decisoes.md`: casca em gota (substitui a capa alta do mesmo dia).
+
 ## 2026-12-21 — Spectre rev. M: casco de fibra de vidro (estudo)
 
 - `hardware/drone/cad/spectre-rev-m/`: casco numa peça só (capa curva da bateria com vinco, frente com fendas de entrada de ar, saia curva com guelras diagonais, faixa magenta do lado esquerdo), GPS em cima do casco e bateria presa pelo casco. 125 verificações do plugin aprovadas. Imagens atualizadas.
