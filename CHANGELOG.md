@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 — Spectre rev. M: casca feita depois
+
+- `docs/01-drone.md`, `docs/07-decisoes.md`: a casca vira peça separada, feita depois de o drone estar montado; peças de TPU vão junto com o frame; fixação da bateria sem a casca fica pendente.
+
 ## 2026-12-21 — Spectre rev. M: borrachinha no encaixe da bateria
 
 - `hardware/drone/cad/spectre-rev-m/`: volta a casca em gota baixa com a bateria por fora (a casca estilo Swift com a bateria dentro foi desfeita a pedido do autor); encaixe da bateria com 1,8 mm de folga e borrachinha colada na borda. 130 verificações do plugin aprovadas. Imagens atualizadas.
