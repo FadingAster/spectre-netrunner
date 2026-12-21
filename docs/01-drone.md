@@ -34,7 +34,7 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 | Controle e propulsão | BETAFPV Cube G4 2–4S 30 A **3IN1**, uma placa com FC, ESC e RX ELRS 2,4 GHz | **No carrinho.** Confirmar versão do anúncio, revisão, acessórios e firmware da placa recebida. |
 | Navegação | 1 módulo GPS/GNSS serial | **CONFIRMADO** incluir. Modelo, tensão, sinais e dimensões a definir. |
 | Bateria | LiPo 4S compacta como referência de manobras. Li-ion 4S como candidata para autonomia. | **PROPOSTA.** Capacidade, formato e conector precisam de confirmação. |
-| Vídeo FPV | IMX335, placa processadora de vídeo e módulo RF | Xiaomi 12 Pro (placa e câmeras), **SELECIONADO** em 20/12/2026; não comprado. Plano B: MC800S (SSC338Q + IMX415)/OpenIPC com WFB-ng, selecionada em 18/12/2026. Rádio BL-M8812EU2 **SELECIONADO**. Placa exata, lado de uso e quantidades pendentes. [Estudo de vídeo](03-video.md) |
+| Vídeo FPV | IMX335, placa processadora de vídeo e módulo RF | Xiaomi 12 Pro (placa e câmeras), **SELECIONADO** em 20/12/2026 e **COMPRADO/REGISTRADO** em 21/12/2026, aguardando entrega. Plano B: MC800S (SSC338Q + IMX415)/OpenIPC com WFB-ng, selecionada em 18/12/2026. Rádio BL-M8812EU2 **SELECIONADO**. Placa exata, lado de uso e quantidades pendentes. [Estudo de vídeo](03-video.md) |
 | Filmagem local | Módulo de câmera reaproveitado do iPhone, host Rockchip dedicado (modelo e marca exata a confirmar) com MIPI e armazenamento a bordo | **ADIADO** no Spectre em 18/12/2026. Fora do frame, da massa e da montagem atuais. Pesquisa em paralelo; poderá entrar depois por um nariz modular. |
 
 ### Especificações de catálogo da Cube e dos motores

@@ -24,6 +24,8 @@
 
 **SELECIONADO** pelo autor (20/12/2026): **Xiaomi 12 Pro**, para pilotar e filmar, assumindo o risco de a rota precisar de mais desenvolvimento. A MC800S passa a plano B. Ordem de trabalho (**PROPOSTA**): testar o aparelho inteiro, pedir o desbloqueio, medir atraso e calor ainda montado e só então desmontar, pesar e redesenhar o nariz.
 
+**COMPRADO/REGISTRADO** (21/12/2026, informado pelo autor): Xiaomi 12 Pro usado, aguardando entrega. Valor combinado antes da compra: 3 × R$ 231 (R$ 693). O IMEI e os dados do vendedor não entram no repositório.
+
 - **A favor:** o Xiaomi 12 tem [suporte oficial do LineageOS](https://wiki.lineageos.org/devices/cupid/). Uma [placa de Mi 8 já voou sem tela](https://circuitdigest.com/news/a-23-used-phones-motherboard-becomes-the-4g-video-and-control-link-for-this-rc-plane) num aeromodelo, com modificação do sistema e 400–500 ms de atraso pelo 4G.
 - **Atraso:** não foi encontrada medição de celular com Android transmitindo por WFB-ng. Um [projeto de FPV entre dois celulares](https://github.com/rtyfghvbnlndl/DualPhoneFPV) relata ~146 ms em 720p30. O [OpenIPC](https://openipc.org/low-latency) declara cerca de 30 ms em hardware compatível. São valores dos próprios projetos.
 - **Sensores identificados** pela [lista de arquivos do LineageOS](https://github.com/LineageOS/android_device_xiaomi_cupid): grande-angular OmniVision OV13B10 e principal Sony IMX766 (há também arquivos para o IMX707).

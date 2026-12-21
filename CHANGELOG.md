@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-21 — Spectre: celular comprado
+
+- Xiaomi 12 Pro registrado como comprado, aguardando entrega, em `docs/03-video.md`, `docs/05-inventario-orcamento.md`, `docs/07-decisoes.md`, `docs/01-drone.md` e no site.
+
 ## 2026-12-20 — Spectre: frame adaptado à placa do celular (rev. L)
 
 - Novo `hardware/drone/cad/spectre-rev-l/`: estudo com a placa do Xiaomi 12 Pro deitada entre a Cube e a placa de cima, ventilada por baixo. Espaçadores do meio em orelhas laterais arredondadas, frente nova na placa de cima, corpo de 25 mm, braços +1 mm, nariz de TPU com as duas câmeras em pé e suporte traseiro para a placa de energia. 134 verificações aprovadas. Medidas do celular tiradas de fotos; não serve para cortar.
