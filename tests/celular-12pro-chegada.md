@@ -1,0 +1,62 @@
+# Xiaomi 12 Pro — ficha de chegada
+
+Roteiro para o dia em que o celular chegar. Copie os resultados para um registro baseado em
+`tests/modelo-registro-de-teste.md`. Fotos e saídas brutas ficam em `local/` (fora do Git).
+**Não anotar nem fotografar o IMEI, a etiqueta ou o QR do aparelho em nada que vá para o repositório.**
+
+## A. Com o celular inteiro (nada de abrir ainda)
+
+1. **Conferência da compra.**
+   - Versão global e sistema: HyperOS ou MIUI, e qual versão (Configurações → Sobre o telefone).
+   - Contas Xiaomi e Google removidas.
+   - IMEI regular, conferido pelo autor no site da Anatel (não registrar o número).
+2. **Pedido de desbloqueio.** App Xiaomi Community, região Global, mesma conta → "Unlock bootloader" → "Apply". A cota abre à **meia-noite da China = 13h de Brasília**. Repetir nos dias seguintes se não sair.
+3. **Depuração USB.**
+   - Toque 7 vezes em "Versão do sistema" para liberar as opções de desenvolvedor.
+   - Ative a "Depuração USB" e ligue o cabo no PC.
+   - Aceite o aviso "Permitir depuração" na tela do celular.
+4. **Leitura das câmeras** (só leitura):
+   `powershell -ExecutionPolicy Bypass -File tests\celular-cameras.ps1`
+   O script mostra, por câmera:
+   - **distância focal e tamanho do sensor**, que dão o ângulo real;
+   - **se o estabilizador pode ser desligado** (`availableOpticalStabilization` com 0);
+   - **modos de fps** e **câmera lenta** (`availableHighSpeedVideoConfigurations`);
+   - se a grande-angular aparece **sozinha** ou só **dentro da câmera principal** (`physicalIds`, `zoomRatioRange` abaixo de 1). A Xiaomi costuma esconder a grande-angular dos apps comuns: isso decide como o nosso app vai abrir a câmera.
+5. **Câmeras.** No app de câmera do próprio celular:
+   - 1 min com a **grande-angular** em 1080p a 60 fps;
+   - 1 min com a **principal** em 4K a 60 fps.
+   - Conferir foco, imagem e se há barulho de "tlec" ao chacoalhar de leve com a câmera fechada (estabilizador solto).
+6. **Calor.** Tela no brilho mínimo, gravar 1080p a 60 fps na grande-angular e, ao mesmo tempo, rodar:
+   `powershell -ExecutionPolicy Bypass -File tests\celular-cameras.ps1 -Calor 10`
+   - Anotar se a gravação para sozinha ou se aparece aviso de temperatura.
+   - É a referência para o dissipador e para a folha de grafite.
+7. **Lente Kenko**, se já tiver chegado: encaixar na grande-angular, filmar uma parede com objetos nas bordas e medir o ângulo. Conferir também os cantos escuros e a nitidez.
+
+## B. Desmontagem (só depois de A)
+
+1. **Bateria primeiro.**
+   - Desligue o celular e abra a tampa.
+   - Antes de qualquer outra peça, **solte o conector da bateria**. Não fure nem dobre a bateria.
+   - Guarde a bateria longe de metal e de calor.
+2. **Fotos** com uma régua ao lado, de cima e de lado:
+   - placa principal;
+   - plaquinha do USB e o flat entre as duas;
+   - câmeras.
+3. **Conectores das câmeras.** Fotos com a lente **macro** (ou o zoom de outro celular), com a régua junto. Contar os contatos de cada um e medir largura e altura.
+4. **Medidas da placa principal:** comprimento, largura, a parte mais alta de cada lado e em que lado fica o processador (lado com blindagem e pasta térmica).
+5. **Medidas das câmeras:**
+   - largura, altura e profundidade de cada módulo;
+   - comprimento do flat original até o conector.
+6. **Pesos** (balança de cozinha, se tiver):
+   - placa principal;
+   - plaquinha do USB;
+   - cada câmera;
+   - a câmara de vapor, se sair inteira.
+7. **Nada é ligado fora do celular** até a placa de energia do Spectre estar pronta e conferida com o multímetro.
+
+## C. Com os resultados
+
+- Rev. M do frame: nariz com as câmeras em pé, encaixe macio da câmera de filmar, encaixe da Kenko, placa de energia na frente da Cube, plaquinha do USB sobre o EU2.
+- Identificação do conector das câmeras → amostras do prolongador genérico ou flat sob medida.
+- Esquema da placa de energia (~4 V para o celular, 5 V para o EU2, liga automático).
+- Notas da grande-angular decodificada (modos de fábrica e plano de 120 fps): `local/celular/firmware-zeus/LEIAME-modos.md`.

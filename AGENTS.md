@@ -42,6 +42,14 @@ Preserve a documentação em `docs/`; acrescente `hardware/`, `firmware/`, `soft
 - Cada push em `main` republica o site. Rodar `node scripts/check-site.mjs` e revisar o diff antes de qualquer push.
 - CI: o workflow `Verificar site` roda `check-site.mjs` a cada push (aba Actions). O token do `gh` tem a permissão `workflow` desde 15/12/2026.
 
+## Ferramentas: onde rodar (decisão do autor, 21/12/2026)
+
+Usar o que já está instalado; entre Windows e WSL, escolher o que gasta menos.
+
+- **WSL (Ubuntu-24.04):** análise de arquivos e firmware — `python3` (rodar com `-I` sobre arquivos baixados), `java`, `binwalk`, `simg2img`, `ffmpeg`, `git` e o plugin de CAD. Chamar por um script `.sh`, não com `$VARIÁVEIS` dentro de `bash -c`.
+- **Windows:** o que usa USB ou o site — `adb` oficial do Google em `%USERPROFILE%\ferramentas\platform-tools` (o WSL não enxerga USB sem configuração extra), `node`, `gh`, PowerShell e KiCad.
+- Downloads de terceiros vão para uma pasta nova e vazia; arquivos proprietários (firmware, arquivos de câmera) ficam só em `local/`.
+
 ## Manutenção da documentação e do site
 
 1. Descoberta confirmada → atualizar primeiro o Markdown em `docs/` com data e nível de evidência (CONFIRMADO, COMPRADO/REGISTRADO, SELECIONADO, HIPÓTESE, PROPOSTA, ADIADO). Não apagar o histórico; marcar o que foi superado.

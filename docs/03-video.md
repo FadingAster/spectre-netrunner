@@ -70,6 +70,7 @@
   - Descartadas para voo: Apexel 0,45x com rosca de 37 mm (~40 mm de diâmetro, confirmado pelo manual que o autor consultou) e genéricas de rosca de 30 mm (~32–34 mm estimados). As 0,6–0,68x pequenas abrem só ~135° (estimativa).
 - **Requisito do autor (CONFIRMADO):** a placa de energia e a plaquinha do USB do celular estão entre as peças que mais precisam de proteção. **PROPOSTA** a desenhar na próxima revisão, com as medidas reais: placa de energia nossa, desenhada para caber na frente da Cube, sob a placa do celular; plaquinha do USB deitada sobre o EU2, entre as placas; GPS em cima; mochila traseira retirada e antenas numa presilha nos espaçadores traseiros.
 - **CONFIRMADO** pelo autor: a pilotagem quer 720p a 120 fps **com o ângulo inteiro** (~150° com a lente extra). Um modo de 120 fps que recorte o centro do sensor fecharia o ângulo (no Xiaomi 12, o modo do Linux usa ~66% da largura). **Rota escolhida:** criar o modo "juntando pixels" (binning) no sensor inteiro, a partir dos modos que o aparelho já traz, e ajustar por tentativa. Depende do desbloqueio. Até lá, pilotar no modo de fábrica de 60 fps; conferir no primeiro teste se ele usa o sensor inteiro.
+- **Roteiro do dia da chegada:** [ficha](../tests/celular-12pro-chegada.md) e `tests/celular-cameras.ps1`.
 - **Prioridade no primeiro teste (CONFIRMADO pelo autor):** ver se o estabilizador mecânico (OIS) da câmera principal pode ser desligado pelo sistema de câmera do Android. **HIPÓTESE:** desligado, ele segura a lente no centro, e a estabilização passa a ser eletrônica ou feita depois, pelo giroscópio. Com a câmera fechada, a lente do OIS costuma ficar solta, então o apoio macio da câmera de filmar vale de qualquer forma.
 
 ### Leitura offline dos arquivos de câmera do 12 Pro (21/12/2026)
@@ -80,7 +81,19 @@ Arquivos de câmera do 12 Pro publicados num repositório de arquivos de fornece
 - **Câmera de filmar (principal):** Sony **IMX707**, módulo Semco, com motor de foco (AK7314) e **estabilizador mecânico (BU24618)**.
 - **Desligar o estabilizador:** a configuração de estabilização eletrônica tem as opções `EISv3DisableOIS` e `EISv2DisableOIS`, hoje em 0. Ligá-las exige editar arquivo do sistema, ou seja, o desbloqueio. **HIPÓTESE:** fazem o estabilizador mecânico parar quando a estabilização eletrônica está ativa. O teste pelo app, sem desbloqueio, continua sendo o primeiro passo. Há também uma opção de gravar o giroscópio da estabilização (`EISv3GyroDumpEnabled`), a investigar para estabilizar o vídeo depois.
 - **Vídeo com estabilização de fábrica:** 720p e 1080p a 30 fps, 1080p a 60, 4K a 60 e 8K a 24.
-- **Modos da grande-angular (parcial):** o arquivo do sensor lista, entre outras, 4080 × 3072 (sensor inteiro, pixels juntados de 4 em 4) e **4080 × 2296**, que é 16:9 com **a largura inteira do sensor**. **HIPÓTESE:** é o modo de vídeo, sem corte lateral, o que preserva os 115°. Os fps de cada modo ainda não foram decodificados: o formato é binário, com campos numerados.
+- **Modos de fábrica da grande-angular (decodificados do arquivo do sensor):**
+
+| Saída | fps | Parte do sensor usada |
+|---|---|---|
+| 8160 × 6144 | 10 | inteira, resolução cheia |
+| 4080 × 3072 | 30 | inteira, pixels juntados 2 × 2 |
+| 4080 × 2296 | 30 | **largura inteira**, 16:9 |
+| 3840 × 2160 | 60 | **94% da largura**, 16:9 |
+| 3040 × 2280 | 30 | recorte |
+
+  - **Consequência:** o modo de 60 fps de fábrica perde só ~6% da largura, cerca de 103° → ~99° na horizontal (ESTIMATIVA). Com a Kenko, continua perto dos ~150° na diagonal.
+  - Do modo de 30 para o de 60 fps mudam só a janela do sensor, o tamanho de saída, os dois tempos (linha e quadro) e quatro registradores internos. É esse o "mapa" para criar o modo de 120 fps.
+  - **ESTIMATIVA para 120 fps com a largura inteira:** só juntando mais linhas (4080 × 1148), chega a ~100 fps. Juntando também colunas (2040 × 1148), cabe 120 fps com folga, **se** o sensor ler a linha mais rápido com menos colunas (não comprovado). Essa saída tem a mesma vazão de dados do modo 4080 × 2296 a 30 fps, que o celular já usa. Notas e registradores só em `local/`.
 - **Referências públicas do mesmo sensor:** os drivers abertos (Linux e Rockchip) trazem só 4080 × 3072 a 30 fps e 8128 × 6144 a 10 fps. Servem de base de registradores, mas não existe receita pública de 120 fps. Pelo modo de 30 fps desses drivers, cada linha leva ~8,2 µs. Para 120 fps em 16:9 juntando mais 2 × 2 (~1.150 linhas úteis), cada linha precisaria de ~6,9 µs (ESTIMATIVA): exige leitura de linha mais rápida que no modo de 30 fps, plausível com metade das colunas, a confirmar.
 
 ## Arquitetura de pilotagem e filmagem

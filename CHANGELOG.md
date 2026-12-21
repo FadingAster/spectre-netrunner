@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21 — Spectre: preparação para a chegada do celular
+
+- `tests/celular-12pro-chegada.md`: ficha do dia da chegada (conferência, desbloqueio, câmeras, calor, desmontagem e medidas).
+- `tests/celular-cameras.ps1`: lê pelo adb, só leitura, os modos, o ângulo e o estabilizador de cada câmera; `-Calor N` registra a temperatura.
+- `docs/03-video.md`: modos de fábrica da grande-angular decodificados.
+- `AGENTS.md`: onde rodar cada ferramenta (WSL ou Windows).
+
 ## 2026-12-21 — Spectre: câmeras no nariz e lente extra
 
 - `docs/03-video.md`: leitura offline dos arquivos de câmera do 12 Pro (sensores, estabilizador, opções de desligá-lo, modos parciais da grande-angular).
