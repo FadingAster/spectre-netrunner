@@ -48,3 +48,6 @@ node_modules/
 # Cache do Python
 __pycache__/
 *.pyc
+
+# App de teste das câmeras: saída da compilação
+software/spectre-camera-teste/build/

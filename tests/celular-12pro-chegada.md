@@ -22,15 +22,20 @@ Roteiro para o dia em que o celular chegar. Copie os resultados para um registro
    - **se o estabilizador pode ser desligado** (`availableOpticalStabilization` com 0);
    - **modos de fps** e **câmera lenta** (`availableHighSpeedVideoConfigurations`);
    - se a grande-angular aparece **sozinha** ou só **dentro da câmera principal** (`physicalIds`, `zoomRatioRange` abaixo de 1). A Xiaomi costuma esconder a grande-angular dos apps comuns: isso decide como o nosso app vai abrir a câmera.
-5. **Câmeras.** No app de câmera do próprio celular:
+5. **App de teste das câmeras** ([software/spectre-camera-teste](../software/spectre-camera-teste/README.md)):
+   - `powershell -ExecutionPolicy Bypass -File software\spectre-camera-teste\celular.ps1 instalar`;
+   - no celular, toque em "Rodar todos os testes" e deixe ele parado por ~2 min;
+   - `powershell -ExecutionPolicy Bypass -File software\spectre-camera-teste\celular.ps1 puxar`.
+   - Ele testa 720p a 120 e a 60 fps, 4K a 60 com o estabilizador ligado e desligado, as duas câmeras juntas e separadas, e grava o giroscópio junto.
+6. **Câmeras no app da Xiaomi**, para comparar:
    - 1 min com a **grande-angular** em 1080p a 60 fps;
    - 1 min com a **principal** em 4K a 60 fps.
    - Conferir foco, imagem e se há barulho de "tlec" ao chacoalhar de leve com a câmera fechada (estabilizador solto).
-6. **Calor.** Tela no brilho mínimo, gravar 1080p a 60 fps na grande-angular e, ao mesmo tempo, rodar:
+7. **Calor.** Tela no brilho mínimo, gravar 1080p a 60 fps na grande-angular e, ao mesmo tempo, rodar:
    `powershell -ExecutionPolicy Bypass -File tests\celular-cameras.ps1 -Calor 10`
    - Anotar se a gravação para sozinha ou se aparece aviso de temperatura.
    - É a referência para o dissipador e para a folha de grafite.
-7. **Lente Kenko**, se já tiver chegado: encaixar na grande-angular, filmar uma parede com objetos nas bordas e medir o ângulo. Conferir também os cantos escuros e a nitidez.
+8. **Lente Kenko**, se já tiver chegado: encaixar na grande-angular, filmar uma parede com objetos nas bordas e medir o ângulo. Conferir também os cantos escuros e a nitidez.
 
 ## B. Desmontagem (só depois de A)
 

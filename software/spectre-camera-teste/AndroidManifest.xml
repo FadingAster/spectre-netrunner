@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Spectre: teste das câmeras do Xiaomi 12 Pro (só lê e grava vídeos de teste na pasta do próprio app). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="spectre.camerateste">
+
+    <uses-feature android:name="android.hardware.camera.any" android:required="true" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Giroscópio acima de 200 Hz (permissão normal, sem pedido na tela). -->
+    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
+
+    <application android:label="Spectre câmeras" android:allowBackup="false">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
