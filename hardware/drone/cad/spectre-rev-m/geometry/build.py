@@ -78,7 +78,7 @@ GPS = (16.0, 12.0, 4.5)                        # Flywoo GM10 Nano V3.1 (CATÁLOG
 GPS_Y = -64.0
 BATERIA = (35.0, 75.0, 39.5)                   # CNHL Black 6S 1.100 (CATÁLOGO 75 x 35 x 39,5)
 MOTOR_D, MOTOR_H = 27.45, 22.0                 # ECO II 2207: Ø da ECO original (CATÁLOGO); altura do sino HIPÓTESE
-DISCO, HELICE_ESP = 129.54, 6.0                # hélice de 5,1"; envelope girando HIPÓTESE
+DISCO, HELICE_ESP = 127.0, 6.0                 # hélice de 5" (escolha do autor; o JeNo 5.1 é feito para 5,1" = 129,5); envelope HIPÓTESE
 Z_MOTOR = 6.0
 Z_HELICE = Z_MOTOR + MOTOR_H + 0.5
 

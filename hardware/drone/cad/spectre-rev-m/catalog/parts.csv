@@ -11,7 +11,7 @@ EST-09,Instalado,Estrutura,Berço do EU2,1,ea,Impressão PETG (proposta),Base de
 EST-10,Instalado,Estrutura,Presilha das antenas (TPU),1,ea,Impressão TPU (proposta),Anéis nos espaçadores de trás e luvas a 35° para fora e 35° para trás.,print/presilha_antenas.stl
 FER-01,Instalado,Ferragens,Espaçador M3 Ø5 x 35 mm,6,ea,Comprar,Alumínio; 2 na frente e 2 atrás como no JeNo; 2 nas laterais.,
 PRO-01,Instalado,Propulsão,Emax ECO II 2207 1700KV,4,ea,Selecionado,Ø27.45 da ECO original (catálogo); altura do sino 22 mm HIPÓTESE; furação 16 x 16; eixo M5.,https://emax-usa.com/
-PRO-02,Instalado,Propulsão,Envelope da hélice de 5.1 pol.,4,ea,A escolher,Disco Ø129.5 x 6 mm (HIPÓTESE da espessura girando).,
+PRO-02,Instalado,Propulsão,Envelope da hélice de 5 pol.,4,ea,Selecionado (modelo a escolher),Disco Ø127 x 6 mm (HIPÓTESE da espessura girando). Padrão do JeNo 5.1: 5.1 pol. (Ø129.5); 5 pol. escolhida pela folga entre hélices.,
 ELE-01,Instalado,Eletrônica,SpeedyBee BLS 55A 4 em 1,1,ea,Selecionado,45.6 x 44 x 8 mm; 23.5 g (catálogo).,https://www.speedybee.com/
 ELE-02,Instalado,Eletrônica,SpeedyBee F405 V4,1,ea,Selecionado,41.6 x 39.4 x 7.8 mm; 10.5 g; pilha de 18.3 mm (catálogo).,https://www.speedybee.com/
 ELE-03,Instalado,Eletrônica,Placa principal do Xiaomi 12 Pro,1,ea,Comprado (aguardando entrega),~46 x 68 mm pelas fotos (erro ~2 mm); 3.5 mm HIPÓTESE; deitada; câmeras para a frente e processador para cima.,

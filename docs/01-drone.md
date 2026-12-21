@@ -12,7 +12,7 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 |---|---|---|
 | Frame | **JeNo 5.1** v1.6.0 da WE are FPV (CC BY 4.0) como base, adaptado às nossas peças | **SELECIONADO** pelo autor como base. Estudo de CAD: rev. M. |
 | Motores | 4 × **Emax ECO II 2207 1700KV** (furação 16 mm, eixo M5) | **SELECIONADO.** ~US$ 16 cada em loja americana. Empuxo máximo de ~1,98 kg pela ficha de uma revenda, não verificado. Diâmetro e altura da ECO II não publicados; o CAD usa os da ECO original (Ø27,45 mm) como HIPÓTESE. |
-| Hélices | 5" a 5,1" | Modelo a escolher. |
+| Hélices | **5"** (o JeNo 5.1 é feito para **5,1"**, o padrão dele) | **SELECIONADO** pelo autor em 21/12/2026 o tamanho de 5"; modelo a escolher. Com 5,1" sobram 3,5 mm entre as hélices do mesmo lado; com 5", 6,0 mm (medido no CAD da rev. M), margem para um braço levemente empenado depois de uma queda. Perda de empuxo pequena (ESTIMATIVA). |
 | Controladora | **SpeedyBee F405 V4** (41,6 × 39,4 × 7,8 mm, 10,5 g, furação 30,5 × 30,5) | **SELECIONADO.** O autor achou por R$ 216 + imposto, em loja com 427 vendidos e 4,9 estrelas. Comprada separada do ESC para ficar abaixo de US$ 50 por pedido. |
 | ESC | **SpeedyBee BLS 55A** 4 em 1, 30,5 × 30,5 (45,6 × 44 × 8 mm, 23,5 g) | **SELECIONADO.** R$ 190 + imposto. Os motores 2207 de 6S pesquisados puxam ~35 a 40 A no máximo, pelos fabricantes. Um anúncio barato da pilha completa foi descartado pelas reclamações de peça chegando ruim. |
 | Receptor | ELRS 2,4 GHz à parte | A escolher (a Cube tinha embutido). |
@@ -25,7 +25,7 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 
 ## Spectre rev. M: base JeNo 5.1 (21/12/2026)
 
-**Estudo de CAD, não é desenho de corte.** A placa e as câmeras do celular foram medidas por fotos; o celular ainda não chegou. Receita em `hardware/drone/cad/spectre-rev-m/`, com os arquivos originais do JeNo 5.1 em `inputs/` e os créditos em `handoff.md`. 106 verificações do plugin de CAD aprovadas (folgas, posições, peças e lista).
+**Estudo de CAD, não é desenho de corte.** A placa e as câmeras do celular foram medidas por fotos; o celular ainda não chegou. Receita em `hardware/drone/cad/spectre-rev-m/`, com os arquivos originais do JeNo 5.1 em `inputs/` e os créditos em `handoff.md`. 106 verificações do plugin de CAD aprovadas (folgas, posições, peças e lista), com hélice de 5".
 
 ![Spectre rev. M em 3D](../hardware/drone/spectre-rev-m.png)
 
@@ -43,8 +43,9 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 |---|---|
 | Massa com a bateria 6S 1.100 | ~645 g (estrutura ~147 g; 25 g de fios, parafusos e receptor como HIPÓTESE) |
 | Bateria para centrar o CG | 10 mm atrás do centro; CG ~1,4 mm abaixo do meio das hélices |
-| Hélice na imagem | grande-angular de ~150°: ~2,5% (pontinha nos cantos); principal: 0% |
-| Folga entre as hélices do mesmo lado | 3,5 mm (5,1"); com hélice de 5" fica ~6 mm |
+| Hélice na imagem (hélice de 5") | grande-angular de ~150°: ~2% (pontinha nos cantos); principal: 0% |
+| Folga entre as hélices do mesmo lado | 6,0 mm com 5" (escolha); 3,5 mm com 5,1", o padrão do JeNo 5.1 |
+| Folga das hélices até as peças | nariz e cantos da placa de cima ~7,4 mm; presilha 8,3; bandeja 9,0; antenas 9,0; bateria 11,9 |
 | Nariz (TPU maciço) | ~22 g; impresso com preenchimento menor deve pesar menos |
 
 **A medir quando o celular chegar:** furos e espessura da placa, câmeras, flats, peso. **Depois:** dissipador, se o teste de calor pedir; fundo da bandeja em FR4.

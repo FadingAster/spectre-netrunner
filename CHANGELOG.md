@@ -3,6 +3,7 @@
 ## 2026-12-21 — Spectre rev. M (base JeNo 5.1)
 
 - `hardware/drone/cad/spectre-rev-m/`: estudo de CAD do 5" de 6S sobre o JeNo 5.1 (CC BY 4.0, arquivos originais em `inputs/`): espaçadores laterais, corpo de 35 mm, placa de cima de 3 mm, bandeja de TPU da placa do celular, nariz de TPU com as duas câmeras e a Kenko, berço do EU2 e presilha das antenas. Imagens em `hardware/drone/spectre-rev-m*.png`.
+- Hélice de 5" escolhida (o padrão do JeNo 5.1 é 5,1"): CAD da rev. M refeito, folga entre hélices de 6 mm; `docs/01-drone.md`, `docs/07-decisoes.md` e `index.html`.
 - `docs/01-drone.md`, `docs/03-video.md`, `docs/07-decisoes.md` e `tests/celular-12pro-chegada.md`: rev. M, bandeja (TPU agora, FR4 depois), câmara de vapor provavelmente presa à moldura e dissipador adiado.
 
 ## 2026-12-21 — Spectre: classe 5" de 6S

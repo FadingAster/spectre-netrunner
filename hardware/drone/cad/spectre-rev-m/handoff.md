@@ -36,7 +36,7 @@
 | Kenko KCL-040W | Ø26 × 14,8 mm, 14 g | CATÁLOGO |
 | Pilha SpeedyBee | ESC 45,6 × 44 × 8; FC 41,6 × 39,4 × 7,8; 18,3 mm | CATÁLOGO; amortecedor de 0,5 mm HIPÓTESE |
 | Motor ECO II 2207 | Ø27,45; sino de 22 mm; 33,5 g | Ø da ECO original; altura HIPÓTESE |
-| Hélice | Ø129,5 (5,1"), envelope de 6 mm | Espessura HIPÓTESE |
+| Hélice | Ø127 (5"; o padrão do JeNo 5.1 é 5,1" = Ø129,5), envelope de 6 mm | 5" escolhida pelo autor; espessura HIPÓTESE |
 | Bateria 6S 1.100 | 75 × 35 × 39,5 mm, 211 g | CATÁLOGO (CNHL Black) |
 | Placa de energia | 22 × 30 × 8 mm | RESERVA (nossa, a projetar) |
 | Plaquinha do USB | 23 × 23 × 10 mm | RESERVA até medir |
