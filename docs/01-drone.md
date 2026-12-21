@@ -33,6 +33,14 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 
 [Ver o Spectre rev. M em 3D](../hardware/drone/spectre-rev-m-3d.html) (gira com o mouse).
 
+**Pacote de orçamento (21/12/2026):** DXF, STEP, STL e PDF em escala 1:1 em [`hardware/drone/fabricacao/spectre-rev-m/`](../hardware/drone/fabricacao/spectre-rev-m/LEIA-ME.md).
+
+- 8 peças de carbono, em 2,5, 3 e 6 mm: placas de baixo e de cima modificadas; placa do meio, chave e 4 braços do JeNo original.
+- 6 peças impressas: nariz e cauda de TPU; bandeja, 2 tubos e berço do EU2 de PETG.
+- Serve só para pedir preço. O corte e a impressão esperam as medidas do celular. Os pacotes das rev. J e K estão superados.
+- Escareados e rebaixos lidos do STEP original do JeNo: placa do meio com 4 M3 e 4 M2 na face de cima, braço com o rebaixo da porca de pressão. Os rebaixos decorativos de 0,5 mm ficaram de fora.
+- Gerado por `hardware/drone/cad/fabricacao_jeno51.py` a partir da entrega de 137 verificações aprovadas. O script relê cada DXF e confere caixa, furos e contornos fechados.
+
 - **Base:** JeNo 5.1 v1.6.0 da WE are FPV (CC BY 4.0). Braços, placa do meio, chave e a placa de baixo seguem o JeNo; motores a 111,9 mm do centro.
 - **Espaçadores:** os 4 do meio do JeNo cairiam dentro da placa do celular. Saem e entram 2 laterais em (±30; −3), em orelhas arredondadas; mais para trás eles batem na placa do meio e nos braços. Ficam 6 espaçadores de 35 mm (JeNo: 8 de 30 mm). Os braços têm parafusos próprios e não dependem deles.
 - **Placa de cima de 3 mm** (JeNo: 2 mm). **ESTIMATIVA** por conta de viga com a bateria: 0,76 da tensão e 0,79 da flexão do JeNo original; com 2,5 mm ficava acima do JeNo.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-21 — Spectre rev. M: pacote de orçamento
+
+- Novo `hardware/drone/fabricacao/spectre-rev-m/`: 8 peças de carbono (DXF por peça e prancha, STEP, PDF 1:1) e 6 STL das peças impressas, com LEIA-ME para os fornecedores. Somente para orçamento. Os pacotes das rev. J e K ficam superados.
+- Novo `hardware/drone/cad/fabricacao_jeno51.py`: gera o pacote a partir da entrega do plugin e do STEP do JeNo 5.1; lê escareados e rebaixos do modelo e confere os DXF.
+- `docs/01-drone.md`, `handoff.md` da rev. M e `index.html`: link para o pacote.
+
 ## 2026-12-21 — Spectre rev. M: casca adiada e velcro de lado atrás
 
 - `hardware/drone/cad/spectre-rev-m/`: casca fora da montagem principal (guardada no `build.py`, `COM_CASCO`); GPS de volta em cima da placa de cima; segundo velcro de lado atrás dos espaçadores do meio, com orelhas novas e parede da bandeja rebaixada. Imagens atualizadas.

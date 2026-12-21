@@ -40,6 +40,13 @@
 - Borrachinha do encaixe: colar com cola de contato; ajustar a espessura na bancada para a bateria entrar justa sem forçar.
 - As STL saem com tolerância de 0,05 mm: com 0,01 mm a malha das pétalas da borda ficava aberta.
 
+## Pacote de orçamento (21/12/2026)
+
+- `hardware/drone/fabricacao/spectre-rev-m/`, gerado por `hardware/drone/cad/fabricacao_jeno51.py` a partir da entrega `local/cad/spectre-rev-m-010c` (137 verificações aprovadas) e do STEP original do JeNo 5.1.
+- Contorno de corte tirado da fatia de maior área, fora dos chanfros. Os escareados e rebaixos do modelo original são detectados e desenhados nas camadas `ESCAREADO` e `REBAIXO`; os da placa de cima (6 furos M3 até Ø6,0, face de cima) são nossos, como no JeNo.
+- Furos M3 da placa de cima: Ø3,0 nos 4 que vêm do JeNo e Ø3,2 nos 2 laterais novos. As duas medidas servem para M3.
+- Somente para orçamento: não cortar antes de medir a placa e as câmeras do celular.
+
 ## Medidas usadas
 
 | Peça | Valor | Nível |
