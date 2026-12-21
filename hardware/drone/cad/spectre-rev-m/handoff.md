@@ -13,6 +13,8 @@
 - Dissipador fora do plano até o celular chegar.
 - Nariz arredondado e mais fino, seguindo as curvas do JeNo; borda pequena na Kenko que não entre na imagem; cauda de TPU para as antenas.
 - Nariz, bandeja e cauda no mesmo estilo, mas separados e abertos (sem capa fechada, por causa do calor). Sem escrita "SPECTRE". Passagem de ar só calculada, sem regra no CAD; a temperatura será testada.
+- Cores: TPU azul-escuro, carbono preto.
+- Próxima iteração: guelras diagonais na grade lateral; casco por cima do corpo, entre a placa de cima e a bateria.
 
 ## Diferenças em relação ao JeNo 5.1
 

@@ -3,6 +3,7 @@
 ## 2026-12-21 — Spectre rev. M: nariz arredondado e cauda das antenas
 
 - `hardware/drone/cad/spectre-rev-m/`: nariz de TPU mais fino e arredondado (~17,5 g em vez de ~22), borda em pétalas na Kenko conferida para não entrar na imagem, cauda de TPU para as antenas no lugar da presilha e estimativa da passagem de ar em volta da placa do celular. 106 verificações do plugin aprovadas. Imagens atualizadas.
+- Cores do CAD: TPU azul-escuro e carbono preto, escolhidas pelo autor. Guelras diagonais e casco por cima ficam para a próxima iteração.
 - `docs/01-drone.md`, `docs/07-decisoes.md`: estilo das peças de TPU (separadas e abertas, sem capa fechada) e resultados novos.
 
 ## 2026-12-21 — Spectre rev. M (base JeNo 5.1)

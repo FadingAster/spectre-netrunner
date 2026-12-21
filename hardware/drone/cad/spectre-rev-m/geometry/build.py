@@ -99,7 +99,8 @@ _h = FOV_GA_DIAG / 2 * 16 / math.hypot(16, 9)
 FOV_GA = (2 * _h, 2 * FOV_GA_DIAG / 2 * 9 / math.hypot(16, 9))   # equidistante: ~131 x 74
 
 DENS = {"carbono": 1.6, "petg": 1.27, "aluminio": 2.7, "tpu": 1.21}
-PRETO, CINZA, AMARELO = (0.13, 0.13, 0.14), (0.24, 0.24, 0.26), (0.98, 0.75, 0.05)
+PRETO, CINZA = (0.13, 0.13, 0.14), (0.24, 0.24, 0.26)
+AZUL_TPU = (0.07, 0.17, 0.42)                  # cor do TPU escolhida pelo autor (21/12): azul-escuro; carbono preto
 
 
 def rotulo(s, nome, cor):
@@ -283,7 +284,7 @@ def nariz():
         s = s + anel + ponte
         s = s - bd.Pos(x, y, Z_SUP / 2) * bd.Cylinder(ESPACADOR_D / 2 + FOLGA_TUBO, Z_SUP + 2)
     s = s - no_nariz(vazios[1])                 # a ponte não pode fechar o furo da lente
-    return rotulo(solido_unico(s, "nariz"), "nariz", AMARELO)
+    return rotulo(solido_unico(s, "nariz"), "nariz", AZUL_TPU)
 
 
 # ------------------------------------------------------------------ bandeja de TPU da placa do celular
@@ -310,12 +311,12 @@ def bandeja():
         s = s + bd.Pos(sx * (xe + abs(x)) / 2, y, (z0 + z1) / 2) * bd.Box(abs(x) - xe + 1.0, 7.0, z1 - z0)
         s = s + bd.Pos(x, y, (z0 + Z_SUP - FOLGA_TUBO) / 2) * bd.Cylinder(TUBO_R, Z_SUP - FOLGA_TUBO - z0)
         s = s - bd.Pos(x, y, 20) * bd.Cylinder(ESPACADOR_D / 2 + FOLGA_TUBO, 40)
-    return rotulo(solido_unico(s, "bandeja"), "bandeja", AMARELO)
+    return rotulo(solido_unico(s, "bandeja"), "bandeja", AZUL_TPU)
 
 
 def apoios_bandeja():
     z1 = TOPO_PILHA + 0.1
-    return [tubo(f"apoio_bandeja_{i}", x, y, 0.0, z1, TUBO_R, ESPACADOR_D / 2 + FOLGA_TUBO, AMARELO)
+    return [tubo(f"apoio_bandeja_{i}", x, y, 0.0, z1, TUBO_R, ESPACADOR_D / 2 + FOLGA_TUBO, AZUL_TPU)
             for i, (x, y) in enumerate(ESP_LATERAL, start=1)]
 
 
@@ -369,13 +370,13 @@ def cauda():
         s = s - bd.Pos(x, y, 20) * bd.Cylinder(ESPACADOR_D / 2 + FOLGA_TUBO, 40)
     for sx in (-1, 1):
         s = s - ao_longo(sx, 30.0, ANTENA_D, 0.0)
-    return rotulo(solido_unico(s, "cauda"), "cauda", AMARELO)
+    return rotulo(solido_unico(s, "cauda"), "cauda", AZUL_TPU)
 
 
 # ------------------------------------------------------------------ montagem
 bracos = [rotulo(SOL[i], f"braco_{k}", PRETO) for k, i in enumerate(IDX["bracos"], start=1)]
 placa_baixo = rotulo(placa_modificada(18, 0.0, -2.5, 2.5, "placa_baixo"), "placa_baixo", PRETO)
-placa_cima = rotulo(placa_modificada(19, Z_SUP_JENO, Z_SUP, ESP_SUP, "placa_cima"), "placa_cima", CINZA)
+placa_cima = rotulo(placa_modificada(19, Z_SUP_JENO, Z_SUP, ESP_SUP, "placa_cima"), "placa_cima", PRETO)
 estrutura = [placa_baixo, rotulo(SOL[0], "placa_meio", PRETO), rotulo(SOL[1], "chave", PRETO), *bracos, placa_cima,
              nariz(), bandeja(), *apoios_bandeja(), berco_eu2(), cauda()]
 ferragens = [tubo(f"espacador_{i}", x, y, 0.0, ALTURA, ESPACADOR_D / 2, M3 / 2 - 0.1, (0.75, 0.22, 0.2))
