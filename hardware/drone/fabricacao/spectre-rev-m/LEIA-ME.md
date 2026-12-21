@@ -40,6 +40,11 @@ O tubo de apoio é um arquivo só, para imprimir 2 vezes.
 
 - `desenhos-1-para-1.pdf`: folha de pedido e desenhos em tamanho real (A4, imprimir a 100%).
 - `dxf/todas_as_pecas.dxf`: o jogo completo de carbono num só arquivo, com os nomes na camada `TEXTO`.
+- `dxf/por_espessura/`: um arquivo por espessura, já com todas as cópias (quantidade 1 no site), só com as linhas de corte. Para sites de cotação automática:
+  - `espessura_6mm_5_pecas.dxf`: 4 braços e a chave;
+  - `espessura_3mm_1_pecas.dxf`: placa de cima;
+  - `espessura_2p5mm_2_pecas.dxf`: placa de baixo e placa do meio.
+  - Escareados e rebaixos não estão nesses arquivos: pedir à parte, conforme a tabela acima.
 - `step/`: as peças de carbono em 3D.
   - Placa do meio e braços: os escareados e rebaixos estão no modelo.
   - Placa de cima: os escareados estão só no DXF e no PDF.

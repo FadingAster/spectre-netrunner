@@ -195,6 +195,24 @@ for arq, nome, qtd, esp, sol, acab, esp_marcas in PECAS:
                       furos=furos, corte=sum(w.length for w in fios), rmin=min(raios) if raios else None,
                       vazados=len(fios) - 1, cheio=cheio))
 prancha.saveas(OUT / "dxf" / "todas_as_pecas.dxf")
+
+# Um arquivo por espessura com todas as cópias (para sites que cotam por arquivo, quantidade 1). Só a camada CORTE.
+POR_ESP = OUT / "dxf" / "por_espessura"
+POR_ESP.mkdir()
+for esp in sorted({p["esp"] for p in dados}):
+    doc, x, n, nf = novo_dxf(), 0.0, 0, 0
+    for p in (p for p in dados if p["esp"] == esp):
+        for _ in range(p["qtd"]):
+            desenha(doc.modelspace(), p["fios"], [], x - p["bb"].min.X, -p["bb"].min.Y)   # só CORTE: site automático corta toda linha
+            x += p["bb"].size.X + 10
+            n += 1
+            nf += len(p["furos"])
+    arq = POR_ESP / f"espessura_{br(esp).replace(',0', '').replace(',', 'p')}mm_{n}_pecas.dxf"
+    doc.saveas(arq)
+    lido = len(ezdxf.readfile(arq).modelspace().query('CIRCLE[layer=="CORTE"]'))
+    if lido != nf:
+        sys.exit(f"{arq.name}: {lido} furos no DXF, esperado {nf}")
+    print("ok  ", arq.name, f"largura {x - 10:.1f} mm,", nf, "furos redondos")
 for arq, *_ in IMPRESSAS:
     shutil.copy(ENT / "print" / f"{arq}.stl", OUT / "stl" / f"{arq}.stl")
 
