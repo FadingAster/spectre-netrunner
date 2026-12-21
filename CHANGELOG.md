@@ -1,9 +1,9 @@
 # Changelog
 
-## 2026-12-21 — Spectre rev. M: casca em gota estilo Swift
+## 2026-12-21 — Spectre rev. M: borrachinha no encaixe da bateria
 
-- `hardware/drone/cad/spectre-rev-m/`: a casca vira uma gota contínua da traseira até a frente do nariz, com a bateria dentro, janela das câmeras, fendas de ar na testa, guelras e boca aberta atrás; parafusada nos 6 espaçadores; 6 calços de EVA seguram a bateria; GPS assentado no topo real da casca. 135 verificações do plugin aprovadas. Imagens atualizadas.
-- `docs/01-drone.md`, `docs/07-decisoes.md`: casca estilo Swift (substitui a gota baixa do mesmo dia).
+- `hardware/drone/cad/spectre-rev-m/`: volta a casca em gota baixa com a bateria por fora (a casca estilo Swift com a bateria dentro foi desfeita a pedido do autor); encaixe da bateria com 1,8 mm de folga e borrachinha colada na borda. 130 verificações do plugin aprovadas. Imagens atualizadas.
+- `docs/01-drone.md`, `docs/07-decisoes.md`: borrachinha do encaixe; estilo Swift descartado.
 
 ## 2026-12-21 — Spectre rev. M: casca em gota
 

@@ -177,8 +177,8 @@
      "node": "estrutura/casco",
      "center_mm": [
       0,
-      7.965,
-      47.754
+      -9,
+      29.266
      ],
      "component": "components/casco.step"
     }
@@ -187,59 +187,19 @@
     {
      "node": "estrutura/faixa_magenta",
      "center_mm": [
-      -28.621,
-      -6.171,
-      46.674
+      -29.55,
+      4.36,
+      29.696
      ]
     }
    ],
    "EST-13": [
     {
-     "node": "estrutura/calcos_eva/calco_1",
+     "node": "estrutura/borracha_bateria",
      "center_mm": [
       0,
-      -38,
-      81.162
-     ]
-    },
-    {
-     "node": "estrutura/calcos_eva/calco_2",
-     "center_mm": [
-      0,
-      21,
-      79.458
-     ]
-    },
-    {
-     "node": "estrutura/calcos_eva/calco_3",
-     "center_mm": [
-      -22.471,
-      -40,
-      58
-     ]
-    },
-    {
-     "node": "estrutura/calcos_eva/calco_4",
-     "center_mm": [
-      -26.662,
-      23,
-      58
-     ]
-    },
-    {
-     "node": "estrutura/calcos_eva/calco_5",
-     "center_mm": [
-      22.471,
-      -40,
-      58
-     ]
-    },
-    {
-     "node": "estrutura/calcos_eva/calco_6",
-     "center_mm": [
-      26.662,
-      23,
-      58
+      -8.5,
+      44.417
      ]
     }
    ],
@@ -456,8 +416,8 @@
      "node": "eletronica/gps",
      "center_mm": [
       0,
-      -30,
-      87.048
+      -57,
+      48.865
      ]
     }
    ],
@@ -493,7 +453,7 @@
   "unmodeled": {
    "ELE-12": "Receptor ELRS ainda não escolhido; massa somada como HIPÓTESE (25 g com fios e parafusos) no centro do corpo.",
    "ELE-13": "Flats prolongadores das câmeras (~2 a 4 cm), da frente da placa do celular ao nariz, pelo vão central entre os espaçadores da frente.",
-   "BAT-02": "Velcro antiderrapante embaixo da bateria; a bateria fica presa pela casca parafusada e pelos calços de EVA (EST-13).",
+   "BAT-02": "Velcro no comprido por cima da bateria, preso nas 2 fendas da casca (na frente e atrás da bateria, fora da placa do celular); velcro antiderrapante embaixo da bateria.",
    "FER-02": "Parafusos e porcas de pressão do JeNo: representados pelos furos.",
    "FER-03": "Amortecedores e parafusos da pilha: furação 30,5 x 30,5 da placa do meio.",
    "FER-04": "Parafusos dos motores: furação 16 x 16 dos braços.",
@@ -1051,9 +1011,9 @@
     "max_mm": 50
    },
    {
-    "id": "calcos-bateria",
+    "id": "borracha-bateria",
     "nodes": [
-     "estrutura/calcos_eva",
+     "estrutura/borracha_bateria",
      "bateria/bateria"
     ],
     "min_mm": 0.1,

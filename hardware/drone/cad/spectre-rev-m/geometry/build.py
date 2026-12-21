@@ -9,9 +9,9 @@ Mudanças (ver handoff.md):
   4. bandeja de TPU com grades nas laterais para a placa do celular, presa nos espaçadores laterais;
   5. berço do EU2 na furação traseira do JeNo, plaquinha do USB por cima, cauda de TPU com as antenas nos espaçadores de trás;
   6. nariz arredondado (contorno da Kenko + principal) com borda em pétala que não entra na imagem e quilha embaixo;
-  7. casco de fibra de vidro em gota contínua (estilo Swift) da ponta das câmeras até a traseira, com a bateria e o nariz
-     por dentro e janela na ponta no plano da frente das lentes; guelras diagonais na saia, fendas de ar na testa;
-     parafusado nos 6 espaçadores (furos de acesso da chave) e segurando a bateria; faixa magenta; GPS em cima;
+  7. casco de fibra de vidro em gota lisa e baixa sobre o corpo, com encaixe da bateria (que apoia na placa de cima e
+     sai por cima), guelras diagonais na saia, preso nos parafusos de cima dos 6 espaçadores; velcro no comprido preso
+     em fendas na frente e atrás da bateria; faixa magenta só do lado esquerdo; GPS em cima da casca;
   8. grade de TPU no nariz fechando a frente do corpo por baixo da placa de cima, com fendas de ar e passagem dos flats.
 Rebaixos e gravações das placas modificadas não são modelados (massa um pouco maior que a real).
 
@@ -101,7 +101,7 @@ FOV_GA_DIAG = 150.0                            # grande-angular de 115° com a K
 _h = FOV_GA_DIAG / 2 * 16 / math.hypot(16, 9)
 FOV_GA = (2 * _h, 2 * FOV_GA_DIAG / 2 * 9 / math.hypot(16, 9))   # equidistante: ~131 x 74
 
-DENS = {"carbono": 1.6, "petg": 1.27, "aluminio": 2.7, "tpu": 1.21, "fibra": 1.7, "eva": 0.15, "tinta": 1.3}   # fibra de vidro laminada à mão (ESTIMATIVA)
+DENS = {"carbono": 1.6, "petg": 1.27, "aluminio": 2.7, "tpu": 1.21, "fibra": 1.7, "borracha": 1.2}   # fibra de vidro laminada à mão (ESTIMATIVA)
 PRETO, CINZA = (0.13, 0.13, 0.14), (0.24, 0.24, 0.26)
 AZUL_TPU = (0.07, 0.17, 0.42)                  # cor do TPU escolhida pelo autor (21/12): azul-escuro; carbono preto
 
@@ -386,47 +386,53 @@ def cauda():
 
 
 # ------------------------------------------------------------------ casco de fibra de vidro (estudo)
-# Gota contínua da ponta das câmeras até a traseira, no estilo do Swift (fotos de referência do autor, 21/12):
-# bateria e nariz por dentro; janela na ponta, no plano da frente das lentes; parafusada nos 6 espaçadores
-# (para trocar a bateria, tira a casca). Fibra laminada sobre molde de papelão; só sai para fabricação depois
-# do teste de calor com o molde.
+# Gota lisa e baixa sobre o corpo, no estilo da foto escolhida pelo autor (21/12), com encaixe da bateria:
+# a bateria apoia na placa de cima e sobe para fora; a casca cobre placa do celular, controladora e traseira.
+# Fibra laminada sobre molde de papelão; só sai para fabricação depois do teste de calor com o molde.
 from scipy.interpolate import PchipInterpolator
 
 CASCO_ESP = 0.8                     # 3 camadas de tecido fino (HIPÓTESE)
-CASCO_Z0 = Z_TOPO + 0.2             # pés da casca, 0,2 mm acima da placa de cima
+CASCO_Z0 = Z_TOPO + 0.2             # abas e pés da casca, 0,2 mm acima da placa de cima
 SAIA_Z0 = 10.0                      # saia começa 1,5 mm acima da placa do meio
-Z_PAREDE = Z_TOPO + 0.7             # a parede fica reta pelo menos até aqui (passa da placa de cima)
-CASCO_FRENTE, CASCO_TRAS = 95.0, -58.0     # a frente é cortada depois no plano da frente das lentes
+Z_PAREDE = Z_TOPO + 0.7             # a parede fica reta até aqui (passa da placa de cima); o ombro começa acima
+CASCO_FRENTE, CASCO_TRAS = 44.5, -62.0
 # meia largura (planta) e altura do topo ao longo de y; folga das hélices conferida no plugin
-_LARG = [(CASCO_TRAS, 21.0), (-50.0, 22.5), (-46.0, 23.8), (-38.0, 27.0), (-30.0, 31.0), (-20.0, 36.0), (-10.0, 39.0),
-         (-3.0, 39.5), (8.0, 39.0), (20.0, 36.0), (30.0, 31.0), (38.0, 27.0), (44.0, 24.0), (50.0, 23.3),
-         (54.0, 22.6), (56.0, 21.8), (60.0, 20.2), (66.0, 19.2), (72.0, 18.2), (80.0, 17.6), (CASCO_FRENTE, 17.6)]
-_TOPO = [(CASCO_TRAS, 60.0), (-52.0, 77.0), (-47.0, 87.0), (-30.0, 86.0), (0.0, 85.0), (20.0, 84.5), (29.0, 84.0),
-         (36.0, 81.0), (44.0, 75.0), (52.0, 68.0), (60.0, 64.0), (68.0, 62.0), (76.0, 60.5), (CASCO_FRENTE, 59.0)]
+_LARG = [(CASCO_TRAS, 19.0), (-54.0, 21.0), (-46.0, 23.5), (-38.0, 27.0), (-30.0, 31.0), (-20.0, 36.0), (-10.0, 39.0),
+         (-3.0, 39.5), (8.0, 39.0), (20.0, 36.0), (30.0, 31.0), (38.0, 27.0), (CASCO_FRENTE, 21.5)]
+_TOPO = [(CASCO_TRAS, 44.0), (-54.0, 46.0), (-46.0, 47.0), (-30.0, 49.5), (-10.0, 51.0), (10.0, 51.0), (28.0, 49.0),
+         (38.0, 47.0), (CASCO_FRENTE, 45.0)]
 LARG = PchipInterpolator(*zip(*_LARG))
 TOPO = PchipInterpolator(*zip(*_TOPO))
-BAT_Y_CASCO = -8.5                  # bateria fixa (CG centrado com ~0,5 mm de diferença)
-JANELA_RECUO = 0.6                  # a casca termina 0,6 mm atrás do plano da frente das lentes (fora da imagem)
+BAT_Y_CASCO = -8.5                  # encaixe da bateria (CG centrado com ~0,5 mm de diferença)
+FOLGA_BAT = 1.8                     # folga do encaixe; a borracha da borda fecha até 0,3 mm da bateria
+FOLGA_BORRACHA = 0.3
+BORRACHA_FUNDO = 3.0                # a borracha desce 3 mm por baixo da pele da casca, na borda do encaixe
+ALCA_Y = (38.5, -50.5)              # fendas do velcro no comprido: na frente e atrás da bateria, fora da placa do celular
 GUELRAS_Y, GUELRA, GUELRA_INCL = [-26.0, -16.0, -6.0, 4.0, 14.0, 24.0], (3.0, 18.0), 35.0
-FENDAS_TESTA = [66.0, 70.0, 74.0, 78.0]   # z das fendas de entrada de ar na testa (entre a bateria e o nariz)
-ACESSO_D = 7.0                      # furos de acesso da chave sobre os parafusos que ficam por dentro
-GPS_Y = -30.0
+GPS_Y = -57.0
 
 
 def secao_gota(y, desloca=0.0):
-    """Perfil no plano XZ em y: parede reta, ombro arredondado e topo em arco grande (só retas e arcos)."""
+    """Perfil no plano XZ em y: parede reta da saia, ombro arredondado e topo em arco grande (liso, sem vinco).
+    Só retas e arcos: as camadas de dentro e de fora saem por deslocamento 2D, sem faces coincidentes."""
     pl = bd.Plane(origin=(0, y, 0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))     # x local = X, y local = Z
     w, t = float(LARG(y)), float(TOPO(y))
     zb = SAIA_Z0 - 3.0
-    zo = max(Z_PAREDE + 2.0, t - 0.2 * w)                      # canto do ombro
-    r_o = min(12.0, 0.45 * w, 0.9 * (zo - Z_PAREDE))
+    r_o = min(8.0, 0.35 * w, 0.6 * (t - Z_PAREDE))
+    zo = Z_PAREDE + r_o
+    for _ in range(6):                                          # canto tal que o arco do ombro comece em Z_PAREDE
+        sobe = t - zo
+        lado = math.hypot(w, sobe)
+        t_o = r_o * math.tan(math.acos(sobe / lado) / 2)
+        zo = Z_PAREDE + t_o
     sobe = t - zo
     lado = math.hypot(w, sobe)
-    t_o = r_o * math.tan(math.acos(sobe / lado) / 2)
-    r_t = (lado - t_o - 0.5) * w / sobe
     f = bd.Face(bd.Wire.make_polygon([(w, zb), (w, zo), (0, t), (-w, zo), (-w, zb)], close=True))
-    f = f.fillet_2d(r_o, [v for v in f.vertices() if abs(v.Y - zo) < 1e-6])
-    f = f.fillet_2d(r_t, [v for v in f.vertices() if abs(v.Y - t) < 1e-6])
+    r_t = (lado - t_o - 0.5) * w / sobe                         # arco do topo que consome o resto do telhado
+    ombros = [v for v in f.vertices() if abs(v.Y - zo) < 1e-6]
+    topo = [v for v in f.vertices() if abs(v.Y - t) < 1e-6]
+    f = f.fillet_2d(r_o, ombros)
+    f = f.fillet_2d(r_t, topo)
     if desloca:
         f = bd.offset(f, amount=desloca, kind=bd.Kind.INTERSECTION).faces()[0]
     return pl * f.outer_wire()
@@ -437,30 +443,32 @@ def loft_gota(desloca=0.0, y0=CASCO_TRAS, y1=CASCO_FRENTE, passo=3.0):
     return bd.Solid.make_loft([secao_gota(y0 + (y1 - y0) * k / n, desloca) for k in range(n + 1)], ruled=True)
 
 
-def alem_da_janela():
-    """Tudo à frente do plano da frente das lentes (recuado JANELA_RECUO): a casca não passa daí."""
-    return no_nariz(bd.Pos(0, Y_FRENTE - JANELA_RECUO + 150, 0) * bd.Box(400, 300, 400))
+def bolsa_bateria():
+    return bd.Pos(0, BAT_Y_CASCO, CASCO_Z0 - 0.5 + 30) * bd.Box(BATERIA[0] + 2 * FOLGA_BAT, BATERIA[1] + 2 * FOLGA_BAT, 60)
 
 
 def casco():
-    abaixo = bd.Pos(0, 0, SAIA_Z0 - 25) * bd.Box(200, 400, 50)
-    s = loft_gota() - loft_gota(-CASCO_ESP, CASCO_TRAS - 2.0, CASCO_FRENTE + 2.0) - abaixo - alem_da_janela()
-    # pés nos parafusos de cima dos 6 espaçadores (os de trás ficam fora da casca, ligados por aba e travessa)
+    abaixo = bd.Pos(0, 0, SAIA_Z0 - 25) * bd.Box(200, 300, 50)
+    s = loft_gota() - loft_gota(-CASCO_ESP, CASCO_TRAS + 1.5, CASCO_FRENTE - 1.5) - abaixo
+    # frente e trás abertas por baixo da placa de cima (a casca entra por cima; a frente é fechada pela grade do nariz)
+    for y, w in ((CASCO_FRENTE, float(LARG(CASCO_FRENTE))), (CASCO_TRAS, float(LARG(CASCO_TRAS)))):
+        s = s - bd.Pos(0, y, CASCO_Z0 / 2) * bd.Box(2 * (w - CASCO_ESP), 5.0, CASCO_Z0)
+    s = s - bolsa_bateria()
+    # pés e abas nos parafusos de cima dos 6 espaçadores
     pe = lambda x, y: bd.Pos(x, y, CASCO_Z0 + CASCO_ESP / 2) * bd.Cylinder(5.0, CASCO_ESP)
     barra = lambda x0, x1, y0, y1: bd.Pos((x0 + x1) / 2, (y0 + y1) / 2, CASCO_Z0 + CASCO_ESP / 2) * bd.Box(abs(x1 - x0), abs(y1 - y0), CASCO_ESP)
-    for x, y in ESP_LATERAL + ESP_FRENTE:
+    for x, y in ESP_LATERAL:
         sx = 1 if x > 0 else -1
         s = s + pe(x, y) + barra(x, sx * (float(LARG(y)) - CASCO_ESP / 2), y - 3.0, y + 3.0)
+    for x, y in ESP_FRENTE:
+        s = s + pe(x, y) + barra(x - 3.0, x + 3.0, CASCO_FRENTE - 1.0, y)
     for x, y in ESP_TRAS:
-        sx = 1 if x > 0 else -1                            # aba até dentro da boca de trás e travessa até a parede
-        s = s + pe(x, y) + barra(x - 3.0, x + 3.0, y, CASCO_TRAS + 6.0) + barra(x, sx * (float(LARG(CASCO_TRAS + 4.0)) - CASCO_ESP / 2), CASCO_TRAS + 2.0, CASCO_TRAS + 6.0)
+        s = s + pe(x, y) + barra(x - 3.0, x + 3.0, y, CASCO_TRAS + 1.0)
     for x, y in ESPACADORES:
         s = s - bd.Pos(x, y, CASCO_Z0) * bd.Cylinder(M3 / 2 + 0.1, 10)
-    for x, y in ESP_LATERAL + ESP_FRENTE:                  # furos de acesso da chave
-        s = s - bd.Pos(x, y, CASCO_Z0 + 2.0 + 50) * bd.Cylinder(ACESSO_D / 2, 100)
-    # fendas de entrada de ar na testa e guelras diagonais na saia
-    for z in FENDAS_TESTA:
-        s = s - bd.Pos(0, 41.0, z) * bd.Box(20.0, 14.0, 2.4)
+    # fendas do velcro (no comprido, presas na frente e atrás da bateria) e guelras diagonais na saia
+    for y in ALCA_Y:
+        s = s - bd.Pos(0, y, 60) * bd.Box(22.0, 3.5, 40)
     for sx in (-1, 1):
         for y in GUELRAS_Y:
             s = s - bd.Pos(sx * 36.0, y, 23.0) * bd.Rot(GUELRA_INCL, 0, 0) * bd.Box(16.0, GUELRA[0], GUELRA[1])
@@ -472,36 +480,23 @@ MAGENTA = (0.9, 0.1, 0.55)
 
 def faixa_magenta():
     """Detalhe assimétrico: faixa diagonal de 7 mm só do lado esquerdo, entre duas guelras (pintura ou vinil; 0,3 mm no CAD)."""
-    camada = loft_gota(0.3, CASCO_TRAS - 0.5, CASCO_FRENTE) - loft_gota()
-    faixa = bd.Pos(-25.0, 9.0, 23.0) * bd.Rot(GUELRA_INCL, 0, 0) * bd.Box(50.0, 7.0, 140.0)
-    s = (camada & faixa) - bd.Pos(0, 0, SAIA_Z0 + 1.0 - 25) * bd.Box(200, 400, 50)
+    camada = loft_gota(0.3, CASCO_TRAS - 0.5, CASCO_FRENTE + 0.5) - loft_gota()
+    faixa = bd.Pos(-25.0, 9.0, 23.0) * bd.Rot(GUELRA_INCL, 0, 0) * bd.Box(50.0, 7.0, 90.0)
+    s = (camada & faixa) - bolsa_bateria() - bd.Pos(0, 0, SAIA_Z0 + 1.0 - 25) * bd.Box(200, 300, 50)
     return rotulo(solido_unico(s, "faixa_magenta"), "faixa_magenta", MAGENTA)
 
 
-def calcos():
-    """Calços de borracha EVA colados por dentro da casca: 2 no teto (apertam a bateria contra a placa quando a casca é
-    parafusada) e 4 nas laterais, perto das pontas da bateria. No CAD ficam a 0,3 mm da bateria; na peça real, cortar
-    ~1 mm mais grossos para ficarem pré-apertados."""
-    dentro = loft_gota(-CASCO_ESP, CASCO_TRAS - 2.0, CASCO_FRENTE + 2.0)
-    bx, by, bz = BATERIA[0] / 2, BATERIA[1] / 2, Z_TOPO + BATERIA[2]
-    folga = 0.3
-    regioes = [bd.Pos(0, BAT_Y_CASCO + sy * (by - 8.0), bz + folga + 25) * bd.Box(24.0, 10.0, 50) for sy in (-1, 1)]
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            regioes.append(bd.Pos(sx * (bx + folga + 15), BAT_Y_CASCO + sy * (by - 6.0), Z_TOPO + 20.0) * bd.Box(30.0, 8.0, 24.0))
-    pecas = [solido_unico(r & dentro, "calço") for r in regioes]
-    filhos = []
-    for k, p in enumerate(pecas, start=1):
-        f = bd.Solid(p.wrapped)
-        f.label, f.color = f"calco_{k}", bd.Color(0.15, 0.15, 0.15)
-        filhos.append(f)
-    c = bd.Compound(children=filhos, label="calcos_eva")
-    c.color = bd.Color(0.15, 0.15, 0.15)
-    return c
+def borracha_bateria():
+    """Borrachinha na borda do encaixe da bateria (ideia do autor): tira de borracha colada no corte da casca, em volta
+    da bateria, para ela não ficar solta e não bater na fibra. No CAD fica a 0,3 mm da bateria."""
+    anel = (bd.Pos(0, BAT_Y_CASCO, 60) * bd.Box(BATERIA[0] + 2 * FOLGA_BAT, BATERIA[1] + 2 * FOLGA_BAT, 120)
+            - bd.Pos(0, BAT_Y_CASCO, 60) * bd.Box(BATERIA[0] + 2 * FOLGA_BORRACHA, BATERIA[1] + 2 * FOLGA_BORRACHA, 130))
+    faixa = loft_gota() - loft_gota(-BORRACHA_FUNDO, BAT_Y_CASCO - 45.0, BAT_Y_CASCO + 45.0)
+    faixa = faixa - bd.Pos(0, 0, CASCO_Z0 - 50) * bd.Box(200, 300, 100)   # só a borda de cima, não o fundo da gota
+    return rotulo(solido_unico(anel & faixa, "borracha_bateria"), "borracha_bateria", (0.12, 0.12, 0.12))
 
 
-# GPS num calço, no ponto mais alto da casca embaixo dele (medido na própria gota, não na curva do topo)
-Z_CASCO_TOPO = (loft_gota() & bd.Pos(0, GPS_Y, 50) * bd.Box(GPS[0], GPS[1], 100)).bounding_box().max.Z
+Z_CASCO_TOPO = max(float(TOPO(GPS_Y + d)) for d in (-6.0, 0.0, 6.0))   # GPS num calço, no ponto mais alto embaixo dele
 
 
 # ------------------------------------------------------------------ montagem
@@ -509,7 +504,7 @@ bracos = [rotulo(SOL[i], f"braco_{k}", PRETO) for k, i in enumerate(IDX["bracos"
 placa_baixo = rotulo(placa_modificada(18, 0.0, -2.5, 2.5, "placa_baixo"), "placa_baixo", PRETO)
 placa_cima = rotulo(placa_modificada(19, Z_SUP_JENO, Z_SUP, ESP_SUP, "placa_cima"), "placa_cima", PRETO)
 estrutura = [placa_baixo, rotulo(SOL[0], "placa_meio", PRETO), rotulo(SOL[1], "chave", PRETO), *bracos, placa_cima,
-             nariz(), bandeja(), *apoios_bandeja(), berco_eu2(), cauda(), casco(), faixa_magenta(), calcos()]
+             nariz(), bandeja(), *apoios_bandeja(), berco_eu2(), cauda(), casco(), faixa_magenta(), borracha_bateria()]
 ferragens = [tubo(f"espacador_{i}", x, y, 0.0, ALTURA, ESPACADOR_D / 2, M3 / 2 - 0.1, (0.75, 0.22, 0.2))
              for i, (x, y) in enumerate(ESPACADORES, start=1)]
 motores, helices = [], []
@@ -540,8 +535,8 @@ MASSAS = {"esc": 23.5, "controladora": 10.5, "placa_celular": 22.0, "camera_gran
 EXTRA = {"receptor ELRS, fios, parafusos e cinta (HIPÓTESE)": (25.0, (0.0, 0.0, 15.0))}
 M_BAT = 211.0
 material = {**{s.label: "carbono" for s in estrutura}, "nariz": "tpu", "bandeja": "tpu", "apoio_bandeja_1": "tpu",
-            "apoio_bandeja_2": "tpu", "berco_eu2": "petg", "cauda": "tpu", "casco": "fibra", "faixa_magenta": "tinta",
-            "calcos_eva": "eva"}
+            "apoio_bandeja_2": "tpu", "berco_eu2": "petg", "cauda": "tpu", "casco": "fibra",
+            "borracha_bateria": "borracha"}
 pecas = {s.label: s for s in estrutura}
 massa_estr = {n: round(pecas[n].volume / 1000 * DENS[m], 2) for n, m in material.items()}
 itens = [(massa_estr[n], pecas[n].center(bd.CenterOf.MASS)) for n in massa_estr]
@@ -553,7 +548,7 @@ m_sem = sum(m for m, _ in itens)
 y_sem = sum(m * c.Y for m, c in itens) / m_sem
 # bateria onde centra o CG em y (motores centrados em y = 0), limitada pela placa de cima e pelo GPS
 y_bat = -m_sem * y_sem / M_BAT
-y_min = y_max = BAT_Y_CASCO                        # a bateria fica dentro da casca, presa pelos calços de EVA
+y_min = y_max = BAT_Y_CASCO                        # a bateria fica no encaixe da casca
 BAT_Y = round(min(max(y_bat, y_min), y_max), 1)
 bateria = [caixa("bateria", *BATERIA, 0, BAT_Y, Z_TOPO, (0.8, 0.1, 0.2))]
 itens.append((M_BAT, bateria[0].center(bd.CenterOf.BOUNDING_BOX)))
@@ -661,7 +656,7 @@ PASSAGEM_AR = {"nivel": "ESTIMATIVA pelas aberturas desenhadas",
                "abertura_de_tras_da_bandeja": round(28.0 * (Z_CEL + CELULAR[2] + 1.5 - Z_CEL), 1),
                "grade_da_frente_do_corpo": round(4 * 30.0 * 2.4 + 24.0 * 5.5, 1),
                "guelras_do_casco_por_lado": round(len(GUELRAS_Y) * GUELRA[0] * GUELRA[1], 1),
-               "fendas_da_testa_do_casco": round(len(FENDAS_TESTA) * 20.0 * 2.4, 1)}
+               "saida_de_tras_por_baixo_da_placa": round(2 * (float(LARG(CASCO_TRAS)) - CASCO_ESP) * (Z_SUP - SAIA_Z0), 1)}
 tens_m, flecha_m = viga([51.3, ESP_LATERAL[0][1], -69.3], ESP_SUP)
 tens_j, flecha_j = viga([51.3, 26.6, -26.6, -69.3], ESP_SUP_JENO)
 
@@ -693,8 +688,4 @@ for grupo in assembly.children:
         b = s.bounding_box()
         centros[f"{grupo.label}/{s.label}"] = [round((b.min.X + b.max.X) / 2, 3), round((b.min.Y + b.max.Y) / 2, 3),
                                               round((b.min.Z + b.max.Z) / 2, 3)]
-        for f in (s.children if isinstance(s, bd.Compound) and s.label == "calcos_eva" else []):
-            b = f.bounding_box()
-            centros[f"{grupo.label}/{s.label}/{f.label}"] = [round((b.min.X + b.max.X) / 2, 3), round((b.min.Y + b.max.Y) / 2, 3),
-                                                            round((b.min.Z + b.max.Z) / 2, 3)]
 print(json.dumps(centros))
