@@ -56,7 +56,9 @@ Roteiro para o dia em que o celular chegar. Copie os resultados para um registro
    - Posição de cada furo de parafuso da placa e das tampinhas que seguram os conectores flat, com a régua na foto. A bandeja da rev. M do frame copia esses furos.
    - **Câmara de vapor:** ver se ela sai solta da moldura do meio ou se faz parte dela. Pelas fotos de uma desmontagem, parece fazer parte (HIPÓTESE). Não cortar a moldura.
 5. **Medidas das câmeras:**
-   - largura, altura e profundidade de cada módulo;
+   - **qual é a grande-angular:** com o app de câmera aberto em 0,6x, tampar uma lente de cada vez com o dedo e ver qual escurece a imagem (nas fotos há duas pequenas, de ~11 × 11 e ~9 × 9 mm);
+   - largura, altura e profundidade de cada módulo, **com e sem o ressalto da lente** (o CAD usa 22 × 20 × 8 mm na principal e 11 × 11 × 6 mm na grande-angular; as profundidades são HIPÓTESE);
+   - distância do centro da lente até as bordas do módulo (o nariz centra a lente pela caixa do módulo);
    - comprimento do flat original até o conector.
 6. **Pesos** (balança de cozinha, se tiver):
    - placa principal;
