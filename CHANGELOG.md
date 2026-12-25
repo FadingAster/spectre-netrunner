@@ -1,5 +1,174 @@
 # Changelog
 
+## 2026-12-25 — Spectre: a placa do celular no frame Apex 5"
+
+- Estudo de CAD em `hardware/drone/cad/spectre-apex5-estudo/`: frame medido por fotos, placa do Xiaomi 12 Pro atravessada entre as colunas e placa de cima mais alta, com lugar para o dissipador. Não é desenho de corte. Resultados em `docs/01-drone.md`, decisões em `docs/07-decisoes.md` e página inicial atualizada.
+- `docs/03-video.md`: a câmara de vapor do celular é uma peça separada, mas não cabe nesse encaixe.
+- Página inicial: corrigida a linha da placa SSC30KQ + IMX335, que repetia trechos.
+- Leitor de documentos do site: mostra as imagens dos Markdown; antes apareciam só como link.
+
+## 2026-12-25 — NETRUNNER: estudo de óculos FPV próprio
+
+- Estudo de CAD em `hardware/netrunner/cad/oculos-fpv-estudo/`: uma tela HDMI de 5,5", lentes com foco ajustável e rosto no contorno da espuma do DJI Goggles 2. Não é desenho de fabricação.
+- Custo com uma e com duas telas em `docs/05-inventario-orcamento.md`. O autor descartou o celular como tela. Nada comprado.
+
+## 2026-12-25 — NETRUNNER: estudo de preço de óculos FPV
+
+- Comparação entre fazer e comprar um óculos ligado ao computador da estação, em `docs/05-inventario-orcamento.md`. Inclui a regra da ICA 100-40 sobre observador. Nada escolhido nem comprado.
+
+## 2026-12-25 — Spectre: de 4" para 5" com frame pronto
+
+- O autor voltou o Spectre para 5" de 6S, com frame pronto Apex 5" como proposta. Peças e estimativas em `docs/01-drone.md`, orçamento em `docs/05-inventario-orcamento.md`, decisão em `docs/07-decisoes.md` e página inicial atualizada. O 4" fica como histórico. Nada comprado.
+- Página inicial: desembolso em peças atualizado com a compra de 24/12/2026.
+
+## 2026-12-24 — Rádio de vídeo: EU2 nas duas pontas
+
+- Registrada a compra de 24/12/2026: dois EU2, antenas, dissipadores e analógicos do controle (`docs/05-inventario-orcamento.md`).
+- O autor confirmou o BL-M8812EU2 no Spectre e na NETRUNNER. Comparação com o RTL8812AU em `docs/03-video.md`, decisão em `docs/07-decisoes.md` e página inicial atualizada.
+
+## 2026-12-24 — Spectre: de 5" para 4"
+
+- O autor escolheu 4" com bateria 6S de 850 mAh no lugar do 5". Decisão em `docs/07-decisoes.md`, peças e estimativas em `docs/01-drone.md`, orçamento em `docs/05-inventario-orcamento.md` e página inicial atualizada. O 5" (rev. M) fica como histórico.
+- Estudo de CAD em `hardware/drone/cad/spectre-4pol-estudo/`: JeNo 3/3,5" com braços mais longos e a placa do Xiaomi 12 Pro na bandeja. 198 verificações aprovadas. Não é desenho de corte.
+- Mesmo estudo, a pedido do autor: bateria deitada, três velcros e cauda pequena em gota no lugar da caixa de trás.
+
+## 2026-12-24 — FH8810: mapa do controle pan/tilt
+
+- Identificados no JavaScript da interface do próprio firmware os comandos PTZ de movimento, parada, velocidade e consulta de suporte. Documentados em `docs/04-fh8810-lab.md` e resumidos no site. Análise offline, sem requisições à câmera ou testes dos motores.
+
+## 2026-12-23 — Spectre: gravação em pedaços e pós-edição com dois giroscópios
+
+- App: a gravação comandada pela estação passou a ser em pedaços de ~10 s, para uma queda de energia só levar o último. Ela também passou a salvar os horários dos quadros e os dados da câmera, a usar o melhor vídeo que a câmera sustenta e a avisar quando para sozinha (`falha=`). Testado no PC (`teste/pedacos-teste.sh`) e no Motorola.
+- App: religa sozinho o vídeo e a gravação que caírem, trava o foco da câmera de filmar e ganhou o "modo drone" (abre ao ligar o celular), desligado de fábrica. Decisões testadas no PC (`teste/sozinho-teste.sh`); falta rodar num celular.
+- App: botão "Filmar anotando o movimento", com `*-camera.txt`. Provado no Motorola antes da mudança para pedaços.
+- PC: `software/spectre-pos/`, programa de edição. `pos.mjs copiar` traz as gravações com conferência e cria cópias leves; `pos.mjs gerar` tira o tremor só do trecho pedido e entrega deitado e em pé. Compara os giroscópios do celular e da controladora usando a imagem como juiz, escolhe o melhor em cada segundo, tira o tremor pelo Gyroflow 1.7.1 e junta os pedaços da gravação. No vídeo do Motorola, com defeitos inventados nos dois giroscópios, a escolha por segundo tirou 26% do tremor e a média, 12%. Os dados da controladora são simulados.
+- Achado: quando a câmera passa rente a algo, a correção pelo giroscópio pode piorar o vídeo. O programa mede o resultado e, nesse caso, entrega o trecho como foi gravado.
+- App: grava o som do microfone em arquivo separado e toca no alto-falante a voz da estação (`comandos.mjs`, tecla v; frases gravadas com `pc/voz.mjs`). PC: `pos.mjs gerar --som` junta. Provado no Motorola pelo Wi-Fi: ~0,16 s de atraso na voz, e palmas com som e imagem no mesmo quadro (`docs/09`).
+- App e estação: foco, qualidade e volume mudam pela estação (`comandos.mjs`, teclas f, k, + e -, ou `--ajustar`), com confirmação do celular. Provado no Motorola pelo Wi-Fi; teste em `teste/ajustes-teste.sh`.
+- Estação: acha o celular sozinha quando o endereço dele muda no Wi-Fi. App: cor da câmera de filmar automática ou travada pela estação, e limite de borrão, que o Motorola não aceita e falta ver no 12 Pro.
+- Estação: a página do vídeo virou a tela da estação, com gravação, ajustes, voz, números e avisos na mesma janela (`receber.ps1`; `-SoVideo` abre sem ela). Usada com o Motorola; não atrasa a imagem (`docs/09`). A tecla F passou a ser foco e a tela cheia, F11.
+- App e estação: começar e parar o vídeo de pilotar, quadros por segundo, formato e reiniciar o app pela estação, para o celular poder ficar sem tela. Uma troca que não dá imagem volta sozinha ao que funcionava. Provado no Motorola em 24/12/2026; testes em `teste/sozinho-teste.sh` e `teste/estacao-ponta.test.mjs`.
+- App: corrigida a volta da gravação depois de o app cair ou reiniciar; antes ele desistia calado (`docs/09`).
+- Estação: lê os dados do drone no formato do ELRS (bateria, sinal, posição e modo) e avisa bateria baixa e controle sem sinal. Só com um voo simulado por enquanto (`receber.ps1 -Elrs simulado`).
+- Receptor: corrigida a imagem congelada quando o app recomeçava o vídeo com LTR. O formato passou a ser descoberto pelo próprio vídeo.
+- `teste/tela-atraso.mjs`: compara a página com e sem a tela da estação; o medidor acha a janela pelo começo do título.
+- App: proteção contra calor. Diminui a filmagem e depois a qualidade do vídeo de pilotar antes de parar qualquer coisa; provada no Motorola com calor simulado.
+- App, estação e `pos.mjs listar` mostram os quadros que a câmera deixou de entregar, e o app anota o que acontecia em cada perda. A troca de arquivo foi descartada como causa (`docs/09`).
+- Achados no Motorola: o foco travado não procura, mas "longe" perde detalhe a ~3 m; apito forte no alto-falante borra a imagem e a fala, não (`docs/09`).
+- Provado no Motorola: cópia pelo cabo, gravação em pedaços junto com o vídeo de pilotar e app morto à força no meio da gravação.
+- Falta: voz pelo rádio e contra o barulho das hélices, e leitura do `.bbl`.
+
+## 2026-12-23 — Spectre: WFB-ng com ar simulado, sem a placa de rádio
+
+- App: `wfb:<IP do PC>` no campo do IP passa o vídeo pelo WFB-ng e pelo Wi-Fi comum, com chave só de teste. Opção `mbps=N`. O campo do IP só aceitava números, e por isso não dava para digitar `radio`; corrigido.
+- PC: `receber.ps1 -Ltr -Ar "50m; 300m; 100m arvore"` recebe pela estação do WSL com o ar simulado (`radio/estacao`, `pc/ar.mjs`), mostra a cena na tela e resume cada uma.
+- Achado: 120 fps a 12 Mbps não cabem em MCS 3. Pelo WFB-ng, o padrão passou a 8 Mbps.
+- Teste: `radio/teste/ar-teste.sh`. Resultados do Motorola e limites da simulação em `docs/09`.
+
+## 2026-12-23 — Spectre: alternativas de plataforma de vídeo
+
+- Pesquisa documentada em `docs/03`: Sony Xperia 1 IV/5 IV e 5 V, RK3588S (Radxa CM5 e Khadas Edge2) e Waybeam para SoCs de câmera. Candidatos de estudo com fontes externas, sem validação física.
+- Tabela de alternativas de câmera e SoC no site atualizada.
+- Localizado o driver S5KJN1 no kernel da Rockchip para o estudo de reaproveitamento das câmeras do Xiaomi; integração física, IMX707 e modos de alta velocidade pendentes.
+
+## 2026-12-23 — Spectre: LTR em H.265, tela no Edge e estação reiniciada
+
+- App: `H265.java` lê as referências do H.265; a opção `ltr` vale para os dois formatos. `receber.mjs --hevc --ltr` deixou de ser recusado.
+- PC: `pc/visor.html`, página no Edge com WebCodecs, é a tela padrão do `receber.ps1` (~13 ms, como o visor, com engasgos ocasionais da placa de vídeo). `-Visor` usa o programa próprio e `-ComFFplay`, o ffplay; `-TelaCheia` saiu (tecla F).
+- SPC1 V: `chave=1` avisa que a estação não tem nenhum quadro. Antes, uma estação reiniciada em voo não recuperava mais a imagem.
+- Testes: casos de H.265 no `ltr-teste.sh` (`FalsoHevc.java`), estação reiniciada e página no `visor-teste.sh`; os vídeos de teste são gerados antes, porque a carga reprovava casos bons.
+- Provado no Motorola: 2% de perda em H.265 recuperada sem quadro-chave, 1.327 de 1.327 quadros bons idênticos (`docs/09`).
+
+## 2026-12-23 — Spectre: receptor próprio (visor) no lugar do ffplay
+
+- PC: `pc/visor/visor.c` decodifica e mostra cada quadro na hora, em H.264 e H.265, com moldura vermelha quando a imagem para; `pc/visor.mjs` e `receber.mjs --visor` entregam os quadros e medem decodificar e desenhar. O `receber.ps1` usa o visor quando ele está compilado; `-ComFFplay` volta ao anterior.
+- `pc/ordem.mjs`: renumera os quadros entregues, para os bons não sumirem depois de uma perda. Conferido com vídeo real do Motorola.
+- App: horário do quadro sempre no relógio do sensor; antes, o atraso saía errado depois de o celular dormir. Aviso quando o atraso é impossível.
+- Medidos H.264 e H.265 no Motorola: empate no atraso (`docs/09`).
+- Testes: `teste/visor-teste.sh`; `teste/tela-atraso.mjs` com `pc/visor/medidor.c`, que mede até a troca da imagem no Windows; `ltr-teste.sh` com os contadores de 4 bits, inclusive o do Motorola.
+- Resultado no notebook: ~12 ms com o visor e ~130 ms com o ffplay (`docs/09`).
+- Tela cheia do visor refeita, porque travava em OpenGL; a correção ainda não rodou, pois o Controle de Aplicativo Inteligente do Windows bloqueou essa compilação. Quando o visor não abre, o receptor avisa e usa o ffplay.
+- `docs/03`: Raspberry Pi 5 e Rockchip como alternativas de processador de vídeo.
+
+## 2026-12-23 — Spectre: primeiras medidas num celular (Motorola Edge 70 Fusion)
+
+- LTR provado no codificador da Qualcomm: perdas de 2% recuperadas sem quadro-chave, com quadros idênticos ao original.
+- Faixas independentes medidas com e sem: pioraram o atraso e perderam metade dos quadros a 120 fps. Proposta de não adotar.
+- Outros ajustes medidos (`docs/09`): nenhum reduziu o atraso, e o driver recusa a entrega por fatias.
+- App: opção `cam=` e campo de opções sem correção automática do teclado. PC: `receber.mjs --salvar-tudo`. `docs/09` e `docs/07` com os resultados.
+
+## 2026-12-23 — Spectre: protótipo de faixas independentes (testado no PC)
+
+- App: opção `faixas=2` (até 4, desligada por padrão). `Cortador.java` corta a imagem na placa de vídeo; `Faixas.java` tem as contas, a junção e o despacho do retorno; `Transmissor.java` passa a ter um compressor, um RTP e um LTR por faixa.
+- PC: `receber.mjs --faixas` (`receber.ps1 -Faixas`), com o atraso "até a 1ª faixa" e uma janela por faixa; `pc/faixas.mjs`; opções de teste `--perda-faixa` e `--perda-depois`.
+- Teste novo `teste/faixas-teste.sh`. O corte e os compressores reais foram testados depois, no Motorola (acima).
+- `docs/09` e `docs/07`: seção e decisão das faixas.
+
+## 2026-12-23 — Spectre: recuperação de perdas por LTR e fatias (testado no PC, sem aparelho)
+
+- App: `H264.java` (lê referências e LTR no cabeçalho), `Ltr.java` (decide o que guardar e de onde recomeçar), mensagem `SPC1 V` em `Comandos.java`, número de quadro na extensão do RTP, opções `ltr`, `fatias=` e `decl=`.
+- PC: `pc/ltr.mjs` e `receber.mjs --ltr` (`receber.ps1 -Ltr -Perda`); `celular.ps1 parear` e `conectar` para instalar sem cabo.
+- Teste novo `teste/ltr-teste.sh`: compressor falso, perda nos dois sentidos, imagem conferida no ffmpeg.
+- `docs/03`: nomes das chaves da Qualcomm (QtiVideoExt) e limites de LTR e fatias lidos na ROM do 12 Pro. `docs/09`: seção do LTR.
+- Segunda verificação no driver e no firmware da ROM, com correções em `docs/03`: baixo atraso já ligado em CBR, ROI só em VBR, entrega por fatias sem comando conhecido. `decl=` deixou de reduzir a taxa de bits.
+
+## 2026-12-23 — Spectre: rádio WFB-ng do celular (testado no PC, sem aparelho)
+
+- `software/spectre-camera-teste/radio/`: biblioteca nativa `libspectreradio.so` (devourer + WFB-ng do PixelPilot, baixados em commits fixados por `baixar.sh`, fora do Git). Contém:
+  - o vídeo RTP com o bloco de FEC fechado no fim de cada quadro (`fonte_video.cpp`);
+  - o SPC1 em portas de rádio próprias (`enlace.cpp`);
+  - a ponte JNI (`spectre_radio.cpp`);
+  - a compilação com o NDK (`CMakeLists.txt`, `build-radio.sh`);
+  - a geração das chaves em `local/` (`chaves.sh`).
+- App: `RadioWfb.java` (modo "radio" no campo do IP), `Comandos` com resposta para endereço fixo, bibliotecas no APK (`build.sh`, `extractNativeLibs`).
+- Testes no PC:
+  - `radio/teste/wfb-teste.sh`: vídeo real; com 5% de perda, o atraso de 95% dos quadros cai de ~18 para ~0,9 ms ao fechar o bloco no quadro;
+  - `radio/teste/enlace-teste.sh`: o código do celular com um rádio falso; vídeo e SPC1 nos dois sentidos, com perda;
+  - `comandos-teste.sh`: aprovado de novo.
+- `docs/09`: seção do rádio. Correção do orçamento: fechar o bloco só custa quando há perda. Também atualizados `docs/03`, `06` e `07`.
+- `.gitignore`: saída das bibliotecas nativas e `*.so`.
+
+## 2026-12-22 — Spectre: sistema embarcado, orçamento de atraso e canal de comandos
+
+- Novo `docs/09-spectre-sistema-embarcado.md` (registrado no manifesto e na página inicial): reaproveitamento do Android (proposta), configuração do kernel lida da ROM (PREEMPT, HZ=250, sem assinatura de módulos, sem driver Realtek nem USB-serial), caminho do vídeo, orçamento de 30 e 15 ms, telemetria, USB e alimentação do EU2, energia e temperatura, operação sem tela, falhas, roteiro S0–S6 e dados pedidos ao Crabby.
+- Novo `scripts/spectre-atraso.mjs`: modelo do atraso ponta a ponta por etapa, em quatro cenários (ESTIMATIVA).
+- `software/spectre-camera-teste/`: canal de comandos SPC1 (`Comandos.java`, `pc/comandos.mjs`), gravação da câmera de filmar por comando no modo Wi-Fi e estado a cada 500 ms; teste `teste/comandos-teste.sh` (30% de perda, estação em Java e em Node). Compila; não rodou em aparelho.
+- `index.html`: meta e estimativa de atraso no §04, cartão do documento 09 e correção de uma linha corrompida na tabela de alternativas (SSC30KQ).
+- `docs/03-video.md`, `docs/06-roadmap-testes.md`, `docs/07-decisoes.md`: ponteiros, estado e decisões.
+- `docs/09`: respostas do Crabby sobre o bootloader (leitura do ABL, não conferida no aparelho): partida automática possível com o bootloader travado, limite de tensão da bateria, tela sem painel, `fastboot boot` destravado e verificação do vendor; três perguntas seguintes, também respondidas: `fastboot boot` usa a linha de comando da imagem (correção da tela sem gravar partição, com o aparelho desmontado), `off-mode-charge 0` liga direto, `uefilog` sem `save` só lê. NDK r29 conferido no WSL. `tests/celular-12pro-chegada.md`: leituras do estado do bootloader e comandos `oem` que não devem ser rodados.
+
+## 2026-12-22 — Bancada de energia: multímetro emprestado e roteiro do cabo
+
+- Novo `tests/bancada-energia-cabo-fh8810.md`: roteiro da fase 1 (conhecer o multímetro, continuidade, isolamento das emendas, tensão sem carga, polaridade esperada pela placa e, só depois, medida sob carga e níveis da UART, sem conectar nada).
+- `docs/04-fh8810-lab.md`, `docs/05-inventario-orcamento.md`, `docs/01-drone.md`, `docs/02-netrunner.md`, `docs/06-roadmap-testes.md`: multímetro emprestado e sugador de solda disponíveis (informado pelo autor); pedido de orçamento do frame rev. M enviado, aguardando resposta.
+
+## 2026-12-22 — Vídeo: boot, proteções e desempenho do 12 Pro pela ROM oficial
+
+- `docs/03-video.md`: nova seção com o que a ROM oficial OS3.0.4.0.VLBMIXM mostra, lida offline e não no aparelho:
+  - A/B e AVB;
+  - índice de anti-rollback dos firmwares (HIPÓTESE forte: 1);
+  - ajustes de CPU, perf HAL, travas de desempenho da câmera, power HAL v1 e térmico criptografado da Xiaomi.
+- `software/spectre-camera-teste/`: passo 0c, só leitura (modo sustentado, dicas de desempenho, folga térmica, frequências e perfil térmico).
+- `tests/celular-cameras.ps1`: seção de boot e desempenho pelo ADB.
+- `tests/celular-12pro-chegada.md`: leitura do anti-rollback pelo fastboot, sem `getvar all`.
+
+## 2026-12-22 — Ferramentas compartilhadas
+
+- Centralização das ferramentas portáteis do Spectre, da NETRUNNER e de outro projeto em `C:\Tools`; caminhos de ADB e FFplay atualizados nos scripts de teste e recepção de vídeo. Os caminhos anteriores mantêm compatibilidade por links locais.
+
+## 2026-12-22 — Vídeo: mapa de gargalos do 12 Pro e primeiro passo do EU2
+
+- `docs/03-video.md`:
+  - serviços e parâmetros de câmera e codificador ligados a fila e atraso, tirados dos arquivos públicos de fornecedor (não do aparelho);
+  - estimativa do atraso por etapa;
+  - caminho proposto para ligar o EU2 pelo devourer e pelo transmissor WFB-ng do PixelPilot;
+  - comparação de 20 com 40 MHz (EU2 contra RTL8812AU), sem decisão.
+- `software/spectre-camera-teste/`:
+  - inventário de fila e chaves de fornecedor por câmera;
+  - passo 0b, com os parâmetros de fornecedor dos codificadores;
+  - no modo Wi-Fi: profundidade do pipeline, detector de lotes, contador de quadros B e opções de comparação (`ir=`, `preview`, `semlote`, `v:`);
+  - botão de verificação do EU2 no USB, só leitura.
+
 ## 2026-12-21 — Spectre rev. M: pacote de orçamento
 
 - Novo `hardware/drone/fabricacao/spectre-rev-m/`: 8 peças de carbono (DXF por peça e prancha, STEP, PDF 1:1) e 6 STL das peças impressas, com LEIA-ME para os fornecedores. Somente para orçamento. Os pacotes das rev. J e K ficam superados.

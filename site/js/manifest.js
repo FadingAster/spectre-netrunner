@@ -14,6 +14,7 @@
     { key: "06-roadmap-testes", path: "docs/06-roadmap-testes.md", title: "06 — Roadmap e testes", sub: "Fases, critérios de validação, riscos" },
     { key: "07-decisoes", path: "docs/07-decisoes.md", title: "07 — Histórico de decisões", sub: "Decisões, mudanças e hipóteses" },
     { key: "08-site-github", path: "docs/08-site-github.md", title: "08 — Site GitHub", sub: "Briefing da página pública" },
+    { key: "09-spectre-sistema-embarcado", path: "docs/09-spectre-sistema-embarcado.md", title: "09 — Sistema embarcado do Spectre", sub: "Celular, atraso, comandos e NETRUNNER" },
     { key: "prompt-codex", path: "PROMPT_CODEX.md", title: "PROMPT_CODEX", sub: "Instrução inicial de criação do repositório" },
     { key: "changelog", path: "CHANGELOG.md", title: "CHANGELOG", sub: "Mudanças do repositório e do site" }
   ];

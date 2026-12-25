@@ -96,3 +96,66 @@ Datas aproximadas do histórico recuperado, todas de dezembro de 2026. Nenhum it
 - Aros das hélices no Spectre: adiados em 18/12/2026 por causa da massa estimada no CAD (~44 g os quatro); geometria guardada para reavaliar.
 - Walksnail Ascent Lite (kit de VTX e câmera, visto por R$ 265 antes de impostos): avaliado e descartado pelo autor em 18/12/2026. É um sistema fechado, sem DVR, com até 100 mW (FCC), receptor exclusivo Ascent e alimentação de 3–12,6 V. Mantida a rota OpenIPC. [Especificação da Caddx](https://en.caddxfpv.com.cn/support/lite-vtx.html) · [Review da fpvwiki](https://fpvwiki.co.uk/caddx-walksnail-ascent-lite-vtx)
 - Bateria Li-ion específica, implementação da gravação da segunda câmera e seleção final de banda de vídeo: questões em aberto.
+
+## Ferramentas compartilhadas — 22/12/2026
+
+**CONFIRMADO** pelo autor: centralizar em `C:\Tools` as ferramentas portáteis usadas no Spectre, na NETRUNNER e em outro projeto. Os scripts de Windows passam a usar os caminhos compartilhados. O ambiente WSL e os plugins gerenciados têm links de referência na pasta central.
+
+## Sistema embarcado do Spectre — 22/12/2026
+
+- **Meta (informada pelo autor):** 30 ms de atraso ponta a ponta no vídeo de pilotar, investigando a viabilidade de 15 ms.
+- **PROPOSTA, a confirmar pelo autor:** reaproveitar o Android, o kernel GKI e os drivers de fábrica do Xiaomi 12 Pro, com um app nosso por cima; root e kernel próprio só se uma medição pedir. Motivo: câmera e codificador dependem de binários do fabricante que não existem fora do Android. [09-spectre-sistema-embarcado.md](09-spectre-sistema-embarcado.md)
+- **ESTIMATIVA:** ~28 ms são plausíveis com 120 fps sem lotes e tela de 144 Hz sem sincronismo; 15 ms é hipótese improvável no Android de fábrica (exige 240 fps, fatias e tela de 240 Hz). A tela da estação entra na meta.
+- **PROPOSTA:** rádio pelo devourer em espaço de usuário, não driver de kernel; telemetria de voo pelo ELRS e estado do celular pelo canal SPC1, separados.
+
+## Rádio WFB-ng no celular — 23/12/2026
+
+O autor autorizou baixar e compilar o devourer e o PixelPilot para o celular. Código testado só no PC; nada transmitido. [09-spectre-sistema-embarcado.md](09-spectre-sistema-embarcado.md#rádio-wfb-ng-no-celular-código-pronto-em-23-12-2026-sem-aparelho)
+
+- **PROPOSTA:** o rádio roda **dentro do app** (biblioteca nativa com o devourer e o WFB-ng do PixelPilot), sem root.
+- **PROPOSTA:** o bloco de FEC do vídeo **fecha no último pacote de cada quadro**, e não por tempo-limite de 20 ms como no PixelPilot. Motivo (OBSERVADO no PC): com 5% de perda, o quadro com perda chegou em até 95% dos casos em ~0,9 ms, contra ~18 ms, ao custo de 5,5% a mais de bytes no ar.
+- **PROPOSTA:** SPC1 em **portas de rádio próprias**, 0x30 (estado) e 0xB0 (comandos), com FEC 1/2. Não ocupa o mavlink nem o túnel do WFB-ng, que ficam livres para depois.
+- **PROPOSTA (padrão de bancada):** canal 149, 20 MHz, MCS 3 e potência com o maior desconto do chip. Canal, potência e MCS de voo ficam para depois do teste de alcance e da regra da faixa.
+- **CONFIRMADO** pelo autor: testar o WFB-ng do celular pelo Wi-Fi comum, com distância e obstáculos simulados, enquanto o EU2 não chega.
+- **PROPOSTA:** pelo WFB-ng, **8 Mbps também a 120 fps**, e não 12. Motivo (OBSERVADO com o ar simulado): em MCS 3, 12 Mbps enchem o ar e estragam 28% dos quadros já a 50 m. Para ir mais longe, a troca é menos Mbps com MCS menor. Confirmar com o rádio de verdade. [09-spectre-sistema-embarcado.md](09-spectre-sistema-embarcado.md#wfb-ng-com-ar-simulado-sem-a-placa-de-rádio-23-12-2026)
+- **PROPOSTA:** usar por ora os binários prontos de libusb, libsodium e libpcap do PixelPilot e compilá-los do código-fonte antes do voo. O código de terceiros e os binários ficam fora do Git, baixados em commits fixados (`radio/baixar.sh`).
+
+## Recuperação de perdas do vídeo — 23/12/2026
+
+- **CONFIRMADO** pelo autor: programar o LTR, a opção de fatias, o retorno no SPC1 e o receptor, e ensaiar antes num Motorola Edge 70 Fusion, sem cabo. [09-spectre-sistema-embarcado.md](09-spectre-sistema-embarcado.md)
+- **PROPOSTA:** LTR primeiro. A entrega de cada fatia antes do quadro terminar fica para depois de medir o caminho normal, porque no 12 Pro exigiria root e driver modificado, e provavelmente nem assim: não achamos no firmware, que é assinado, nenhum comando que ligue essa entrega no vídeo comum; o único modo em pedaços encontrado é o de foto HEIC. Detalhes em [03-video.md](03-video.md).
+- **CONFIRMADO** pelo autor: fazer o protótipo de duas faixas independentes, cortadas na placa de vídeo, para medir no Motorola com e sem ele. **PROPOSTA:** só adotar se a primeira faixa chegar antes do quadro inteiro de hoje, já descontado o corte. [09-spectre-sistema-embarcado.md](09-spectre-sistema-embarcado.md)
+- **OBSERVADO** no Motorola, no mesmo dia: a primeira faixa chegou ~5 ms depois do quadro inteiro sem faixas, e metade dos quadros se perdeu a 120 fps. **PROPOSTA:** não adotar as faixas; seguir com o LTR, que recuperou as perdas nesse aparelho sem quadro-chave.
+- **CONFIRMADO** pelo autor: o Motorola Edge 70 Fusion é só aparelho de teste; o celular do Spectre continua sendo o Xiaomi 12 Pro.
+- **OBSERVADO:** a entrega de cada fatia antes do quadro também não funciona no Motorola (o driver recusa), e nenhum ajuste do app reduziu o atraso nele. **PROPOSTA:** encerrar essa busca e, no 12 Pro, medir primeiro se a câmera entrega um quadro por vez.
+- **CONFIRMADO** pelo autor: o Motorola não recebe root nem desbloqueio do bootloader.
+- **CONFIRMADO** pelo autor: fazer um receptor próprio no lugar do ffplay. **OBSERVADO** no notebook, com vídeo sintético: ~12 ms do último pacote até a troca da imagem, contra ~130 ms do ffplay. Depois do bloqueio abaixo, o padrão do `receber.ps1` passou a ser uma página no Edge, com o mesmo atraso (~13 ms) quando não engasga; para pilotar, o previsto é o visor no Linux. [09-spectre-sistema-embarcado.md](09-spectre-sistema-embarcado.md#receptor-visor-próprio-no-lugar-do-ffplay-23-12-2026)
+- **PROPOSTA:** manter ligado o Controle de Aplicativo Inteligente do Windows, que bloqueou a última compilação do visor, e usar o visor no Linux. Assinatura própria, ideia do autor, não é aceita por ele. No notebook, a página no Edge.
+- **H.265 continua a preferência** (menos dados no rádio). Os primeiros testes de LTR foram em H.264 porque o app só tinha LTR nele. **OBSERVADO** no Motorola: 55,5 ms no H.264 e 57,2 no H.265, dentro da variação entre rodadas. **CONFIRMADO** no Motorola, no mesmo dia: o LTR funciona também em H.265. **PROPOSTA:** escolher o formato no 12 Pro, porque decodificar H.265 custou 3 a 6 ms a mais no notebook.
+- **PROPOSTA:** placa Rockchip (Radxa) como alternativa se o 12 Pro decepcionar, sem compra agora. [03-video.md](03-video.md#alternativas)
+- **CONFIRMADO** pelo autor (23/12/2026): cor da câmera de filmar com as duas opções, automática de fábrica e travada pela estação, medida de novo ao mudar de ambiente. [09-spectre-sistema-embarcado.md](09-spectre-sistema-embarcado.md)
+- **CONFIRMADO** pelo autor (23/12/2026): uma janela só no notebook para pilotar e cuidar da filmagem, com o vídeo limpo e os ajustes à mão. [09-spectre-sistema-embarcado.md](09-spectre-sistema-embarcado.md)
+- **CONFIRMADO** pelo autor (23/12/2026): com calor, diminuir antes de parar ou pousar. No vídeo de pilotar, cai a qualidade da imagem; os quadros por segundo não mudam. [09-spectre-sistema-embarcado.md](09-spectre-sistema-embarcado.md)
+
+## Tamanho do Spectre — 24/12/2026
+
+- **SELECIONADO** pelo autor: **4" com bateria 6S de 850 mAh**, no lugar do 5" de 21/12. Queria um drone menor, ainda com força para manobra. [01-drone.md](01-drone.md#classe-4-de-6s-24-12-2026)
+- **CONFIRMADO** pelo autor, com as estimativas à vista: ~7,5 de força/peso com a bateria cheia e ~7 no meio do voo, em vez de 8 o voo todo. O 5" manteria 8 por mais tempo, mas é maior (224 contra 189 mm) e mais pesado (~650 contra ~443 g). O 3,5" empata em força e voa menos.
+- **Descartadas** nesta comparação: bateria de 1.100 no 4" (mais peso e menos força, por menos de 1 minuto a mais); motor do 5" no 4" (gira devagar demais para hélice pequena); Li-ion para voar mais (pesa demais).
+- **PROPOSTA:** motor F2203.5 2850KV, SpeedyBee F405 AIO e JeNo 3/3,5" com braços 14 mm mais longos, de 5 mm. A confirmar antes de comprar ou cortar.
+- **Consequência:** não aprovar o orçamento do frame de 5" (rev. M), pedido em 22/12. Nenhuma peça do 5" foi comprada.
+
+## Tamanho do Spectre — 25/12/2026
+
+- **SELECIONADO** pelo autor: **5" de 6S com frame pronto**, no lugar do 4" de 24/12. O autor reabriu a dúvida e preferiu mais força para voar rápido com a placa do celular. [01-drone.md](01-drone.md#classe-5-de-6s-com-frame-pronto-25-12-2026)
+- **PROPOSTA:** frame Apex 5". Comparado com Mark4 (mais barato e mais estreito), Mark5 DC (hélices menos visíveis, mais caro e pesado) e SpeedyBee Mario 5 (feito para câmera DJI, montagem difícil). Comprar só depois de medir a placa do celular.
+- **PROPOSTA:** bateria 6S de 1.200 mAh no lugar da de 1.100, pelo pico de corrente dos motores.
+- **PROPOSTA:** placa do celular atravessada entre as colunas do Apex, com a placa de cima 17 mm mais alta. Comparado com a placa no comprido (bate nas colunas) e em cima de tudo (precisa de uma caixa para segurar a bateria). [01-drone.md](01-drone.md#a-placa-do-celular-no-apex-5-25-12-2026)
+- **CONFIRMADO** pelo autor: deixar lugar para o dissipador da placa, mesmo com o drone mais alto. Muda o que ficou em 21/12. A câmara de vapor do celular não passa entre as colunas.
+- **Consequência:** as peças do 4" saíram do carrinho e as do 5" entraram. O orçamento do frame sob medida (rev. M) continua sem aprovação. Nada foi comprado.
+
+## Rádio de vídeo — 24/12/2026
+
+- **CONFIRMADO** pelo autor: **BL-M8812EU2 nas duas pontas**, um no Spectre e um na NETRUNNER. Os dois foram comprados no mesmo dia. [05-inventario-orcamento.md](05-inventario-orcamento.md)
+- **Alternativa descartada por agora:** RTL8812AU no drone, ideia do autor de 22/12 para transmitir em 40 MHz. O módulo AU pequeno (BL-R8812AF1) dá até 100 mW, contra 800 mW do EU2, e isso custaria mais alcance do que o canal largo traria de imagem. [03-video.md](03-video.md#20-ou-40-mhz-no-rádio-eu2-ou-rtl8812au-22-12-2026)
+- **Pendente:** conferir canal, largura e potência permitidos antes de transmitir; medir a temperatura dos dois rádios, que pedem dissipador.

@@ -4,7 +4,80 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 
 **Revisão de projeto · 16/12/2026.** Este documento reúne o plano atual do Spectre, do posicionamento das placas à ordem de montagem. O autor confirmou em 16/12 que o frame será desenhado em CAD no projeto. O Crux35 fica como referência histórica da seleção original. A plataforma de 3,5″ segue como base da revisão. Carbono cortado em CNC é a preferência inicial para a estrutura, com geometria, construção e material a validar.
 
+## Classe 5" de 6S com frame pronto (25/12/2026)
+
+**SELECIONADO** pelo autor em 25/12/2026: o Spectre volta para **5"** de 6S, agora com um **frame pronto** em vez do corte sob medida. Motivo: mais força para voar rápido na montanha levando a placa do celular. Nada do 4" foi comprado. O orçamento do frame sob medida da rev. M, pedido em 22/12, continua sem aprovação.
+
+As peças abaixo estão **no carrinho, não compradas**. O frame só deve ser comprado depois de medir a placa do celular.
+
+| Elemento | Modelo | Estado |
+|---|---|---|
+| Frame | **Apex 5"** (cópia vendida pela Readytosky), 225 mm, braços de 5,5 mm | **PROPOSTA**, no carrinho. Furação da controladora vista em foto de outra cópia do Apex: 30,5 e 20,5 mm. |
+| Motores | 4 × **Emax ECO II 2207 1700KV** | **SELECIONADO** em 21/12, no carrinho. Empuxo de ~1,98 kg vem de uma revenda, não verificado. |
+| Controladora | **SpeedyBee F405 V4** (30,5 × 30,5) | **SELECIONADO** em 21/12, no carrinho. |
+| ESC | **SpeedyBee BLS 55A** 4 em 1 | **SELECIONADO** em 21/12, no carrinho. |
+| Hélices | **HQProp 5 × 4,3 × 3** (5,0") | **PROPOSTA**, no carrinho. As de 5,1" quase encostariam: são 130 mm entre os motores da frente e os de trás. |
+| Bateria | LiPo **6S 1.200 mAh**, 150C anunciados (Tattu R-Line 5.0) | **PROPOSTA**, no carrinho, no lugar da de 1.100. Os motores podem pedir ~133C juntos (ESTIMATIVA). |
+| Receptor, GPS, vídeo | HappyModel EP1 (ELRS); Flywoo GM10 Nano V3.1; Xiaomi 12 Pro + BL-M8812EU2 | EP1 e GPS no carrinho; celular e EU2 comprados. |
+
+Tudo abaixo é **ESTIMATIVA**, a conferir com as peças na mão:
+
+- **Tamanho:** 130 × 183 mm entre os motores ([dados de uma cópia do Apex](https://intofpv.com/t-hskrc-apex-5-frame-impulserc-apex-5-clone?pid=114057)); ~31 × 26 cm com as hélices.
+- **Massa:** ~640 a 710 g com a bateria. O menor valor é do [estudo de CAD](#a-placa-do-celular-no-apex-5-25-12-2026), que só conta o carbono pelo volume; o maior usa os 138 g que a loja dá para o frame com ferragens. Pesar. Acima de 250 g: exige cadastro na ANAC; regras do espaço aéreo e dos rádios a conferir antes de voar.
+- **Força/peso:** ~9 com a bateria cheia, já contando a queda de tensão.
+- **Tempo:** ~10 min em voo calmo; metade ou menos acelerando forte. A meta de mais de 14 min não é alcançada.
+- **Placa do celular:** atravessada numa bandeja impressa, entre as colunas e embaixo da placa de cima. Ver o estudo abaixo.
+- **Imagem de pilotar:** no lugar original da câmera, as hélices devem aparecer nos cantos; o nariz impresso mais à frente reduz isso.
+- **Orçamento:** [05-inventario-orcamento.md](05-inventario-orcamento.md#orcamento-do-spectre-5-com-frame-pronto-25-12-2026).
+
+### A placa do celular no Apex 5" (25/12/2026)
+
+**ESTIMATIVA:** [estudo de CAD](../hardware/drone/cad/spectre-apex5-estudo/handoff.md) com o frame medido por fotos do anúncio (erro de 1 a 2 mm). Nada comprado nem medido. **Não é desenho de corte.**
+
+![Spectre no Apex 5" em quatro vistas: inteiro, sem a bateria, explodido e de lado](../hardware/drone/spectre-apex5.png)
+
+- **A placa vai atravessada**, com os 68 mm na largura do drone. No comprido ela bate nas colunas do frame, que deixam 19 mm livres.
+- **A bandeja entra onde ficava a placa de cima**, presa por orelhas de 2 mm entre as colunas originais e 8 espaçadores M3 novos de 15 mm. A placa de cima sobe 17 mm e a bateria continua no carbono. Nada do frame é cortado.
+- **Lugar para o dissipador** (**CONFIRMADO** pelo autor em 25/12/2026): é ele que pede os 17 mm; sem ele bastariam 12.
+- **Folgas até a hélice:** 8,0 mm na placa do celular e 6,8 mm na bandeja. Com as medidas do anúncio (130 × 183 mm), 7,7 e 6,4 mm. Nenhuma batida entre as peças do modelo.
+- **Equilíbrio:** centrado com a bateria 8,8 mm para trás.
+- **Imagem:** com o nariz impresso à frente, a hélice ocupa 0,1% da imagem de pilotar e nada da principal.
+- **Flats das câmeras:** ~110 mm nas duas, porque os conectores ficam no meio da placa. Os 40 mm perguntados ao fabricante em 25/12 não bastam. Se o sinal passa nesse comprimento é **HIPÓTESE**.
+- **Ponto fraco:** a lente fica ~28 mm à frente da placa de baixo e recebe a batida primeiro.
+
+## Classe 4" de 6S (24/12/2026)
+
+> **Substituída em 25/12/2026** pela de 5" com frame pronto. Fica como histórico.
+
+**SELECIONADO** pelo autor em 24/12/2026: o Spectre passa de 5" para **4"**, com bateria **LiPo 6S de 850 mAh**. Motivo: um drone menor, com força para manobra e velocidade. O 5" abaixo e a rev. M ficam como histórico; nenhuma peça dele foi comprada. **O orçamento do frame de 5", pedido em 22/12, não deve ser aprovado.**
+
+| Elemento | Modelo | Estado |
+|---|---|---|
+| Hélices | **4"**, furo de 5 mm | **SELECIONADO** o tamanho; modelo a escolher. |
+| Bateria | LiPo **6S 850 mAh**, ~60 × 30 × 45 mm, 145 a 150 g (catálogo: Tattu R-Line V5, Ovonic, GNB) | **SELECIONADO** o formato. Preferir 150C: os motores podem puxar ~112 A juntos. |
+| Motores | 4 × T-HOBBY **F2203.5 2850KV** (4 × M2 em Ø12 mm, eixo M5, 19,7 g com fio) | **PROPOSTA.** Ficha: 1.069 g por motor com hélice 4023 em 6S. Alternativa: DeepSpace Aether 2006 2550KV, de mesma furação. |
+| Controladora e ESC | **SpeedyBee F405 AIO** 40 A, 6S (33 × 33 × 8 mm, 13,6 g, furação 25,5) | **PROPOSTA.** Conferir a versão à venda (a V2 foi vista em 18/12). |
+| Frame | **JeNo 3/3,5"** da WE are FPV (CC BY 4.0), com braços 14 mm mais longos e de 5 mm | **PROPOSTA**, em estudo de CAD. Não existe JeNo de 4" publicado pelos autores. |
+| Receptor, GPS, vídeo | ELRS à parte (a escolher); Flywoo GM10 Nano V3.1; Xiaomi 12 Pro + BL-M8812EU2 | Mantidos. |
+
+![Estudo de CAD do Spectre de 4 polegadas](../hardware/drone/spectre-4pol.png)
+
+**Estudo de CAD, não é desenho de corte.** Receita, créditos, medidas e pendências em [`hardware/drone/cad/spectre-4pol-estudo/`](../hardware/drone/cad/spectre-4pol-estudo/handoff.md). Resultados, todos **ESTIMATIVA**:
+
+- **Tamanho:** 189 mm de motor a motor, na diagonal; ~25 × 21 cm com as hélices.
+- **Massa:** ~446 g com a bateria. Acima de 250 g, como o 5": exige cadastro na ANAC; regras do espaço aéreo e dos rádios a conferir antes de voar.
+- **Força/peso:** ~9,7 pela ficha do motor. Com a bateria cedendo em voo: ~7,5 cheia, ~7 no meio e ~6 no fim. **O autor aceitou não manter 8 o voo todo**; só o 5" manteria (~9,5, ~8 e ~7,5).
+- **Tempo:** 8 a 10 min em voo calmo; 4 a 5 min misturando manobra e passeio. A meta de mais de 14 min não é alcançada com esta bateria.
+- **Bateria deitada** em cima, escolha do autor em 24/12/2026: 46 mm de largura contra 49 da bandeja, então o corpo não cresce. Três velcros de 15 mm presos na placa de cima, que ganhou quatro abas. O drone fica 12 mm mais baixo que com a bateria em pé (64 contra 76 mm).
+- **Cauda** pequena e lisa, em gota, também a pedido do autor: só a plaquinha do USB e as antenas. A placa de energia foi para a frente, embaixo das câmeras, numa reserva mais estreita (16 × 30 mm) que ainda precisa ser confirmada no projeto dela.
+- **Equilíbrio:** ~1,4 mm à frente do centro dos motores com a bateria toda para trás; acertar com as peças pesadas.
+- **Placa do celular** na bandeja de PETG da rev. M, a 4,8 mm das hélices (mínimo de 3 mm).
+- **Antes de cortar:** medir a placa e as câmeras do celular, escolher a hélice e confirmar motor e controladora.
+- **Orçamento:** [05-inventario-orcamento.md](05-inventario-orcamento.md#orcamento-do-spectre-4-de-6s-24-12-2026).
+
 ## Classe 5" de 6S (21/12/2026)
+
+> **Substituída em 24/12/2026** pela de 4" e retomada em 25/12/2026 [com frame pronto](#classe-5-de-6s-com-frame-pronto-25-12-2026). O frame sob medida (rev. M) fica como histórico.
 
 **SELECIONADO** pelo autor em 21/12/2026: o Spectre deixa de ser um 3,5" de 4S e passa a ser um **5" de 6S**, aceitando passar de 250 g e fazer o registro. Referência do autor: um 5" de 6S com 635 g visto em vídeo. Nenhuma peça do 3,5" tinha sido comprada. O que está abaixo sobre a classe de 3,5" (componentes, hélices, revisões A a L) fica como histórico.
 
@@ -33,7 +106,7 @@ Nome da aeronave: **Spectre** (decisão do usuário, 15/12/2026). NETRUNNER cont
 
 [Ver o Spectre rev. M em 3D](../hardware/drone/spectre-rev-m-3d.html) (gira com o mouse).
 
-**Pacote de orçamento (21/12/2026):** DXF, STEP, STL e PDF em escala 1:1 em [`hardware/drone/fabricacao/spectre-rev-m/`](../hardware/drone/fabricacao/spectre-rev-m/LEIA-ME.md).
+**Pacote de orçamento (21/12/2026):** DXF, STEP, STL e PDF em escala 1:1 em [`hardware/drone/fabricacao/spectre-rev-m/`](../hardware/drone/fabricacao/spectre-rev-m/LEIA-ME.md). *22/12/2026 (informado pelo autor): pedido de orçamento enviado, aguardando resposta.*
 
 - 8 peças de carbono, em 2,5, 3 e 6 mm: placas de baixo e de cima modificadas; placa do meio, chave e 4 braços do JeNo original.
 - 6 peças impressas: nariz e cauda de TPU; bandeja, 2 tubos e berço do EU2 de PETG.
@@ -599,7 +672,7 @@ Não usar módulos genéricos sem ficha, como os de "buck-boost automático" sem
 - **5 V do EU2:** abaixador síncrono com entrada que cubra a 4S com folga (pelo menos ~9–25 V), saída fixa de 5,0–5,2 V e **≥ 3 A contínuos**. Muitos anúncios dão só o pico. Em torno de 35 × 25 mm e 6 g, com marca e ficha (fabricantes de FPV como Matek ou Holybro). Saída ajustável por trimpot só se ajustada e medida antes de ligar o EU2, que não aceita mais de 5,25 V.
 - **12 V da câmera:** o anúncio precisa dizer **"step up/step down"** (buck-boost) e manter 12 V com entrada **abaixo de 12 V**, cobrindo pelo menos ~10–18 V. ≥ 0,5 A, em torno de 25 × 25 mm e 5 g. O anúncio deve trazer o nome do CI, para conferir a ficha. Módulos grandes de buck-boost servem na bancada, mas são pesados para o voo.
 - **Desconfiar** de anúncios sem ficha, de cópias de marcas e de correntes "máximas" sem valor contínuo.
-- **Antes de ligar qualquer carga:** medir a saída sem carga, o que exige multímetro. Registrado em [05-inventario-orcamento.md](05-inventario-orcamento.md) que ainda não há um disponível.
+- **Antes de ligar qualquer carga:** medir a saída sem carga, o que exige multímetro. Registrado em [05-inventario-orcamento.md](05-inventario-orcamento.md) que ainda não há um disponível. *22/12/2026: há um multímetro emprestado.*
 
 **Combinação proposta:** BEC12S-PRO para o EU2 e a ventoinha, mais S13V25F12 para a MC800S. São ~8,8 g de reguladores. Nada foi comprado, e os preços em reais estão a cotar. Se a leitura da placa mostrar que a MC800S aceita 5 V, ela pode sair da própria BEC12S-PRO (5 A cobrem ~1,8 A do EU2, a câmera e a ventoinha, a medir) e o S13V25F12 sai da lista.
 

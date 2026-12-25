@@ -15,7 +15,113 @@ Valores em reais, registros históricos de dezembro de 2026. Não são cotaçõe
 
 **COMPRADO/REGISTRADO** (informado pelo autor): Xiaomi 12 Pro usado, câmera do Spectre no lugar da MC800S. Aguardando entrega. Valor final **CONFIRMADO** pelo autor em 21/12/2026: 3 × R$ 231 = **R$ 693**, sendo R$ 650 do celular e R$ 43 da garantia. Com ele, o desembolso em peças passa de R$ 314,17 para ~R$ 1.007,17. A MC800S (R$ 547 estimados) sai do orçamento, mas o regulador do celular e o flat prolongador ainda não têm preço.
 
+## Compra de 24/12/2026 — rádios de vídeo e reparo do controle
+
+**COMPRADO/REGISTRADO** (informado pelo autor e visto nos pedidos do AliExpress). Aguardando entrega. Valores já com imposto e frete grátis:
+
+| Item | Quantidade | Total |
+|---|---|---|
+| BL-M8812EU2, um para o Spectre e um para a NETRUNNER | 2 | R$ 250,85 |
+| Kit com 2 antenas de 2,4/5,8 GHz e 2 cabos IPEX1 para SMA | 2 | R$ 73,26 |
+| 2 analógicos Hall K-Silver para o controle do Xbox | 1 | R$ 33,99 |
+| 10 dissipadores 14 × 14 × 6 mm com fita | 1 | R$ 13,39 |
+| **Soma** | | **R$ 371,49** |
+
+- **OBSERVADO:** o imposto cobrado foi de ~20,5% do preço, menos que os ~25% mostrados no carrinho. Cada loja virou um pedido separado.
+- Com esta compra, o desembolso em peças passa de ~R$ 1.007,17 para **~R$ 1.378,66**.
+- Não ligar os rádios sem as antenas.
+
+## Orçamento do Spectre 5" com frame pronto (25/12/2026)
+
+Preços lidos no carrinho do AliExpress em 25/12/2026, com o imposto estimado por ele (~25%; na compra de 24/12 foi cobrado ~20,5%) e o frete. **Nada comprado.**
+
+| Item | R$ (com imposto e frete) |
+|---|---:|
+| Frame Apex 5" | ~185 |
+| 4 × Emax ECO II 2207 1700KV | ~466 |
+| SpeedyBee F405 V4 (controladora) | ~336 |
+| SpeedyBee BLS 55A (ESC) | ~298 |
+| 4 jogos de hélice HQProp 5 × 4,3 × 3 | ~105 |
+| 2 × LiPo 6S 1.200 mAh, uma por pedido | ~589 |
+| Receptor EP1, GPS, carregador ToolkitRC M7, cabo, limitador, velcros e antenas | ~614 |
+| **Total** | **~2.593** |
+
+- **Fora desta conta:** 8 espaçadores M3 macho-fêmea de 15 mm, chapa de alumínio de 1 mm (64 × 42 mm) com almofada térmica, impressão das quatro peças e os flats das câmeras. Vieram do [estudo de encaixe](01-drone.md#a-placa-do-celular-no-apex-5-25-12-2026); preços não pesquisados.
+- **Um item por pedido:** duas baterias no mesmo pedido pagariam ~R$ 242 de imposto, contra ~R$ 118 separadas. O mesmo vale para a controladora e o ESC, que são da mesma loja.
+- Pela mesma conta, o 4" ficava em ~R$ 2.120: o 5" custa ~R$ 470 a mais, quase tudo na controladora com ESC e nas baterias.
+- **A confirmar:** a CBS, de ~10%, passaria a valer também para compras pequenas em 01/01/2027 ([Remessa Online, 14/12/2026](https://www.remessaonline.com.br/blog/cbs-2027-aliquota/)). Não está nesta conta.
+
+## Óculos FPV para a maleta: fazer ou comprar (25/12/2026)
+
+Estudo pedido pelo autor. **Nada escolhido nem comprado.** Preços lidos nos anúncios em 25/12/2026, com o frete e o imposto estimado pelo site. O óculos liga na HDMI do computador que mostra o vídeo (notebook ou o da maleta), não nos ESP32.
+
+| Caminho | R$ | Tela | O que pesa |
+|---|---:|---|---|
+| Celular dentro de um headset de R$ 60 a 204 (**descartado pelo autor em 25/12**) | ~60–204 | A do celular | No de R$ 60, falta o frete. Falta a página do vídeo com duas imagens; ligação por cabo USB **não testada** |
+| Fazer com HDMI: tela de 5,5" com placa, headset, cabos | ~560–710 | 1440 × 2560, 60 Hz | Atraso da placa desconhecido; ~R$ 40 de cabos são **HIPÓTESE** |
+| DMKR VR200 Pro, pronto | ~900–940 | 3,5", 1024 × 600 | Bateria de ~1 h; sem ajuste para a distância entre os olhos; nota 3,3 com só 3 avaliações |
+| RayNeo Air 4 Pro, vendido no Brasil | ~2.600 | 1080p, até 120 Hz | Não veda a luz. Entra por USB-C; em HDMI precisa de adaptador |
+| Skyzone Cobra X V4 | ~3.080 | 1280 × 720, 60 Hz | Atraso alto pela HDMI: 37 ms medidos na V2 |
+| Walksnail Goggles X | ~4.880 | 1080p, 100 Hz | |
+| HDZero BoxPro | ~4.880 | 100 Hz | 1 ms de atraso pela HDMI, dito pelo fabricante |
+
+- **Imposto:** acima de US$ 50 ele quase dobra o preço. O BoxPro custa R$ 2.625 e paga ~R$ 2.216.
+- **Sem entrada HDMI, não servem:** Walksnail Goggles L, BETAFPV VR04 e EV800D.
+- **Direção do autor (25/12/2026):** fazer o próprio óculos, com tela de verdade, sem celular. A conta e o modelo 3D estão [logo abaixo](#oculos-proprio-uma-ou-duas-telas-25122026).
+- **Regra (CONFIRMADO no texto oficial):** com óculos, é obrigatório um observador em contato direto e constante com o piloto. Sem ele, o voo passa a ser BVLOS ([ICA 100-40 de 2026, art. 24](https://www.gov.br/defesa/pt-br/assuntos/aerolevantamento/arquivos/2026/ica-100-40-publicada-port-2094-dnor8-18-03-2026-bca-058-30-03-2026.pdf)).
+
+Fontes: [headset simples](https://pt.aliexpress.com/item/1005010629134995.html) · [headset melhor](https://pt.aliexpress.com/item/1005006830581425.html) · [tela de 5,5" com placa](https://pt.aliexpress.com/item/1005008224337833.html) · [VR200 Pro](https://pt.aliexpress.com/item/1005013272494350.html) · [ficha do VR200](https://www.rotorama.com/product/dmkr-vr200) · [RayNeo Air 4 Pro](https://www.mercadolivre.com.br/oculos-de-realidade-virtual-rayneo-air4-pro-avancado-preto/p/MLB66763004) · [Cobra X V4](https://pt.aliexpress.com/item/1005013548209843.html) · [atraso da Cobra X V2](https://intofpv.com/t-box-goggles-hdmi-latency-diy-full-hd-box-goggles) · [Goggles X](https://pt.aliexpress.com/item/1005009585835068.html) · [BoxPro](https://pt.aliexpress.com/item/1005009829894661.html) · [ficha do BoxPro](https://www.hd-zero.com/product-page/hdzero-boxpro-boxpro) · [Goggles L sem HDMI](https://oscarliang.com/walksnail-avatar-goggles-l/)
+
+### Óculos próprio: uma ou duas telas (25/12/2026)
+
+Corpo impresso em 3D, em [estudo de CAD](../hardware/netrunner/cad/oculos-fpv-estudo/handoff.md). O rosto segue o contorno da espuma de reposição do DJI Goggles 2, escolha do autor. **Nada comprado, medido nem impresso.** Preços lidos em 25/12/2026, com o imposto estimado pelo site.
+
+| Item | Uma tela (R$) | Duas telas (R$) | Nível |
+|---|---:|---:|---|
+| Tela com placa HDMI, frete e imposto (a de uma tela traz os cabos) | 458 | 1.058 | Anúncios |
+| Par de lentes de 34 mm | 18 | 18 | Anúncio, sem frete |
+| Espuma do Goggles 2, com os velcros | 40 | 40 | Anúncio, sem frete |
+| Cinta | ~43 | ~43 | Anúncio, sem frete; imposto calculado |
+| Kit de parafusos M3 com porcas e chave | 54 | 54 | Anúncio, sem frete |
+| 6 parafusos M2 × 5 e folha de EVA de ~1 mm para apertar a tela | ~15 | ~15 | **HIPÓTESE** |
+| Impressão de ~260 g de PETG, fora os suportes | ~130–350 | ~130–350 | **ESTIMATIVA** por tabelas de lojas, sem cotação |
+| **Total** | **~760–980** | **~1.360–1.580** | |
+| Opcional: cabo HDMI fino de 2 m | +34 | +34 | Anúncio, sem frete |
+
+- **Impressão:** uma loja de Curitiba cobra R$ 50 a cada 100 g. Uma do Rio dá R$ 120 a 350 para protótipo de 150 a 300 g, e calcula R$ 0,80 a 1,20 por grama na maioria das peças. O mais provável fica em ~R$ 250. Só o filamento custa ~R$ 20 a 40.
+- **Frete das peças pequenas:** grátis acima de R$ 99 antes do imposto. Lentes, espuma, cinta e parafusos somam ~R$ 129, então passam.
+- **Cabos:** a foto do kit de uma tela mostra o cabo HDMI e o USB-C incluídos. A entrada da placa é HDMI de tamanho comum e a força entra por USB-C. O consumo não é informado: medir antes de ligar numa porta USB do computador. No kit de duas telas, conferir se os cabos vêm.
+- **Lentes:** são elas que dão o foco; sem lente, o olho não foca uma tela a ~5 cm. Filtro de luz azul não é necessário: a [Academia Americana de Oftalmologia](https://aao.org/eye-health/tips-prevention/are-computer-glasses-worth-it) não recomenda.
+- **Cuidado com o sol:** a lente funciona como lupa e o sol pode queimar a tela, como avisam a [Fat Shark](https://fat-shark.helpscoutdocs.com/article/183-lcd-faults-white-dotsfaulty-pixelsdirt) e a [DJI](https://www.dji.com/ae/goggles-3/faq). Guardar com as lentes tampadas.
+- **PROPOSTA: uma tela.** Pela conta, cada olho recebe ~1185 × 667 pontos, e o nosso vídeo de pilotar é 720p (1280 × 720). Duas telas dariam 1440 × 810, com ~30% mais pontos por grau, por ~R$ 600 a mais.
+- **Por que duas telas menores custam mais:** cada painel de 2,9" sai por R$ 209, contra R$ 156 do painel de 5,5" sozinho. O kit de duas passa de US$ 50 e o imposto vai de R$ 70 para R$ 386. Comprar as peças separadas daria ~R$ 992, só ~R$ 66 a menos, e a placa avulsa aparece na foto com o adaptador de um painel só.
+- **As duas opções rodam a 60 Hz** segundo compradores, então mostram metade dos quadros do vídeo de 120 fps. O atraso das placas HDMI é desconhecido.
+- **Trocar depois é possível:** o CAD já tem a moldura para os dois painéis de 2,9" no mesmo corpo.
+- **Tamanho e massa (ESTIMATIVA do CAD):** ~164 × 116 × 95 mm e ~400 g com cinta, contra ~290 g do Goggles 2. [Vistas](../hardware/netrunner/oculos-fpv-estudo.png).
+- **Ordem sugerida:** comprar a tela e medir o atraso antes de imprimir; provar a máscara do rosto com a espuma antes do resto.
+
+Fontes: [tela de 5,5" com placa](https://pt.aliexpress.com/item/1005008224337833.html) · [duas telas de 2,9" com placa](https://pt.aliexpress.com/item/1005005565755501.html) · [outro kit de duas telas, R$ 1.082](https://pt.aliexpress.com/item/1005008906958871.html) · [lentes](https://pt.aliexpress.com/item/1005004324103470.html) · [espuma](https://pt.aliexpress.com/item/1005007822493592.html) · [medidas da espuma](https://pt.aliexpress.com/item/1005008508291875.html) · [cinta](https://pt.aliexpress.com/item/1005012639065661.html) · [parafusos](https://pt.aliexpress.com/item/1005007278965396.html) · [cabo HDMI fino](https://pt.aliexpress.com/item/1005006743939107.html) · [ficha da tela](https://chance-display.com/?p=18241) · impressão: [Curitiba](https://getservicex.com.br/produto/impressao-3d-em-pla-100g/), [Rio](https://imaginatech.com.br/blog/quanto-custa-impressao-3d-rj/)
+
+## Orçamento do Spectre 4" de 6S (24/12/2026)
+
+> Classe **substituída em 25/12/2026** pela de 5" com frame pronto. Fica como histórico.
+
+**ESTIMATIVA**, com a mesma regra do orçamento do 5" logo abaixo: **um item por pedido**, até US$ 50 cada. Nada comprado ainda.
+
+| Item | R$ (com imposto) | Base |
+|---|---:|---|
+| 4 × F2203.5 2850KV | ~500–550 | US$ 19,90 cada na loja do fabricante |
+| SpeedyBee F405 AIO (controladora e ESC numa placa) | ~400 | V2 vista pelo autor em 18/12; conferir versão e preço |
+| Receptor ELRS | ~172 | visto antes (SuperX Nano), não escolhido |
+| 2 × LiPo 6S 850 mAh | ~310–500 | US$ 25 a 36 cada; é o preço mais incerto |
+| **Total com 2 baterias** | **~1.380–1.630** | |
+| + 2 baterias | +310–500 | |
+
+Fora da conta: frame (carbono a cotar), hélices, carregador de 6S e limitador de corrente. A parte de vídeo (celular, EU2, placa de energia) é a mesma de antes.
+
 ## Orçamento do Spectre 5" de 6S (21/12/2026)
+
+> Orçamento de 21/12, com frame sob medida. **Substituído em 25/12/2026** pelo de frame pronto, acima. O orçamento do frame, pedido em 22/12, não deve ser aprovado.
 
 **ESTIMATIVA** com preços vistos pelo autor no AliExpress e preços de lojas americanas convertidos pela regra abaixo, comprando **um item por pedido** para ficar abaixo de US$ 50 (~R$ 288 com o frete). Nos carrinhos que o autor mostrou, o imposto estimado foi de ~20% abaixo desse limite (R$ 49,57 sobre R$ 241,99) e de ~40% acima dele (R$ 171,10 sobre R$ 423,99). Nada comprado ainda.
 
@@ -95,7 +201,7 @@ O autor conferiu os pedidos e ditou o carrinho atual. **COMPRADO/REGISTRADO** in
 | NETRUNNER | Fio de cobre 22 e 26 | Conferir bitola no anúncio. |
 | NETRUNNER | Conectores pretos de 2 vias para PCB | 10 unidades. Verificar passo e se são bornes de parafuso. |
 | NETRUNNER | INA226 | Monitoramento de tensão e corrente. |
-| NETRUNNER | Buzzer passivo | Item de interface auxiliar. |
+| NETRUNNER | Buzzer passivo | **Fora da compra desde 25/12/2026:** no lugar, um alto-falante do notebook Samsung, que o autor já tem. |
 | NETRUNNER | Fita LED 5 V | Autor cogita adiar a compra. |
 | NETRUNNER | Conversor abaixador DC-DC ajustável | Faixa anunciada de 4–38 V. Modelo e especificação da placa a conferir. |
 | NETRUNNER | LCD de 3,5″ | Dito `Starding`. Confirmar modelo, controladora, interface e alimentação. |
@@ -154,7 +260,7 @@ Valor total relatado R$465,00. Lista recuperada parcialmente: não é possível 
 
 | Item | Referência de valor ou estado |
 |---|---|
-| BL-M8812EU2 | R$127,95–147,18 em estimativas; não comprado |
+| BL-M8812EU2 | R$127,95–147,18 em estimativas; 2 comprados em 24/12/2026 por R$ 250,85 |
 | TFT 3,5″ | R$71,47 |
 | WS2812B | R$37,36 |
 | INA226 | R$24,56 |
@@ -166,7 +272,7 @@ Valor total relatado R$465,00. Lista recuperada parcialmente: não é possível 
 
 **SUPERADO em 19/12/2026** (o desembolso real é R$ 314,17). Acumulado do cenário histórico: R$314,17 + R$465,00 = **R$779,17**. Estimativa histórica do restante R$238–430; projeção do total da estação R$1.017,17–1.209,17. O desembolso atual aguarda conciliação com os pedidos. Os valores cobrem apenas a estação.
 
-Itens restantes/validar: bateria interna+BMS (se adotada), carregador, acrílico 3 mm, fusível, conector de carga, controladora LCD compatível e suportes. Power bank como opção inicial. Fios/jumpers 20–26 AWG foram adiados em um momento; conferir se incluídos depois. Ferro de solda comprado e usado; não há multímetro disponível. Capacitores e cabos pendentes conforme integração.
+Itens restantes/validar: bateria interna+BMS (se adotada), carregador, acrílico 3 mm, fusível, conector de carga, controladora LCD compatível e suportes. Power bank como opção inicial. Fios/jumpers 20–26 AWG foram adiados em um momento; conferir se incluídos depois. Ferro de solda comprado e usado; não há multímetro disponível *(22/12/2026: há um multímetro emprestado)*. Capacitores e cabos pendentes conforme integração.
 
 ## Vídeo aéreo: cenários históricos, sem impostos/frete e sem receptor terrestre
 
@@ -182,10 +288,10 @@ Valores são apenas estimativas anteriores e a referência de R$65 para EU2 não
 
 - Câmera PTZ FH8810 completa desmontada: placas, lente, IR-CUT, LEDs IR, motores e engrenagens, alto-falante, cabos/antenas, conectores e parafusos; não dessoldar enquanto for bancada funcional.
 - iPhone antigo provável 7 Plus, módulo de câmera traseira; identificação e condição a confirmar.
-- Notebook Samsung antigo desmontado, placa-mãe/tela/heatpipe/antenas Wi-Fi, estado desconhecido.
+- Notebook Samsung Série 5 de 13" (placa Lotus-13R, 2012) desmontado: placa-mãe com oxidação, tela, heatpipe, cooler, RAM, HD de 2,5", bateria antiga, plaquinha com 2 USB, Wi-Fi Intel 6235 e antenas. Nada testado (informado pelo autor em 25/12/2026). **Dois alto-falantes** do mesmo notebook, fora dessa ressalva: os dois estalaram no teste com uma pilha AA (OBSERVADO pelo autor em 25/12/2026); potência e qualidade do som não medidas.
 - Switch Multilaser RE105 5 portas, 5 V DC 600 mA (fonte não confirmada); mouse USB sem fio e dongle.
 - Fontes 9 V/1 A, 12 V/3 A, 12 V/2 A e 6 V/450 mA; cabo da última sacrificado; carregador USB 5 V/3 A utilizado. Não usar fontes de tensão diferente na câmera. Adaptadores não devem ser presumidos existentes.
-- Ferro de solda; álcool isopropílico 99,8%; ferramentas limitadas; não há multímetro. Não usar álcool no sensor exposto. Outros eletrônicos antigos existem, mas não são automaticamente parte deste projeto.
+- Ferro de solda; álcool isopropílico 99,8%; ferramentas limitadas; não há multímetro. *Atualizado em 22/12/2026 (informado pelo autor): há um multímetro **emprestado** e um sugador de solda. O multímetro não é do autor, então continua na lista de compras.* Não usar álcool no sensor exposto. Outros eletrônicos antigos existem, mas não são automaticamente parte deste projeto.
 
 ## Planilha futura
 

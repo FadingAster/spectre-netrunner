@@ -101,7 +101,7 @@
           <div class="panel cyan">
             <p class="panel-title">Subsistemas</p>
             <ul class="clean">
-              <li><strong>Spectre</strong> é a aeronave FPV de 5″ e 6S, com frame adaptado do JeNo 5.1, em planejamento para freestyle leve, filmagem e autonomia. A meta de massa é flexível.</li>
+              <li><strong>Spectre</strong> é a aeronave FPV de 5″ e 6S, com frame pronto, em planejamento para freestyle leve, filmagem e autonomia. A meta de massa é flexível.</li>
               <li><strong>NETRUNNER V1</strong> — estação terrestre modular de estética cyberpunk assimétrica, controle Xbox via USB, rádio ExpressLRS dedicado e expansão de vídeo digital e processamento Linux.</li>
               <li><strong>FH8810-Lab</strong> — bancada de engenharia reversa de uma câmera IP reaproveitada. Já inicializou e oferece uma API de vídeo HTTP, mas não é a câmera de voo definitiva.</li>
               <li><strong>Antenna Tracker</strong> — proposta de módulo futuro; fora do escopo imediato.</li>
@@ -127,9 +127,9 @@
       <section class="sec" id="estado" aria-labelledby="t-estado">
         <div class="sec-head"><span class="sec-idx">§01</span><h2 id="t-estado">Estado do projeto</h2><span class="sec-src">fonte: <a href="doc.html?f=readme">README.md</a></span></div>
         <div class="status-board">
-          <article class="status-card"><h3>Aeronave Spectre</h3><span class="tag t-sel">Selecionado</span> <span class="tag t-hip">CAD rev. M</span><p>5″ de 6S sobre o JeNo 5.1 com a placa do Xiaomi 12 Pro. Peças do voo selecionadas, nada comprado. Casca adiada. Falta medir o celular antes de cotar o frame.</p></article>
+          <article class="status-card"><h3>Aeronave Spectre</h3><span class="tag t-sel">Selecionado</span> <span class="tag t-pend">Compra</span><p>5″ de 6S com frame pronto e a placa do Xiaomi 12 Pro. Tamanho decidido em 25/12/2026; peças do voo escolhidas, nenhuma comprada. Falta medir o celular antes de comprar o frame.</p></article>
           <article class="status-card"><h3>Controle terrestre</h3><span class="tag t-comp">Comprado</span> <span class="tag t-pend">Integração</span><p>Dois ESP32 e módulo RF selecionados, compras registradas; integração não validada.</p></article>
-          <article class="status-card"><h3>Vídeo digital</h3><span class="tag t-comp">Comprado</span> <span class="tag t-pend">Entrega</span><p>Xiaomi 12 Pro comprado em 21/12/2026, aguardando entrega: pilota pela grande-angular e grava pela principal. EU2 e latência pendentes.</p></article>
+          <article class="status-card"><h3>Vídeo digital</h3><span class="tag t-comp">Comprado</span> <span class="tag t-pend">Entrega</span><p>Xiaomi 12 Pro comprado em 21/12/2026, aguardando entrega: pilota pela grande-angular e grava pela principal. Dois rádios EU2 comprados em 24/12/2026; latência pendente.</p></article>
           <article class="status-card"><h3>FH8810-Lab</h3><span class="tag t-conf">Confirmado</span> <span class="tag t-pend">Elétrica</span><p>Shell de root, inventário e backup integral de 8 MiB (verificado) concluídos; sensor SC1145 identificado. Verificação elétrica e isolamento do cabo seguem pendentes.</p></article>
           <article class="status-card"><h3>Câmera do iPhone</h3><span class="tag t-hip">Em pesquisa</span><p>Segunda câmera para filmagem local. Pesquisa em paralelo, fora do Spectre por agora.</p></article>
           <article class="status-card"><h3>Autonomia, alcance, massa</h3><span class="tag t-meta">Meta</span><p>Metas, sem medições de voo.</p></article>
@@ -146,21 +146,21 @@
           <table>
             <thead><tr><th>Requisito</th><th>Meta de projeto</th><th>Estado</th></tr></thead>
             <tbody>
-              <tr><td>Categoria</td><td>FPV digital de 5″ e 6S, voo externo, freestyle e filmagem</td><td><span class="tag t-conf">Decisão</span> de 21/12/2026 (era 3,5″ de 4S)</td></tr>
+              <tr><td>Categoria</td><td>FPV digital de 5″ e 6S, voo externo, freestyle e filmagem</td><td><span class="tag t-conf">Decisão</span> de 25/12/2026 (foi 4″ em 24/12, 5″ sob medida em 21/12 e 3,5″ de 4S antes)</td></tr>
               <tr><td>Manobrabilidade</td><td>Preservar a resposta em freestyle com bateria e vídeo instalados</td><td><span class="tag t-conf">Decisão</span> · validação pendente</td></tr>
               <tr><td>Proteção</td><td>Casca de fibra de vidro sobre o corpo, laminada sobre molde de papelão</td><td><span class="tag t-adi">Adiado</span> em 21/12/2026: peça separada, feita depois do drone montado e do teste de calor. Desenho guardado no CAD. Aros de hélice adiados desde 18/12.</td></tr>
               <tr><td>Câmeras</td><td>Câmeras do celular num nariz de TPU a 25°: principal em cima, grande-angular com lente Kenko 0,4x embaixo</td><td><span class="tag t-sel">Selecionado</span> · validação óptica pendente</td></tr>
               <tr><td>Alcance técnico</td><td>1–3 km</td><td><span class="tag t-meta">Meta</span> não testada; não equivale a autorização de voo</td></tr>
               <tr><td>Cruzeiro</td><td>~60 km/h</td><td><span class="tag t-meta">Meta</span> não testada</td></tr>
-              <tr><td>Autonomia</td><td>&gt;14 min, especialmente no perfil de cruzeiro</td><td><span class="tag t-meta">Meta</span> não testada</td></tr>
-              <tr><td>Massa total de decolagem</td><td>~650 g estimados no CAD, com bateria e vídeo</td><td><span class="tag t-hip">Estimativa</span> a pesar. Acima de 250 g por decisão de 21/12/2026: exige cadastro na ANAC; regras do espaço aéreo e dos rádios a conferir antes de voar.</td></tr>
+              <tr><td>Autonomia</td><td>&gt;14 min, especialmente no perfil de cruzeiro</td><td><span class="tag t-meta">Meta</span> não alcançada com a bateria de 1.200 mAh: ~10 min estimados em voo calmo</td></tr>
+              <tr><td>Massa total de decolagem</td><td>~640 a 710 g estimados, com bateria e vídeo</td><td><span class="tag t-hip">Estimativa</span> a pesar. Acima de 250 g por decisão de 21/12/2026: exige cadastro na ANAC; regras do espaço aéreo e dos rádios a conferir antes de voar.</td></tr>
               <tr><td>Custo</td><td>Minimizar custo sem sacrificar desempenho essencial; reaproveitar hardware</td><td><span class="tag t-conf">Decisão</span></td></tr>
               <tr><td>Modificabilidade</td><td>Hardware/firmware/software abertos quando possível</td><td><span class="tag t-conf">Decisão</span></td></tr>
-              <tr><td>Controle</td><td>ELRS 2,4 GHz, receptor à parte</td><td><span class="tag t-conf">Decisão</span> · receptor a escolher</td></tr>
+              <tr><td>Controle</td><td>ELRS 2,4 GHz, receptor à parte</td><td><span class="tag t-conf">Decisão</span> · HappyModel EP1 proposto</td></tr>
               <tr><td>Navegação</td><td>GPS</td><td><span class="tag t-sel">Selecionado</span> Flywoo GM10 Nano V3.1</td></tr>
               <tr><td>Vídeo</td><td>Digital, baixa latência: a grande-angular do celular desce pelo EU2</td><td><span class="tag t-conf">Decisão</span> · desempenho <span class="tag t-pend">Pendente</span></td></tr>
               <tr><td>Filmagem</td><td>O celular grava a câmera principal na memória dele; a NETRUNNER comanda a gravação</td><td><span class="tag t-conf">Confirmado</span> pelo autor em 21/12/2026 · implementação pendente</td></tr>
-              <tr><td>Modularidade</td><td>Braços substituíveis do JeNo e nariz das câmeras como módulo único</td><td><span class="tag t-conf">Decisão</span> de 18/12/2026</td></tr>
+              <tr><td>Modularidade</td><td>Braços substituíveis e nariz das câmeras como módulo único</td><td><span class="tag t-conf">Decisão</span> de 18/12/2026</td></tr>
             </tbody>
           </table>
         </div>
@@ -170,14 +170,14 @@
           <table>
             <thead><tr><th>Elemento</th><th>Modelo</th><th>Estado / observação</th></tr></thead>
             <tbody>
-              <tr><td>Frame</td><td>JeNo 5.1 da WE are FPV (CC BY 4.0) adaptado às nossas peças</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026 como base · estudo de CAD rev. M · carbono CNC a cotar</td></tr>
-              <tr><td>Motores</td><td>4 × Emax ECO II 2207 1700KV</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026</td></tr>
-              <tr><td>Hélices</td><td>5″ (o padrão do JeNo 5.1 é 5,1″)</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026 o tamanho · 6 mm entre as hélices do mesmo lado, contra 3,5 mm com 5,1″ · modelo a escolher</td></tr>
-              <tr><td>Controladora e ESC</td><td>SpeedyBee F405 V4 + ESC BLS 55A (30,5 × 30,5)</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026 · compra em pedidos separados · a Cube G4 saiu sem ter sido comprada</td></tr>
-              <tr><td>Receptor</td><td>ELRS 2,4 GHz à parte</td><td><span class="tag t-pend">Pendente</span> modelo a escolher</td></tr>
+              <tr><td>Frame</td><td>Apex 5″ pronto (cópia da Readytosky), 225 mm, braços de 5,5 mm</td><td><span class="tag t-prop">Proposta</span> 25/12/2026 · comprar depois de medir a placa do celular</td></tr>
+              <tr><td>Motores</td><td>4 × Emax ECO II 2207 1700KV</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026 · empuxo a verificar</td></tr>
+              <tr><td>Hélices</td><td>5,0″ de 3 pás, HQProp 5 × 4,3 × 3</td><td><span class="tag t-prop">Proposta</span> 25/12/2026 · 5,1″ quase encostaria</td></tr>
+              <tr><td>Controladora e ESC</td><td>SpeedyBee F405 V4 e BLS 55A (30,5 × 30,5)</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026 · comprar em pedidos separados</td></tr>
+              <tr><td>Receptor</td><td>HappyModel EP1 TCXO, ELRS 2,4 GHz</td><td><span class="tag t-prop">Proposta</span> 24/12/2026</td></tr>
               <tr><td>GPS</td><td>Flywoo GM10 Nano V3.1 (12 × 16 × 4,5 mm, 2,5 g em catálogo)</td><td><span class="tag t-sel">Selecionado</span> · em cima da placa de cima, atrás</td></tr>
-              <tr><td>Bateria</td><td>LiPo 6S 1.100 mAh (75 × 35 × 39,5 mm, ~211 g na CNHL)</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026 o formato · presa por 3 velcros na placa de cima (1 no comprido e 2 de lado) e antiderrapante embaixo</td></tr>
-              <tr><td>Vídeo FPV e filmagem</td><td>Xiaomi 12 Pro: placa e câmeras, com rádio BL-M8812EU2</td><td><span class="tag t-comp">Comprado</span> o celular em 21/12/2026, aguardando entrega · EU2 não comprado · atraso, calor, massa e alimentação a validar</td></tr>
+              <tr><td>Bateria</td><td>LiPo 6S 1.200 mAh, 150C anunciados</td><td><span class="tag t-prop">Proposta</span> 25/12/2026 · em cima, separada da placa do celular por espaçadores</td></tr>
+              <tr><td>Vídeo FPV e filmagem</td><td>Xiaomi 12 Pro: placa e câmeras, com rádio BL-M8812EU2</td><td><span class="tag t-comp">Comprado</span> o celular em 21/12/2026, e o EU2 em 24/12/2026, aguardando entrega · atraso, calor, massa e alimentação a validar</td></tr>
               <tr><td>Peças impressas</td><td>Nariz e cauda em TPU; bandeja da placa do celular, apoios e berço do EU2 em PETG</td><td><span class="tag t-sel">Selecionado</span> 21/12/2026 · PETG onde há calor · vão junto com o frame, depois de medir a placa do celular e o vidro da Kenko</td></tr>
               <tr><td>Vídeo FPV (plano B)</td><td>Anjoy MC800S (SSC338Q + IMX415, lente de 2,8 mm), rádio BL-M8812EU2, OpenIPC/WFB-ng</td><td><span class="tag t-sel">Plano B</span> desde 20/12/2026. Ver <a href="#video">§04 Vídeo</a></td></tr>
               <tr><td>Câmera do iPhone</td><td>Módulo de câmera do iPhone para gravação local</td><td><span class="tag t-adi">Adiado</span> fora do Spectre; pesquisa em paralelo</td></tr>
@@ -186,8 +186,18 @@
         </div>
 
         <figure>
+          <a href="hardware/drone/spectre-apex5.png"><img src="hardware/drone/spectre-apex5.png" alt="Estudo do Spectre no frame Apex de 5 polegadas em quatro vistas: inteiro, sem a bateria, explodido e de lado, com a placa do celular numa bandeja atravessada entre as colunas e as câmeras no nariz" loading="lazy" style="max-width:100%;height:auto"></a>
+          <figcaption class="muted small"><span class="tag t-hip">Estimativa</span> <strong>Spectre no Apex 5″</strong> (25/12/2026): estudo de encaixe com o frame medido por fotos, não é desenho de corte. Placa do Xiaomi 12 Pro (vermelha) atravessada entre as colunas, a ~8 mm das hélices; placa de cima 17 mm mais alta, com lugar para o dissipador; ~640 g com a bateria pelo modelo, ~710 g pela conta com o peso do frame dado pela loja. Frame não comprado e celular ainda não medido. <a href="doc.html?f=01-drone#a-placa-do-celular-no-apex-5-25-12-2026">Detalhes</a></figcaption>
+        </figure>
+
+        <figure>
+          <a href="hardware/drone/spectre-4pol.png"><img src="hardware/drone/spectre-4pol.png" alt="Estudo do Spectre de 4 polegadas em quatro vistas: frame de carbono, bateria deitada em cima com três velcros, placa do celular na bandeja, nariz com as câmeras na frente e cauda pequena em gota com as antenas" loading="lazy" style="max-width:100%;height:auto"></a>
+          <figcaption class="muted small"><span class="tag t-hip">Estimativa</span> <strong>Spectre 4″</strong> (24/12/2026, <strong>substituído pelo 5″ com frame pronto em 25/12/2026</strong>): estudo de CAD sobre o JeNo 3/3,5″, não é desenho de corte. 189 mm de motor a motor, ~25 × 21 cm com as hélices, ~446 g com a bateria deitada, CG a ~1,4 mm do centro dos motores. Força/peso de ~7,5 com a bateria cheia e ~7 no meio do voo. 198 verificações do plugin de CAD aprovadas; medidas do celular tiradas de fotos. <a href="doc.html?f=01-drone#classe-4-de-6s-24-12-2026">Detalhes</a></figcaption>
+        </figure>
+
+        <figure>
           <a href="hardware/drone/spectre-rev-m-3d.html"><img src="hardware/drone/spectre-rev-m.png" alt="Spectre rev. M em 3D: frame de 5 polegadas, quatro discos de hélice, bateria em cima presa por velcros, nariz azul-escuro com as câmeras na frente e antenas atrás" loading="lazy" style="max-width:100%;height:auto"></a>
-          <figcaption class="muted small"><span class="tag t-hip">Estimativa</span> <strong>Spectre rev. M</strong> (21/12/2026): estudo de CAD sobre o JeNo 5.1, não é desenho de corte. Placa do Xiaomi 12 Pro deitada sobre a pilha da controladora, numa bandeja de PETG; dois espaçadores laterais no lugar dos quatro do meio do JeNo; corpo de 35 mm e placa de cima de 3 mm; nariz de TPU com as duas câmeras a 25°; EU2 e cauda das antenas atrás; bateria presa por 3 velcros que não passam sobre a placa do celular. TPU azul-escuro e carbono preto. ~648 g estimados sem a casca, CG no centro dos motores. 137 verificações do plugin de CAD aprovadas; medidas do celular tiradas de fotos. <a href="hardware/drone/spectre-rev-m-3d.html"><strong>Ver em 3D (gira com o mouse)</strong></a> · <a href="hardware/drone/spectre-rev-m-planta.png">Planta</a> · <a href="hardware/drone/fabricacao/spectre-rev-m/desenhos-1-para-1.pdf">Pacote de orçamento (PDF)</a> · <a href="doc.html?f=01-drone#spectre-rev-m-base-jeno-5-1-21-12-2026">Detalhes</a></figcaption>
+          <figcaption class="muted small"><span class="tag t-hip">Estimativa</span> <strong>Spectre rev. M</strong> (21/12/2026, <strong>5″ com frame sob medida, histórico</strong>): estudo de CAD sobre o JeNo 5.1, não é desenho de corte. Placa do Xiaomi 12 Pro deitada sobre a pilha da controladora, numa bandeja de PETG; dois espaçadores laterais no lugar dos quatro do meio do JeNo; corpo de 35 mm e placa de cima de 3 mm; nariz de TPU com as duas câmeras a 25°; EU2 e cauda das antenas atrás; bateria presa por 3 velcros que não passam sobre a placa do celular. TPU azul-escuro e carbono preto. ~648 g estimados sem a casca, CG no centro dos motores. 137 verificações do plugin de CAD aprovadas; medidas do celular tiradas de fotos. <a href="hardware/drone/spectre-rev-m-3d.html"><strong>Ver em 3D (gira com o mouse)</strong></a> · <a href="hardware/drone/spectre-rev-m-planta.png">Planta</a> · <a href="hardware/drone/fabricacao/spectre-rev-m/desenhos-1-para-1.pdf">Pacote de orçamento (PDF)</a> · <a href="doc.html?f=01-drone#spectre-rev-m-base-jeno-5-1-21-12-2026">Detalhes</a></figcaption>
         </figure>
 
         <details class="alt"><summary>Revisões anteriores (classe 3,5″, histórico)</summary>
@@ -214,12 +224,12 @@
           <div class="scroll">
             <svg viewBox="0 0 960 320" role="img" aria-labelledby="d1-t d1-d">
               <title id="d1-t">Arquitetura funcional da aeronave Spectre</title>
-              <desc id="d1-d">NETRUNNER com ELRS TX troca controle e telemetria com o receptor ELRS, ligado à controladora SpeedyBee F405 V4 com o ESC de 55 A, que aciona quatro motores 2207. O GPS envia dados à controladora. A LiPo 6S alimenta o ESC e a controladora e, por uma placa de energia própria, a placa do Xiaomi 12 Pro e o rádio EU2, que enviam o vídeo à estação terrestre.</desc>
+              <desc id="d1-d">NETRUNNER com ELRS TX troca controle e telemetria com o receptor ELRS, ligado à controladora SpeedyBee F405 V4, com ESC BLS 55A, que aciona quatro motores ECO II 2207. O GPS envia dados à controladora. A LiPo 6S alimenta o ESC e a controladora e, por uma placa de energia própria, a placa do Xiaomi 12 Pro e o rádio EU2, que enviam o vídeo à estação terrestre.</desc>
               <g><rect class="box sel" x="20" y="24" width="180" height="56"/><text x="110" y="48" text-anchor="middle">NETRUNNER</text><text class="t2" x="110" y="66" text-anchor="middle">ELRS TX 2,4 GHz</text></g>
-              <g><rect class="box tbd" x="260" y="24" width="160" height="56"/><text x="340" y="48" text-anchor="middle">ELRS RX</text><text class="t2" x="340" y="66" text-anchor="middle">à parte, a escolher</text></g>
+              <g><rect class="box tbd" x="260" y="24" width="160" height="56"/><text x="340" y="48" text-anchor="middle">ELRS RX</text><text class="t2" x="340" y="66" text-anchor="middle">HappyModel EP1</text></g>
               <g><rect class="box sel" x="480" y="24" width="180" height="56"/><text x="570" y="48" text-anchor="middle">FC / ESC</text><text class="t2" x="570" y="66" text-anchor="middle">F405 V4 + BLS 55A</text></g>
-              <g><rect class="box sel" x="720" y="24" width="220" height="56"/><text x="830" y="48" text-anchor="middle">4× ECO II 2207 1700KV</text><text class="t2" x="830" y="66" text-anchor="middle">hélices de 5″</text></g>
-              <g><rect class="box sel" x="260" y="134" width="160" height="56"/><text x="340" y="158" text-anchor="middle">LiPo 6S</text><text class="t2" x="340" y="176" text-anchor="middle">1.100 mAh</text></g>
+              <g><rect class="box sel" x="720" y="24" width="220" height="56"/><text x="830" y="48" text-anchor="middle">4× ECO II 2207</text><text class="t2" x="830" y="66" text-anchor="middle">hélices de 5″</text></g>
+              <g><rect class="box sel" x="260" y="134" width="160" height="56"/><text x="340" y="158" text-anchor="middle">LiPo 6S</text><text class="t2" x="340" y="176" text-anchor="middle">1.200 mAh</text></g>
               <g><rect class="box sel" x="480" y="134" width="180" height="56"/><text x="570" y="158" text-anchor="middle">GPS</text><text class="t2" x="570" y="176" text-anchor="middle">GM10 Nano V3.1</text></g>
               <g><rect class="box tbd" x="260" y="244" width="160" height="56"/><text x="340" y="268" text-anchor="middle">Placa de energia</text><text class="t2" x="340" y="286" text-anchor="middle">6S → celular, a desenhar</text></g>
               <g><rect class="box tbd" x="480" y="244" width="180" height="56"/><text x="570" y="268" text-anchor="middle">Xiaomi 12 Pro</text><text class="t2" x="570" y="286" text-anchor="middle">+ rádio BL-M8812EU2</text></g>
@@ -238,7 +248,7 @@
           <figcaption><b>FIG. 02-A</b> — Funções do Spectre. O ELRS e a controladora precisam funcionar com o vídeo desligado: o celular e o EU2 têm alimentação própria, separada do ESC. A placa de energia e o atraso do vídeo devem ser validados em bancada.</figcaption>
           <details class="alt"><summary>Versão textual</summary>
             <ul>
-              <li>NETRUNNER / ELRS TX ↔ ELRS RX (controle e telemetria) ↔ F405 V4 + ESC 55A → 4 motores 2207 + hélices de 5″.</li>
+              <li>NETRUNNER / ELRS TX ↔ ELRS RX (controle e telemetria) ↔ F405 V4 + BLS 55A → 4 motores ECO II 2207 + hélices de 5″.</li>
               <li>GPS GM10 → controladora.</li>
               <li>LiPo 6S → ESC e controladora; LiPo → placa de energia (a desenhar) → placa do Xiaomi 12 Pro + EU2.</li>
               <li>Celular + EU2 → vídeo digital → NETRUNNER.</li>
@@ -251,28 +261,29 @@
           <div>
             <h3>Energia e autonomia</h3>
             <ul class="clean">
-              <li><span class="tag t-sel">Selecionado</span> LiPo 6S 1.100 mAh (21/12/2026). Motores de 1700KV em 6S: rotação parecida com 2400KV em 4S, com menos corrente e calor.</li>
+              <li><span class="tag t-prop">Proposta</span> LiPo 6S 1.200 mAh (25/12/2026), no lugar da de 1.100 mAh. Os motores podem puxar ~160 A juntos: preferir 150C.</li>
               <li>A placa de energia do celular passa a receber até 25,2 V (6S cheia); circuito a desenhar.</li>
-              <li>Carregador balanceado de 6S e limitador de corrente para a primeira ligação: fora do orçamento, a comprar.</li>
+              <li>Carregador balanceado de 6S e limitador de corrente para a primeira ligação: no carrinho, a comprar.</li>
               <li>As baterias 4S (LiPo 850 mAh e Li-ion) da classe 3,5″ ficam como histórico.</li>
             </ul>
             <p class="small muted"><strong>Modelo de planejamento:</strong> energia nominal (Wh) = tensão nominal × capacidade (Ah); tempo ideal (h) = energia utilizável (Wh) ÷ potência média (W). Medir em ensaio, com reserva, tensão sob carga, vento e perfil de manobra. Não extrapolar alcance a partir do tempo ideal.</p>
           </div>
           <div class="panel">
-            <p class="panel-title">Balanço de massa — estimativa do CAD (a pesar)</p>
+            <p class="panel-title">Balanço de massa — estimativa (a pesar)</p>
             <div class="tbl" tabindex="0" style="margin:0">
               <table>
                 <thead><tr><th>Item</th><th class="num">g</th></tr></thead>
                 <tbody>
-                  <tr><td>Estrutura (carbono, TPU e PETG) e espaçadores</td><td class="num">~158</td></tr>
-                  <tr><td>4 motores (catálogo)</td><td class="num">134</td></tr>
+                  <tr><td>Frame Apex 5″ (loja, cópia parecida)</td><td class="num">138</td></tr>
+                  <tr><td>Nariz, bandeja, chapa da bateria e espaçadores (hipótese)</td><td class="num">70</td></tr>
+                  <tr><td>4 motores sem fio (catálogo)</td><td class="num">134</td></tr>
                   <tr><td>Controladora e ESC (catálogo)</td><td class="num">34</td></tr>
                   <tr><td>Hélices (hipótese)</td><td class="num">18</td></tr>
                   <tr><td>Celular, câmeras, Kenko, EU2, USB e placa de energia (hipótese)</td><td class="num">63</td></tr>
                   <tr><td>GPS e antenas</td><td class="num">5,5</td></tr>
-                  <tr><td>Receptor, fios, parafusos e velcros (hipótese)</td><td class="num">25</td></tr>
-                  <tr><td>LiPo 6S 1.100 mAh (catálogo)</td><td class="num">211</td></tr>
-                  <tr class="total"><td>Total sem a casca</td><td class="num">~648</td></tr>
+                  <tr><td>Receptor, fios, parafusos e velcros (hipótese)</td><td class="num">45</td></tr>
+                  <tr><td>LiPo 6S 1.200 mAh (hipótese)</td><td class="num">205</td></tr>
+                  <tr class="total"><td>Total</td><td class="num">~710</td></tr>
                 </tbody>
               </table>
             </div>
@@ -353,9 +364,9 @@
             <h3>Vídeo e computação</h3>
             <ul class="clean">
               <li>Recepção digital OpenIPC/WFB-ng com adaptador EU2 via USB para notebook/PC ou eventual SBC. Uso com celular depende de driver/OTG/software.</li>
-              <li><strong>BL-M8812EU2</strong> é a referência de vídeo. Confirmar o SKU do módulo no carrinho atual, a função RX/TX e a quantidade por ponta. Frequência e modo finais <span class="tag t-pend">a validar</span>.</li>
+              <li><strong>BL-M8812EU2</strong> é a referência de vídeo. Um no Spectre e um na NETRUNNER, decisão de 24/12/2026. Frequência e modo finais <span class="tag t-pend">a validar</span>.</li>
               <li>Linux no notebook/SBC para decodificação e exibição. Radxa (3W em conceito) avaliado, não confirmado. O Linux não é dependência do controle.</li>
-              <li>Monitor externo removível. Notebook Samsung antigo desmontado (placa-mãe e tela, estado desconhecido); modelo real da tela e pinagem a verificar antes de comprar controladora LCD.</li>
+              <li>Monitor externo removível. Notebook Samsung Série 5 de 13″ desmontado (placa Lotus-13R de 2012, com oxidação, sem teste): candidato a computador da maleta. Modelo da tela e pinagem a verificar antes de comprar controladora LCD.</li>
               <li>Óculos FPV e segunda visualização: expansão futura, não obrigatórios nesta fase.</li>
             </ul>
           </div>
@@ -437,6 +448,7 @@
           <div class="panel red">
             <p class="panel-title">Não são resultados</p>
             <p>Valores como <strong>1080p120</strong> e <strong>30–50 ms</strong> apareceram em propostas anteriores, não como requisitos definitivos nem capacidades comprovadas. Nenhuma latência de vídeo foi medida.</p>
+            <p><span class="tag t-meta">Meta</span> 30 ms ponta a ponta, investigando 15 ms. <span class="tag t-hip">Estimativa</span> de 22/12/2026, sem aparelho: ~28 ms com 120 fps sem lotes e tela de 144 Hz sem sincronismo; 15 ms só com 240 fps, fatias e tela de 240 Hz, improvável no Android de fábrica. <a href="doc.html?f=09-spectre-sistema-embarcado">Sistema embarcado</a></p>
           </div>
         </div>
 
@@ -446,8 +458,10 @@
             <thead><tr><th>Caminho</th><th>Papel atual</th><th>Limitações</th></tr></thead>
             <tbody>
               <tr><td>SigmaStar SSC338Q + Sony IMX335</td><td><span class="tag t-conf">Referência</span> para vídeo FPV OpenIPC</td><td>Comprar só quando necessário; validar placa, sensor, drivers, lente e interfaces</td></tr>
-              <tr><td>Placa SSC30KQ + IMX335</td><td>Alternativa econômica (R<tr><td>Placa SSC30KQ + IMX335</td><td>Alternativa econômica encontrada</td>nbsp;275 antes de impostos)</td><td>Referência Anjoy MC-L12; confirmar SKU, firmware, modos de vídeo e interfaces</td></tr>
+              <tr><td>Placa SSC30KQ + IMX335</td><td>Alternativa econômica encontrada (R$&nbsp;275 antes de impostos)</td><td>Referência Anjoy MC-L12; confirmar SKU, firmware, modos de vídeo e interfaces</td></tr>
               <tr><td>Xiaomi 12 Pro</td><td><span class="tag t-comp">Comprado</span> 21/12/2026</td><td>Pilotar pela grande-angular e filmar pela principal. Aguardando entrega; falta o aplicativo e o teste de atraso</td></tr>
+              <tr><td>Sony Xperia 1 IV / 5 IV e 5 V</td><td><span class="tag t-hip">Pesquisa</span></td><td>Celulares com caminho de desbloqueio oficial em variantes elegíveis. Modos de câmera, concorrência e latência a validar no nosso app.</td></tr>
+              <tr><td>Rockchip RK3588S · Radxa CM5 / Khadas Edge2</td><td><span class="tag t-hip">Pesquisa</span></td><td>Linux e encoder de hardware. Driver público do S5KJN1 localizado; integração dos módulos do Xiaomi, suporte ao IMX707 e latência pendentes. <a href="doc.html?f=03-video#outras-plataformas-de-video-23-12-2026">Estudo de alternativas</a></td></tr>
               <tr><td>SSC338Q + IMX415</td><td><span class="tag t-sel">Plano B</span> selecionado em 18/12/2026</td><td>Anjoy MC800S, versão de 12 V, lente de 2,8 mm. Não é compra registrada; dimensões e firmware do EU2 a confirmar</td></tr>
               <tr><td>Módulo de câmera de iPhone</td><td><span class="tag t-hip">Pesquisa</span> para gravação local durante o FPV</td><td>Sensor, interface, pinout, rails, driver, ISP, encoder e armazenamento a verificar</td></tr>
               <tr><td>Placa A10 inteira do iPhone</td><td>Avaliada, não priorizada</td><td>Massa, energia, acesso ao iOS e integração desfavoráveis</td></tr>
@@ -582,6 +596,7 @@
             </div>
             <pre><code># exemplo de consulta somente leitura (endereço via variável, nunca fixo)
 curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
+            <p class="small"><span class="tag t-conf">Confirmado offline</span> A interface web do firmware contém comandos HTTP de pan/tilt, parada e velocidade. O funcionamento dos motores permanece pendente de teste.</p>
           </div>
         </div>
 
@@ -644,10 +659,10 @@ curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
         <div class="callout info" role="note"><strong>LEIA ANTES //</strong> valores em reais, registros históricos de dezembro de 2026 — não são cotações atuais. Os estados refletem conversas, não comprovantes fiscais. Cenários alternativos não devem ser somados entre si.</div>
 
         <h3>Desembolso em peças <span class="tag t-comp">Registrado</span></h3>
-        <p><strong>~R$ 1.007,17</strong>: a primeira compra da NETRUNNER (R$ 314,17) e o Xiaomi 12 Pro (R$ 693, em 21/12/2026). O segundo carrinho da NETRUNNER, de R$ 465, não foi comprado.</p>
+        <p><strong>~R$ 1.378,66</strong>: a primeira compra da NETRUNNER (R$ 314,17), o Xiaomi 12 Pro (R$ 693, em 21/12/2026) e a compra de 24/12/2026 com os dois rádios EU2 (R$ 371,49). O segundo carrinho da NETRUNNER, de R$ 465, não foi comprado.</p>
 
-        <h3>Spectre 5″ de 6S · orçamento de 21/12/2026 <span class="tag t-hip">Estimativa</span></h3>
-        <p><strong>~R$ 1.520 a 1.565</strong> com impostos, com 2 baterias: motores, controladora, ESC, receptor ELRS e LiPos, um item por pedido para ficar abaixo de US$ 50. Fora da conta: frame de carbono (a cotar), hélices, carregador de 6S e limitador de corrente. Nada do Spectre foi comprado. <a href="doc.html?f=05-inventario-orcamento#orcamento-do-spectre-5-de-6s-21-12-2026">Tabela completa</a>.</p>
+        <h3>Spectre 5″ com frame pronto · orçamento de 25/12/2026 <span class="tag t-hip">Estimativa</span></h3>
+        <p><strong>~R$ 2.593</strong> com impostos e fretes estimados pelo carrinho, com 2 baterias, frame, hélices, receptor, GPS e carregador, um item por pedido. Só o rádio de vídeo, os dissipadores dele e as antenas já foram comprados. <a href="doc.html?f=05-inventario-orcamento#orcamento-do-spectre-5-com-frame-pronto-25-12-2026">Tabela completa</a>.</p>
 
         <h3>Pedidos e carrinho em 16/12/2026 (histórico)</h3>
         <ul class="clean">
@@ -704,7 +719,7 @@ curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
             <caption>Carrinho de R$ 465,00 que não foi comprado (confirmado pelo autor em 19/12/2026). Referência de preço</caption>
             <thead><tr><th>Item</th><th>Referência de valor ou estado</th></tr></thead>
             <tbody>
-              <tr><td>BL-M8812EU2</td><td>R$ 127,95–147,18 em estimativas; não comprado</td></tr>
+              <tr><td>BL-M8812EU2</td><td>R$ 127,95–147,18 em estimativas; 2 comprados em 24/12/2026 por R$ 250,85</td></tr>
               <tr><td>TFT 3,5″</td><td>R$ 71,47</td></tr>
               <tr><td>WS2812B</td><td>R$ 37,36</td></tr>
               <tr><td>INA226</td><td>R$ 24,56</td></tr>
@@ -867,10 +882,11 @@ curl "http://$CAMERA_IP/PSIA/YG/videoSetting/0/capabilities"</code></pre>
           <a class="doc-card" href="doc.html?f=06-roadmap-testes"><span class="k">DOCS/06</span><span class="t">Roadmap e testes</span><span class="s">Fases, critérios de validação e riscos</span></a>
           <a class="doc-card" href="doc.html?f=07-decisoes"><span class="k">DOCS/07</span><span class="t">Histórico de decisões</span><span class="s">Decisões, mudanças e hipóteses</span></a>
           <a class="doc-card" href="doc.html?f=08-site-github"><span class="k">DOCS/08</span><span class="t">Site GitHub</span><span class="s">Briefing e critérios de aceitação desta página</span></a>
+          <a class="doc-card" href="doc.html?f=09-spectre-sistema-embarcado"><span class="k">DOCS/09</span><span class="t">Sistema embarcado</span><span class="s">Celular do Spectre, atraso, comandos e ligação com a NETRUNNER</span></a>
           <a class="doc-card" href="doc.html?f=prompt-codex"><span class="k">PROMPT_CODEX.md</span><span class="t">Prompt inicial</span><span class="s">Instrução de criação do repositório e do site</span></a>
           <a class="doc-card" href="doc.html?f=changelog"><span class="k">CHANGELOG.md</span><span class="t">Changelog</span><span class="s">Mudanças do repositório e do site</span></a>
         </div>
-        <p class="small muted" style="margin-top:16px">Arquivos brutos: <a href="README.md">README.md</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="docs/01-drone.md">01</a> · <a href="docs/02-netrunner.md">02</a> · <a href="docs/03-video.md">03</a> · <a href="docs/04-fh8810-lab.md">04</a> · <a href="docs/05-inventario-orcamento.md">05</a> · <a href="docs/06-roadmap-testes.md">06</a> · <a href="docs/07-decisoes.md">07</a> · <a href="docs/08-site-github.md">08</a></p>
+        <p class="small muted" style="margin-top:16px">Arquivos brutos: <a href="README.md">README.md</a> · <a href="AGENTS.md">AGENTS.md</a> · <a href="docs/01-drone.md">01</a> · <a href="docs/02-netrunner.md">02</a> · <a href="docs/03-video.md">03</a> · <a href="docs/04-fh8810-lab.md">04</a> · <a href="docs/05-inventario-orcamento.md">05</a> · <a href="docs/06-roadmap-testes.md">06</a> · <a href="docs/07-decisoes.md">07</a> · <a href="docs/08-site-github.md">08</a> · <a href="docs/09-spectre-sistema-embarcado.md">09</a></p>
       </section>
 
     </main>
