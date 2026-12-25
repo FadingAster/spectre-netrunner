@@ -1,0 +1,34 @@
+ID,Scope,Group,Part,Qty,Unit,Supply,Specification,Source
+FRA-01,Instalado,Frame,Placa de baixo do Apex 5 pol.,1,ea,No carrinho (kit),2.5 mm (anúncio); contorno por foto.,https://pt.aliexpress.com/item/1005003898008586.html
+FRA-02,Instalado,Frame,Braço do Apex 5 pol.,4,ea,No carrinho (kit),5.5 mm (anúncio); motor em (±90; ±67.5) mm.,https://pt.aliexpress.com/item/1005003898008586.html
+FRA-03,Instalado,Frame,Chave central,1,ea,No carrinho (kit),5 mm (anúncio); forma simplificada.,https://pt.aliexpress.com/item/1005003898008586.html
+FRA-04,Instalado,Frame,Placa do meio,1,ea,No carrinho (kit),2 mm (anúncio); furação 30.5 x 30.5; contorno por foto.,https://pt.aliexpress.com/item/1005003898008586.html
+FRA-05,Instalado,Frame,Placa de cima,1,ea,No carrinho (kit),2 mm (anúncio); sobe 17 mm; contorno por foto.,https://pt.aliexpress.com/item/1005003898008586.html
+FRA-06,Instalado,Frame,Colunas originais (28 mm na frente e 20 mm atrás),8,ea,No carrinho (kit),M3; Ø5 mm HIPÓTESE; pares de 24 mm por foto.,https://pt.aliexpress.com/item/1005003898008586.html
+FRA-07,Instalado,Frame,Parafuso de fora dos braços,4,ea,No carrinho (kit),M3; cabeça de 2 mm HIPÓTESE.,https://pt.aliexpress.com/item/1005003898008586.html
+FER-01,Instalado,Ferragens,Espaçador M3 macho-fêmea de 15 mm,8,ea,A comprar,Rosqueado sobre a coluna original; 10 mm se a placa dispensar o dissipador.,
+IMP-01,Instalado,Impressas,Bandeja da placa do celular,1,ea,Impressão PETG (proposta),Quatro orelhas de 2 mm nas colunas do meio; prateleira da plaquinha do USB atrás.,print/bandeja.stl
+IMP-02,Instalado,Impressas,Nariz das câmeras,1,ea,Impressão TPU (proposta),Duas câmeras a 25°; lente Kenko embaixo; dois anéis nas colunas da frente.,print/nariz.stl
+IMP-03,Instalado,Impressas,Berço do EU2,1,ea,Impressão PETG (proposta),Na furação 20 x 20 da traseira.,print/berco_eu2.stl
+IMP-04,Instalado,Impressas,Cauda com as antenas,1,ea,Impressão TPU (proposta),Nos dois espaçadores de trás; luvas em V.,print/cauda.stl
+ELE-01,Instalado,Eletrônica,ESC SpeedyBee BLS 55A 4 em 1,1,ea,Selecionado (não comprado),45.6 x 44 x 8 mm (catálogo).,
+ELE-02,Instalado,Eletrônica,Controladora SpeedyBee F405 V4,1,ea,Selecionada (não comprada),41.6 x 39.4 x 7.8 mm (catálogo).,
+ELE-03,Instalado,Eletrônica,Placa do Xiaomi 12 Pro,1,ea,Comprado (a caminho),68 x 46 mm por foto (erro de ~2 mm); 3.5 mm e 22 g HIPÓTESE.,
+ELE-04,Instalado,Eletrônica,Grande-angular do Xiaomi 12 Pro (piloto),1,ea,Do celular,11 x 6 x 11 mm; profundidade HIPÓTESE.,
+ELE-05,Instalado,Eletrônica,Câmera principal do Xiaomi 12 Pro (gravação),1,ea,Do celular,22 x 8 x 20 mm; profundidade HIPÓTESE.,
+ELE-06,Instalado,Eletrônica,Lente Kenko 0.4x,1,ea,Selecionada (não comprada),Ø26 x 14.8 mm; 14 g (catálogo).,
+ELE-07,Instalado,Eletrônica,Placa de energia do Spectre,1,ea,A projetar,22 x 30 x 8 mm RESERVA.,
+ELE-08,Instalado,Eletrônica,Rádio BL-M8812EU2 com dissipador,1,ea,Comprado (a caminho),32 x 32 mm (catálogo); 12 mm de altura HIPÓTESE.,
+ELE-09,Instalado,Eletrônica,Plaquinha do USB do celular,1,ea,Do celular,23 x 23 x 8 mm RESERVA.,
+ELE-10,Instalado,Eletrônica,GPS Flywoo GM10 Nano V3.1,1,ea,Selecionado (não comprado),16 x 12 x 4.5 mm (catálogo).,
+ELE-11,Instalado,Eletrônica,Antena de 5.8 GHz do EU2,2,ea,Comprada (a caminho),Ø5 x 40 mm HIPÓTESE.,
+ELE-12,Instalado,Eletrônica,Flat prolongador das câmeras,2,ea,A pesquisar,~110 mm; macho e fêmea; 24 vias (grande-angular) e 34 vias (principal).,
+ELE-13,Instalado,Eletrônica,Receptor ELRS 2.4 GHz,1,ea,No carrinho,HappyModel EP1; posição a definir.,
+TER-01,Instalado,Calor,Chapa de alumínio de 1 mm,1,ea,A comprar,64 x 42 mm; sobre almofada térmica isolante.,
+TER-02,Instalado,Calor,Dissipadores de 14 x 14 x 6 mm (bloco de 6),1,ea,Comprados (a caminho),6 dos 10 comprados em 24/12.,
+MOT-01,Instalado,Propulsão,Motor Emax ECO II 2207 1700KV,4,ea,Selecionado (não comprado),Ø27.45 x 22 mm HIPÓTESE; 33.5 g.,
+HEL-01,Instalado,Propulsão,Hélice HQProp 5 pol. (envelope),4,ea,Proposta (não comprada),Disco de Ø127 x 6 mm.,
+BAT-01,Instalado,Energia,LiPo 6S 1200 mAh,1,ea,Proposta (não comprada),78 x 40 x 34 mm; 197 g (Tattu R-Line V5; lojas).,
+BAT-02,Instalado,Energia,Cinta da bateria,2,ea,A comprar,15 mm de largura; passa por baixo da placa de cima.,
+BAN-01,Bancada,Medição,Paquímetro,1,ea,Bancada,Medir a placa e as câmeras do celular e as colunas do frame.,
+BAN-02,Bancada,Medição,Balança de 0.1 g,1,ea,Bancada,Pesar as peças para acertar a posição da bateria.,

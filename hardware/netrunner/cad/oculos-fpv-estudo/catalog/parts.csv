@@ -1,0 +1,21 @@
+ID,Scope,Group,Part,Qty,Unit,Supply,Specification,Source
+IMP-01,Montado,Impressas,Corpo,1,ea,Imprimir em PETG preto,Tubo da câmara escura com parede do meio; passadores da cinta e trilho do foco,print/corpo.stl
+IMP-02,Montado,Impressas,Máscara do rosto,1,ea,Imprimir em PETG preto,Chapa curva de 2.8 mm no contorno da espuma do DJI Goggles 2,print/mascara.stl
+IMP-03,Montado,Impressas,Porta-lentes,1,ea,Imprimir em PETG preto,Desliza 10 mm para o foco; distância entre olhos de 64 mm (HIPÓTESE; medir a do autor),print/porta_lentes.stl
+IMP-04,Montado,Impressas,Trava das lentes,1,ea,Imprimir em PETG preto,Prende as abas das duas lentes,print/trava_lentes.stl
+IMP-05,Montado,Impressas,Bandeja,1,ea,Imprimir em PETG preto,Separa a tela das placas e aperta a tela com espuma fina,print/bandeja.stl
+IMP-06,Montado,Impressas,Tampa da frente,1,ea,Imprimir em PETG preto,Saída dos cabos à esquerda e respiros,print/tampa.stl
+IMP-07,Montado,Impressas,Botão do foco,2,ea,Imprimir em PETG,Encaixe para porca M3,print/botao_d.stl
+OTI-01,Montado,Óptica,Lente biconvexa de acrílico,2,ea,Comprar o par,34 mm de diâmetro; foco de 45 mm; 3 abas (abas estimadas por foto),https://pt.aliexpress.com/item/1005004324103470.html
+OTI-02,Montado,Óptica,Tela LCD de 5.5 pol. 1440 x 2560,1,ea,Comprar com a placa HDMI,128.49 x 70.94 x 1.35 mm (ficha do LS055R1SX04); 60 Hz segundo um comprador,https://pt.aliexpress.com/item/1005008224337833.html
+ELE-01,Montado,Eletrônica,Placa HDMI para a tela,1,ea,Vem com a tela,Reserva de 62 x 66 x 11 mm; placa estimada por foto,https://pt.aliexpress.com/item/1005008224337833.html
+ELE-02,Montado,Eletrônica,Placa adaptadora do flat,1,ea,Vem com a tela,Reserva de 26 x 45 x 7 mm,https://pt.aliexpress.com/item/1005008224337833.html
+ELE-03,Montado,Eletrônica,Plugues HDMI e USB-C,1,ea,Vem com a tela,Reserva de 41 x 22 x 11 mm dentro da caixa; HDMI de tamanho comum,https://pt.aliexpress.com/item/1005008224337833.html
+ELE-04,Montado,Eletrônica,Cabos HDMI e USB-C,1,ea,Vem com a tela,Os dois aparecem na foto do kit; HDMI fino de 2 m opcional,https://pt.aliexpress.com/item/1005008224337833.html
+CON-01,Montado,Conforto,Espuma de reposição do DJI Goggles 2,1,ea,Comprar,Aberta: 185 a 190 x 73 a 75 mm; prende com velcro adesivo,https://pt.aliexpress.com/item/1005007822493592.html
+CON-02,Montado,Conforto,Cinta de óculos FPV,1,ea,Comprar,Passador de 40 mm,https://pt.aliexpress.com/item/1005012639065661.html
+FER-01,Montado,Ferragens,Parafuso M3 x 20 com porca (tampa),4,ea,Loja de parafusos,Cabeça na tampa; porca no corpo; comprimento a conferir na montagem,https://pt.aliexpress.com/item/1005007278965396.html
+FER-02,Montado,Ferragens,Parafuso M3 x 12 com porca (máscara),4,ea,Loja de parafusos,Cabeça embaixo da espuma; porca por fora do corpo; comprimento a conferir,https://pt.aliexpress.com/item/1005007278965396.html
+FER-03,Montado,Ferragens,Parafuso M3 x 20 com porca (foco),2,ea,Loja de parafusos,Porca presa no porta-lentes; aperta pelo botão; comprimento a conferir,https://pt.aliexpress.com/item/1005007278965396.html
+FER-04,Montado,Ferragens,Parafuso M2 x 5 autoatarraxante,6,ea,Loja de parafusos,Prende a trava das lentes no porta-lentes,
+OPC-01,Opcional,Óptica,Moldura para duas telas de 2.9 pol.,1,ea,Imprimir só se trocar,Entra no lugar da tela de 5.5 pol.,features/moldura_duas_telas.step
