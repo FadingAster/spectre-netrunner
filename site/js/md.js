@@ -33,13 +33,15 @@
       var p = parts[i];
       if (i % 2 === 1) { out += "<code>" + esc(p.slice(1, -1)) + "</code>"; continue; }
       var t = esc(p);
-      t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s<]*[^\s<.,;:)])/g, function (m, txt, href, bare) {
+      t = t.replace(/(!?)\[([^\]]+)\]\(([^)\s]+)\)|(https?:\/\/[^\s<]*[^\s<.,;:)])/g, function (m, img, txt, href, bare) {
         var raw = (href || bare).replace(/&amp;/g, "&");
         var h = opt && opt.linkFix ? opt.linkFix(raw) : raw;
         h = safeHref(h);
         if (!h) return txt || m;
         var ext = /^https?:/i.test(h) ? ' target="_blank" rel="noopener noreferrer"' : "";
-        return '<a href="' + esc(h) + '"' + ext + ">" + (txt || bare) + "</a>";
+        // ![texto](arquivo): só imagens do próprio repositório; clicar abre o arquivo
+        if (img && !ext) return '<a href="' + esc(h) + '"><img src="' + esc(h) + '" alt="' + txt + '" loading="lazy" style="max-width:100%;height:auto"></a>';
+        return (img || "") + '<a href="' + esc(h) + '"' + ext + ">" + (txt || bare) + "</a>";
       });
       t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       t = t.replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, "$1<em>$2</em>");
