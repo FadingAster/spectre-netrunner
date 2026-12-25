@@ -7,7 +7,8 @@ SDK="${ANDROID_SDK:-$HOME/android-sdk}"
 BT="$SDK/build-tools/${BUILD_TOOLS:-37.0.0}"
 JAR="$SDK/platforms/android-34/android.jar"
 rm -rf build && mkdir -p build/classes build/dex
-"$BT/aapt2" link -o build/base.apk -I "$JAR" --manifest AndroidManifest.xml \
+"$BT/aapt2" compile --dir res -o build/res.zip
+"$BT/aapt2" link -o build/base.apk -I "$JAR" --manifest AndroidManifest.xml build/res.zip \
   --min-sdk-version 30 --target-sdk-version 34 --version-code 1 --version-name 0.1
 javac -source 8 -target 8 -bootclasspath "$JAR:$BT/core-lambda-stubs.jar" -classpath "$JAR" -encoding UTF-8 -Xlint:-options \
   -d build/classes $(find src -name '*.java')
@@ -15,8 +16,15 @@ javac -source 8 -target 8 -bootclasspath "$JAR:$BT/core-lambda-stubs.jar" -class
 cp build/base.apk build/sem-assinatura.apk
 python3 -I - <<'PY'
 import zipfile
+import glob, os
 with zipfile.ZipFile("build/sem-assinatura.apk", "a", zipfile.ZIP_DEFLATED) as z:
     z.write("build/dex/classes.dex", "classes.dex")
+    # Rádio WFB-ng (opcional): bibliotecas de radio/build-radio.sh. O manifesto pede extractNativeLibs,
+    # então podem ir comprimidas. Sem elas, o app funciona e só o modo "radio" avisa que faltam.
+    libs = sorted(glob.glob("build-radio/lib/arm64-v8a/*.so"))
+    for f in libs:
+        z.write(f, "lib/arm64-v8a/" + os.path.basename(f))
+    print("bibliotecas nativas:", ", ".join(os.path.basename(f) for f in libs) or "nenhuma (sem o rádio)")
 PY
 "$BT/zipalign" -f -p 4 build/sem-assinatura.apk build/alinhado.apk
 KS="$HOME/.android/debug.keystore"

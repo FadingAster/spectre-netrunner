@@ -5,20 +5,41 @@
 
     <uses-feature android:name="android.hardware.camera.any" android:required="true" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Som da filmagem, em arquivo separado do vídeo. Sem ela, o app filma mudo. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Giroscópio acima de 200 Hz (permissão normal, sem pedido na tela). -->
     <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
     <!-- Teste de atraso: manda o vídeo de pilotar por UDP para o PC na mesma rede Wi-Fi. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Rádio de vídeo (EU2) pelo USB OTG: "Rádio USB: verificar" só lê descritores; o modo "radio" no campo
+         do IP liga o WFB-ng pelo devourer e TRANSMITE (só com antenas ou cargas de 50 ohms). -->
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
 
-    <application android:label="Spectre câmeras" android:allowBackup="false">
+    <application android:label="Spectre câmeras" android:allowBackup="false"
+        android:extractNativeLibs="true">
         <activity android:name=".MainActivity" android:exported="true"
-            android:screenOrientation="landscape">
+            android:screenOrientation="landscape" android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" android:resource="@xml/usb_radio" />
         </activity>
+        <!-- Modo drone: o app vira a tela inicial, e o Android o abre ao ligar e o reabre se cair. Vem desligado;
+             quem liga é o botão "Modo drone". -->
+        <activity-alias android:name=".TelaInicial" android:targetActivity=".MainActivity"
+            android:enabled="false" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

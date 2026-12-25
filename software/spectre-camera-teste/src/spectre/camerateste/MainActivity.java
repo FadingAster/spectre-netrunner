@@ -9,6 +9,7 @@ import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
+import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCaptureSession;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraConstrainedHighSpeedCaptureSession;
@@ -108,13 +109,18 @@ public class MainActivity extends Activity {
         col.setOrientation(LinearLayout.VERTICAL);
         Button bt = new Button(this);
         bt.setText("Rodar todos os testes (~2 min)");
+        Button btFilmar = new Button(this);
+        btFilmar.setText("Filmar anotando o movimento (15 s por câmera)");
         tela = new TextView(this);
         tela.setTextIsSelectable(true);
         tela.setTextSize(11);
         ScrollView sv = new ScrollView(this);
         sv.addView(tela);
         col.addView(bt);
+        col.addView(btFilmar);
         col.addView(linhaWifi());
+        col.addView(linhaExtra());
+        col.addView(botaoDrone());
         col.addView(sv);
         setContentView(col);
 
@@ -132,10 +138,27 @@ public class MainActivity extends Activity {
             v.setEnabled(false);
             new Thread(this::rodarTudo, "testes").start();
         });
-        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.CAMERA}, 1);
+        btFilmar.setOnClickListener(v -> {
+            if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[]{Manifest.permission.CAMERA}, 1);
+                return;
+            }
+            v.setEnabled(false);
+            new Thread(() -> {
+                filmarComMovimento(15);
+                runOnUiThread(() -> v.setEnabled(true));
+            }, "filmar").start();
+        });
+        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                || checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO}, 1);
         }
         escreverTela("Pronto. Toque no botão. O celular deve ficar parado e apontado para algo com detalhes.\n");
+        // O app se reiniciou, por ordem da estação ou porque a câmera não voltava: recomeça o que fazia, sem ninguém tocar.
+        long em = getSharedPreferences("wifi", MODE_PRIVATE).getLong("voltar_em", 0);
+        voltou = em > 0 && Math.abs(System.currentTimeMillis() - em) < 60_000;
+        if (em > 0) getSharedPreferences("wifi", MODE_PRIVATE).edit().remove("voltar_em").apply();
+        if (voltou || modoDrone()) comecarSozinho(voltou ? 1000 : 5000);
     }
 
     // ---------------------------------------------------------------- atraso pelo Wi-Fi
@@ -150,7 +173,8 @@ public class MainActivity extends Activity {
         edIp = new EditText(this);
         edIp.setHint("IP do PC");
         edIp.setText(p.getString("ip", ""));
-        edIp.setInputType(InputType.TYPE_CLASS_PHONE);
+        // Letras também ("radio", "wfb:<IP>"), sem corretor.
+        edIp.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
         edIp.setEms(8);
         edFps = new EditText(this);
         edFps.setText(p.getString("fps", "60"));
@@ -175,7 +199,7 @@ public class MainActivity extends Activity {
         l.addView(cbZoom);
         l.addView(btWifi);
         btWifi.setOnClickListener(v -> {
-            if (tx != null) { pararWifi(); return; }
+            if (vigia != null || tx != null || RadioWfb.ligado()) { new Thread(this::pararWifi, "parar").start(); return; }
             if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
                 requestPermissions(new String[]{Manifest.permission.CAMERA}, 1);
                 return;
@@ -183,19 +207,81 @@ public class MainActivity extends Activity {
             final String ip = edIp.getText().toString().trim();
             final int fps;
             try { fps = Integer.parseInt(edFps.getText().toString().trim()); } catch (NumberFormatException e) { escreverTela("fps inválido\n"); return; }
-            if (ip.isEmpty()) { escreverTela("Digite o IP do PC (o receber.ps1 mostra qual é).\n"); return; }
+            if (ip.isEmpty()) { escreverTela("Digite o IP do PC (o receber.ps1 mostra qual é) ou \"radio\" para o EU2, ou \"wfb:<IP do PC>\" para o ar simulado.\n"); return; }
+            final boolean pelaRadio = ip.startsWith("radio") || ip.startsWith("wfb:");
+            final RadioWfb.Config rc;
+            try { rc = pelaRadio ? RadioWfb.Config.ler(ip) : null; } catch (NumberFormatException e) { escreverTela("use radio, radio:canal, radio:canal:mcs ou wfb:IP:mcs\n"); return; }
             final boolean hevc = cbHevc.isChecked(), zoom = cbZoom.isChecked();
             final String expTxt = edExp.getText().toString().trim();
             final int exp;
             try { exp = expTxt.isEmpty() ? 0 : Integer.parseInt(expTxt); } catch (NumberFormatException e) { escreverTela("exposição inválida\n"); return; }
-            p.edit().putString("ip", ip).putString("fps", String.valueOf(fps)).putBoolean("hevc", hevc).putString("exp", expTxt).apply();
-            btWifi.setText("Wi-Fi: parar");
-            new Thread(() -> comecarWifi(ip, fps, hevc, zoom, exp), "wifi").start();
+            final String opcTxt = edOpc.getText().toString().trim();
+            final Transmissor.Opcoes op;
+            try { op = Transmissor.Opcoes.ler(opcTxt); } catch (IllegalArgumentException e) { escreverTela(e.getMessage() + "\n"); return; }
+            p.edit().putString("ip", ip).putString("fps", String.valueOf(fps)).putBoolean("hevc", hevc).putString("exp", expTxt)
+                    .putString("opc", opcTxt).apply();
+            btWifi.setText(pelaRadio && rc.ip == null ? "Rádio: parar" : "Wi-Fi: parar");
+            final Ligacao lig = new Ligacao();
+            // Pelo rádio, o vídeo e os comandos usam 127.0.0.1 (ver RadioWfb).
+            lig.ip = pelaRadio ? "127.0.0.1" : ip;
+            lig.ipHorarios = pelaRadio ? rc.ip : ip;
+            lig.rc = rc; lig.piloto = new Piloto(fps, hevc); lig.logica = zoom; lig.exp = exp; lig.op = op;
+            lig.sozinho = comecandoSozinho;
+            vigia = new Thread(() -> comecarWifi(lig), "video");
+            vigia.start();
         });
         return l;
     }
 
-    private void comecarWifi(String ip, int fps, boolean hevc, boolean pelaLogica, int expUs) {
+    private EditText edOpc;
+
+    /** Segunda linha: opções de comparação do vídeo de pilotar e a verificação do rádio pelo USB. */
+    private LinearLayout linhaExtra() {
+        LinearLayout l = new LinearLayout(this);
+        l.setOrientation(LinearLayout.HORIZONTAL);
+        edOpc = new EditText(this);
+        edOpc.setHint("opções: foco=longe cam=0 ltr faixas=2 fatias=4 decl=60 ir=30 preview semlote v:chave=valor");
+        edOpc.setText(getSharedPreferences("wifi", MODE_PRIVATE).getString("opc", ""));
+        // Como senha visível: é o que faz o teclado não corrigir "ltr" para "LTr" (só NO_SUGGESTIONS não bastou no Gboard).
+        edOpc.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+        edOpc.setEms(22);
+        Button btUsb = new Button(this);
+        btUsb.setText("Rádio USB: verificar");
+        btUsb.setOnClickListener(v -> new Thread(() -> RadioUsb.verificar(this, this::L), "usb").start());
+        l.addView(edOpc);
+        l.addView(btUsb);
+        return l;
+    }
+
+    /** O que foi pedido na tela, guardado para religar igual. */
+    private static class Ligacao {
+        /** Para onde vai o vídeo. */
+        String ip;
+        /** Para onde vão os horários de cada quadro (null = junto do vídeo). */
+        String ipHorarios;
+        /** null = Wi-Fi direto, sem o WFB-ng. */
+        RadioWfb.Config rc;
+        int exp;
+        boolean logica;
+        /** Quadros por segundo, formato e se o vídeo está ligado: a estação pode mudar. */
+        Piloto piloto;
+        /** Ninguém apertou o botão: o modo drone começou ou voltou por conta própria. */
+        boolean sozinho;
+        Transmissor.Opcoes op;
+    }
+
+    /** Linha que liga o vídeo e toma conta dele; null = ninguém pediu vídeo. */
+    private volatile Thread vigia;
+    private final Object travaVideo = new Object();
+
+    private void comecarWifi(Ligacao lig) {
+        synchronized (travaVideo) {
+            if (vigia != Thread.currentThread() || !preparar(lig)) return; // mandaram parar antes de começar
+        }
+        vigiar(lig);
+    }
+
+    private boolean preparar(Ligacao lig) {
         String nome = "wifi-" + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(new Date());
         pasta = new File(getExternalFilesDir(null), nome);
         //noinspection ResultOfMethodCallIgnored
@@ -205,59 +291,578 @@ public class MainActivity extends Activity {
         } catch (IOException e) {
             escreverTela("Não consegui criar o arquivo de resultado: " + e + "\n");
         }
-        L("Atraso pelo Wi-Fi — " + nome + " — " + Build.MODEL + ", Android " + Build.VERSION.RELEASE);
+        L("Vídeo de pilotar — " + nome + " — " + Build.MODEL + ", Android " + Build.VERSION.RELEASE);
         try {
-            if (cams.isEmpty()) preencherSemDescrever();
-            String piloto = escolherPiloto();
-            if (piloto == null) throw new Exception("não achei a câmera de pilotar");
-            Info c = cams.get(piloto);
-            String abrir = piloto, fisica = null;
-            Float zoom = null;
-            if (pelaLogica) {
-                // Caminho sem as câmeras físicas: abre a lógica e pede zoom < 1, como o app da Xiaomi faz.
-                abrir = "0";
-                zoom = 0.6f;
-                L("Pela câmera lógica 0 com zoom 0,6 (cai na grande-angular se o sistema deixar)");
-            } else {
-                // Câmera que não aparece na lista só abre por dentro da lógica que a contém.
-                String logica = acharLogica(piloto, piloto);
-                if (!Arrays.asList(cm.getCameraIdList()).contains(piloto) && logica != null) {
-                    abrir = logica; fisica = piloto;
-                }
-            }
-            Integer ts = c.ch.get(CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE);
-            boolean realtime = ts != null && ts == CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME;
-            L(String.format(Locale.US, "Câmera de pilotar: %s (%.0f° diagonal), relógio %s", piloto, c.fovDiag, realtime ? "REALTIME" : "UNKNOWN"));
-            boolean alta = fps > 60;
-            int bitrate = alta ? 12_000_000 : 8_000_000;
             WifiManager wm = (WifiManager) getApplicationContext().getSystemService(Context.WIFI_SERVICE);
             wifiLock = wm.createWifiLock(Build.VERSION.SDK_INT >= 29 ? WifiManager.WIFI_MODE_FULL_LOW_LATENCY : WifiManager.WIFI_MODE_FULL_HIGH_PERF, "spectre");
             wifiLock.acquire();
             wakeLock = ((PowerManager) getSystemService(Context.POWER_SERVICE)).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "spectre:wifi");
             wakeLock.acquire(30 * 60 * 1000L);
-            tx = new Transmissor(cm, camHandler, camExec, this::L);
-            tx.iniciar(abrir, fisica, zoom, 1280, 720, fps, alta, hevc, bitrate, ip, 5600, realtime, pasta, expUs, 800);
-            L("Abra no PC: software\\spectre-camera-teste\\pc\\receber.ps1" + (hevc ? " -Hevc" : ""));
-        } catch (Throwable e) {
+            // Antes de abrir o canal, para o primeiro estado já sair certo.
+            guardar(ajustes().aoLigar(lig.op.foco, lig.sozinho));
+            if (ajustes().volume >= 0) volume(ajustes().volume);
+            L("Ajustes: " + ajustes());
+            // Antes do canal: o pedido de gravar pode chegar (ou voltar de uma queda) antes de o vídeo de pilotar abrir.
+            if (cams.isEmpty()) preencherSemDescrever();
+            // Canal de comandos da NETRUNNER (porta 5604): gravar/parar a câmera de filmar e estado a cada 500 ms.
+            // Fica de pé mesmo quando o vídeo cai. Pelo rádio, os comandos chegam do decifrador local e as respostas
+            // vão para a entrada do transmissor.
+            cmd = lig.rc != null ? new Comandos(5604, java.net.InetAddress.getByName("127.0.0.1"), 5605, true, new Filmagem())
+                    : new Comandos(5604, java.net.InetAddress.getByName(lig.ip), 5604, new Filmagem());
+            falante = new Falante(this, this::L);
+            cmd.voz = falante;
+            piloto = lig.piloto;
+            cmd.ajuste = new DaEstacao(filmagem, lig.piloto);
+            L("Comandos: no PC, node software\\spectre-camera-teste\\pc\\comandos.mjs --celular <IP deste celular> (tecla g grava, v fala)");
+            L("Abra no PC: software\\spectre-camera-teste\\pc\\receber.ps1" + (lig.piloto.hevc() ? " -Hevc" : "") + (lig.op.ltr > 0 ? " -Ltr" : "") + (lig.op.faixas > 1 ? " -Faixas " + lig.op.faixas : ""));
+        } catch (Exception e) {
             L("ERRO: " + e);
             pararWifi();
+            return false;
+        }
+        SharedPreferences p = getSharedPreferences("wifi", MODE_PRIVATE);
+        if ((modoDrone() || voltou) && Vigia.retomar(System.currentTimeMillis(), p.getLong("gravando_em", 0))) {
+            L("O app caiu gravando: volta a gravar.");
+            filmagem.insistir = true;
+            cmd.pedir(true);
+        }
+        return true;
+    }
+
+    /** Liga o vídeo e, daí em diante, religa sozinho o que cair e obedece à estação, até alguém mandar parar no celular. */
+    private void vigiar(Ligacao lig) {
+        final Thread eu = Thread.currentThread();
+        final Piloto pl = lig.piloto;
+        Vigia v = new Vigia();
+        for (int vez = 0; vigia == eu; ) {
+            boolean semRadio = lig.rc != null && !RadioWfb.ligado();
+            Transmissor x = tx;
+            Piloto.Acao quer = pl.proxima(x != null);
+            if (quer == Piloto.Acao.LIGAR) {
+                L("Vídeo de pilotar pela estação: " + pl.texto());
+                religar(lig, semRadio, vez++, eu);
+                v = new Vigia();
+                v.ligou(SystemClock.elapsedRealtime());
+                continue;
+            }
+            if (quer == Piloto.Acao.PARAR) {
+                synchronized (travaVideo) {
+                    if (vigia != eu) return;
+                    fecharVideo();
+                }
+                x = null;
+                L("Vídeo de pilotar parado pela estação. Os comandos continuam ligados.");
+                v = new Vigia();
+                v.ligou(SystemClock.elapsedRealtime());
+            }
+            if (x != null && pl.viu(x.total())) guardarPiloto(pl);
+            long agora = SystemClock.elapsedRealtime();
+            // Com o vídeo parado pela estação, só o rádio precisa estar de pé: é por ele que chega a ordem de ligar.
+            long quadros = semRadio ? -1 : !pl.ligado() ? agora : x == null || x.caiu() ? -1 : x.total();
+            Vigia.Acao a = v.olhar(agora, quadros);
+            if (semRadio && RadioWfb.pedindo()) a = Vigia.Acao.NADA; // esperando o toque na tela
+            if (a == Vigia.Acao.RELIGAR) {
+                if (!semRadio && pl.voltar()) {
+                    L("Não saiu imagem com o que a estação pediu. Voltando a " + pl.texto() + ".");
+                    v = new Vigia();
+                } else if (vez > 0) L("O vídeo caiu (" + (semRadio ? "rádio" : x == null ? "não abriu" : x.caiu() ? "câmera ou compressor" : "sem imagem") + "). Religando, tentativa " + v.falhas() + ".");
+                religar(lig, semRadio, vez++, eu);
+                v.ligou(SystemClock.elapsedRealtime());
+            } else if (a == Vigia.Acao.REINICIAR) {
+                if (modoDrone()) { L("Nada religou o vídeo: reiniciando o app."); reiniciarApp(); return; }
+                L("Não consegui religar o vídeo. Parei de tentar.");
+                pararWifi();
+                return;
+            }
+            Filmagem f = filmagem;
+            if (f != null) f.vigiar(SystemClock.elapsedRealtime());
+            try { pl.esperar(500); } catch (InterruptedException e) { return; }
         }
     }
 
-    private void pararWifi() {
+    /** O que a estação pediu deu imagem: vale também depois de reiniciar, e a tela do app mostra. */
+    private void guardarPiloto(Piloto pl) {
+        final String fps = String.valueOf(pl.fps());
+        final boolean hevc = pl.hevc();
+        getSharedPreferences("wifi", MODE_PRIVATE).edit().putString("fps", fps).putBoolean("hevc", hevc).apply();
+        runOnUiThread(() -> { edFps.setText(fps); cbHevc.setChecked(hevc); });
+    }
+
+    /** Só com travaVideo. */
+    private void fecharVideo() {
+        Comandos k = cmd;
+        if (k != null) k.retorno = null;
         if (tx != null) { tx.parar(); tx = null; }
-        if (wifiLock != null && wifiLock.isHeld()) wifiLock.release();
-        if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
-        wifiLock = null; wakeLock = null;
-        try { if (log != null) log.close(); } catch (IOException ignored) { }
-        log = null;
+    }
+
+    /** null = ninguém ligou o vídeo. */
+    private volatile Piloto piloto;
+
+    /** Reparte o que a estação pede entre a câmera de filmar, o vídeo de pilotar e o próprio app. */
+    private final class DaEstacao implements Comandos.Ajuste {
+        private final Filmagem f;
+        private final Piloto pl;
+        DaEstacao(Filmagem f, Piloto pl) { this.f = f; this.pl = pl; }
+
+        @Override public String ajustar(Map<String, String> pedidos) {
+            Map<String, String> video = new LinkedHashMap<>(), filme = new LinkedHashMap<>();
+            String reinicio = null;
+            for (Map.Entry<String, String> p : pedidos.entrySet()) {
+                if (Piloto.meu(p.getKey())) video.put(p.getKey(), p.getValue());
+                else if (p.getKey().equals("reiniciar")) reinicio = p.getValue();
+                else filme.put(p.getKey(), p.getValue());
+            }
+            if (reinicio != null && !reinicio.matches("[0-9]{1,16}")) return "reiniciar";
+            String erro = Piloto.errado(video);
+            if (erro == null && !filme.isEmpty()) erro = f.ajustar(filme);
+            if (erro != null) return erro;
+            pl.pedir(video);
+            SharedPreferences p = getSharedPreferences("wifi", MODE_PRIVATE);
+            // O pedido chega repetido até a resposta passar, e a resposta pode se perder: cada número reinicia uma vez só.
+            if (reinicio != null && !reinicio.equals(p.getString("reinicio", null))) {
+                p.edit().putString("reinicio", reinicio).commit();
+                L("Reiniciando o app por ordem da estação.");
+                new Thread(() -> { SystemClock.sleep(500); reiniciarApp(); }, "reiniciar").start(); // dá tempo de responder
+            }
+            return null;
+        }
+
+        @Override public String atuais() { return f.atuais() + " " + pl.texto(); }
+    }
+
+    private void religar(Ligacao lig, boolean semRadio, int vez, Thread eu) {
+        synchronized (travaVideo) {
+            if (vigia != eu) return; // mandaram parar enquanto esperava
+            try {
+                fecharVideo();
+                if (semRadio) {
+                    RadioWfb.desligar();
+                    RadioWfb.ligar(this, lig.rc, this::L, () -> { });
+                    if (!RadioWfb.ligado()) return;
+                }
+                if (!lig.piloto.ligado()) return;
+                File onde = vez == 0 ? pasta : new File(pasta, "religada-" + vez);
+                //noinspection ResultOfMethodCallIgnored
+                onde.mkdirs();
+                abrirVideo(lig, onde);
+            } catch (Throwable e) {
+                L("ERRO: " + e);
+                if (tx != null) { tx.parar(); tx = null; }
+            }
+        }
+    }
+
+    private void abrirVideo(Ligacao lig, File onde) throws Exception {
+        Transmissor.Opcoes op = lig.op;
+        if (cams.isEmpty()) preencherSemDescrever();
+        String piloto = op.camera != null ? op.camera : escolherPiloto();
+        if (op.camera != null && !cams.containsKey(op.camera)) throw new Exception("não existe a câmera " + op.camera + "; tem " + cams.keySet());
+        if (piloto == null) throw new Exception("não achei a câmera de pilotar");
+        Info c = cams.get(piloto);
+        String abrir = piloto, fisica = null;
+        Float zoom = null;
+        if (lig.logica) {
+            // Caminho sem as câmeras físicas: abre a lógica e pede zoom < 1, como o app da Xiaomi faz.
+            abrir = "0";
+            zoom = 0.6f;
+            L("Pela câmera lógica 0 com zoom 0,6 (cai na grande-angular se o sistema deixar)");
+        } else {
+            // Câmera que não aparece na lista só abre por dentro da lógica que a contém.
+            String logica = acharLogica(piloto, piloto);
+            if (!Arrays.asList(cm.getCameraIdList()).contains(piloto) && logica != null) {
+                abrir = logica; fisica = piloto;
+            }
+        }
+        Integer ts = c.ch.get(CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE);
+        boolean realtime = ts != null && ts == CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME;
+        L(String.format(Locale.US, "Câmera de pilotar: %s (%.0f° diagonal), relógio %s", piloto, c.fovDiag, realtime ? "REALTIME" : "UNKNOWN"));
+        int fps = lig.piloto.fps();
+        boolean alta = fps > 60 && !op.semLote;
+        // Pelo WFB-ng, 12 Mbps com a correção de erros enchem o ar em MCS 3 (docs/09): lá fica em 8 mesmo a 120 fps.
+        int bitrate = op.mbps > 0 ? op.mbps * 1_000_000 : alta && lig.rc == null ? 12_000_000 : 8_000_000;
+        tx = new Transmissor(cm, camHandler, camExec, this::L);
+        tx.iniciar(abrir, fisica, zoom, 1280, 720, fps, alta, lig.piloto.hevc(), bitrate, lig.ip, lig.ipHorarios == null ? lig.ip : lig.ipHorarios, 5600, realtime, onde, lig.exp, 800, op);
+        Comandos k = cmd;
+        if (k != null) k.retorno = tx.retorno();
+    }
+
+    private void pararWifi() {
+        vigia = null;
+        synchronized (travaVideo) {
+            if (cmd != null) {
+                cmd.parar();
+                cmd = null;
+                // Parar o modo Wi-Fi é decisão de quem está com o celular na mão: fecha o arquivo direito.
+                if (filmagem != null) filmagem.gravar(false);
+                filmagem = null;
+            }
+            piloto = null;
+            if (falante != null) { falante.parar(); falante = null; }
+            if (tx != null) { tx.parar(); tx = null; }
+            if (RadioWfb.ligado()) RadioWfb.desligar();
+            if (wifiLock != null && wifiLock.isHeld()) wifiLock.release();
+            if (wakeLock != null && wakeLock.isHeld()) wakeLock.release();
+            wifiLock = null; wakeLock = null;
+            try { if (log != null) log.close(); } catch (IOException ignored) { }
+            log = null;
+        }
         runOnUiThread(() -> btWifi.setText("Wi-Fi: começar"));
+    }
+
+    // ---------------------------------------------------------------- modo drone
+
+    private boolean modoDrone() { return getSharedPreferences("wifi", MODE_PRIVATE).getBoolean("drone", false); }
+
+    /**
+     * Modo drone: o app vira a tela inicial (o Android o abre ao ligar o celular e o reabre se cair) e o vídeo começa
+     * sozinho com os últimos ajustes. Só para o celular do drone, sem senha de bloqueio.
+     */
+    private Button botaoDrone() {
+        Button b = new Button(this);
+        Runnable texto = () -> b.setText(modoDrone() ? "Modo drone: LIGADO (o vídeo começa sozinho)" : "Modo drone: desligado");
+        texto.run();
+        b.setOnClickListener(v -> {
+            boolean liga = !modoDrone();
+            getSharedPreferences("wifi", MODE_PRIVATE).edit().putBoolean("drone", liga).apply();
+            getPackageManager().setComponentEnabledSetting(new android.content.ComponentName(getPackageName(), getPackageName() + ".TelaInicial"),
+                    liga ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+            texto.run();
+            if (!liga) { escreverTela("Modo drone desligado. O vídeo não começa mais sozinho.\n"); return; }
+            escreverTela("Modo drone ligado. Escolha \"Spectre câmeras\" como tela inicial. Ao abrir, o vídeo começa em 5 s com os ajustes desta tela"
+                    + " (com \"radio\", TRANSMITE: antenas sempre no lugar). O celular não pode ter senha de bloqueio.\n");
+            try { startActivity(new android.content.Intent(android.provider.Settings.ACTION_HOME_SETTINGS)); } catch (RuntimeException e) { escreverTela("Abra os ajustes de tela inicial na mão: " + e + "\n"); }
+        });
+        return b;
+    }
+
+    /** Só a linha da tela usa: diz ao botão que ninguém o apertou. */
+    private boolean comecandoSozinho;
+
+    /** O app acabou de se reiniciar sozinho (ver reiniciarApp). */
+    private boolean voltou;
+
+    private void comecarSozinho(int espera) {
+        setShowWhenLocked(true);
+        setTurnScreenOn(true);
+        escreverTela(voltou ? "O app reiniciou: o vídeo volta sozinho.\n" : "Modo drone: o vídeo começa em 5 s. Para impedir, desligue o modo drone.\n");
+        tela.postDelayed(() -> { 
+            if (!(voltou || modoDrone()) || vigia != null || isDestroyed()) return;
+            comecandoSozinho = true;
+            try { btWifi.performClick(); } finally { comecandoSozinho = false; }
+        }, espera);
+    }
+
+    /**
+     * Último recurso: às vezes só um processo novo solta a câmera. A gravação é fechada antes, mas sem esperar para sempre:
+     * a câmera pode estar travada, e é por isso que se reinicia. O app volta com o vídeo e, se gravava, gravando.
+     */
+    private void reiniciarApp() {
+        final Filmagem f = filmagem;
+        if (f != null) {
+            Thread t = new Thread(f::fecharArquivos, "fechar");
+            t.start();
+            try { t.join(3000); } catch (InterruptedException ignored) { }
+        }
+        getSharedPreferences("wifi", MODE_PRIVATE).edit().putLong("voltar_em", System.currentTimeMillis()).commit();
+        try { if (log != null) log.close(); } catch (IOException ignored) { }
+        startActivity(android.content.Intent.makeRestartActivityTask(new android.content.ComponentName(this, MainActivity.class)));
+        Runtime.getRuntime().exit(0);
     }
 
     @Override
     protected void onDestroy() {
-        pararWifi();
+        new Thread(this::pararWifi, "parar").start(); // pode esperar a câmera; não segura a tela
         super.onDestroy();
+    }
+
+    // ---------------------------------------------------------------- gravação comandada pela NETRUNNER
+
+    private Comandos cmd;
+    private Filmagem filmagem;
+    private volatile Falante falante;
+
+    /**
+     * Câmera de filmar no melhor vídeo que ela sustenta (até 4K a 60 fps), com o estabilizador do jeito que o sistema
+     * escolher, gravando enquanto a câmera de pilotar transmite. Abre só quando chega "gravar=1" e fecha no "gravar=0".
+     * Grava em pedaços de PEDACO segundos: se a energia faltar, só o último se perde.
+     * Se o sistema não deixar as duas abertas juntas, o erro volta para a estação (o teste 4 mede isso antes).
+     */
+    class Filmagem implements Comandos.Executor, Comandos.Ajuste {
+        private CameraDevice dev;
+        private CameraCaptureSession s;
+        private static final int PEDACO = 10;
+        private GravadorPedacos g;
+        private Movimento mov;
+        private Contador cont;
+        private GravadorSom som;
+        /** Pedido em uso pela câmera, para mudar o foco sem parar a gravação. */
+        private CaptureRequest.Builder pedido;
+        private Info camera;
+        private String video;
+        private Luz luz;
+        /** Quem mexe no pedido em uso. Separada da trava da gravação, que pode estar esperando a câmera. */
+        private final Object travaPedido = new Object();
+        private long inicio, vistos, tVistos, tAnotado;
+        private int n;
+        /** A estação quer gravação. Se ela morrer sozinha, `motivo` diz por quê e vigiar() tenta de novo. */
+        private boolean quer;
+        /** O próximo pedido de gravar é do app, voltando de uma queda: se falhar, vigiar() continua tentando. */
+        volatile boolean insistir;
+        private String motivo;
+        private Vigia vig = new Vigia();
+        private static final long ESPACO_MINIMO = 300_000_000L;
+        private final Calor calor = new Calor();
+        private int termico;
+        /** O vídeo de pilotar que já recebeu a qualidade menor (ele pode ter sido religado). */
+        private Transmissor reduzido;
+
+        Filmagem() { filmagem = this; }
+
+        @Override public synchronized String gravar(boolean ligar) {
+            if (ligar == quer) return null;
+            calor.novaGravacao(SystemClock.elapsedRealtime());
+            if (!ligar) {
+                quer = false;
+                fecharArquivos();
+                getSharedPreferences("wifi", MODE_PRIVATE).edit().remove("gravando_em").apply();
+                return null;
+            }
+            String erro = abrirArquivos();
+            quer = erro == null || insistir;
+            insistir = false;
+            motivo = erro;
+            if (erro != null) L("Não consegui gravar: " + erro);
+            vig = new Vigia();
+            vig.ligou(SystemClock.elapsedRealtime());
+            return quer ? null : erro;
+        }
+
+        /** Religa a gravação que morreu sozinha, sem mexer no vídeo de pilotar. */
+        synchronized void vigiar(long agora) {
+            vigiarCalor(agora);
+            if (!quer || calor.parouFilme()) return;
+            if (pasta.getUsableSpace() < ESPACO_MINIMO) { // fecha antes de encher, para o último pedaço se salvar
+                if (g != null) { L("Pouco espaço: gravação fechada."); fecharArquivos(); }
+                motivo = "sem_espaco";
+                return;
+            }
+            if (g != null && g.falha() != null) motivo = g.falha();
+            if (vig.olhar(agora, g == null || g.falha() != null ? -1 : g.quadros()) == Vigia.Acao.RELIGAR) {
+                L("A gravação parou sozinha (" + (motivo == null ? "sem quadros" : motivo) + "). Abrindo outra.");
+                fecharArquivos();
+                motivo = abrirArquivos();
+                vig.ligou(SystemClock.elapsedRealtime());
+            }
+            if (g != null && agora - tAnotado > 5000) { // para voltar gravando se o app cair
+                tAnotado = agora;
+                getSharedPreferences("wifi", MODE_PRIVATE).edit().putLong("gravando_em", System.currentTimeMillis()).apply();
+            }
+        }
+
+        /** Diminui o que for preciso para o celular não travar de quente (ver Calor.java). */
+        private void vigiarCalor(long agora) {
+            int t = ((PowerManager) getSystemService(Context.POWER_SERVICE)).getCurrentThermalStatus();
+            if (t != termico) L("Calor: nível " + termico + " -> " + t + (g == null ? "" : ", gravando " + video + " há " + (agora - inicio) / 1000 + " s"));
+            termico = t;
+            String id = escolherFilmagem();
+            Info c = id == null ? null : cams.get(id);
+            boolean haMenor = t >= 3 && c != null && calor.degraus() < Calor.menores(modosDeVideo(c, ajustes()));
+            Calor.Acao a = calor.olhar(agora, t, g != null, haMenor);
+            if (a != Calor.Acao.NADA) L("Calor: " + a);
+            if (a == Calor.Acao.FILME_MENOR || a == Calor.Acao.PARAR_FILME) fecharArquivos();
+            if (a == Calor.Acao.PARAR_FILME) motivo = "calor";
+            if (a == Calor.Acao.FILME_MENOR || a == Calor.Acao.RETOMAR_FILME && quer) {
+                motivo = abrirArquivos();
+                vig.ligou(SystemClock.elapsedRealtime());
+            }
+            Transmissor x = tx, alvo = calor.pilotoMenor() ? x : null;
+            if (x != null && reduzido != alvo) x.qualidade(alvo != null);
+            reduzido = alvo;
+        }
+
+        synchronized void fecharArquivos() {
+            if (g == null) return;
+                double seg = (SystemClock.elapsedRealtime() - inicio) / 1000.0;
+                try { if (s != null) { s.stopRepeating(); s.close(); } } catch (Exception ignored) { }
+                if (dev != null) dev.close();
+                if (mov != null) mov.parar(seg);
+                g.parar();
+                cont.fechar();
+                if (som != null) som.parar();
+                som = null;
+                L(String.format(Locale.US, "Gravação fechada (%.0f s)", seg));
+                s = null; dev = null; g = null; mov = null; cont = null; pedido = null; camera = null; luz = null; tempoPedido = false;
+        }
+
+        /** Abre a câmera e começa um arquivo novo; devolve o motivo do erro (sem espaços) ou null. */
+        private String abrirArquivos() {
+            String id = escolherFilmagem();
+            if (id == null) return "sem_camera_de_filmar";
+            try {
+                String nome = String.format(Locale.US, "voo-filmar-%02d", ++n);
+                Info c = cams.get(id);
+                int[] m = c == null ? null : Calor.escolher(modosDeVideo(c, ajustes()), calor.degraus());
+                if (m == null) return "sem_tamanho_de_video";
+                Size tam = new Size(m[0], m[1]);
+                Range<Integer> fps = new Range<>(m[2], m[2]);
+                while (new File(pasta, nome + "-pedacos.csv").exists()) nome = String.format(Locale.US, "voo-filmar-%02d", ++n); // o app pode ter reaberto
+                final String nomeFinal = nome;
+                g = new GravadorPedacos(pasta, nome, tam, m[2], m[1] > 1080 ? 60_000_000 : 25_000_000, PEDACO, MainActivity.this::L);
+                dev = abrir(id);
+                List<OutputConfiguration> outs = new ArrayList<>();
+                outs.add(new OutputConfiguration(g.surface()));
+                CaptureRequest.Builder sp = dev.createCaptureRequest(CameraDevice.TEMPLATE_RECORD);
+                sp.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, fps);
+                s = criarSessao(dev, SessionConfiguration.SESSION_REGULAR, outs, sp.build());
+                CaptureRequest.Builder b = dev.createCaptureRequest(CameraDevice.TEMPLATE_RECORD);
+                b.addTarget(g.surface());
+                b.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, fps);
+                travarFoco(b, c);
+                Ajustes aj = ajustes();
+                Range<Integer> iso = c.ch.get(CameraCharacteristics.SENSOR_INFO_SENSITIVITY_RANGE);
+                luz = new Luz(aj.limiteNs(), aj.corTravada(), iso == null ? 100 : iso.getLower());
+                mov = new Movimento();
+                mov.iniciar(nome);
+                cont = new Contador();
+                cont.anotar(nome);
+                cont.vigiarPerdas(nome, m[2], g::quadros);
+                final Contador ct = cont;
+                cont.aoEstabilizar = () -> { try { ct.camera(nomeFinal, c, tam, m[2]); } catch (IOException e) { L("   sem o arquivo da câmera: " + e); } };
+                final CameraCaptureSession sessao = s;
+                final Luz lz = luz;
+                cont.aoReceber = (r) -> {
+                    Long ts = r.get(CaptureResult.SENSOR_TIMESTAMP), exp = r.get(CaptureResult.SENSOR_EXPOSURE_TIME);
+                    Integer i = r.get(CaptureResult.SENSOR_SENSITIVITY), awb = r.get(CaptureResult.CONTROL_AWB_STATE);
+                    if (ts == null || exp == null || i == null || !lz.resultado(ts, exp, i, awb == null ? 0 : awb)) return;
+                    try { refazer(sessao, b, lz, ct); } catch (CameraAccessException | IllegalStateException e) { return; } // a gravação está fechando
+                    L(String.format(Locale.US, "   luz: %s, cor %s (branco %s); a câmera estava em 1/%.0f s, ISO %d", lz.ignorou() ? "a câmera não aceita limitar o borrão" : lz.exposicaoFixa() > 0 ? "tempo limitado" : "tempo automático",
+                            lz.corTravada() ? "travada" : "automática", r.get(CaptureResult.COLOR_CORRECTION_GAINS), 1e9 / exp, i));
+                };
+                g.iniciar();
+                s.setRepeatingRequest(b.build(), cont, camHandler);
+                pedido = b;
+                camera = c;
+                video = m[1] + "p" + m[2];
+                inicio = tVistos = SystemClock.elapsedRealtime();
+                vistos = 0;
+                som = new GravadorSom(MainActivity.this, pasta, nome, MainActivity.this::L); // por último: não atrasa a câmera nem a derruba
+                L("Gravando " + nome + " (câmera " + id + ", " + tam + " a " + m[2] + " fps, pedaços de " + PEDACO + " s) por pedido da estação");
+                return null;
+            } catch (Exception e) {
+                L("Gravação não começou: " + e);
+                try { if (s != null) s.close(); } catch (Exception ignored) { }
+                if (dev != null) dev.close();
+                if (mov != null) mov.parar(1);
+                if (g != null) g.parar();
+                if (cont != null) cont.fechar();
+                s = null; dev = null; g = null; mov = null; cont = null;
+                String m = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                return m.replaceAll("[^A-Za-z0-9_.:-]+", "_");
+            }
+        }
+
+        /** Ajuste mandado pela estação. Foco e volume mudam na hora; a qualidade, na próxima gravação. */
+        @Override public synchronized String ajustar(Map<String, String> pedidos) {
+            final Ajustes novo;
+            try { novo = ajustes().com(pedidos); } catch (IllegalArgumentException e) { return e.getMessage(); }
+            if (pedidos.containsKey("foco")) {
+                String id = escolherFilmagem();
+                Info c = camera != null ? camera : id == null ? null : cams.get(id);
+                if (c != null && novo.dioptrias() >= 0 && Float.isNaN(dioptrias(c, novo.dioptrias()))) return "foco_fixo";
+                if (g != null && s != null && pedido != null) {
+                    try {
+                        synchronized (travaPedido) { focar(pedido, c, novo.dioptrias()); }
+                        refazer(s, pedido, luz, cont);
+                    } catch (Exception e) {
+                        L("O foco não mudou: " + e);
+                        return "camera";
+                    }
+                }
+            }
+            if (g != null && s != null && pedido != null && (pedidos.containsKey("cor") || pedidos.containsKey("borrao"))) {
+                if (pedidos.containsKey("cor")) luz.travarCor(novo.corTravada()); // repetir "travada" mede de novo
+                if (pedidos.containsKey("borrao")) luz.limitar(novo.limiteNs());
+                try { refazer(s, pedido, luz, cont); } catch (Exception e) { L("A luz não mudou: " + e); return "camera"; }
+            }
+            if (pedidos.containsKey("vol") && !volume(novo.volume)) return "vol";
+            guardar(novo);
+            L("Ajustes pela estação: " + novo + (g != null && pedidos.containsKey("quali") ? " (a qualidade vale na próxima gravação)" : ""));
+            return null;
+        }
+
+        /** Põe no pedido em uso o que a luz decidiu e manda à câmera, sem parar a gravação. */
+        private void refazer(CameraCaptureSession sessao, CaptureRequest.Builder b, Luz l, Contador c) throws CameraAccessException {
+            synchronized (travaPedido) {
+                b.set(CaptureRequest.CONTROL_AWB_LOCK, l.corTravada());
+                long fixa = l.exposicaoFixa();
+                if (fixa > 0 || tempoPedido) {
+                    try {
+                        b.set(TEMPO_FIXO, fixa);
+                        b.set(PRIORIDADE, fixa > 0 ? 1 : 0);
+                        tempoPedido = true;
+                    } catch (IllegalArgumentException e) { l.naoAceita(); }
+                }
+                sessao.setRepeatingRequest(b.build(), c, camHandler);
+            }
+        }
+        private boolean tempoPedido;
+
+        @Override public String atuais() { return ajustes().toString(); }
+
+        @Override public synchronized Map<String, String> estado() {
+            Map<String, String> m = new LinkedHashMap<>();
+            Ajustes aj = ajustes();
+            if (!calor.texto().isEmpty()) m.put("calor", calor.texto());
+            m.put("foco", aj.foco);
+            m.put("quali", aj.qualidade);
+            m.put("cor", aj.cor);
+            m.put("borrao", aj.borrao);
+            Piloto pl = piloto;
+            if (pl != null) m.putAll(pl.estado());
+            if (g != null) {
+                m.put("video", video);
+                String lente = cont == null ? null : Foco.lente(cont.foco);
+                Long exp = cont == null ? null : cont.exposicao;
+                Integer iso = cont == null ? null : cont.iso;
+                if (exp != null && exp > 0) m.put("exp", "1/" + Math.round(1e9 / exp));
+                if (iso != null) m.put("iso", String.valueOf(iso));
+                android.hardware.camera2.params.RggbChannelVector br = cont == null ? null : cont.branco;
+                if (br != null) m.put("branco", String.format(Locale.US, "%.3f/%.3f", br.getRed(), br.getBlue())); // ganho do vermelho e do azul: parado = cor travada
+                if (luz != null) {
+                    m.put("cor_travada", luz.corTravada() ? "1" : "0");
+                    if (luz.ignorou()) m.put("borrao_falha", "nao_aceita");
+                }
+                if (cont != null) m.put("perdidos", String.valueOf(cont.faltaram()));
+                if (lente != null) m.put("lente", lente); // em metros, lido do último quadro
+                m.put("seg", String.valueOf((SystemClock.elapsedRealtime() - inicio) / 1000));
+                m.put("salvos", String.valueOf(g.prontos()));
+                long q = g.quadros(), agora = SystemClock.elapsedRealtime();
+                if (q != vistos) { vistos = q; tVistos = agora; }
+                // A estação não pode mostrar "gravando" se nada está indo para o arquivo.
+                String falha = g.falha() != null ? g.falha() : agora - tVistos > 3000 ? "sem_quadros" : null;
+                if (falha != null) m.put("falha", falha);
+                if (som != null) m.put("som", som.estado());
+            } else if (quer) m.put("falha", motivo == null ? "abrindo" : motivo);
+            Falante fa = falante;
+            if (fa != null) {
+                if (fa.tocando()) m.put("voz", "1");
+                if (fa.falha() != null) m.put("voz_falha", fa.falha());
+                m.put("vol", String.valueOf(fa.volume()));
+            }
+            if (pasta != null) m.put("livre_gb", String.format(Locale.US, "%.1f", pasta.getUsableSpace() / 1e9));
+            PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+            m.put("termico", String.valueOf(pm.getCurrentThermalStatus()));
+            if (Build.VERSION.SDK_INT >= 30) {
+                float f = pm.getThermalHeadroom(0);
+                if (!Float.isNaN(f)) m.put("folga", String.format(Locale.US, "%.2f", f));
+            }
+            android.content.Intent bat = registerReceiver(null, new android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED));
+            if (bat != null) {
+                m.put("bat_c", String.format(Locale.US, "%.1f", bat.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, 0) / 10.0));
+                m.put("bat_mv", String.valueOf(bat.getIntExtra(android.os.BatteryManager.EXTRA_VOLTAGE, 0)));
+            }
+            return m;
+        }
     }
 
     /** Mesma lista do inventário, sem escrever a descrição de cada câmera. */
@@ -315,6 +920,8 @@ public class MainActivity extends Activity {
         L("Pasta: " + pasta.getAbsolutePath());
 
         passo("0. Inventário das câmeras", this::inventario);
+        passo("0b. Codificadores de vídeo: recursos e parâmetros de fornecedor", () -> Gargalos.codificadores(pasta, this::L));
+        passo("0c. Desempenho e temperatura do sistema (só leitura)", () -> Gargalos.sistema(this, this::L));
 
         final String piloto = escolherPiloto();
         final String filmar = escolherFilmagem();
@@ -360,6 +967,63 @@ public class MainActivity extends Activity {
         L("\nFIM. Copie a pasta para o PC com:\n  adb pull " + pasta.getAbsolutePath());
         try { if (log != null) log.close(); } catch (IOException ignored) { }
         log = null;
+    }
+
+    /** Uma gravação por câmera traseira, na melhor resolução dela, para estabilizar no PC (software/spectre-pos). */
+    private void filmarComMovimento(int segundos) {
+        String nome = "filmar-" + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(new Date());
+        pasta = new File(getExternalFilesDir(null), nome);
+        //noinspection ResultOfMethodCallIgnored
+        pasta.mkdirs();
+        try {
+            log = new BufferedWriter(new FileWriter(new File(pasta, "resultado.txt")));
+        } catch (IOException e) {
+            escreverTela("Não consegui criar o arquivo de resultado: " + e + "\n");
+        }
+        passo("Câmeras", this::inventario);
+        String filmar = escolherFilmagem(), piloto = escolherPiloto();
+        List<String> ids = new ArrayList<>();
+        if (filmar != null) ids.add(filmar);
+        if (piloto != null && !piloto.equals(filmar)) ids.add(piloto);
+        for (String id : ids) {
+            Info c = cams.get(id);
+            int[] m = c == null ? null : melhorVideo(c);
+            if (m == null) { L("Câmera " + id + ": nenhum tamanho de vídeo serve."); continue; }
+            String n = (id.equals(filmar) ? "filmar" : "pilotar") + "-" + m[1] + "p" + m[2];
+            passo("Gravando com a câmera " + id + ": " + m[0] + "x" + m[1] + " a " + m[2] + " fps, " + segundos + " s. MEXA o celular.", () -> {
+                sessao(n, id, null, id, new Size(m[0], m[1]), m[2], m[1] > 1080 ? 60_000_000 : 25_000_000, false,
+                        CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE_OFF, segundos, 5);
+            });
+        }
+        L("\nFIM. No PC: node software/spectre-pos/pos.mjs --celular");
+        try { if (log != null) log.close(); } catch (IOException ignored) { }
+        log = null;
+    }
+
+    /** Maior vídeo que a câmera sustenta: {largura, altura, fps}, ou null. */
+    private static int[] melhorVideo(Info c) { return melhorVideo(c, new Ajustes()); }
+
+    /** O melhor vídeo que a câmera sustenta dentro do limite pedido: { largura, altura, fps }. */
+    private static int[] melhorVideo(Info c, Ajustes limite) { return Calor.escolher(modosDeVideo(c, limite), 0); }
+
+    /** Os vídeos que a câmera sustenta dentro do limite pedido, do melhor ao pior. */
+    private static int[][] modosDeVideo(Info c, Ajustes limite) {
+        List<int[]> modos = new ArrayList<>();
+        StreamConfigurationMap map = c.ch.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
+        Range<Integer>[] faixas = c.ch.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES);
+        if (map == null || faixas == null) return new int[0][];
+        for (int[] m : new int[][]{{3840, 2160, 60}, {3840, 2160, 30}, {1920, 1080, 60}, {1920, 1080, 30}, {1280, 720, 30}}) {
+            if (!limite.serve(m[1], m[2])) continue;
+            boolean faixa = false;
+            for (Range<Integer> r : faixas) if (r.getLower() == m[2] && r.getUpper() == m[2]) faixa = true;
+            if (!faixa) continue;
+            for (Size t : map.getOutputSizes(MediaRecorder.class)) {
+                if (t.getWidth() != m[0] || t.getHeight() != m[1]) continue;
+                long d = map.getOutputMinFrameDuration(MediaRecorder.class, t);
+                if (d > 0 && d <= 1_000_000_000L / m[2] + 100_000) { modos.add(m); break; }
+            }
+        }
+        return modos.toArray(new int[0][]);
     }
 
     // ---------------------------------------------------------------- 0. inventário
@@ -438,6 +1102,7 @@ public class MainActivity extends Activity {
         Integer ts = ch.get(CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE);
         L("   relógio dos quadros: " + (ts != null && ts == CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME
                 ? "REALTIME (mesmo do giroscópio)" : "UNKNOWN (sincronizar pelo movimento)"));
+        Gargalos.camera(c.id, ch, pasta, this::L);
         StreamConfigurationMap map = ch.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
         if (map == null) { L("   (sem mapa de saídas)"); return; }
         for (Size s : new Size[]{new Size(1280, 720), new Size(1920, 1080), new Size(3840, 2160), new Size(4096, 2160)}) {
@@ -516,12 +1181,19 @@ public class MainActivity extends Activity {
     }
 
     private CameraCaptureSession criarSessao(CameraDevice dev, int tipo, List<OutputConfiguration> outs) throws Exception {
+        return criarSessao(dev, tipo, outs, null);
+    }
+
+    /** parametros: pedido entregue como parâmetro de sessão; o CHI da Qualcomm tira dele a faixa de fps ao escolher o modo do sensor. */
+    private CameraCaptureSession criarSessao(CameraDevice dev, int tipo, List<OutputConfiguration> outs,
+                                             CaptureRequest parametros) throws Exception {
         final CameraCaptureSession[] s = new CameraCaptureSession[1];
         final CountDownLatch ok = new CountDownLatch(1);
         SessionConfiguration sc = new SessionConfiguration(tipo, outs, camExec, new CameraCaptureSession.StateCallback() {
             @Override public void onConfigured(CameraCaptureSession x) { s[0] = x; ok.countDown(); }
             @Override public void onConfigureFailed(CameraCaptureSession x) { ok.countDown(); }
         });
+        if (parametros != null) sc.setSessionParameters(parametros);
         try {
             L("   o sistema diz que a combinação é suportada? " + dev.isSessionConfigurationSupported(sc));
         } catch (Exception e) {
@@ -534,7 +1206,7 @@ public class MainActivity extends Activity {
     }
 
     /** Gravador de vídeo de uma saída. */
-    class Gravador {
+    class Gravador implements Gravacao {
         final MediaRecorder mr;
         final File arquivo;
         final String nome;
@@ -571,39 +1243,144 @@ public class MainActivity extends Activity {
             arquivo = f;
         }
 
-        Surface surface() { return mr.getSurface(); }
+        @Override public Surface surface() { return mr.getSurface(); }
 
-        void iniciar() { mr.start(); rodando = true; }
+        @Override public void iniciar() { mr.start(); rodando = true; }
 
-        void parar() {
+        @Override public void parar() {
             try { if (rodando) mr.stop(); } catch (RuntimeException e) { L("   " + nome + ": parada sem quadros (" + e.getMessage() + ")"); }
             mr.release();
             L(String.format(Locale.US, "   arquivo %s: %.1f MB", arquivo.getName(), arquivo.length() / 1e6));
         }
     }
 
+    /** Trava o foco da câmera de filmar, se ela deixar (ver Foco.java; opção "foco=" na tela). */
+    private Ajustes ajustes() { return Ajustes.ler(getSharedPreferences("wifi", MODE_PRIVATE).getString("ajustes", null)); }
+    private void guardar(Ajustes a) { getSharedPreferences("wifi", MODE_PRIVATE).edit().putString("ajustes", a.toString()).apply(); }
+
+    /** Volume do alto-falante, em %. */
+    private boolean volume(int v) {
+        android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+        try {
+            am.setStreamVolume(android.media.AudioManager.STREAM_MUSIC, Math.round(v * am.getStreamMaxVolume(android.media.AudioManager.STREAM_MUSIC) / 100f), 0);
+            return true;
+        } catch (SecurityException e) { L("O volume não mudou: " + e); return false; }
+    }
+
+    private void travarFoco(CaptureRequest.Builder b, Info c) { focar(b, c, ajustes().dioptrias()); }
+
+    /** O que a câmera aceita para este pedido; NaN = não dá para travar. */
+    private static float dioptrias(Info c, float pedido) {
+        boolean manual = false, desliga = false;
+        int[] cap = c.ch.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES), af = c.ch.get(CameraCharacteristics.CONTROL_AF_AVAILABLE_MODES);
+        if (cap != null) for (int x : cap) manual |= x == CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES_MANUAL_SENSOR;
+        if (af != null) for (int x : af) desliga |= x == CameraCharacteristics.CONTROL_AF_MODE_OFF;
+        return Foco.escolher(manual && desliga, c.ch.get(CameraCharacteristics.LENS_INFO_MINIMUM_FOCUS_DISTANCE), c.ch.get(CameraCharacteristics.LENS_INFO_HYPERFOCAL_DISTANCE), pedido);
+    }
+
+    private void focar(CaptureRequest.Builder b, Info c, float pedido) {
+        Float minimo = c.ch.get(CameraCharacteristics.LENS_INFO_MINIMUM_FOCUS_DISTANCE), hiper = c.ch.get(CameraCharacteristics.LENS_INFO_HYPERFOCAL_DISTANCE);
+        float d = dioptrias(c, pedido);
+        String limites = String.format(Locale.US, " (mais perto: %s; 'tudo nítido' em %s dioptrias; escala da lente: %s)", minimo, hiper, c.ch.get(CameraCharacteristics.LENS_INFO_FOCUS_DISTANCE_CALIBRATION));
+        if (Float.isNaN(d)) {
+            int[] af = c.ch.get(CameraCharacteristics.CONTROL_AF_AVAILABLE_MODES);
+            if (af != null) for (int x : af) if (x == CameraCharacteristics.CONTROL_AF_MODE_CONTINUOUS_VIDEO) b.set(CaptureRequest.CONTROL_AF_MODE, x);
+            L("   foco: não travado" + limites);
+            return;
+        }
+        b.set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_OFF);
+        b.set(CaptureRequest.LENS_FOCUS_DISTANCE, d);
+        L((d == 0 ? "   foco: travado no infinito" : String.format(Locale.US, "   foco: travado em %.1f m", 1 / d)) + limites);
+    }
+
+    /** Ajustes da Qualcomm: tempo de exposição fixo (ns) com sensibilidade automática. O Android só tem isso a partir da versão 16, e nem todo celular aceita. */
+    private static final CaptureRequest.Key<Integer> PRIORIDADE = new CaptureRequest.Key<>("org.codeaurora.qcamera3.iso_exp_priority.select_priority", Integer.class);
+    private static final CaptureRequest.Key<Long> TEMPO_FIXO = new CaptureRequest.Key<>("org.codeaurora.qcamera3.iso_exp_priority.use_iso_exp_priority", Long.class);
+
     /** Conta os quadros e guarda o horário de cada um. */
     class Contador extends CameraCaptureSession.CaptureCallback {
         final List<Long> inicio = new ArrayList<>();
-        Integer oisAplicado, estabEletronica;
-        Long exposicao;
-        int perdidos;
+        Integer oisAplicado, estabEletronica, focoModo;
+        volatile Float foco;
+        volatile Long exposicao;
+        volatile Integer iso;
+        volatile android.hardware.camera2.params.RggbChannelVector branco;
+        Long leitura;
+        /** Vê cada resultado, na linha da câmera. */
+        java.util.function.Consumer<TotalCaptureResult> aoReceber;
+        android.graphics.Rect recorte;
+        int perdidos, completos;
+        private volatile int semImagem;
+        private Seguro w, wp;
+        /** null = não acompanha as perdas. */
+        private Perdas perdas;
+        private java.util.function.LongSupplier gravados;
+        private volatile Long passoSensor;
+        /** Roda uma vez, quando a câmera já informou exposição e tempo de leitura. */
+        Runnable aoEstabilizar;
+
+        /** Guarda o horário de cada quadro durante a gravação, e não só no fim. */
+        void anotar(String nome) throws IOException { w = new Seguro(new File(pasta, nome + "-quadros.csv"), "quadro,inicio_ns", 2000); }
+        /** Anota o que acontecia no aparelho a cada quadro que faltar, em <nome>-perdas.csv. */
+        void vigiarPerdas(String nome, int fps, java.util.function.LongSupplier gravados) throws IOException {
+            this.gravados = gravados;
+            wp = new Seguro(new File(pasta, nome + "-perdas.csv"), "segundo,faltaram,pedidos_pulados,atraso_do_aviso_ms,exposicao_ms,passo_do_sensor_ms,no_compressor,falhas,sem_imagem,termico", 2000);
+            perdas = new Perdas(fps);
+        }
+        /** Quadros que faltaram depois do arranque. */
+        int faltaram() { Perdas p = perdas; return p == null ? 0 : p.total(); }
+        void fechar() { if (w != null) w.fechar(); if (wp != null) wp.fechar(); }
 
         @Override public void onCaptureStarted(CameraCaptureSession s, CaptureRequest r, long ts, long n) {
-            synchronized (this) { inicio.add(ts); }
+            int n1;
+            synchronized (this) { inicio.add(ts); n1 = inicio.size(); if (w != null) w.linha((n1 - 1) + "," + ts); }
+            Perdas p = perdas;
+            int faltou = p == null ? 0 : p.quadro(ts, n);
+            if (faltou > 0) wp.linha(String.format(Locale.US, "%.3f,%d,%d,%.1f,%.2f,%.2f,%d,%d,%d,%d", p.segundo(), faltou, p.pulados(), (SystemClock.elapsedRealtimeNanos() - ts) / 1e6,
+                    exposicao == null ? 0 : exposicao / 1e6, passoSensor == null ? 0 : passoSensor / 1e6, n1 - gravados.getAsLong(), perdidos, semImagem,
+                    ((PowerManager) getSystemService(Context.POWER_SERVICE)).getCurrentThermalStatus()));
         }
 
         @Override public void onCaptureCompleted(CameraCaptureSession s, CaptureRequest r, TotalCaptureResult res) {
             oisAplicado = res.get(CaptureResult.LENS_OPTICAL_STABILIZATION_MODE);
             estabEletronica = res.get(CaptureResult.CONTROL_VIDEO_STABILIZATION_MODE);
             exposicao = res.get(CaptureResult.SENSOR_EXPOSURE_TIME);
+            leitura = res.get(CaptureResult.SENSOR_ROLLING_SHUTTER_SKEW);
+            passoSensor = res.get(CaptureResult.SENSOR_FRAME_DURATION);
+            recorte = res.get(CaptureResult.SCALER_CROP_REGION);
+            focoModo = res.get(CaptureResult.CONTROL_AF_MODE);
+            foco = res.get(CaptureResult.LENS_FOCUS_DISTANCE);
+            iso = res.get(CaptureResult.SENSOR_SENSITIVITY);
+            branco = res.get(CaptureResult.COLOR_CORRECTION_GAINS);
+            if (aoReceber != null) aoReceber.accept(res);
+            if (++completos == 30 && aoEstabilizar != null) aoEstabilizar.run();
+        }
+
+        /** O que o PC precisa saber da câmera para estabilizar. */
+        void camera(String nome, Info c, Size tam, int fps) throws IOException {
+            android.util.SizeF mm = c.ch.get(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE);
+            Integer rel = c.ch.get(CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE);
+            Seguro w = new Seguro(new File(pasta, nome + "-camera.txt"), "camera=" + c.id + "\nlargura=" + tam.getWidth() + "\naltura=" + tam.getHeight() + "\nfps=" + fps
+                        + "\nfocal_mm=" + c.focal + "\nsensor_mm=" + mm
+                        + "\nmatriz=" + c.ch.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE)
+                        + "\nativa=" + c.ch.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE) + "\nrecorte=" + recorte
+                        + "\nleitura_ns=" + leitura + "\nexposicao_ns=" + exposicao
+                        + "\nestabilizador_mecanico=" + oisAplicado + "\nestabilizacao_eletronica=" + estabEletronica
+                        + "\nrelogio=" + (rel != null && rel == CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE_REALTIME ? "REALTIME" : "DESCONHECIDO")
+                    // o vídeo conta o tempo no outro relógio do Android; a diferença só muda quando o celular dorme
+                    + "\nfoco_modo=" + focoModo + "\nfoco_dioptrias=" + foco
+                    + "\nrelogio_do_quadro_menos_do_video_ns=" + (SystemClock.elapsedRealtimeNanos() - System.nanoTime()), 60000);
+            w.fechar();
         }
 
         @Override public void onCaptureFailed(CameraCaptureSession s, CaptureRequest r, android.hardware.camera2.CaptureFailure f) {
             perdidos++;
         }
 
-        void relatar(String nome) throws IOException {
+        @Override public void onCaptureBufferLost(CameraCaptureSession s, CaptureRequest r, Surface alvo, long quadro) { semImagem++; }
+
+        void relatar(String nome) {
+            fechar();
             List<Long> t;
             synchronized (this) { t = new ArrayList<>(inicio); }
             if (t.size() < 2) { L("   quadros: " + t.size() + " (nada gravado)"); return; }
@@ -614,24 +1391,19 @@ public class MainActivity extends Activity {
                     t.size(), dur, (t.size() - 1) / dur, maior, perdidos));
             L("   estabilizador mecânico aplicado: " + oisAplicado + " (0 desligado, 1 ligado); eletrônico: "
                     + estabEletronica + "; exposição: " + (exposicao == null ? "?" : String.format(Locale.US, "1/%.0f s", 1e9 / exposicao)));
-            try (BufferedWriter w = new BufferedWriter(new FileWriter(new File(pasta, nome + "-quadros.csv")))) {
-                w.write("quadro,inicio_ns\n");
-                for (int i = 0; i < t.size(); i++) w.write(i + "," + t.get(i) + "\n");
-            }
         }
     }
 
     /** Giroscópio e acelerômetro em CSV, com o mesmo relógio dos quadros (quando REALTIME). */
     class Movimento implements SensorEventListener {
         final SensorManager sm = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
-        BufferedWriter w;
+        Seguro w;
         HandlerThread th;
         int nGiro;
         boolean ativo;
 
         void iniciar(String nome) throws IOException {
-            w = new BufferedWriter(new FileWriter(new File(pasta, nome + "-movimento.csv")));
-            w.write("tipo,t_ns,x,y,z\n");
+            w = new Seguro(new File(pasta, nome + "-movimento.csv"), "tipo,t_ns,x,y,z", 2000);
             th = new HandlerThread("sensores");
             th.start();
             Handler h = new Handler(th.getLooper());
@@ -645,9 +1417,7 @@ public class MainActivity extends Activity {
         @Override public void onSensorChanged(SensorEvent e) {
             String tipo = e.sensor.getType() == Sensor.TYPE_GYROSCOPE ? "giro" : "acel";
             if (e.sensor.getType() == Sensor.TYPE_GYROSCOPE) nGiro++;
-            try {
-                w.write(tipo + "," + e.timestamp + "," + e.values[0] + "," + e.values[1] + "," + e.values[2] + "\n");
-            } catch (IOException ignored) { }
+            w.linha(tipo + "," + e.timestamp + "," + e.values[0] + "," + e.values[1] + "," + e.values[2]);
         }
 
         @Override public void onAccuracyChanged(Sensor s, int a) { }
@@ -657,7 +1427,7 @@ public class MainActivity extends Activity {
             ativo = false;
             sm.unregisterListener(this);
             th.quitSafely();
-            try { w.close(); } catch (IOException ignored) { }
+            w.fechar();
             L(String.format(Locale.US, "   giroscópio: %d leituras (~%.0f Hz)", nGiro, nGiro / segundos));
         }
     }
@@ -672,6 +1442,12 @@ public class MainActivity extends Activity {
      */
     private void sessao(String nome, String abrirId, String fisica, String info, Size tam, int fps, int bitrate,
                         boolean altaVelocidade, Integer ois, int segundos) throws Exception {
+        sessao(nome, abrirId, fisica, info, tam, fps, bitrate, altaVelocidade, ois, segundos, 0);
+    }
+
+    /** @param pedaco segundos de cada arquivo; 0 = um arquivo só */
+    private void sessao(String nome, String abrirId, String fisica, String info, Size tam, int fps, int bitrate,
+                        boolean altaVelocidade, Integer ois, int segundos, int pedaco) throws Exception {
         Info c = cams.get(info);
         if (altaVelocidade && c != null) {
             StreamConfigurationMap map = c.ch.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
@@ -681,25 +1457,30 @@ public class MainActivity extends Activity {
             }
             L("   " + tam + " a " + fps + " fps na lista de alta velocidade: " + (tem ? "sim" : "NÃO (tentando assim mesmo)"));
         }
-        Gravador g = new Gravador(nome, tam, fps, bitrate);
+        Gravacao g = pedaco > 0 ? new GravadorPedacos(pasta, nome, tam, fps, bitrate, pedaco, this::L) : new Gravador(nome, tam, fps, bitrate);
         CameraDevice dev = null;
         CameraCaptureSession s = null;
         Movimento mov = new Movimento();
         Contador cont = new Contador();
+        cont.anotar(nome);
+        GravadorSom som = null;
         try {
             dev = abrir(abrirId);
             OutputConfiguration oc = new OutputConfiguration(g.surface());
             if (fisica != null) oc.setPhysicalCameraId(fisica);
             List<OutputConfiguration> outs = new ArrayList<>();
             outs.add(oc);
-            s = criarSessao(dev, altaVelocidade ? SessionConfiguration.SESSION_HIGH_SPEED : SessionConfiguration.SESSION_REGULAR, outs);
             CaptureRequest.Builder b = dev.createCaptureRequest(CameraDevice.TEMPLATE_RECORD);
             b.addTarget(g.surface());
             b.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, new Range<>(fps, fps));
+            CaptureRequest.Builder sp = dev.createCaptureRequest(CameraDevice.TEMPLATE_RECORD);
+            sp.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, new Range<>(fps, fps));
+            s = criarSessao(dev, altaVelocidade ? SessionConfiguration.SESSION_HIGH_SPEED : SessionConfiguration.SESSION_REGULAR, outs, sp.build());
             if (ois != null) {
                 b.set(CaptureRequest.LENS_OPTICAL_STABILIZATION_MODE, ois);
                 b.set(CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE, CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE_OFF);
             }
+            if (pedaco > 0 && c != null) travarFoco(b, c);
             mov.iniciar(nome);
             if (altaVelocidade) {
                 List<CaptureRequest> burst = ((CameraConstrainedHighSpeedCaptureSession) s).createHighSpeedRequestList(b.build());
@@ -708,6 +1489,7 @@ public class MainActivity extends Activity {
                 s.setRepeatingRequest(b.build(), cont, camHandler);
             }
             g.iniciar();
+            if (pedaco > 0) som = new GravadorSom(this, pasta, nome, this::L);
             Thread.sleep(segundos * 1000L);
             s.stopRepeating();
             mov.parar(segundos);
@@ -716,8 +1498,11 @@ public class MainActivity extends Activity {
             if (s != null) s.close();
             if (dev != null) dev.close();
             g.parar();
+            cont.fechar();
+            if (som != null) som.parar();
         }
         cont.relatar(nome);
+        if (c != null) cont.camera(nome, c, tam, fps);
         Thread.sleep(800);
     }
 
@@ -730,6 +1515,7 @@ public class MainActivity extends Activity {
         CameraCaptureSession s = null;
         Movimento mov = new Movimento();
         Contador cont = new Contador();
+        cont.anotar(nome);
         try {
             dev = abrir(logica);
             OutputConfiguration of = new OutputConfiguration(gf.surface());
@@ -777,6 +1563,8 @@ public class MainActivity extends Activity {
         CameraDevice df = null, dp = null;
         CameraCaptureSession sf = null, sp = null;
         Contador cf = new Contador(), cp = new Contador();
+        cf.anotar("separadas-filmar");
+        cp.anotar("separadas-pilotar");
         try {
             df = abrir(filmar);
             L("   câmera de filmar aberta");

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Spectre - video de pilotar</title>
+<!-- Spectre: tela do receptor no navegador. Servida pelo visor.mjs (modo "navegador"), só em 127.0.0.1.
+     Recebe os quadros prontos num fluxo HTTP, no mesmo formato do visor.c, decodifica com WebCodecs e desenha na hora,
+     sem fila. Moldura vermelha: mais de 0,25 s sem imagem nova. Tela cheia: F11. Botões, números e avisos: tela.js, só
+     quando o receptor foi aberto com --comandos. -->
+<link rel="stylesheet" href="/tela.css">
+<div id="quadro"><canvas id="tela" width="1280" height="720"></canvas><div id="moldura"></div><div id="legenda"></div><div id="espera">Esperando o vídeo…</div></div>
+<div id="ui" hidden></div>
+<script type="module">
+import { mostrarTela } from '/tela.js';
+const tela = document.getElementById('tela'), moldura = document.getElementById('moldura'), aviso = document.getElementById('espera'), legenda = document.getElementById('legenda');
+// desynchronized: pede ao navegador para não passar pela fila de composição da página.
+const ctx = tela.getContext('2d', { alpha: false, desynchronized: true });
+let dec = null, usando = null, ultima = performance.now(), esperando = new Map(), medidas = [], mostrados = 0;
+
+function mostrar(f) {
+  const t = performance.now(), e = esperando.get(f.timestamp);
+  if (tela.width !== f.displayWidth || tela.height !== f.displayHeight) { tela.width = f.displayWidth; tela.height = f.displayHeight; }
+  ctx.drawImage(f, 0, 0);
+  f.close();
+  ultima = performance.now();
+  if (e !== undefined) { medidas.push([t - e, ultima - t]); }
+  for (const n of esperando.keys()) { if (n > f.timestamp) break; esperando.delete(n); }
+  mostrados++;
+  moldura.style.display = 'none';
+  aviso.textContent = '';
+}
+setInterval(() => { if (mostrados && performance.now() - ultima > 250) moldura.style.display = 'block'; }, 50);
+setInterval(() => {
+  // A resposta traz a legenda (no ar simulado, a cena e o sinal) e o que a tela da estação mostra.
+  fetch('/medidas', { method: 'POST', body: JSON.stringify(medidas) }).then((r) => r.json()).then((m) => { if (legenda.textContent !== m.legenda) legenda.textContent = m.legenda; mostrarTela(m.tela); }).catch(() => {});
+  medidas = [];
+}, 250);
+
+/** Tipos das NALs de um quadro em Annex B e a primeira SPS. */
+function olhar(d, hevc) {
+  let chave = false, sps = null;
+  for (let i = 0; i + 4 < d.length; i++) {
+    if (d[i] || d[i + 1] || d[i + 2] !== 1) continue;
+    const t = hevc ? (d[i + 3] >> 1) & 63 : d[i + 3] & 31;
+    if (t === (hevc ? 33 : 7)) sps = d.subarray(i + 3, i + 24);
+    if (hevc ? t >= 16 && t <= 21 : t === 5) chave = true;
+    if (hevc ? t < 32 : t >= 1 && t <= 5) break;
+    i += 3;
+  }
+  return { chave, sps };
+}
+const hex = (x) => x.toString(16).padStart(2, '0');
+
+function quadro(d, n, hevc) {
+  const { chave, sps } = olhar(d, hevc);
+  if (chave && sps) {
+    // A estação pode mudar o formato ou os quadros por segundo com o vídeo andando: aí o decodificador é outro.
+    const codec = hevc ? `hev1.1.6.L${sps[14] || 120}.B0` : 'avc1.' + hex(sps[1]) + hex(sps[2]) + hex(sps[3]);
+    if (codec !== usando) {
+      if (dec?.state !== 'closed') dec?.close();
+      const este = dec = new VideoDecoder({ output: mostrar, error: (e) => { if (dec === este) { aviso.textContent = 'Decodificador: ' + e.message; usando = null; } } });
+      dec.configure({ codec, optimizeForLatency: true });
+      usando = codec;
+    }
+  }
+  if (!usando) return;
+  esperando.set(n, performance.now());
+  dec.decode(new EncodedVideoChunk({ type: chave ? 'key' : 'delta', timestamp: n, data: d }));
+}
+
+(async () => {
+  if (!('VideoDecoder' in window)) { aviso.textContent = 'Este navegador não tem WebCodecs. Use o Edge ou o Chrome.'; return; }
+  const r = (await fetch('/video')).body.getReader();
+  let resto = new Uint8Array(0);
+  for (;;) {
+    // Se o receptor cair de repente, a leitura dá erro: vale como fim.
+    const { done, value } = await r.read().catch(() => ({ done: true }));
+    if (done) break;
+    if (resto.length) { const j = new Uint8Array(resto.length + value.length); j.set(resto); j.set(value, resto.length); resto = j; } else resto = value;
+    while (resto.length >= 24) {
+      const v = new DataView(resto.buffer, resto.byteOffset), tam = v.getUint32(4, true);
+      if (resto.length < 24 + tam) break;
+      quadro(resto.subarray(24, 24 + tam), v.getUint32(8, true), v.getUint32(12, true) === 1);
+      resto = resto.subarray(24 + tam);
+    }
+  }
+  aviso.textContent = 'O receptor terminou.';
+  setTimeout(() => window.close(), 500);
+})();
+</script>
+</html>

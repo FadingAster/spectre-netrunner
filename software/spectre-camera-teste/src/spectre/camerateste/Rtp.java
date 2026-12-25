@@ -17,6 +17,8 @@ class Rtp {
     private final InetAddress destino;
     private final int porta;
     private final boolean hevc;
+    /** Tipo de carga: 96 + número da faixa (96 quando a imagem vai inteira; ver Faixas.java). */
+    private final int tipoCarga;
     private int seq = (int) (Math.random() * 65535);
     private final int ssrc = (int) (Math.random() * Integer.MAX_VALUE);
     private final byte[] pacote = new byte[1500];
@@ -26,7 +28,19 @@ class Rtp {
     int descartarCada;
     private int noQuadro;
 
-    Rtp(DatagramSocket sock, InetAddress destino, int porta, boolean hevc) {
+    /**
+     * Extensão do cabeçalho RTP (RFC 8285, id 1, 5 bytes), só com LTR ligado: número do quadro (16 bits), número
+     * do quadro em que ele se apoia (16 bits) e sinais (bit 0 = primeiro pacote do quadro, bit 1 = sem referência).
+     * Vai em todos os pacotes; quem não conhece a extensão (ffplay) pula.
+     */
+    boolean ext;
+    int extQuadro, extRef;
+    boolean extSemRef;
+
+    Rtp(DatagramSocket sock, InetAddress destino, int porta, boolean hevc) { this(sock, destino, porta, hevc, 0); }
+
+    Rtp(DatagramSocket sock, InetAddress destino, int porta, boolean hevc, int faixa) {
+        this.tipoCarga = 96 + faixa;
         this.sock = sock;
         this.destino = destino;
         this.porta = porta;
@@ -99,7 +113,7 @@ class Rtp {
 
     private int cabecalho(boolean marcador, int ts) {
         pacote[0] = (byte) 0x80;
-        pacote[1] = (byte) ((marcador ? 0x80 : 0) | 96);
+        pacote[1] = (byte) ((marcador ? 0x80 : 0) | tipoCarga);
         pacote[2] = (byte) (seq >> 8);
         pacote[3] = (byte) seq;
         seq = (seq + 1) & 0xffff;
@@ -111,7 +125,21 @@ class Rtp {
         pacote[9] = (byte) (ssrc >> 16);
         pacote[10] = (byte) (ssrc >> 8);
         pacote[11] = (byte) ssrc;
-        return 12;
+        if (!ext) return 12;
+        pacote[0] = (byte) 0x90;
+        pacote[12] = (byte) 0xBE;
+        pacote[13] = (byte) 0xDE;
+        pacote[14] = 0;
+        pacote[15] = 2; // 2 palavras de 32 bits
+        pacote[16] = (1 << 4) | 4;
+        pacote[17] = (byte) (extQuadro >> 8);
+        pacote[18] = (byte) extQuadro;
+        pacote[19] = (byte) (extRef >> 8);
+        pacote[20] = (byte) extRef;
+        pacote[21] = (byte) ((noQuadro == 0 ? 1 : 0) | (extSemRef ? 2 : 0));
+        pacote[22] = 0;
+        pacote[23] = 0;
+        return 24;
     }
 
     private void mandar(int len) throws IOException {

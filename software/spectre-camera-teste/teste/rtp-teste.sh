@@ -34,7 +34,8 @@ ffmpeg -v error -f lavfi -i testsrc2=size=1280x720:rate=60 -t 5 -c:v libx264 -bf
 for DESC in 0 50; do
   node "$AQUI/../pc/receber.mjs" --sem-video --segundos 7 --porta 5610 > "$T/rx.txt" &
   RX=$!
-  sleep 0.5
+  # espera o receptor avisar que abriu a porta: com o PC ocupado, um tempo fixo perdia os primeiros quadros
+  for _ in $(seq 100); do grep -q "^Esperando" "$T/rx.txt" && break; sleep 0.1; done
   java -cp "$T/cls" spectre.camerateste.RtpTeste "$T/e.h264" h264 5610 60 $DESC com-horarios
   wait $RX || true
   R=$(grep "^RESUMO " "$T/rx.txt" | sed "s/^RESUMO //")

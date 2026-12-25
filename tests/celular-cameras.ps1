@@ -7,7 +7,7 @@
 # Medição de calor: -Calor 10 registra a temperatura da bateria e o estado térmico a cada 30 s por 10 min
 # (deixe o celular filmando durante a medição). Só leitura.
 
-param([string]$Adb = "$env:USERPROFILE\ferramentas\platform-tools\adb.exe", [int]$Calor = 0)
+param([string]$Adb = 'C:\Tools\platform-tools\adb.exe', [int]$Calor = 0)
 
 $ErrorActionPreference = 'Stop'
 if (-not (Test-Path $Adb)) { throw "adb não encontrado em $Adb" }
@@ -45,6 +45,27 @@ foreach ($p in 'ro.product.model','ro.product.device','ro.build.version.release'
                'ro.product.mod_device') {
     "{0,-28} {1}" -f $p, (Get-Prop $p)
 }
+
+# Boot e proteções (comparar com a ROM OS3.0.4.0.VLBMIXM: anti-rollback OEM 1, patch do system 2026-05-01).
+"`n== Boot e proteções"
+foreach ($p in 'ro.build.version.incremental','ro.build.version.security_patch','ro.vendor.build.security_patch',
+               'ro.boot.slot_suffix','ro.boot.vbmeta.device_state','ro.boot.veritymode','ro.boot.dynamic_partitions',
+               'ro.virtual_ab.enabled','vendor.media.target_variant') {
+    "{0,-34} {1}" -f $p, (Get-Prop $p)
+}
+
+# Desempenho e temperatura (só leitura; o que o shell do ADB consegue ver).
+"`n== Desempenho e temperatura"
+"{0,-34} {1}" -f 'núcleos ligados', ((& $Adb shell cat /sys/devices/system/cpu/online) -join ' ')
+foreach ($c in 0, 4, 7) {
+    $b = "/sys/devices/system/cpu/cpu$c/cpufreq"
+    $v = & $Adb shell "cat $b/cpuinfo_max_freq $b/scaling_max_freq $b/scaling_governor 2>&1"
+    "{0,-34} {1}" -f "cpu$c (máx, limite, governador)", ($v -join ' ')
+}
+"{0,-34} {1}" -f 'perfil térmico Xiaomi (sconfig)', ((& $Adb shell 'cat /sys/class/thermal/thermal_message/sconfig 2>&1') -join ' ')
+$term = Join-Path $pasta 'dumpsys-thermalservice.txt'
+& $Adb shell dumpsys thermalservice | Out-File -Encoding utf8 $term
+"Temperaturas e limites salvos em $term"
 
 # Despejo completo do serviço de câmera (pode ter calibração do aparelho: fica só em local\).
 $bruto = Join-Path $pasta 'dumpsys-media-camera.txt'

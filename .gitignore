@@ -51,3 +51,9 @@ __pycache__/
 
 # App de teste das câmeras: saída da compilação
 software/spectre-camera-teste/build/
+software/spectre-camera-teste/build-radio/
+# Binários compilados em geral (as bibliotecas nativas do rádio são GPL e não são distribuídas aqui)
+*.so
+
+# Visor do receptor: saída da compilação (inclui bibliotecas de terceiros)
+software/spectre-camera-teste/pc/visor/saida/

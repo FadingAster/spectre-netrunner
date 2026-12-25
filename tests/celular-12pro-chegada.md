@@ -20,6 +20,9 @@ Roteiro para o dia em que o celular chegar. Copie os resultados para um registro
    O script mostra, por câmera:
    - **distância focal e tamanho do sensor**, que dão o ângulo real;
    - **se o estabilizador pode ser desligado** (`availableOpticalStabilization` com 0);
+   - **se o foco pode ser travado sem root**: `MANUAL_SENSOR` em `availableCapabilities` e `minimumFocusDistance` maior que 0 na câmera de filmar (na de pilotar, 0 confirma o foco fixo);
+   - **se o celular informa a posição do estabilizador** (`availableOisDataModes` com 1; dado por quadro em `STATISTICS_OIS_SAMPLES`): ela se soma ao giroscópio na pós-edição, não o substitui;
+   - **se o borrão pode ser limitado sem root**: `iso_exp_priority` em `availableRequestKeys`; confirmar gravando com a tecla `b` da estação (o `exp` tem de cair para o limite pedido);
    - **modos de fps** e **câmera lenta** (`availableHighSpeedVideoConfigurations`);
    - se a grande-angular aparece **sozinha** ou só **dentro da câmera principal** (`physicalIds`, `zoomRatioRange` abaixo de 1). A Xiaomi costuma esconder a grande-angular dos apps comuns: isso decide como o nosso app vai abrir a câmera.
 5. **App de teste das câmeras** ([software/spectre-camera-teste](../software/spectre-camera-teste/README.md)):
@@ -36,7 +39,23 @@ Roteiro para o dia em que o celular chegar. Copie os resultados para um registro
    `powershell -ExecutionPolicy Bypass -File tests\celular-cameras.ps1 -Calor 10`
    - Anotar se a gravação para sozinha ou se aparece aviso de temperatura.
    - É a referência para o dissipador e para a folha de grafite.
-8. **Lente Kenko**, se já tiver chegado: encaixar na grande-angular, filmar uma parede com objetos nas bordas e medir o ângulo. Conferir também os cantos escuros e a nitidez.
+8. **Anti-rollback e slot**, só leitura, antes de qualquer gravação (e, se possível, antes de atualizar o sistema):
+   - `C:\Tools\platform-tools\adb.exe reboot bootloader`;
+   - `C:\Tools\platform-tools\fastboot.exe getvar anti` e `fastboot getvar current-slot`;
+   - estado do bootloader, também só leitura (22/12/2026, pela leitura do ABL feita pelo Crabby): `fastboot getvar unlocked` (esperado `no`), `fastboot oem device-info` (esperado "Device unlocked: false", "Device critical unlocked: false", "Verity mode: true") e `fastboot flashing get_unlock_ability`;
+   - partida automática, só leitura: anotar a linha "Charger screen enabled" do `oem device-info` (true = fica na tela de carga; false = liga direto ao entrar energia). Para não usar o `getvar all`, tentar `fastboot getvar off-mode-charge` (HIPÓTESE: o nome sozinho funciona);
+   - log do UEFI, só leitura e com a tela ainda ligada: `fastboot oem uefilog` (**sem** `save`). A saída vai para `local\logs\`, porque pode ter número de série e IMEI. Ela mostra o painel escolhido, que é a referência para o teste sem tela;
+   - `fastboot reboot`.
+   - **Não rodar aqui** `oem off-mode-charge`, `oem enable-charger-screen`, `oem disable-charger-screen`, `oem uart-enable` nem `oem uefilog save`: funcionam com o bootloader travado, mas gravam configuração permanente (o último também reinicia).
+   - **Não usar `getvar all`**: ele mostra o número de série.
+   - Anotar o valor. Na ROM OS3.0.4.0.VLBMIXM, o índice dos firmwares é 1 (HIPÓTESE forte, [03-video](../docs/03-video.md#boot-proteções-e-desempenho-pela-rom-oficial-22122026)). **Regra:** nunca gravar firmware com índice menor que esse valor.
+9. **Rádio (só quando o EU2 chegar).** Primeiro o botão "Rádio USB: verificar", que só lê e é o critério do S2: alta velocidade, saídas de 512 bytes. O modo `radio` do app **transmite**. Usar só com:
+   - as duas antenas de 5,8 GHz ou cargas de 50 ohms no EU2;
+   - o EU2 no regulador de 5 V;
+   - um segundo rádio recebendo na bancada.
+
+   Ver o [README do app](../software/spectre-camera-teste/README.md). Anotar o que o app mostra ao ligar: desconto de potência aplicado, falhas de envio e quadros de comando recebidos. Não copiar a chave para a ficha.
+10. **Lente Kenko**, se já tiver chegado: encaixar na grande-angular, filmar uma parede com objetos nas bordas e medir o ângulo. Conferir também os cantos escuros e a nitidez.
 
 ## B. Desmontagem (só depois de A)
 
