@@ -1,0 +1,1695 @@
+{
+ "schema": 1,
+ "id": "spectre-4pol-estudo",
+ "mechanical_only": true,
+ "include_inputs": true,
+ "display": {
+  "title": "Spectre 4\" (estudo)",
+  "subtitle": "Base JeNo 3,5\" (WE are FPV, CC BY 4.0) alongada para hélice de 4\", 6S, placa do Xiaomi 12 Pro na bandeja. ESTUDO, não decidido",
+  "camera": {
+   "yaw_deg": 330,
+   "elevation_deg": 25,
+   "zoom": 1.05
+  },
+  "focus": "estrutura",
+  "focus_label": "Estrutura",
+  "explode": {
+   "bateria": 1,
+   "eletronica": 0.4,
+   "ferragens": 0.2
+  }
+ },
+ "bom": {
+  "title": "Spectre 4\" (estudo; base JeNo 3,5\", placa do Xiaomi 12 Pro)",
+  "scopes": [
+   "Instalado",
+   "Bancada"
+  ]
+ },
+ "inspection": {
+  "parts": {
+   "EST-01": [
+    {
+     "node": "estrutura/placa_inferior",
+     "center_mm": [
+      0,
+      6.824,
+      1
+     ],
+     "component": "components/placa_inferior.step"
+    }
+   ],
+   "EST-02": [
+    {
+     "node": "estrutura/braco_fd",
+     "center_mm": [
+      46.118,
+      36.938,
+      4.5
+     ],
+     "component": "components/braco_fd.step"
+    },
+    {
+     "node": "estrutura/braco_td",
+     "center_mm": [
+      46.102,
+      -31.421,
+      4.5
+     ]
+    },
+    {
+     "node": "estrutura/braco_te",
+     "center_mm": [
+      -46.118,
+      -31.398,
+      4.5
+     ]
+    },
+    {
+     "node": "estrutura/braco_fe",
+     "center_mm": [
+      -46.102,
+      36.961,
+      4.5
+     ]
+    }
+   ],
+   "EST-03": [
+    {
+     "node": "estrutura/placa_meio",
+     "center_mm": [
+      0.033,
+      2.76,
+      8
+     ],
+     "component": "components/placa_meio.step"
+    }
+   ],
+   "EST-04": [
+    {
+     "node": "estrutura/placa_superior",
+     "center_mm": [
+      0,
+      -6.339,
+      28.25
+     ],
+     "component": "components/placa_superior.step"
+    }
+   ],
+   "EST-06": [
+    {
+     "node": "estrutura/chave",
+     "center_mm": [
+      -0.033,
+      2.74,
+      4
+     ],
+     "component": "components/chave.step"
+    }
+   ],
+   "EST-10": [
+    {
+     "node": "estrutura/berco_eu2",
+     "center_mm": [
+      0,
+      -38.385,
+      4
+     ],
+     "component": "components/berco_eu2.step",
+     "print": "print/berco_eu2.stl"
+    }
+   ],
+   "EST-11": [
+    {
+     "node": "estrutura/suporte_traseiro",
+     "component": "components/suporte_traseiro.step",
+     "print": "print/suporte_traseiro.stl",
+     "center_mm": [
+      0,
+      -71.96,
+      13.25
+     ]
+    }
+   ],
+   "FER-05": [
+    {
+     "node": "ferragens/espacador_0",
+     "center_mm": [
+      -13,
+      44.5,
+      14.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_1",
+     "center_mm": [
+      13,
+      44.5,
+      14.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_2",
+     "center_mm": [
+      -27.5,
+      2.77,
+      14.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_3",
+     "center_mm": [
+      27.5,
+      2.77,
+      14.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_4",
+     "center_mm": [
+      -8.62,
+      -57.47,
+      14.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_5",
+     "center_mm": [
+      8.62,
+      -57.47,
+      14.5
+     ]
+    }
+   ],
+   "MOT-01": [
+    {
+     "node": "propulsao/motor_fd",
+     "center_mm": [
+      76.424,
+      58.643,
+      20.225
+     ]
+    },
+    {
+     "node": "propulsao/motor_td",
+     "center_mm": [
+      76.424,
+      -53.103,
+      20.225
+     ]
+    },
+    {
+     "node": "propulsao/motor_te",
+     "center_mm": [
+      -76.424,
+      -53.103,
+      20.225
+     ]
+    },
+    {
+     "node": "propulsao/motor_fe",
+     "center_mm": [
+      -76.424,
+      58.643,
+      20.225
+     ]
+    }
+   ],
+   "HEL-01": [
+    {
+     "node": "propulsao/helice_fd",
+     "center_mm": [
+      76.424,
+      58.643,
+      26.15
+     ]
+    },
+    {
+     "node": "propulsao/helice_td",
+     "center_mm": [
+      76.424,
+      -53.103,
+      26.15
+     ]
+    },
+    {
+     "node": "propulsao/helice_te",
+     "center_mm": [
+      -76.424,
+      -53.103,
+      26.15
+     ]
+    },
+    {
+     "node": "propulsao/helice_fe",
+     "center_mm": [
+      -76.424,
+      58.643,
+      26.15
+     ]
+    }
+   ],
+   "ELE-01": [
+    {
+     "node": "eletronica/controladora",
+     "center_mm": [
+      0,
+      2.77,
+      15
+     ]
+    }
+   ],
+   "ELE-04": [
+    {
+     "node": "eletronica/eu2",
+     "center_mm": [
+      0,
+      -38.385,
+      9
+     ]
+    }
+   ],
+   "ELE-05": [
+    {
+     "node": "eletronica/gps",
+     "center_mm": [
+      0,
+      -48.5,
+      31.75
+     ]
+    }
+   ],
+   "ELE-06": [
+    {
+     "node": "eletronica/placa_energia",
+     "center_mm": [
+      0,
+      40.2,
+      9.2
+     ]
+    }
+   ],
+   "ELE-07": [
+    {
+     "node": "eletronica/antena_d",
+     "center_mm": [
+      27.709,
+      -90.5,
+      32.309
+     ]
+    },
+    {
+     "node": "eletronica/antena_e",
+     "center_mm": [
+      -27.709,
+      -90.5,
+      32.309
+     ]
+    }
+   ],
+   "BAT-01": [
+    {
+     "node": "bateria/bateria",
+     "center_mm": [
+      0,
+      -0.8,
+      45
+     ]
+    }
+   ],
+   "EST-12": [
+    {
+     "node": "estrutura/nariz",
+     "component": "components/nariz.step",
+     "print": "print/nariz.stl",
+     "center_mm": [
+      0,
+      62.823,
+      30.96
+     ]
+    }
+   ],
+   "ELE-02": [
+    {
+     "node": "eletronica/camera_principal",
+     "center_mm": [
+      0,
+      61.864,
+      47.01
+     ]
+    }
+   ],
+   "ELE-03": [
+    {
+     "node": "eletronica/camera_grande_angular",
+     "center_mm": [
+      0,
+      60.481,
+      19.332
+     ]
+    }
+   ],
+   "ELE-09": [
+    {
+     "node": "eletronica/placa_usb",
+     "center_mm": [
+      0,
+      -70.4,
+      13.5
+     ]
+    }
+   ],
+   "ELE-10": [
+    {
+     "node": "eletronica/placa_celular",
+     "center_mm": [
+      0,
+      2.8,
+      21.75
+     ]
+    }
+   ],
+   "EST-13": [
+    {
+     "node": "estrutura/bandeja",
+     "component": "components/bandeja.step",
+     "print": "print/bandeja.stl",
+     "center_mm": [
+      0,
+      2.8,
+      22.95
+     ]
+    }
+   ],
+   "EST-14": [
+    {
+     "node": "estrutura/apoio_bandeja_1",
+     "component": "components/apoio_bandeja_1.step",
+     "print": "print/apoio_bandeja_1.stl",
+     "center_mm": [
+      -27.5,
+      2.77,
+      10.5
+     ]
+    },
+    {
+     "node": "estrutura/apoio_bandeja_2",
+     "center_mm": [
+      27.5,
+      2.77,
+      10.5
+     ]
+    }
+   ],
+   "BAT-02": [
+    {
+     "node": "bateria/velcro_comprido",
+     "center_mm": [
+      0,
+      0.1,
+      43.75
+     ]
+    },
+    {
+     "node": "bateria/velcro_lado_frente",
+     "center_mm": [
+      0,
+      16,
+      44.5
+     ]
+    },
+    {
+     "node": "bateria/velcro_lado_tras",
+     "center_mm": [
+      0,
+      -10.5,
+      44.5
+     ]
+    }
+   ],
+   "ELE-13": [
+    {
+     "node": "eletronica/lente_kenko",
+     "center_mm": [
+      0,
+      70.36,
+      23.939
+     ]
+    }
+   ]
+  },
+  "unmodeled": {
+   "FER-01": "Parafusos M2 dos motores: comprimento e furação a conferir (braço de 5 mm; rasgos do JeNo de 9 a 12 mm).",
+   "FER-02": "Parafusos M3, porcas de pressão (4 dos braços e 1 da placa do meio, como no JeNo) e escareados da placa de cima: representados pelos furos.",
+   "FER-03": "Amortecedores e parafusos M2 da controladora (furação 25,5 x 25,5 do JeNo).",
+   "FER-08": "Parafusos M2 do berço do EU2 na furação 20 x 20 do JeNo.",
+   "ELE-08": "Flats prolongadores das duas câmeras (~2 a 4 cm), da frente da placa do celular ao nariz, por entre os espaçadores da frente. Medir antes de comprar.",
+   "FER-11": "Retenção das câmeras nos bolsos do nariz (tampa de TPU ou fita por trás): a definir com as câmeras na mão.",
+   "ELE-14": "Receptor ELRS de 2,4 GHz: posição e modelo a definir; massa incluída nos 25 g de fios e parafusos."
+  },
+  "gaps": [
+   {
+    "id": "helices-vizinhas-laterais",
+    "nodes": [
+     "propulsao/helice_fd",
+     "propulsao/helice_td"
+    ],
+    "min_mm": 6,
+    "max_mm": 10
+   },
+   {
+    "id": "helices-dianteiras",
+    "nodes": [
+     "propulsao/helice_fd",
+     "propulsao/helice_fe"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-camera-principal",
+    "nodes": [
+     "propulsao/helice_fd",
+     "eletronica/camera_principal"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-esquerda-camera-principal",
+    "nodes": [
+     "propulsao/helice_fe",
+     "eletronica/camera_principal"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-grande-angular",
+    "nodes": [
+     "propulsao/helice_fd",
+     "eletronica/camera_grande_angular"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-nariz",
+    "nodes": [
+     "propulsao/helice_fd",
+     "estrutura/nariz"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-esquerda-nariz",
+    "nodes": [
+     "propulsao/helice_fe",
+     "estrutura/nariz"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "motor-nariz",
+    "nodes": [
+     "propulsao/motor_fd",
+     "estrutura/nariz"
+    ],
+    "min_mm": 10,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-controladora",
+    "nodes": [
+     "propulsao/helice_fd",
+     "eletronica/controladora"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-dianteira-bateria",
+    "nodes": [
+     "propulsao/helice_fd",
+     "bateria/bateria"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-traseira-bateria",
+    "nodes": [
+     "propulsao/helice_td",
+     "bateria/bateria"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-dianteira-placa-superior",
+    "nodes": [
+     "propulsao/helice_fd",
+     "estrutura/placa_superior"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-traseira-placa-superior",
+    "nodes": [
+     "propulsao/helice_td",
+     "estrutura/placa_superior"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-placa-meio",
+    "nodes": [
+     "propulsao/helice_td",
+     "estrutura/placa_meio"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-espacador-traseiro",
+    "nodes": [
+     "propulsao/helice_td",
+     "ferragens/espacador_5"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-eu2",
+    "nodes": [
+     "propulsao/helice_td",
+     "eletronica/eu2"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-gps",
+    "nodes": [
+     "propulsao/helice_td",
+     "eletronica/gps"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-antena-direita",
+    "nodes": [
+     "propulsao/helice_td",
+     "eletronica/antena_d"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-antena-esquerda",
+    "nodes": [
+     "propulsao/helice_te",
+     "eletronica/antena_e"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-placa-usb",
+    "nodes": [
+     "propulsao/helice_td",
+     "eletronica/placa_usb"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-placa-energia",
+    "nodes": [
+     "propulsao/helice_td",
+     "eletronica/placa_energia"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-suporte-traseiro",
+    "nodes": [
+     "propulsao/helice_td",
+     "estrutura/suporte_traseiro"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-esquerda-suporte-traseiro",
+    "nodes": [
+     "propulsao/helice_te",
+     "estrutura/suporte_traseiro"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "espacador-meio-eu2",
+    "nodes": [
+     "ferragens/espacador_3",
+     "eletronica/eu2"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "espacador-traseiro-eu2",
+    "nodes": [
+     "ferragens/espacador_5",
+     "eletronica/eu2"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "espacador-meio-controladora",
+    "nodes": [
+     "ferragens/espacador_3",
+     "eletronica/controladora"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "espacador-dianteiro-controladora",
+    "nodes": [
+     "ferragens/espacador_1",
+     "eletronica/controladora"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "espacador-meio-braco",
+    "nodes": [
+     "ferragens/espacador_3",
+     "estrutura/braco_td"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "espacador-meio-placa-meio",
+    "nodes": [
+     "ferragens/espacador_3",
+     "estrutura/placa_meio"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "braco-vizinho",
+    "nodes": [
+     "estrutura/braco_fd",
+     "estrutura/braco_td"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "controladora-placa-superior",
+    "nodes": [
+     "eletronica/controladora",
+     "estrutura/placa_superior"
+    ],
+    "min_mm": 2,
+    "max_mm": 200
+   },
+   {
+    "id": "camera-principal-espacador-dianteiro",
+    "nodes": [
+     "eletronica/camera_principal",
+     "ferragens/espacador_1"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "camera-principal-placa-superior",
+    "nodes": [
+     "eletronica/camera_principal",
+     "estrutura/placa_superior"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "camera-principal-placa-inferior",
+    "nodes": [
+     "eletronica/camera_principal",
+     "estrutura/placa_inferior"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "camera-principal-bateria",
+    "nodes": [
+     "eletronica/camera_principal",
+     "bateria/bateria"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "nariz-camera-principal",
+    "nodes": [
+     "estrutura/nariz",
+     "eletronica/camera_principal"
+    ],
+    "min_mm": 0.1,
+    "max_mm": 1
+   },
+   {
+    "id": "nariz-grande-angular",
+    "nodes": [
+     "estrutura/nariz",
+     "eletronica/camera_grande_angular"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "nariz-placa-superior",
+    "nodes": [
+     "estrutura/nariz",
+     "estrutura/placa_superior"
+    ],
+    "min_mm": 0.1,
+    "max_mm": 200
+   },
+   {
+    "id": "nariz-bateria",
+    "nodes": [
+     "estrutura/nariz",
+     "bateria/bateria"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "nariz-espacador-dianteiro",
+    "nodes": [
+     "estrutura/nariz",
+     "ferragens/espacador_1"
+    ],
+    "min_mm": 0.1,
+    "max_mm": 200
+   },
+   {
+    "id": "nariz-braco",
+    "nodes": [
+     "estrutura/nariz",
+     "estrutura/braco_fd"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "eu2-placa-meio",
+    "nodes": [
+     "eletronica/eu2",
+     "estrutura/placa_meio"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "berco-espacador-meio",
+    "nodes": [
+     "estrutura/berco_eu2",
+     "ferragens/espacador_3"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "berco-braco-traseiro",
+    "nodes": [
+     "estrutura/berco_eu2",
+     "estrutura/braco_td"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "placa-energia-eu2",
+    "nodes": [
+     "eletronica/placa_energia",
+     "eletronica/eu2"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "placa-energia-gps",
+    "nodes": [
+     "eletronica/placa_energia",
+     "eletronica/gps"
+    ],
+    "min_mm": 10,
+    "max_mm": 200
+   },
+   {
+    "id": "placa-usb-gps",
+    "nodes": [
+     "eletronica/placa_usb",
+     "eletronica/gps"
+    ],
+    "min_mm": 10,
+    "max_mm": 200
+   },
+   {
+    "id": "placa-energia-placa-superior",
+    "nodes": [
+     "eletronica/placa_energia",
+     "estrutura/placa_superior"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "placa-energia-espacador-traseiro",
+    "nodes": [
+     "eletronica/placa_energia",
+     "ferragens/espacador_5"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "antena-placa-usb",
+    "nodes": [
+     "eletronica/antena_d",
+     "eletronica/placa_usb"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "antena-placa-energia",
+    "nodes": [
+     "eletronica/antena_d",
+     "eletronica/placa_energia"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "antena-gps",
+    "nodes": [
+     "eletronica/antena_d",
+     "eletronica/gps"
+    ],
+    "min_mm": 15,
+    "max_mm": 200
+   },
+   {
+    "id": "antena-esquerda-gps",
+    "nodes": [
+     "eletronica/antena_e",
+     "eletronica/gps"
+    ],
+    "min_mm": 15,
+    "max_mm": 200
+   },
+   {
+    "id": "antena-bateria",
+    "nodes": [
+     "eletronica/antena_d",
+     "bateria/bateria"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "antena-placa-superior",
+    "nodes": [
+     "eletronica/antena_d",
+     "estrutura/placa_superior"
+    ],
+    "min_mm": 2,
+    "max_mm": 200
+   },
+   {
+    "id": "suporte-eu2",
+    "nodes": [
+     "estrutura/suporte_traseiro",
+     "eletronica/eu2"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "suporte-berco",
+    "nodes": [
+     "estrutura/suporte_traseiro",
+     "estrutura/berco_eu2"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "suporte-placa-inferior",
+    "nodes": [
+     "estrutura/suporte_traseiro",
+     "estrutura/placa_inferior"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "suporte-placa-superior",
+    "nodes": [
+     "estrutura/suporte_traseiro",
+     "estrutura/placa_superior"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "suporte-gps",
+    "nodes": [
+     "estrutura/suporte_traseiro",
+     "eletronica/gps"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "gps-bateria",
+    "nodes": [
+     "eletronica/gps",
+     "bateria/bateria"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-placa-celular",
+    "nodes": [
+     "propulsao/helice_fd",
+     "eletronica/placa_celular"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-traseira-placa-celular",
+    "nodes": [
+     "propulsao/helice_td",
+     "eletronica/placa_celular"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-esquerda-placa-celular",
+    "nodes": [
+     "propulsao/helice_fe",
+     "eletronica/placa_celular"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "vao-celular-controladora",
+    "nodes": [
+     "eletronica/placa_celular",
+     "eletronica/controladora"
+    ],
+    "min_mm": 0.95,
+    "max_mm": 1.5
+   },
+   {
+    "id": "celular-placa-meio",
+    "nodes": [
+     "eletronica/placa_celular",
+     "estrutura/placa_meio"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "celular-eu2",
+    "nodes": [
+     "eletronica/placa_celular",
+     "eletronica/eu2"
+    ],
+    "min_mm": 2,
+    "max_mm": 200
+   },
+   {
+    "id": "celular-espacador-dianteiro",
+    "nodes": [
+     "eletronica/placa_celular",
+     "ferragens/espacador_1"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "celular-espacador-dianteiro-esq",
+    "nodes": [
+     "eletronica/placa_celular",
+     "ferragens/espacador_0"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "celular-espacador-meio",
+    "nodes": [
+     "eletronica/placa_celular",
+     "ferragens/espacador_3"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "celular-espacador-meio-esq",
+    "nodes": [
+     "eletronica/placa_celular",
+     "ferragens/espacador_2"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "celular-nariz",
+    "nodes": [
+     "eletronica/placa_celular",
+     "estrutura/nariz"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "nariz-grande-angular-folga",
+    "nodes": [
+     "estrutura/nariz",
+     "eletronica/camera_grande_angular"
+    ],
+    "min_mm": 0.1,
+    "max_mm": 1
+   },
+   {
+    "id": "cameras-entre-si",
+    "nodes": [
+     "eletronica/camera_principal",
+     "eletronica/camera_grande_angular"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-espacador-meio",
+    "nodes": [
+     "propulsao/helice_td",
+     "ferragens/espacador_3"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-dianteira-espacador-meio",
+    "nodes": [
+     "propulsao/helice_fd",
+     "ferragens/espacador_3"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "espacador-meio-braco-dianteiro",
+    "nodes": [
+     "ferragens/espacador_3",
+     "estrutura/braco_fd"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-espacador-dianteiro",
+    "nodes": [
+     "propulsao/helice_fd",
+     "ferragens/espacador_1"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "bateria-nariz-camera",
+    "nodes": [
+     "bateria/bateria",
+     "eletronica/camera_principal"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-bandeja-fd",
+    "nodes": [
+     "propulsao/helice_fd",
+     "estrutura/bandeja"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-bandeja-td",
+    "nodes": [
+     "propulsao/helice_td",
+     "estrutura/bandeja"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-bandeja-te",
+    "nodes": [
+     "propulsao/helice_te",
+     "estrutura/bandeja"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-bandeja-fe",
+    "nodes": [
+     "propulsao/helice_fe",
+     "estrutura/bandeja"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "bandeja-controladora",
+    "nodes": [
+     "estrutura/bandeja",
+     "eletronica/controladora"
+    ],
+    "min_mm": 0.1,
+    "max_mm": 200
+   },
+   {
+    "id": "bandeja-placa-superior",
+    "nodes": [
+     "estrutura/bandeja",
+     "estrutura/placa_superior"
+    ],
+    "min_mm": 0.1,
+    "max_mm": 1
+   },
+   {
+    "id": "bandeja-espacador-dianteiro",
+    "nodes": [
+     "estrutura/bandeja",
+     "ferragens/espacador_1"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "bandeja-nariz",
+    "nodes": [
+     "estrutura/bandeja",
+     "estrutura/nariz"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "bandeja-eu2",
+    "nodes": [
+     "estrutura/bandeja",
+     "eletronica/eu2"
+    ],
+    "min_mm": 2,
+    "max_mm": 200
+   },
+   {
+    "id": "apoio-braco-dianteiro",
+    "nodes": [
+     "estrutura/apoio_bandeja_2",
+     "estrutura/braco_fd"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "apoio-braco-traseiro",
+    "nodes": [
+     "estrutura/apoio_bandeja_2",
+     "estrutura/braco_td"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "apoio-placa-meio",
+    "nodes": [
+     "estrutura/apoio_bandeja_2",
+     "estrutura/placa_meio"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "celular-placa-superior",
+    "nodes": [
+     "eletronica/placa_celular",
+     "estrutura/placa_superior"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "helice-lente-kenko",
+    "nodes": [
+     "propulsao/helice_fd",
+     "eletronica/lente_kenko"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "lente-placa-inferior",
+    "nodes": [
+     "eletronica/lente_kenko",
+     "estrutura/placa_inferior"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "lente-camera-principal",
+    "nodes": [
+     "eletronica/lente_kenko",
+     "eletronica/camera_principal"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "nariz-lente",
+    "nodes": [
+     "estrutura/nariz",
+     "eletronica/lente_kenko"
+    ],
+    "min_mm": 0.1,
+    "max_mm": 1
+   },
+   {
+    "id": "velcro_comprido-helice-fd",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "propulsao/helice_fd"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_comprido-helice-td",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "propulsao/helice_td"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_comprido-helice-te",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "propulsao/helice_te"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_comprido-helice-fe",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "propulsao/helice_fe"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_comprido-celular",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "eletronica/placa_celular"
+    ],
+    "min_mm": 1.5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_comprido-bandeja",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "estrutura/bandeja"
+    ],
+    "min_mm": 0.4,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_comprido-nariz",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "estrutura/nariz"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_comprido-gps",
+    "nodes": [
+     "bateria/velcro_comprido",
+     "eletronica/gps"
+    ],
+    "min_mm": 0.9,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_frente-helice-fd",
+    "nodes": [
+     "bateria/velcro_lado_frente",
+     "propulsao/helice_fd"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_frente-helice-td",
+    "nodes": [
+     "bateria/velcro_lado_frente",
+     "propulsao/helice_td"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_frente-helice-te",
+    "nodes": [
+     "bateria/velcro_lado_frente",
+     "propulsao/helice_te"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_frente-helice-fe",
+    "nodes": [
+     "bateria/velcro_lado_frente",
+     "propulsao/helice_fe"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_frente-celular",
+    "nodes": [
+     "bateria/velcro_lado_frente",
+     "eletronica/placa_celular"
+    ],
+    "min_mm": 1.5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_frente-bandeja",
+    "nodes": [
+     "bateria/velcro_lado_frente",
+     "estrutura/bandeja"
+    ],
+    "min_mm": 0.4,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_frente-nariz",
+    "nodes": [
+     "bateria/velcro_lado_frente",
+     "estrutura/nariz"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_frente-gps",
+    "nodes": [
+     "bateria/velcro_lado_frente",
+     "eletronica/gps"
+    ],
+    "min_mm": 0.9,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-helice-fd",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "propulsao/helice_fd"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-helice-td",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "propulsao/helice_td"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-helice-te",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "propulsao/helice_te"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-helice-fe",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "propulsao/helice_fe"
+    ],
+    "min_mm": 5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-celular",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "eletronica/placa_celular"
+    ],
+    "min_mm": 1.5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-bandeja",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "estrutura/bandeja"
+    ],
+    "min_mm": 0.4,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-nariz",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "estrutura/nariz"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-gps",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "eletronica/gps"
+    ],
+    "min_mm": 0.9,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_frente-apoio-1",
+    "nodes": [
+     "bateria/velcro_lado_frente",
+     "estrutura/apoio_bandeja_1"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_frente-apoio-2",
+    "nodes": [
+     "bateria/velcro_lado_frente",
+     "estrutura/apoio_bandeja_2"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-apoio-1",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "estrutura/apoio_bandeja_1"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "velcro_lado_tras-apoio-2",
+    "nodes": [
+     "bateria/velcro_lado_tras",
+     "estrutura/apoio_bandeja_2"
+    ],
+    "min_mm": 1,
+    "max_mm": 200
+   },
+   {
+    "id": "cauda-braco-td",
+    "nodes": [
+     "estrutura/suporte_traseiro",
+     "estrutura/braco_td"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "cauda-braco-te",
+    "nodes": [
+     "estrutura/suporte_traseiro",
+     "estrutura/braco_te"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "cauda-usb",
+    "nodes": [
+     "estrutura/suporte_traseiro",
+     "eletronica/placa_usb"
+    ],
+    "min_mm": 0.1,
+    "max_mm": 1
+   },
+   {
+    "id": "usb-espacador-traseiro",
+    "nodes": [
+     "eletronica/placa_usb",
+     "ferragens/espacador_5"
+    ],
+    "min_mm": 0.8,
+    "max_mm": 200
+   },
+   {
+    "id": "usb-eu2",
+    "nodes": [
+     "eletronica/placa_usb",
+     "eletronica/eu2"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "usb-placa-inferior",
+    "nodes": [
+     "eletronica/placa_usb",
+     "estrutura/placa_inferior"
+    ],
+    "min_mm": 0.3,
+    "max_mm": 200
+   },
+   {
+    "id": "energia-nariz",
+    "nodes": [
+     "eletronica/placa_energia",
+     "estrutura/nariz"
+    ],
+    "min_mm": 0.2,
+    "max_mm": 200
+   },
+   {
+    "id": "energia-controladora",
+    "nodes": [
+     "eletronica/placa_energia",
+     "eletronica/controladora"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "energia-placa-meio",
+    "nodes": [
+     "eletronica/placa_energia",
+     "estrutura/placa_meio"
+    ],
+    "min_mm": 0.5,
+    "max_mm": 200
+   },
+   {
+    "id": "energia-placa-inferior",
+    "nodes": [
+     "eletronica/placa_energia",
+     "estrutura/placa_inferior"
+    ],
+    "min_mm": 2,
+    "max_mm": 200
+   },
+   {
+    "id": "energia-bandeja",
+    "nodes": [
+     "eletronica/placa_energia",
+     "estrutura/bandeja"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "energia-grande-angular",
+    "nodes": [
+     "eletronica/placa_energia",
+     "eletronica/camera_grande_angular"
+    ],
+    "min_mm": 2,
+    "max_mm": 200
+   },
+   {
+    "id": "energia-braco-fd",
+    "nodes": [
+     "eletronica/placa_energia",
+     "estrutura/braco_fd"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   },
+   {
+    "id": "energia-braco-fe",
+    "nodes": [
+     "eletronica/placa_energia",
+     "estrutura/braco_fe"
+    ],
+    "min_mm": 3,
+    "max_mm": 200
+   }
+  ]
+ }
+}

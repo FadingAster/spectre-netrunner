@@ -1,0 +1,644 @@
+{
+ "schema": 1,
+ "id": "spectre-apex5-estudo",
+ "mechanical_only": true,
+ "display": {
+  "title": "Spectre no frame Apex 5\" (estudo)",
+  "subtitle": "Placa do Xiaomi 12 Pro atravessada entre as colunas. Frame medido por fotos: ESTUDO, não é desenho de corte",
+  "camera": {
+   "yaw_deg": 320,
+   "elevation_deg": 26,
+   "zoom": 1.05
+  },
+  "focus": "frame",
+  "focus_label": "Frame",
+  "explode": {
+   "bateria": 1,
+   "eletronica": 0.4,
+   "ferragens": 0.2
+  },
+  "details": {
+   "impressas": {
+    "label": "Peças impressas",
+    "camera": {
+     "yaw_deg": 320,
+     "elevation_deg": 30,
+     "zoom": 1
+    }
+   }
+  }
+ },
+ "bom": {
+  "title": "Spectre no frame Apex 5\" (estudo)",
+  "scopes": [
+   "Instalado",
+   "Bancada"
+  ]
+ },
+ "inspection": {
+  "parts": {
+   "FRA-01": [
+    {
+     "node": "frame/placa_baixo",
+     "center_mm": [
+      0,
+      23.275,
+      -1.25
+     ]
+    }
+   ],
+   "FRA-02": [
+    {
+     "node": "frame/braco_fd",
+     "center_mm": [
+      53.959,
+      43.354,
+      2.75
+     ]
+    },
+    {
+     "node": "frame/braco_td",
+     "center_mm": [
+      53.959,
+      -43.354,
+      2.75
+     ]
+    },
+    {
+     "node": "frame/braco_te",
+     "center_mm": [
+      -53.959,
+      -43.354,
+      2.75
+     ]
+    },
+    {
+     "node": "frame/braco_fe",
+     "center_mm": [
+      -53.959,
+      43.354,
+      2.75
+     ]
+    }
+   ],
+   "FRA-03": [
+    {
+     "node": "frame/chave",
+     "center_mm": [
+      0,
+      0,
+      2.75
+     ]
+    }
+   ],
+   "FRA-04": [
+    {
+     "node": "frame/placa_meio",
+     "center_mm": [
+      0,
+      -22.486,
+      6.5
+     ]
+    }
+   ],
+   "FRA-05": [
+    {
+     "node": "frame/placa_cima",
+     "center_mm": [
+      0,
+      0,
+      45.5
+     ]
+    }
+   ],
+   "FRA-06": [
+    {
+     "node": "ferragens/coluna_0",
+     "center_mm": [
+      -12,
+      70,
+      13.75
+     ]
+    },
+    {
+     "node": "ferragens/coluna_1",
+     "center_mm": [
+      12,
+      70,
+      13.75
+     ]
+    },
+    {
+     "node": "ferragens/coluna_2",
+     "center_mm": [
+      -12,
+      30,
+      13.75
+     ]
+    },
+    {
+     "node": "ferragens/coluna_3",
+     "center_mm": [
+      12,
+      30,
+      13.75
+     ]
+    },
+    {
+     "node": "ferragens/coluna_4",
+     "center_mm": [
+      -12,
+      -30,
+      17.5
+     ]
+    },
+    {
+     "node": "ferragens/coluna_5",
+     "center_mm": [
+      12,
+      -30,
+      17.5
+     ]
+    },
+    {
+     "node": "ferragens/coluna_6",
+     "center_mm": [
+      -12,
+      -70,
+      17.5
+     ]
+    },
+    {
+     "node": "ferragens/coluna_7",
+     "center_mm": [
+      12,
+      -70,
+      17.5
+     ]
+    }
+   ],
+   "FRA-07": [
+    {
+     "node": "ferragens/parafuso_braco_0",
+     "center_mm": [
+      -22,
+      -20.5,
+      8.5
+     ]
+    },
+    {
+     "node": "ferragens/parafuso_braco_1",
+     "center_mm": [
+      -22,
+      20.5,
+      8.5
+     ]
+    },
+    {
+     "node": "ferragens/parafuso_braco_2",
+     "center_mm": [
+      22,
+      -20.5,
+      8.5
+     ]
+    },
+    {
+     "node": "ferragens/parafuso_braco_3",
+     "center_mm": [
+      22,
+      20.5,
+      8.5
+     ]
+    }
+   ],
+   "FER-01": [
+    {
+     "node": "ferragens/espacador_0",
+     "center_mm": [
+      -12,
+      70,
+      37
+     ]
+    },
+    {
+     "node": "ferragens/espacador_1",
+     "center_mm": [
+      12,
+      70,
+      37
+     ]
+    },
+    {
+     "node": "ferragens/espacador_2",
+     "center_mm": [
+      -12,
+      30,
+      37
+     ]
+    },
+    {
+     "node": "ferragens/espacador_3",
+     "center_mm": [
+      12,
+      30,
+      37
+     ]
+    },
+    {
+     "node": "ferragens/espacador_4",
+     "center_mm": [
+      -12,
+      -30,
+      37
+     ]
+    },
+    {
+     "node": "ferragens/espacador_5",
+     "center_mm": [
+      12,
+      -30,
+      37
+     ]
+    },
+    {
+     "node": "ferragens/espacador_6",
+     "center_mm": [
+      -12,
+      -70,
+      37
+     ]
+    },
+    {
+     "node": "ferragens/espacador_7",
+     "center_mm": [
+      12,
+      -70,
+      37
+     ]
+    }
+   ],
+   "IMP-01": [
+    {
+     "node": "impressas/bandeja",
+     "center_mm": [
+      0,
+      -19.4,
+      32.25
+     ],
+     "component": "components/bandeja.step",
+     "print": "print/bandeja.stl",
+     "print_rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "IMP-02": [
+    {
+     "node": "impressas/nariz",
+     "center_mm": [
+      0,
+      84.973,
+      28.96
+     ],
+     "component": "components/nariz.step",
+     "print": "print/nariz.stl",
+     "print_rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "IMP-03": [
+    {
+     "node": "impressas/berco_eu2",
+     "center_mm": [
+      0,
+      -49.5,
+      10
+     ],
+     "component": "components/berco_eu2.step",
+     "print": "print/berco_eu2.stl",
+     "print_rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "IMP-04": [
+    {
+     "node": "impressas/cauda",
+     "center_mm": [
+      0,
+      -76.767,
+      36.95
+     ],
+     "component": "components/cauda.step",
+     "print": "print/cauda.stl",
+     "print_rotation_deg": [
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "ELE-01": [
+    {
+     "node": "eletronica/esc",
+     "center_mm": [
+      0,
+      0,
+      14
+     ]
+    }
+   ],
+   "ELE-02": [
+    {
+     "node": "eletronica/controladora",
+     "center_mm": [
+      0,
+      0,
+      24.4
+     ]
+    }
+   ],
+   "ELE-03": [
+    {
+     "node": "eletronica/placa_celular",
+     "center_mm": [
+      0,
+      0,
+      33.75
+     ]
+    }
+   ],
+   "ELE-04": [
+    {
+     "node": "eletronica/camera_grande_angular",
+     "center_mm": [
+      0,
+      79.281,
+      17.332
+     ]
+    }
+   ],
+   "ELE-05": [
+    {
+     "node": "eletronica/camera_principal",
+     "center_mm": [
+      0,
+      80.664,
+      45.01
+     ]
+    }
+   ],
+   "ELE-06": [
+    {
+     "node": "eletronica/lente_kenko",
+     "center_mm": [
+      0,
+      89.16,
+      21.939
+     ]
+    }
+   ],
+   "ELE-07": [
+    {
+     "node": "eletronica/placa_energia",
+     "center_mm": [
+      0,
+      50,
+      4.5
+     ]
+    }
+   ],
+   "ELE-08": [
+    {
+     "node": "eletronica/eu2",
+     "center_mm": [
+      0,
+      -49.5,
+      15.5
+     ]
+    }
+   ],
+   "ELE-09": [
+    {
+     "node": "eletronica/placa_usb",
+     "center_mm": [
+      0,
+      -49.8,
+      33.6
+     ]
+    }
+   ],
+   "ELE-10": [
+    {
+     "node": "eletronica/gps",
+     "center_mm": [
+      0,
+      -66,
+      48.75
+     ]
+    }
+   ],
+   "ELE-11": [
+    {
+     "node": "eletronica/antena_d",
+     "center_mm": [
+      22.632,
+      -88.758,
+      45.756
+     ]
+    },
+    {
+     "node": "eletronica/antena_e",
+     "center_mm": [
+      -22.632,
+      -88.758,
+      45.756
+     ]
+    }
+   ],
+   "TER-01": [
+    {
+     "node": "eletronica/chapa_aluminio",
+     "center_mm": [
+      0,
+      0,
+      36.4
+     ]
+    }
+   ],
+   "TER-02": [
+    {
+     "node": "eletronica/dissipadores",
+     "center_mm": [
+      0,
+      -3.5,
+      40.1
+     ]
+    }
+   ],
+   "MOT-01": [
+    {
+     "node": "propulsao/motor_fd",
+     "center_mm": [
+      90,
+      67.5,
+      16.5
+     ]
+    },
+    {
+     "node": "propulsao/motor_td",
+     "center_mm": [
+      90,
+      -67.5,
+      16.5
+     ]
+    },
+    {
+     "node": "propulsao/motor_te",
+     "center_mm": [
+      -90,
+      -67.5,
+      16.5
+     ]
+    },
+    {
+     "node": "propulsao/motor_fe",
+     "center_mm": [
+      -90,
+      67.5,
+      16.5
+     ]
+    }
+   ],
+   "HEL-01": [
+    {
+     "node": "propulsao/helice_fd",
+     "center_mm": [
+      90,
+      67.5,
+      31
+     ]
+    },
+    {
+     "node": "propulsao/helice_td",
+     "center_mm": [
+      90,
+      -67.5,
+      31
+     ]
+    },
+    {
+     "node": "propulsao/helice_te",
+     "center_mm": [
+      -90,
+      -67.5,
+      31
+     ]
+    },
+    {
+     "node": "propulsao/helice_fe",
+     "center_mm": [
+      -90,
+      67.5,
+      31
+     ]
+    }
+   ],
+   "BAT-01": [
+    {
+     "node": "bateria/bateria",
+     "center_mm": [
+      0,
+      -8.8,
+      64.5
+     ]
+    }
+   ],
+   "BAT-02": [
+    {
+     "node": "bateria/cinta_frente",
+     "center_mm": [
+      0,
+      19.5,
+      63
+     ]
+    },
+    {
+     "node": "bateria/cinta_tras",
+     "center_mm": [
+      0,
+      -40.6,
+      63
+     ]
+    }
+   ]
+  },
+  "unmodeled": {
+   "ELE-12": "Caminho calculado em esquina com 10 mm de folga; não foi desenhado.",
+   "ELE-13": "Só a massa entrou, junto dos fios."
+  },
+  "gaps": [
+   {
+    "id": "helice-bandeja",
+    "nodes": [
+     "propulsao/helice_fd",
+     "impressas/bandeja"
+    ],
+    "min_mm": 5,
+    "max_mm": 9
+   },
+   {
+    "id": "helice-placa-celular",
+    "nodes": [
+     "propulsao/helice_fd",
+     "eletronica/placa_celular"
+    ],
+    "min_mm": 5,
+    "max_mm": 10
+   },
+   {
+    "id": "controladora-placa-celular",
+    "nodes": [
+     "eletronica/controladora",
+     "eletronica/placa_celular"
+    ],
+    "min_mm": 3,
+    "max_mm": 5
+   },
+   {
+    "id": "dissipador-placa-cima",
+    "nodes": [
+     "eletronica/dissipadores",
+     "frame/placa_cima"
+    ],
+    "min_mm": 1.2,
+    "max_mm": 2
+   },
+   {
+    "id": "esc-parafuso",
+    "nodes": [
+     "eletronica/esc",
+     "ferragens/parafuso_braco_0"
+    ],
+    "min_mm": 0.4,
+    "max_mm": 1
+   },
+   {
+    "id": "eu2-prateleira",
+    "nodes": [
+     "eletronica/eu2",
+     "impressas/bandeja"
+    ],
+    "min_mm": 4,
+    "max_mm": 8
+   }
+  ]
+ }
+}

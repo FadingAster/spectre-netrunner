@@ -1,0 +1,35 @@
+ID,Scope,Group,Part,Qty,Unit,Supply,Specification,Source
+EST-01,Instalado,Estrutura,Placa inferior (base JeNo 3.5 v1.2.1 (WE are FPV; CC BY 4.0)),1,ea,CNC carbono (proposta),2 mm; orelhas laterais em (±27.5; 2.77); espaçadores da frente em (±13; 44.5); ponta alongada até y = 77 para proteger a lente.,components/placa_inferior.step
+EST-02,Instalado,Estrutura,Braço de 4 pol. (JeNo 3.5 alongado 14 mm),4,ea,CNC carbono (proposta),5 mm; +14 mm no trecho reto (r = 60); motor a 94.67 mm do centro; furos do motor do JeNo (rasgos de ~9 a 12 mm).,components/braco_fd.step
+EST-03,Instalado,Estrutura,Placa do meio (JeNo sem alteração),1,ea,CNC carbono (proposta),2 mm; furação 25.5 x 25.5.,components/placa_meio.step
+EST-04,Instalado,Estrutura,Placa superior (base JeNo),1,ea,CNC carbono (proposta),2.5 mm (HIPÓTESE; falta a conta da viga); orelhas laterais; frente nova; 4 abas dos velcros de lado e 4 fendas do velcro no comprido; rasgos do JeNo fechados onde caíram.,components/placa_superior.step
+EST-06,Instalado,Estrutura,Chave central (contorno do JeNo),1,ea,CNC carbono 4 mm (proposta),Encaixe das raízes dos 4 braços; 4 mm por causa do braço de 5 mm.,components/chave.step
+EST-10,Instalado,Estrutura,Berço do EU2,1,ea,Impressão PETG (proposta),Base de 1 mm presa na furação 20 x 20 do JeNo e paredes de 1.2 x 3 mm em volta da placa; aberto na frente (J3) e atrás (u.FL). HIPÓTESE até medir o EU2.,print/berco_eu2.stl
+EST-11,Instalado,Estrutura,Cauda de TPU em gota (plaquinha do USB e antenas),1,ea,Impressão TPU (proposta),Pequena e lisa; presilhas nos 2 espaçadores traseiros; plaquinha do USB em pé com a tomada para cima (23 x 10 x 23 RESERVA); 2 luvas de antena em V de 90 graus; imprime em pé sem suportes.,print/suporte_traseiro.stl
+EST-12,Instalado,Estrutura,Nariz de TPU com lente Kenko (rev. M adaptado),1,ea,Impressão TPU (proposta),Câmeras uma sobre a outra a 25°; anéis nos espaçadores da frente; sem a grade.,print/nariz.stl
+MOT-01,Instalado,Propulsão,F2203.5 2850KV,4,ea,Candidato (não comprado),Corpo Ø26.8 x 14.65 mm + eixo M5 de 11.8 mm; furação 4 x M2 em Ø12 mm; 19.7 g com fio (catálogo).,https://www.ligpower.com/product/f2203_5-kv2850-fpv-motor.html
+HEL-01,Instalado,Propulsão,Envelope da hélice de 4 pol.,4,ea,Candidato (Gemfan 4023),Disco Ø102 mm x 9 mm HIPÓTESE; modelo a escolher (furo de 5 mm).,
+ELE-01,Instalado,Eletrônica,SpeedyBee F405 AIO 40 A 3-6S,1,ea,Candidato (não comprado),33 x 33 x 8 mm; 25.5 x 25.5; 13.6 g (documentação do ArduPilot).,https://ardupilot.org/plane/docs/common-speedybeef405aio.html
+ELE-02,Instalado,Eletrônica,Câmera principal do Xiaomi 12 Pro (gravação),1,ea,Do celular,~22 x 20 mm pelas fotos; profundidade 8 mm HIPÓTESE; em pé no nariz a 25°.,
+ELE-03,Instalado,Eletrônica,Grande-angular do Xiaomi 12 Pro (piloto),1,ea,Do celular,~11 x 11 mm pelas fotos; profundidade 6 mm HIPÓTESE; ~103° x 71° em vídeo 16:9 (estimado de 115° na diagonal).,
+ELE-04,Instalado,Eletrônica,LB-LINK BL-M8812EU2 com dissipador,1,ea,No carrinho,32 x 32 x 3.4 mm (catálogo); 12 mm com dissipador e ventoinha HIPÓTESE.,https://www.lb-link.com/M8812EU2-2T2R-802-11a-n-ac-WiFi-Module-pd548696668.html
+ELE-05,Instalado,Eletrônica,Flywoo GM10 Nano V3.1,1,ea,Selecionado,12 x 16 x 4.5 mm; 2.5 g (catálogo).,https://flywoo.net/products/goku-gm10-nano-v3.1-gps
+ELE-06,Instalado,Eletrônica,Placa de energia do Spectre (nossa; 6S -> ~4 V do celular e 5 V do EU2),1,ea,A projetar depois de medir o celular,Envelope 16 x 30 x 8 mm RESERVA (mais estreita para caber na frente); deitada embaixo das câmeras sobre espuma adesiva.,
+ELE-07,Instalado,Eletrônica,Antena dipolo linear 5.8 GHz u.FL do EU2,2,ea,A comprar,Envelope Ø5 x 40 mm HIPÓTESE (conferir o anúncio); em V a 90° e 30° para trás; presas nas luvas do suporte traseiro.,https://www.getfpv.com/hglrc-5-8ghz-u-fl-linear-dipole-antenna.html
+ELE-08,Instalado,Eletrônica,Flats prolongadores das câmeras,2,ea,A pesquisar,~2 a 4 cm; macho e fêmea; não cortar os originais (docs/03-video.md).,
+ELE-09,Instalado,Eletrônica,Plaquinha do USB do celular,1,ea,Do celular,Envelope 23 x 10 x 23 mm RESERVA; em pé na cauda; liga ao celular pelo cabo original.,
+BAT-01,Instalado,Energia,LiPo 6S 850 mAh (envelope),1,ea,Formato selecionado (não comprada),Deitada: envelope 46 x 65 x 31 mm e 150 g; cobre Tattu R-Line V5; Ovonic e GNB (catálogo). Usar 150C.,
+BAT-02,Instalado,Energia,Velcros da bateria (1 no comprido e 2 de lado; 15 mm),3,ea,A comprar,Laço numa barrinha de carbono da placa de cima; 1.5 mm de espessura (HIPÓTESE).,
+FER-01,Instalado,Ferragens,Parafuso M2 do motor,16,ea,A definir,Comprimento conforme braço e rosca útil.,
+FER-03,Instalado,Ferragens,Amortecedores da controladora,4,ea,A definir,M2; furação 25.5 x 25.5.,
+BAN-01,Bancada,Medição,Paquímetro,1,ea,Bancada,Medir a placa e as câmeras do celular.,
+BAN-02,Bancada,Medição,Balança 0.1 g,1,ea,Bancada,Pesar peças para o balanço de massa.,
+FER-05,Instalado,Ferragens,Espaçador M3 Ø5 x 25 mm,6,ea,A definir,Corpo de 25 mm (rev. K: 20 mm).,
+FER-02,Instalado,Ferragens,Parafusos M3 e porcas de pressão,1,lot,A definir,Como no JeNo: 5 porcas de pressão (4 dos braços + 1 da placa do meio) e M3 x 10; 6 M3 escareados na placa de cima; M3 x 8 embaixo.,
+FER-08,Instalado,Ferragens,Parafusos M2 do berço do EU2,4,ea,A definir,M2 x 6 na furação 20 x 20.,
+ELE-10,Instalado,Eletrônica,Placa principal do Xiaomi 12 Pro,1,ea,Comprado (chega em 06/01),~46 x 68 mm pelas fotos (erro ~2 mm); 3.5 mm e 22 g HIPÓTESE.,
+FER-11,Instalado,Ferragens,Retenção das câmeras no nariz,1,lot,A definir,Tampa de TPU ou fita por trás.,
+EST-13,Instalado,Estrutura,Bandeja de PETG da placa do celular,1,ea,Impressão PETG (proposta),49 x 71 mm; paredes de 1.2 mm com fendas; anéis nos espaçadores laterais.,print/bandeja.stl
+EST-14,Instalado,Estrutura,Apoio da bandeja,2,ea,Impressão PETG (proposta),Ø8 x 17 mm em volta dos espaçadores laterais.,print/apoio_bandeja_1.stl
+ELE-13,Instalado,Eletrônica,Lente Kenko Real Pro 0.4x,1,ea,Selecionada (não comprada),Ø26 x 14.8 mm e 14 g (catálogo).,
+ELE-14,Instalado,Eletrônica,Receptor ELRS 2.4 GHz,1,ea,A escolher,Posição a definir.,
