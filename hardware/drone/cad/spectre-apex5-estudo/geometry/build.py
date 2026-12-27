@@ -3,8 +3,10 @@
 O frame foi medido por FOTOS de anúncio, usando a furação de 30,5 mm da controladora como régua. NÃO é desenho de corte:
 o projeto do Apex é da ImpulseRC; aqui só há um envelope para conferir encaixe. Erro esperado de 1 a 2 mm.
 
-Ideia: a bandeja entra na altura da placa de cima original, apertada entre as colunas do frame e 8 espaçadores M3 de 15 mm.
-A placa do celular fica atravessada, entre os pares de colunas; a placa de cima sobe 17 mm (12 mm com "--sem-dissipador"). Nada do frame é cortado ou furado.
+Ideia: a bandeja entra na altura da placa de cima original, apertada entre as colunas do frame e espaçadores M3 novos.
+A placa do celular fica atravessada, entre os pares de colunas; a placa de cima sobe 19 mm (12 mm com "--sem-dissipador"). Nada do frame é cortado ou furado.
+A chapa de alumínio dos dissipadores fica presa nas quatro colunas do meio, entre dois espaçadores de 8 mm (ideia do autor, 25/12/2026):
+uma pancada em cima desce pelas colunas, e a placa do celular só recebe o que passa pela almofada térmica.
 
 Eixos: x para a direita, y para a frente, z para cima; origem no meio da furação da controladora, z = 0 na face de cima
 da placa de baixo.
@@ -23,6 +25,8 @@ import nariz_kenko as nk
 
 OUT = Path(sys.argv[1])
 DISSIPADOR = "--sem-dissipador" not in sys.argv   # decisão do autor (25/12/2026): deixar lugar para o dissipador
+if "--principal" in sys.argv:                     # inclinação da câmera de filmar: 25 (rolê, rápido) ou 10 (evento, devagar)
+    nk.INCL_PRINC = float(sys.argv[sys.argv.index("--principal") + 1])
 
 # ------------------------------------------------------------------ frame (fotos; espessuras do anúncio)
 COLUNAS = [(sx * 12.0, y) for y in (70.0, 30.0, -30.0, -70.0) for sx in (-1, 1)]      # pares de 24 mm
@@ -37,10 +41,13 @@ Z_PISO = Z_MEIO + MEIO_E                       # 7,5: onde a controladora e a tr
 COL_TRAS = 20.0                                # coluna de trás; a da frente é de 28 mm (aqui 27,5: a diferença some no aperto)
 Z_JUNTA = Z_PISO + COL_TRAS                    # 27,5: aqui ficava a placa de cima
 ANEL = 2.0                                     # orelhas da bandeja, prateleira e nariz, apertadas na junta
-ESP_NOVO = 15.0 if DISSIPADOR else 10.0        # espaçador M3 macho-fêmea novo, 8 peças
-Z_CIMA = Z_JUNTA + ANEL + ESP_NOVO             # 44,5 (39,5 sem dissipador)
-Z_TOPO = Z_CIMA + CIMA_E                       # 46,5
-nk.Z_SUP = Z_CIMA
+ESP = 8.0                                      # com dissipador: 16 espaçadores M3 macho-fêmea de 8 mm, dois por coluna
+CHAPA_E = 1.0                                  # chapa entre os dois, nas colunas do meio; nas outras, arruelas da mesma altura
+ESP_NOVO = 2 * ESP + CHAPA_E if DISSIPADOR else 10.0   # sem dissipador: 8 espaçadores de 10 mm
+Z_CIMA = Z_JUNTA + ANEL + ESP_NOVO             # 46,5 (39,5 sem dissipador)
+Z_TOPO = Z_CIMA + CIMA_E                       # 48,5
+ARRUELA = CHAPA_E if DISSIPADOR else 0.0       # debaixo da placa de cima, nas colunas da frente e de trás
+nk.Z_SUP = Z_CIMA - ARRUELA
 COL_D = 5.0
 
 # ------------------------------------------------------------------ eletrônica
@@ -49,14 +56,17 @@ Z_ESC = Z_PISO + 2.5                           # passa por cima dos parafusos de
 PARAF_ALT = 2.0
 TOPO_PILHA = Z_ESC + 18.3                      # pilha de 18,3 mm (CATÁLOGO)
 CELULAR = (68.0, 46.0, 3.5)                    # atravessada; ESTIMATIVA por fotos, espessura HIPÓTESE
-Z_CEL = 32.0
-CHAPA, Z_CHAPA = (64.0, 42.0, 1.0), Z_CEL + CELULAR[2] + 0.4   # alumínio de 1 mm sobre almofada térmica: espalha o calor do processador
+Z_CHAPA = Z_JUNTA + ANEL + ESP                 # 37,5: quem dá a altura são os espaçadores, não a placa do celular
+ALMOFADA = (30.0, 30.0, 0.8)                   # almofada térmica isolante de 1 mm, apertada para 0,8; posição do processador HIPÓTESE
+Z_CEL = Z_CHAPA - ALMOFADA[2] - CELULAR[2] if DISSIPADOR else 32.0            # 33,2
+CHAPA = (64.0, 42.0, CHAPA_E)                  # alumínio: espalha o calor e segura a pancada
+CHAPA_ABA = (34.0, 69.0)                       # abas até as colunas do meio (largura, comprimento total)
 SINK, SINK_Y = (44.0, 29.0, 6.0), -3.5         # 6 dissipadores de 14 x 14 x 6 já comprados, entre as duas cintas
 Z_SINK = Z_CHAPA + CHAPA[2] + 0.2              # 0,2 mm de fita térmica
 EU2, EU2_Y = (32.0, 32.0, 12.0), -49.5         # 32 x 32 (CATÁLOGO); altura com dissipador HIPÓTESE
 USB = (23.0, 23.0, 8.0)                        # RESERVA; no celular ela cabe em 8,16 mm com tampa e tela
 ENERGIA, ENERGIA_Y = (22.0, 30.0, 8.0), 50.0   # RESERVA
-GPS, GPS_Y = (16.0, 12.0, 4.5), -66.0
+GPS, GPS_Y = (21.0, 21.0, 8.02), -61.5           # HGLRC M100-5883, com bússola (CATÁLOGO)
 BATERIA, M_BAT = (40.0, 78.0, 34.0), 197.0     # Tattu R-Line 5.0 6S 1.200 (CATÁLOGO de lojas)
 MOTOR_D, MOTOR_H = 27.45, 22.0                 # ECO II 2207 (HIPÓTESE, como na rev. M)
 DISCO, HELICE_ESP = 127.0, 6.0
@@ -205,6 +215,8 @@ def bandeja():
     for sx in (-1, 1):
         for yc in (-13.0, 0.0, 13.0):
             s = s - cx(min(sx * (XI - 0.5), sx * (XE + 1)), max(sx * (XI - 0.5), sx * (XE + 1)), yc - 4, yc + 4, Z_CEL + 0.6, Z_CEL + 3.4)
+    if DISSIPADOR:                                                              # rebaixo para as abas da chapa passarem por cima da moldura
+        s = s - cx(-CHAPA_ABA[0] / 2 - 0.6, CHAPA_ABA[0] / 2 + 0.6, -40, 40, Z_CHAPA - 0.5, z1 + 1)
     return rotulo(s, "bandeja", AZUL)
 
 
@@ -234,7 +246,7 @@ def ao_longo(sx, comp, diam, inicio=0.0):
 
 def cauda():
     """Presilha de TPU nos dois espaçadores novos de trás, com as luvas das antenas."""
-    z0, z1 = Z_JUNTA + ANEL + 0.2, Z_CIMA - 0.3
+    z0, z1 = Z_JUNTA + ANEL + 0.2, Z_CIMA - ARRUELA - 0.3
     ed = []
     for (x, y), r in (((-12, -70), 4.2), ((12, -70), 4.2), ((-13, -77), 5.0), ((13, -77), 5.0)):
         ed += (bd.Pos(x, y) * bd.Circle(r)).edges()
@@ -250,6 +262,15 @@ def cauda():
     return rotulo(s, "cauda", AZUL)
 
 
+def chapa():
+    """Alumínio de 1 mm com quatro furos nas colunas do meio."""
+    s = bd.extrude(bd.RectangleRounded(CHAPA[0], CHAPA[1], 2.0), CHAPA_E, dir=(0, 0, 1)) + bd.extrude(bd.RectangleRounded(*CHAPA_ABA, 4.0), CHAPA_E, dir=(0, 0, 1))
+    s = bd.Pos(0, 0, Z_CHAPA) * s
+    for x, y in COLUNAS[2:6]:
+        s = s - cil(x, y, 1.6, Z_CHAPA - 1, Z_CHAPA + CHAPA_E + 1)
+    return rotulo(s, "chapa_aluminio", (0.7, 0.7, 0.73))
+
+
 # ------------------------------------------------------------------ montagem
 CANTO = {(1, 1): "fd", (1, -1): "td", (-1, -1): "te", (-1, 1): "fe"}
 bracos = [braco(sx, sy, f"braco_{n}") for (sx, sy), n in CANTO.items()]
@@ -259,9 +280,21 @@ for b in bracos:
 chave = rotulo(max(chave.solids(), key=lambda q: q.volume), "chave", PRETO)
 frame = [placa_baixo(), *bracos, chave, placa_meio(), placa_cima()]
 col = [rotulo(cil(x, y, COL_D / 2, 0.0 if y > 0 else Z_PISO, Z_JUNTA) - cil(x, y, 1.5, -1, 60), f"coluna_{i}", (0.2, 0.2, 0.22)) for i, (x, y) in enumerate(COLUNAS)]
-novos = [rotulo(cil(x, y, COL_D / 2, Z_JUNTA + ANEL, Z_CIMA) - cil(x, y, 1.5, Z_JUNTA + ANEL + 5, 60), f"espacador_{i}", (0.95, 0.6, 0.1)) for i, (x, y) in enumerate(COLUNAS)]
+LARANJA, Z_E = (0.95, 0.6, 0.1), Z_JUNTA + ANEL
+novos, arruelas = [], []
+for i, (x, y) in enumerate(COLUNAS):
+    if not DISSIPADOR:
+        novos.append(rotulo(cil(x, y, COL_D / 2, Z_E, Z_CIMA) - cil(x, y, 1.5, Z_E + 5, 60), f"espacador_{i}", LARANJA))
+        continue
+    meio = abs(y) < 50                          # no meio a chapa entra entre os dois; nas pontas eles se encostam e a arruela vai em cima
+    z2 = Z_E + ESP + (CHAPA_E if meio else 0.0)
+    novos.append(rotulo(cil(x, y, COL_D / 2, Z_E, Z_E + ESP) - cil(x, y, 1.5, Z_E + 2, Z_E + ESP + 1), f"espacador_{i}", LARANJA))
+    novos.append(rotulo(cil(x, y, COL_D / 2, z2, z2 + ESP) - cil(x, y, 1.5, z2 + 2, z2 + ESP + 1), f"espacador_cima_{i}", LARANJA))
+    if not meio:
+        arruelas.append(rotulo(cil(x, y, 3.5, Z_CIMA - ARRUELA, Z_CIMA) - cil(x, y, 1.6, Z_CIMA - 5, Z_CIMA + 1), f"arruela_{i}", (0.7, 0.7, 0.72)))
+novos += arruelas
 cabecas = [rotulo(cil(x, y, 2.9, Z_PISO, Z_PISO + PARAF_ALT), f"parafuso_braco_{i}", (0.7, 0.7, 0.72)) for i, (x, y) in enumerate(PARAF_FORA)]
-impressas = [rotulo(nk.nariz(), "nariz", AZUL), bandeja(), berco_eu2(), cauda()]
+impressas = [rotulo(nk.nariz(), "nariz", AZUL), bandeja(), berco_eu2(), cauda(), rotulo(nk.na_principal(nk.berco_principal()), "berco_principal", LARANJA)]
 
 motores, helices = [], []
 for (sx, sy), n in CANTO.items():
@@ -280,22 +313,24 @@ eletronica = [
     bloco("placa_celular", CELULAR, 0, 0, Z_CEL, (0.75, 0.15, 0.1)),
     rotulo(nk.no_nariz(bd.Pos(0, -nk.CAM_GA[1] / 2, 0) * bd.Box(*nk.CAM_GA)), "camera_grande_angular", (0.15, 0.15, 0.2)),
     rotulo(nk.no_nariz(bd.Pos(0, nk.Y_KENKO0, 0) * bd.Rot(-90, 0, 0) * bd.extrude(bd.Circle(nk.KENKO[0] / 2), nk.KENKO[1], dir=(0, 0, 1))), "lente_kenko", (0.2, 0.2, 0.22)),
-    rotulo(nk.no_nariz(bd.Pos(0, nk.Y_PRINC - nk.CAM_PRINC[1] / 2, nk.Z_PRINC) * bd.Box(*nk.CAM_PRINC)), "camera_principal", (0.1, 0.1, 0.1)),
+    rotulo(nk.na_principal(bd.Box(*nk.CAM_PRINC)), "camera_principal", (0.1, 0.1, 0.1)),
     bloco("placa_energia", ENERGIA, 0, ENERGIA_Y, 0.5, (0.95, 0.6, 0.1)), bloco("eu2", EU2, 0, EU2_Y, Z_PISO + 2.0, (0.7, 0.3, 0.1)),
     bloco("placa_usb", USB, 0, -49.8, Z_JUNTA + ANEL + 0.1, (0.95, 0.8, 0.2)), bloco("gps", GPS, 0, GPS_Y, Z_TOPO, (0.9, 0.9, 0.9)),
     rotulo(ao_longo(1, ANT_L, ANT_D - 0.2, 0.5), "antena_d", (0.9, 0.2, 0.6)), rotulo(ao_longo(-1, ANT_L, ANT_D - 0.2, 0.5), "antena_e", (0.9, 0.2, 0.6))]
 
 if DISSIPADOR:
-    eletronica += [bloco("chapa_aluminio", CHAPA, 0, 0, Z_CHAPA, (0.7, 0.7, 0.73)), bloco("dissipadores", SINK, 0, SINK_Y, Z_SINK, (0.8, 0.8, 0.83))]
+    eletronica += [chapa(), bloco("almofada_termica", ALMOFADA, 0, 0, Z_CEL + CELULAR[2], (0.55, 0.75, 0.9)), bloco("dissipadores", SINK, 0, SINK_Y, Z_SINK, (0.8, 0.8, 0.83))]
 
 # ------------------------------------------------------------------ massas e equilíbrio (ESTIMATIVA)
-MASSAS = {"esc": 23.5, "controladora": 10.5, "placa_celular": 22.0, "dissipadores": 12.0, "chapa_aluminio": 7.3, "camera_grande_angular": 3.0, "lente_kenko": 14.0,
-          "camera_principal": 6.0, "placa_energia": 7.0, "eu2": 8.0, "placa_usb": 3.0, "gps": 2.5, "antena_d": 1.5, "antena_e": 1.5,
+MASSAS = {"esc": 23.5, "controladora": 10.5, "placa_celular": 22.0, "dissipadores": 12.0, "almofada_termica": 2.7, "camera_grande_angular": 3.0, "lente_kenko": 14.0,
+          "camera_principal": 6.0, "placa_energia": 7.0, "eu2": 8.0, "placa_usb": 3.0, "gps": 7.7, "antena_d": 1.5, "antena_e": 1.5,
           **{m.label: 33.5 for m in motores}, **{h.label: 4.5 for h in helices}}
 mat = {**{s.label: "carbono" for s in frame}, **{s.label: "aluminio" for s in col + novos}, **{s.label: "aluminio" for s in cabecas},
-       "nariz": "tpu", "cauda": "tpu", "bandeja": "petg", "berco_eu2": "petg"}
+       "nariz": "tpu", "berco_principal": "tpu", "cauda": "tpu", "bandeja": "petg", "berco_eu2": "petg"}
 fixas = frame + col + novos + cabecas + impressas
 massa = {s.label: s.volume / 1000 * DENS[mat[s.label]] for s in fixas}
+if DISSIPADOR:
+    MASSAS["chapa_aluminio"] = eletronica[-3].volume / 1000 * DENS["aluminio"]
 itens = [(massa[s.label], s.center(bd.CenterOf.MASS)) for s in fixas] + [(MASSAS[s.label], s.center(bd.CenterOf.BOUNDING_BOX)) for s in eletronica + motores + helices]
 itens.append((30.0, bd.Vector(0, -5, 15)))       # receptor, fios, parafusos, porcas e cintas (HIPÓTESE)
 m_sem = sum(m for m, _ in itens)
@@ -371,17 +406,50 @@ minimos = {"pilha_ate_a_bandeja": (eletronica[1], band, 1.0), "pilha_ate_a_placa
            "eu2_ate_a_prateleira": (peca["eu2"], band, 4.0), "camera_principal_ate_a_placa_de_cima": (peca["camera_principal"], frame[-1], 1.0),
            "energia_ate_o_nariz": (peca["placa_energia"], impressas[0], 0.3)}
 if DISSIPADOR:
-    minimos.update({"dissipador_ate_a_cinta": (peca["dissipadores"], bateria[1], 0.8), "dissipador_ate_a_placa_de_cima": (peca["dissipadores"], frame[-1], 1.2)})
+    minimos.update({"dissipador_ate_a_cinta": (peca["dissipadores"], bateria[1], 0.8), "dissipador_ate_a_placa_de_cima": (peca["dissipadores"], frame[-1], 1.2),
+                    "chapa_ate_a_placa_do_celular": (peca["chapa_aluminio"], peca["placa_celular"], 0.7), "chapa_ate_a_bandeja": (peca["chapa_aluminio"], band, 0.4)})
 dist = {}
 for n, (a, b, m) in minimos.items():
     dist[n] = round(a.distance_to(b), 2)
     if dist[n] < m:
         falhas.append(f"{n}: {dist[n]} mm (mínimo {m})")
 
+# ------------------------------------------------------------------ berço da principal: gira na faixa toda sem encostar e sem entrar nas imagens
+fixos_nariz = [impressas[0], peca["lente_kenko"], peca["camera_grande_angular"], frame[-1]] + col + novos + bateria
+berco0, cam0, campo0 = nk.berco_principal(), bd.Box(*nk.CAM_PRINC), nk.campo_principal()
+raios_ga = []                                       # beirada da imagem da grande-angular, saindo da borda do vidro da Kenko
+for k in range(48):
+    phi = 2 * math.pi * k / 48
+    th = nk.theta_borda(phi)
+    d = (math.sin(th) * math.cos(phi), math.cos(th), math.sin(th) * math.sin(phi))
+    raios_ga.append(nk.no_nariz(bd.Solid.make_cylinder(0.05, 40.0, bd.Plane(origin=(nk.R_VIDRO * math.cos(phi), nk.Y_FRENTE, nk.R_VIDRO * math.sin(phi)), z_dir=d))))
+giro = {}
+for g in sorted({*np.arange(nk.INCL_FAIXA[0], nk.INCL_FAIXA[1] + 0.1, 5.0).tolist(), nk.INCL_PRINC}):
+    b, c, v = (nk.na_principal(s, g) for s in (berco0, cam0, campo0))
+    bate = round(sum(vol(q, o) for q in (b, c) for o in fixos_nariz), 2)
+    na_princ = round(sum(vol(v, o) for o in [impressas[0], peca["lente_kenko"], b] + helices), 2)
+    na_ga = sum(1 for r in raios_ga if vol(r, b) > 1e-6)
+    giro[f"{g:g}"] = {"batida_mm3": bate, "nariz_na_imagem_da_principal_mm3": na_princ, "raios_da_grande_angular_cortados": na_ga,
+                      "ate_a_placa_de_cima_mm": round(min(b.distance_to(frame[-1]), c.distance_to(frame[-1])), 2),
+                      "berco_ate_a_kenko_mm": round(b.distance_to(peca["lente_kenko"]), 2)}
+    if bate > 0.05 or na_princ > 0.05 or na_ga:
+        falhas.append(f"berço da principal a {g:g} graus: {giro[f'{g:g}']}")
+rev["giro_do_berco_da_principal"] = giro
+# controles: estes três TÊM de acusar, senão a conferência acima não vale
+nariz_orelhas = [nk.no_nariz(o) for o in nk.orelhas()]
+if any(vol(r, o) > 1e-6 for r in raios_ga for o in nariz_orelhas):
+    falhas.append("orelha do berço dentro da imagem da grande-angular")
+controle = {"berco_5_mm_mais_baixo_bate_mm3": round(sum(vol(bd.Pos(0, 0, -5) * nk.na_principal(berco0), o) for o in fixos_nariz), 1),
+            "principal_apontada_70_graus_para_baixo_ve_o_nariz_mm3": round(sum(vol(nk.na_principal(campo0, -70.0), o) for o in (impressas[0], peca["lente_kenko"])), 1),
+            "berco_20_mm_a_frente_e_15_abaixo_corta_raios": sum(1 for r in raios_ga if vol(r, bd.Pos(0, 20, -15) * nk.na_principal(berco0)) > 1e-6)}
+rev["controles_do_giro"] = controle
+if min(controle.values()) <= 0:
+    falhas.append(f"controle do giro do berço não acusou: {controle}")
+
 # ------------------------------------------------------------------ flats das câmeras (conectores lidos na foto da desmontagem, +-3 mm)
 # processador para cima (chapa e dissipadores); conectores das câmeras para baixo, no vão de 3,7 mm sobre a controladora
 CON = {"principal": (35.6, 15.7), "grande_angular": (47.0, 36.0)}      # u no lado de 68 mm, v no de 46 mm (0 = topo do celular)
-TRAS_CAM = {"principal": nk.ponto_nariz(nk.Y_PRINC - nk.CAM_PRINC[1], nk.Z_PRINC), "grande_angular": nk.ponto_nariz(-nk.CAM_GA[1], 0)}
+TRAS_CAM = {"principal": nk.ponto_principal(-nk.CAM_PRINC[1] / 2, 0.0), "grande_angular": nk.ponto_nariz(-nk.CAM_GA[1], 0)}
 
 
 def flat(cam, x, y, yn=0.0, z=Z_CEL - 2.0):
@@ -395,8 +463,8 @@ flats = {"atravessada_lado_da_bateria_para_a_frente": {c: flat(c, u - 34, v - 23
 
 
 # ------------------------------------------------------------------ hélice na imagem (mesmo cálculo da rev. M)
-def cobertura(o, hdeg, vdeg, olho_de_peixe, n=240):
-    a = math.radians(nk.CAM_INCL)
+def cobertura(o, hdeg, vdeg, olho_de_peixe, n=240, incl=nk.CAM_INCL):
+    a = math.radians(incl)
     fr, ci, di = np.array([0, math.cos(a), math.sin(a)]), np.array([0, -math.sin(a), math.cos(a)]), np.array([1.0, 0, 0])
     o, acerto, tot = np.array(o), 0, 0
     for i in range(n):
@@ -419,16 +487,18 @@ def cobertura(o, hdeg, vdeg, olho_de_peixe, n=240):
     return round(100 * acerto / tot, 1)
 
 
-lente_ga, lente_p = (0.0, *nk.ponto_nariz(nk.Y_FRENTE, 0.0)), (0.0, *nk.ponto_nariz(nk.Y_PRINC, nk.Z_PRINC))
+lente_ga, lente_p = (0.0, *nk.ponto_nariz(nk.Y_FRENTE, 0.0)), (0.0, *nk.ponto_principal(nk.CAM_PRINC[1] / 2, 0.0))
 bb_t = bd.Compound([solto(s) for s in fixas + eletronica + [bat]]).bounding_box()
 relatorio = {
+    "inclinacao_graus": {"grande_angular": nk.CAM_INCL, "principal": nk.INCL_PRINC},
     "nivel": "ESTIMATIVA: frame medido por fotos (1 a 2 mm de erro); massas de catálogo e HIPÓTESES; nada medido na peça",
     "folga_ate_a_helice_mm": folga, "folgas_mm": dist, "flats_mm": flats,
-    "helice_na_imagem_pct": {"grande_angular_150_graus": cobertura(lente_ga, *nk.FOV_GA, True), "principal": cobertura(lente_p, *nk.FOV_PRINC, False)},
+    "helice_na_imagem_pct": {"grande_angular_150_graus": cobertura(lente_ga, *nk.FOV_GA, True), "principal": cobertura(lente_p, *nk.FOV_PRINC, False, incl=nk.INCL_PRINC)},
     "massa_total_g": round(total), "massa_sem_bateria_g": round(m_sem),
     "massa_carbono_g": round(sum(v for k, v in massa.items() if mat[k] == "carbono"), 1),
-    "massa_pecas_g": {k: round(massa[k], 1) for k in ("nariz", "bandeja", "berco_eu2", "cauda")},
-    "massa_8_espacadores_g": round(sum(v for k, v in massa.items() if k.startswith("espacador")), 1),
+    "massa_pecas_g": {k: round(massa[k], 1) for k in ("nariz", "berco_principal", "bandeja", "berco_eu2", "cauda")},
+    "massa_espacadores_g": round(sum(v for k, v in massa.items() if k.startswith(("espacador", "arruela"))), 1),
+    "massa_chapa_g": round(MASSAS.get("chapa_aluminio", 0.0), 1),
     "bateria_y_mm": BAT_Y, "bateria_y_ideal_mm": round(ideal, 1), "cg_mm": [round(v, 1) for v in cg],
     "cg_acima_do_meio_da_helice_mm": round(cg[2] - Z_HELICE - HELICE_ESP / 2, 1),
     "niveis_z_mm": {"piso": Z_PISO, "topo_da_pilha": TOPO_PILHA, "junta": Z_JUNTA, "placa_celular": [Z_CEL, Z_CEL + CELULAR[2]], "placa_de_cima": [Z_CIMA, Z_TOPO], "helice": [Z_HELICE, Z_HELICE + HELICE_ESP]},
@@ -445,11 +515,12 @@ assembly = bd.Compound(label="spectre", children=[
     bd.Compound(children=frame, label="frame"), bd.Compound(children=col + novos + cabecas, label="ferragens"),
     bd.Compound(children=impressas, label="impressas"), bd.Compound(children=eletronica, label="eletronica"),
     bd.Compound(children=motores + helices, label="propulsao"), bd.Compound(children=bateria, label="bateria")])
-GIRO = {"nariz": 0, "bandeja": 0, "berco_eu2": 0, "cauda": 0}
+GIRO = {"nariz": 0, "berco_principal": -90.0 - nk.INCL_PRINC, "bandeja": 0, "berco_eu2": 0, "cauda": 0}
 for s in impressas:
     p = solto(s)
     BRepTools.Clean_s(p.wrapped)
     bd.export_step(p, OUT / "components" / f"{s.label}.step")
+    p = p.rotate(bd.Axis.X, GIRO[s.label]) if GIRO[s.label] else p      # berço da principal: frente na mesa
     b = p.bounding_box()
     bd.export_stl(bd.Pos(-(b.min.X + b.max.X) / 2, -(b.min.Y + b.max.Y) / 2, -b.min.Z) * p, OUT / "print" / f"{s.label}.stl", tolerance=0.03, angular_tolerance=0.15)
 bd.export_step(assembly, OUT / "assembly.step")

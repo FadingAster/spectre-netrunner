@@ -107,7 +107,7 @@
      "center_mm": [
       0,
       0,
-      45.5
+      47.5
      ]
     }
    ],
@@ -217,7 +217,15 @@
      "center_mm": [
       -12,
       70,
-      37
+      33.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_cima_0",
+     "center_mm": [
+      -12,
+      70,
+      41.5
      ]
     },
     {
@@ -225,7 +233,15 @@
      "center_mm": [
       12,
       70,
-      37
+      33.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_cima_1",
+     "center_mm": [
+      12,
+      70,
+      41.5
      ]
     },
     {
@@ -233,7 +249,15 @@
      "center_mm": [
       -12,
       30,
-      37
+      33.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_cima_2",
+     "center_mm": [
+      -12,
+      30,
+      42.5
      ]
     },
     {
@@ -241,7 +265,15 @@
      "center_mm": [
       12,
       30,
-      37
+      33.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_cima_3",
+     "center_mm": [
+      12,
+      30,
+      42.5
      ]
     },
     {
@@ -249,7 +281,15 @@
      "center_mm": [
       -12,
       -30,
-      37
+      33.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_cima_4",
+     "center_mm": [
+      -12,
+      -30,
+      42.5
      ]
     },
     {
@@ -257,7 +297,15 @@
      "center_mm": [
       12,
       -30,
-      37
+      33.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_cima_5",
+     "center_mm": [
+      12,
+      -30,
+      42.5
      ]
     },
     {
@@ -265,7 +313,15 @@
      "center_mm": [
       -12,
       -70,
-      37
+      33.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_cima_6",
+     "center_mm": [
+      -12,
+      -70,
+      41.5
      ]
     },
     {
@@ -273,7 +329,49 @@
      "center_mm": [
       12,
       -70,
-      37
+      33.5
+     ]
+    },
+    {
+     "node": "ferragens/espacador_cima_7",
+     "center_mm": [
+      12,
+      -70,
+      41.5
+     ]
+    }
+   ],
+   "FER-02": [
+    {
+     "node": "ferragens/arruela_0",
+     "center_mm": [
+      -12,
+      70,
+      46
+     ]
+    },
+    {
+     "node": "ferragens/arruela_1",
+     "center_mm": [
+      12,
+      70,
+      46
+     ]
+    },
+    {
+     "node": "ferragens/arruela_6",
+     "center_mm": [
+      -12,
+      -70,
+      46
+     ]
+    },
+    {
+     "node": "ferragens/arruela_7",
+     "center_mm": [
+      12,
+      -70,
+      46
      ]
     }
    ],
@@ -283,7 +381,7 @@
      "center_mm": [
       0,
       -19.4,
-      32.25
+      32.85
      ],
      "component": "components/bandeja.step",
      "print": "print/bandeja.stl",
@@ -300,7 +398,7 @@
      "center_mm": [
       0,
       84.973,
-      28.96
+      27.26
      ],
      "component": "components/nariz.step",
      "print": "print/nariz.stl",
@@ -334,12 +432,29 @@
      "center_mm": [
       0,
       -76.767,
-      36.95
+      37.45
      ],
      "component": "components/cauda.step",
      "print": "print/cauda.stl",
      "print_rotation_deg": [
       0,
+      0,
+      0
+     ]
+    }
+   ],
+   "IMP-05": [
+    {
+     "node": "impressas/berco_principal",
+     "center_mm": [
+      0,
+      82.45,
+      49.815
+     ],
+     "component": "components/berco_principal.step",
+     "print": "print/berco_principal.stl",
+     "print_rotation_deg": [
+      -115,
       0,
       0
      ]
@@ -371,7 +486,7 @@
      "center_mm": [
       0,
       0,
-      33.75
+      34.95
      ]
     }
    ],
@@ -390,8 +505,8 @@
      "node": "eletronica/camera_principal",
      "center_mm": [
       0,
-      80.664,
-      45.01
+      81.816,
+      49.519
      ]
     }
    ],
@@ -440,8 +555,8 @@
      "node": "eletronica/gps",
      "center_mm": [
       0,
-      -66,
-      48.75
+      -61.5,
+      52.51
      ]
     }
    ],
@@ -469,7 +584,7 @@
      "center_mm": [
       0,
       0,
-      36.4
+      38
      ]
     }
    ],
@@ -479,7 +594,17 @@
      "center_mm": [
       0,
       -3.5,
-      40.1
+      41.7
+     ]
+    }
+   ],
+   "TER-03": [
+    {
+     "node": "eletronica/almofada_termica",
+     "center_mm": [
+      0,
+      0,
+      37.1
      ]
     }
    ],
@@ -556,8 +681,8 @@
      "node": "bateria/bateria",
      "center_mm": [
       0,
-      -8.8,
-      64.5
+      -8.2,
+      66.5
      ]
     }
    ],
@@ -567,7 +692,7 @@
      "center_mm": [
       0,
       19.5,
-      63
+      65
      ]
     },
     {
@@ -575,12 +700,13 @@
      "center_mm": [
       0,
       -40.6,
-      63
+      65
      ]
     }
    ]
   },
   "unmodeled": {
+   "FER-03": "Só na lista; os furos e o encaixe da porca estão nas peças impressas.",
    "ELE-12": "Caminho calculado em esquina com 10 mm de folga; não foi desenhado.",
    "ELE-13": "Só a massa entrou, junto dos fios."
   },
@@ -620,6 +746,15 @@
     ],
     "min_mm": 1.2,
     "max_mm": 2
+   },
+   {
+    "id": "chapa-placa-celular",
+    "nodes": [
+     "eletronica/chapa_aluminio",
+     "eletronica/placa_celular"
+    ],
+    "min_mm": 0.7,
+    "max_mm": 1
    },
    {
     "id": "esc-parafuso",

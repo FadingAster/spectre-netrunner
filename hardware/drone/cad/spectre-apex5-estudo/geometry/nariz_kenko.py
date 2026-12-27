@@ -18,8 +18,14 @@ PAREDE, FOLGA_CAM = 1.6, 0.35
 NX = KENKO[0] / 2 + 0.2 + 1.4                  # meia largura do nariz
 Y_KENKO0 = 0.5                                 # Kenko 0,5 mm à frente do vidro da câmera
 Y_GUARDA = Y_KENKO0 + KENKO[1] + 1.0           # borda 1 mm à frente da lente
-Z_PRINC = KENKO[0] / 2 + 1.5 + CAM_PRINC[2] / 2  # centro da principal, acima da Kenko
-Y_PRINC = Y_GUARDA - 1.0 - 0.35 - 1.0           # face da frente da principal
+# Principal num berço próprio (26/12/2026), que gira em dois parafusos M2 laterais: 25° para voo rápido, 10° para filmar devagar.
+INCL_PRINC = 25.0                              # inclinação da principal em relação ao drone; o build troca com --principal
+INCL_FAIXA = (0.0, 25.0)                       # faixa em que o berço gira sem encostar em nada (conferida no build)
+PIVO = (12.9, 28.1)                            # y, z locais do eixo: centro da câmera
+BERCO_LADO, BERCO_PAREDE, BERCO_FRENTE = 3.0, 1.4, 1.35   # lado grosso: porca M2 embutida por dentro
+ORELHA_E, ORELHA_FOLGA, ORELHA_R = 2.8, 0.3, 5.0
+MARCAS = ((10.0, 8.2), (25.0, 10.6))            # ângulo e até onde vai o risco: curto = 10°, comprido = 25°
+PORCA_M2, PORCA_FUNDO = 4.2, 2.0               # entre faces, com folga; fundura do alojamento
 FOV_PRINC = (76.0, 48.0)                       # 24 mm equivalentes em 16:9 (ESTIMATIVA)
 FOV_GA_DIAG = 150.0                            # grande-angular de 115° com a Kenko 0,4x (ESTIMATIVA)
 _h = FOV_GA_DIAG / 2 * 16 / math.hypot(16, 9)
@@ -88,29 +94,82 @@ def borda_petala(r_int, r_ext, n=48):
     return s
 
 
+def na_principal(s, incl=None):
+    """Do sistema da câmera principal (origem no centro dela, y para a frente) para o drone."""
+    return no_nariz(bd.Pos(0, *PIVO) * bd.Rot((INCL_PRINC if incl is None else incl) - CAM_INCL, 0, 0) * s)
+
+
+def ponto_principal(yl, zl, incl=None):
+    a = math.radians(INCL_PRINC if incl is None else incl)
+    y0, z0 = ponto_nariz(*PIVO)
+    return (y0 + yl * math.cos(a) - zl * math.sin(a), z0 + yl * math.sin(a) + zl * math.cos(a))
+
+
+BERCO_X = CAM_PRINC[0] / 2 + FOLGA_CAM + BERCO_LADO           # meia largura do berço
+ORELHA_X = (BERCO_X + ORELHA_FOLGA, BERCO_X + ORELHA_FOLGA + ORELHA_E)
+
+
+def campo_principal(alcance=60.0, extra=2.0):
+    """O que a principal enxerga, no sistema dela; nada do nariz pode entrar aqui."""
+    return cone_local(*FOV_PRINC, CAM_PRINC[1] / 2, 0.0, alcance, extra=extra)
+
+
+def berco_principal():
+    """Berço de TPU da principal, no sistema dela: aberto atrás para o flat, janela na frente, porcas M2 presas pela própria câmera."""
+    w, d, h = CAM_PRINC
+    hz = h / 2 + FOLGA_CAM + BERCO_PAREDE
+    y0, y1 = -d / 2 - 0.3, d / 2 + FOLGA_CAM + BERCO_FRENTE
+    s = bd.Pos(0, (y0 + y1) / 2, 0) * bd.Box(2 * BERCO_X, y1 - y0, 2 * hz)
+    s = bd.fillet(s.edges().filter_by(bd.Axis.Y), 2.5)
+    bolso = bd.Pos(0, (y0 - 5 + d / 2 + FOLGA_CAM) / 2, 0) * bd.Box(w + 2 * FOLGA_CAM, d / 2 + FOLGA_CAM - y0 + 5, h + 2 * FOLGA_CAM)
+    s = s - bolso - campo_principal(20.0, extra=6.0)
+    for sx in (-1, 1):                                      # travas de trás, só embaixo, onde não chegam perto da placa de cima
+        s = s + bd.Pos(sx * (9.2 + BERCO_X) / 2, y0 - 0.6 + 0.001, -hz / 2 - 0.5) * bd.Box(BERCO_X - 9.2, 1.2, hz - 3.5)
+        eixo = bd.Plane(origin=(sx * (BERCO_X + 1), 0, 0), z_dir=(-sx, 0, 0))
+        s = s - bd.Solid.make_cylinder(1.1, BERCO_LADO + 2, eixo)
+        porca = bd.Plane(origin=(sx * (w / 2 + FOLGA_CAM - 0.01), 0, 0), z_dir=(sx, 0, 0)) * bd.RegularPolygon(PORCA_M2 / 2, 6, major_radius=False)
+        s = s - bd.extrude(porca, PORCA_FUNDO + 0.01)
+        for graus, r1 in MARCAS:                            # risco que encontra o da orelha quando a câmera está nesse ângulo
+            s = s - bd.Pos(sx * BERCO_X, 0, 0) * bd.Rot(CAM_INCL - graus, 0, 0) * bd.Pos(0, 0, (5.6 + r1) / 2) * bd.Box(1.2, 0.8, r1 - 5.6)
+    return solido_unico(s, "berco_principal")
+
+
+def orelhas():
+    """Duas orelhas no nariz, uma de cada lado do berço, com furo e marcas de 10° e 25°."""
+    yp, zp = PIVO
+    pecas = []
+    for sx in (-1, 1):
+        pts = [(0.2, 1.0), (13.5, 1.0), (13.8, 9.0), (yp + ORELHA_R, zp), (yp - ORELHA_R, zp), (0.2, 9.0)]       # começa à frente da traseira do tubo (-0,8)
+        face = bd.make_face(bd.Polyline(*[(0.0, y, z) for y, z in pts], close=True))
+        x0 = ORELHA_X[0] if sx > 0 else -ORELHA_X[1]
+        o = bd.Pos(x0, 0, 0) * bd.extrude(face, ORELHA_E, dir=(1, 0, 0))
+        o = o + bd.Solid.make_cylinder(ORELHA_R, ORELHA_E, bd.Plane(origin=(x0, yp, zp), z_dir=(1, 0, 0)))
+        o = o + bd.Pos(sx * (10.0 + ORELHA_X[1]) / 2, 6.85, 5.0) * bd.Box(ORELHA_X[1] - 10.0, 13.3, 8.0)       # liga a orelha ao tubo da Kenko
+        o = o - bd.Pos(sx * ORELHA_X[1], yp, zp + 4.0) * bd.Box(1.2, 0.8, 2.4)      # risco que aponta para as marcas do berço
+        o = o - bd.Solid.make_cylinder(1.1, 40.0, bd.Plane(origin=(sx * 5.0, yp, zp), z_dir=(sx, 0, 0)))
+        pecas.append(o)
+    return pecas
+
+
 def nariz():
-    """Nariz arredondado: contorno de frente = envoltória do círculo da Kenko e do retângulo arredondado da principal."""
+    """Nariz arredondado: tubo da Kenko, com as orelhas do berço da principal em cima."""
     kr = KENKO[0] / 2
     r_int, r_ext = kr + 0.2, kr + 0.2 + 1.4
-    w_p = CAM_PRINC[0] / 2 + FOLGA_CAM + 1.4
-    zp0, zp1 = Z_PRINC - CAM_PRINC[2] / 2 - FOLGA_CAM - 1.4, Z_PRINC + CAM_PRINC[2] / 2 + FOLGA_CAM + 1.4
-    contorno = bd.make_hull(bd.Circle(r_ext).edges() + (bd.Pos(0, (zp0 + zp1) / 2) * bd.RectangleRounded(2 * w_p, zp1 - zp0, 5.0)).edges())
+    contorno = bd.Circle(r_ext)
     y_tras = -(CAM_GA[1] + 1.5)
-    y_cima0 = Y_PRINC - CAM_PRINC[1] - 1.5
     # extrusão de y_tras até a face da frente; Rot(90) leva o z local do contorno para y negativo
     s = bd.Pos(0, Y_FRENTE, 0) * bd.Rot(90, 0, 0) * bd.extrude(contorno, Y_FRENTE - y_tras, dir=(0, 0, 1))
-    s = s - bd.Pos(0, (y_tras - 5 + y_cima0) / 2, (kr + 1.5 + 60) / 2) * bd.Box(60, y_cima0 - y_tras + 5, 60 - kr - 1.5)   # atrás da principal
     for sx in (-1, 1):                                                                          # atrás da Kenko só o bloco da grande-angular
         s = s - bd.Pos(sx * (8.0 + 15), (y_tras - 5 - 0.8) / 2, 0) * bd.Box(30, -y_tras + 5 - 0.8, 60)
     try:
-        s = bd.fillet(s.edges().filter_by(bd.Axis.Y), 1.2)
+        s = bd.chamfer(s.edges().filter_by(bd.Axis.Y), 0.8)          # chanfro: o arredondado terminava numa ponta que não vira malha
     except Exception:
         pass
+    for o in orelhas():
+        s = s + o
     vazios = [
         bd.Pos(0, (y_tras - 2 + FOLGA_CAM) / 2, 0) * bd.Box(CAM_GA[0] + 2 * FOLGA_CAM, -y_tras + 2 + FOLGA_CAM, CAM_GA[2] + 2 * FOLGA_CAM),
         bd.Pos(0, Y_KENKO0 - 0.3, 0) * bd.Rot(-90, 0, 0) * bd.extrude(bd.Circle(r_int), 30, dir=(0, 0, 1)),
-        bd.Pos(0, (y_cima0 - 3 + Y_PRINC + FOLGA_CAM) / 2, Z_PRINC) * bd.Box(CAM_PRINC[0] + 2 * FOLGA_CAM, Y_PRINC + FOLGA_CAM - y_cima0 + 3, CAM_PRINC[2] + 2 * FOLGA_CAM),
-        cone_local(*FOV_PRINC, Y_PRINC, Z_PRINC, 20.0, extra=4.0),
     ]
     s = s + borda_petala(r_int, r_ext)
     for v in vazios:

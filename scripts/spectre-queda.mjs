@@ -207,3 +207,86 @@ console.log(linhas.join("\n"));
   linha(p.cobertura_ate_r.placa_inferior, "borda da placa inferior");
   console.log(s.join("\n"));
 }
+
+// ------------------------------------------------------------------ Apex 5"
+// Frame pronto com a placa do celular embaixo da bateria (hardware/drone/cad/spectre-apex5-estudo).
+// Braço medido por FOTO do anúncio (1 a 2 mm de erro), 5,5 mm. Além do braço, confere o que é novo aqui: a placa de cima
+// levantada, com a bateria empurrando-a contra os dissipadores. Chão rígido (concreto). Tudo ESTIMATIVA.
+{
+  const { readFileSync } = await import("node:fs");
+  const integra = (sec, T, m, fPlano, fFora) => {               // sec: { x: distância até o motor, b, Ii, ci }
+    const q = sec.map((s) => ({ ...s, Io: (s.b * T ** 3) / 12 }));
+    const F = (I, c) => q.reduce((a, s) => { const f = (m.sigma * s[I]) / (c(s) * s.x); return f < a.F ? { F: f, x: s.x, b: s.b } : a; }, { F: Infinity });
+    const en = (f, I) => q.reduce((a, s) => a + ((f * s.x) ** 2 / (2 * m.E * s[I])) * s.dx, 0) / 1000;
+    const flex = q.reduce((a, s) => a + ((s.x ** 2) / (m.E * s.Io)) * s.dx, 0);      // mm por N na ponta
+    const o = F("Io", () => T / 2), i = F("Ii", (s) => s.ci), Eo = en(o.F, "Io"), Ei = en(i.F, "Ii");
+    return { o, i, Eo, Ei, flex, queda: altura(vel(Eo, fFora)), lat: vel(Ei, fPlano) };
+  };
+  // controle: o braço da rev. K, já calculado acima, tem de dar o mesmo resultado por este caminho
+  const pk = JSON.parse(readFileSync(new URL("../hardware/drone/cad/spectre-rev-k/perfil_braco.json", import.meta.url)));
+  const secK = pk.secoes.filter((q) => q.r > pk.cobertura_ate_r.placa_meio && q.r <= pk.r_motor - 0.5)
+    .map((q) => ({ x: pk.r_motor - q.r, b: q.b, Ii: q.Ii_por_t * 4, ci: Math.sqrt((3 * q.Ii_por_t) / q.b), dx: pk.passo_r }));
+  const ctl = integra(secK, 4, mat, meff(272, pk.r_motor, k.vertical), meff(272, pk.r_motor, k.horizontal));
+
+  // [distância do parafuso de dentro, meia largura], igual a BRACO em geometry/build.py; motor em 100,9; placas cobrem até 24,4 e 24,8
+  const P = [[14, 6.7], [20, 6.7], [28, 5.6], [45, 5.2], [65, 5.4], [80, 6.0], [87, 8.0], [92, 11.0], [97, 11.6], [104, 11.2]];
+  const meia = (s) => { const j = P.findIndex((p) => p[0] >= s); const [a, wa] = P[j - 1], [c, wc] = P[j]; return wa + ((wc - wa) * (s - a)) / (c - a); };
+  const MOTOR = 100.9, COBRE = 24.4, T5 = 5.5, dx = 0.25, sec = [];
+  for (let s = COBRE + dx / 2; s < MOTOR - 0.5; s += dx) { const b = 2 * meia(s); sec.push({ x: MOTOR - s, b, Ii: (T5 * b ** 3) / 12, ci: b / 2, dx }); }
+  const FORA = 0.185, PLANO = 0.252;                             // fração da massa que o motor "sente" (tensor de inércia do CAD)
+  const s = ["", "Apex 5\" com a placa do celular (braço de 5,5 mm; motor a 112,5 mm do centro; medidas por foto)"];
+  s.push(`- Controle: a rev. K por este caminho dá ~${n1(ctl.queda, 2)} m e ${n1(ctl.lat)} m/s (acima: ~2,53 m e 6,7 m/s).`, "");
+  s.push("| Massa | Rompe a | Força no motor | Energia | Queda sobre um motor | Batida lateral |", "|---|---|---:|---:|---|---|");
+  let r;
+  for (const m of [648, 720]) {
+    r = integra(sec, T5, mat, m * PLANO, m * FORA);
+    s.push(`| ${m} g | ${n1(MOTOR - r.o.x - COBRE, 0)} mm da borda da placa (${n1(r.o.b)} mm de largura) | ${n1(r.o.F, 0)} N | ${n1(r.Eo, 2)} J | ~${n1(r.queda, 1)} m | ${n1(r.lat)} m/s (~${n1(r.lat * 3.6, 0)} km/h) |`);
+  }
+  const antigo = [648, 720].map((m) => altura(vel(r.Eo, meff(m, 112.5, k.vertical))));
+  s.push("", `- Para comparar com as versões de 3,5" e 4", que usam a distribuição de peso da rev. B: ~${n1(antigo[1])} a ${n1(antigo[0])} m. A tabela usa a distribuição de peso deste modelo, mais severa.`);
+  const faixaH = [[400, 70000], [800, 45000]].map(([sigma, E]) => integra(sec, T5, { sigma, E }, 1, 720 * FORA).queda);
+  s.push(`- Com carbono pior ou melhor que o suposto (400 MPa e 70 GPa; 800 MPa e 45 GPa): ~${n1(faixaH[0])} a ${n1(faixaH[1])} m, com 720 g.`);
+  const ponta = 33.5 + 4.5 + 4;
+  s.push(`- Braço no empuxo máximo anunciado (1,98 kg): flete ${n1(1.98 * g * r.flex, 2)} mm. Vibração própria ~${n1(Math.sqrt(1 / (r.flex / 1000) / (ponta / 1000)) / (2 * Math.PI), 0)} Hz.`);
+  // junta: placa do meio (2 mm) na borda, com 24,4 - 18,2 mm além do parafuso de fora
+  const M5 = r.o.F * (MOTOR - COBRE), R1 = r.o.F + M5 / COBRE, sig = (R1 * ((COBRE - 18.2) / 2)) / ((16 * 2 ** 2) / 6);
+  s.push(`- Quando o braço rompe, a borda da placa do meio (2 mm) recebe ~${n1(R1, 0)} N: ~${n1(sig, 0)} MPa (${sig > mat.sigma ? "a placa rompe antes" : sig > 0.7 * mat.sigma ? "aguenta, margem pequena" : "aguenta"}).`);
+  const Mp = (mat.sigma * T5 * r.i.b ** 2) / 6, Fp = Mp / 18.2;
+  s.push(`- Batida lateral: ~${n1(Fp, 0)} N em cada parafuso do braço (M3 8.8 em cisalhamento duplo ~${n1(2 * 0.6 * 800 * 5.03, 0)} N; furo no carbono ~${n1(3.2 * T5 * 350, 0)} N).`);
+
+  // placa de cima: a bateria pesa no vão de 60 mm entre as colunas do meio; ela verga, encosta nos dissipadores e empurra a placa do celular
+  // Antes: chapa e dissipadores apoiados na placa do celular. Depois: chapa presa nas colunas (ideia do autor, 25/12/2026).
+  const VAO = 60, LARG = 21, I2 = (LARG * 2 ** 3) / 12, PARADA = 0.003;       // 21 mm: carbono que sobra entre os recortes; parada em 3 mm: HIPÓTESE
+  const kCima = [76.8, 172, 384].map((c) => (c * mat.E * I2) / VAO ** 3);      // N/mm: solta, contínua sobre as colunas, engastada
+  const kChapa = (t) => {                                                     // alumínio apoiado nas colunas, carga nos 29 mm dos dissipadores
+    let d = 0; const h = 0.05, c = 14.5, larg = (y) => (Math.abs(y) < 21 ? 42 : 34);
+    for (let y = -VAO / 2 + h / 2; y < VAO / 2; y += h) {
+      const u = VAO / 2 - Math.abs(y), p = Math.max(0, c - Math.abs(y));
+      d += ((u / 2 - (p * p) / (4 * c)) * (u / 2) * h) / ((70000 * larg(y) * t ** 3) / 12);
+    }
+    return 1 / d;
+  };
+  const kPad = (e, E = 0.5) => (E * 30 * 30) / e;                             // almofada de 30 x 30 mm; 0,5 MPa: HIPÓTESE (faixa 0,3 a 1)
+  const EXTRA = 0.019 * 1000;                                                 // g: dissipadores e chapa, que antes pesavam na placa do celular
+  const forcaCel = (h, carga, caso, kc = kCima[1], E = 0.5) => {              // N na placa do celular
+    const a = (h / PARADA) * g, F = carga * (VAO / 78) * a, [folga, kc2, kp] = caso === "antes" ? [1.4, 0, kPad(0.4, E)] : [1.8, kChapa(caso), kPad(0.8, E)];
+    const x = F / kc <= folga ? 0 : (F + (kc2 + kp) * folga) / (kc + kc2 + kp) - folga;
+    return kp * x + (caso === "antes" ? (EXTRA / 1000) * a : 0);
+  };
+  const casos = [["De barriga", 0.197], ["De cabeça para baixo", 0.72 - 0.197]];
+  s.push("", "Força na placa do celular (concreto, parada em 3 mm, bateria pesando no vão):", "", "| Batida | Altura | Chapa apoiada na placa do celular | Chapa de 1 mm presa nas colunas | Chapa de 2 mm |", "|---|---:|---:|---:|---:|");
+  for (const [nome, carga] of casos) for (const h of [0.5, 1, 1.5, 2]) s.push(`| ${nome} | ${n1(h)} m | ${n1(forcaCel(h, carga, "antes"), 0)} N | ${n1(forcaCel(h, carga, 1), 0)} N | ${n1(forcaCel(h, carga, 2), 0)} N |`);
+  const faixa = []; for (const kc of kCima) for (const E of [0.3, 0.5, 1]) for (const h of [1, 1.5]) { const d = forcaCel(h, casos[1][1], 1, kc, E); if (d > 0) faixa.push(forcaCel(h, casos[1][1], "antes", kc, E) / d); }
+  s.push("", `- De cabeça para baixo, a 1 e 1,5 m, mudando a almofada e o apoio da placa de cima: a força cai de ${n1(Math.min(...faixa))} a ${n1(Math.max(...faixa))} vezes.`);
+  for (const [nome, carga] of casos) { const q = kCima.map((k) => (1.8 * k * PARADA) / (carga * (VAO / 78) * g)); s.push(`- ${nome}: a placa de cima encosta nos dissipadores a partir de ~${n1(q[0])} a ${n1(q[2])} m (~${n1(q[1])} no caso do meio).`); }
+  s.push(`- Rigidez: placa de cima ~${n1(kCima[1], 0)} N/mm; chapa ~${n1(kChapa(1), 0)} N/mm com 1 mm e ~${n1(kChapa(2), 0)} com 2 mm; almofada ~${n1(kPad(0.8), 0)} N/mm.`);
+  const x15 = (() => { const F = casos[1][1] * (VAO / 78) * (1.5 / PARADA) * g, k2 = kChapa(1), kp = kPad(0.8); return (F + (k2 + kp) * 1.8) / (kCima[1] + k2 + kp) - 1.8; })();
+  s.push(`- A chapa de 1 mm entorta ${n1(x15, 2)} mm a 1,5 m de cabeça para baixo (almofada tem 0,8).`);
+  // colunas emendadas: pórtico com 8 colunas; a emenda M3 de alumínio é o ponto fino
+  const Mrosca = ((Math.PI * 2.53 ** 3) / 32) * 310, braco = 28.5 - 44.5 / 2, m8 = 0.197 + 0.03;
+  const aSolta = (8 * Mrosca) / braco / m8, aJusta = (8 * 5.03 * 310 * 1.9) / braco / m8, aCinta = (2 * 2 * 60 * 0.4) / 0.197;
+  s.push("", `- Batida de frente ou de lado, bateria puxando a placa de cima: a emenda das colunas aguenta ~${n1(aSolta / g, 0)} g se o parafuso afrouxar e bem mais de ${n1(Math.min(aJusta / g, 1000), 0)} g apertada.`);
+  s.push(`- As cintas seguram a bateria até ~${n1(aCinta / g, 0)} g (60 N por cinta e atrito de 0,4, HIPÓTESE): ela escapa antes de a coluna romper.`);
+  s.push("", "Leitura: em chão rígido, o braço aguenta menos altura que os das versões menores, porque o drone pesa mais que o dobro. Com a chapa presa nas colunas, a placa do celular recebe bem menos força; o que ainda chega vem da bateria pesando no meio da placa de cima. Emendas das colunas: só preocupam se afrouxarem. A lente bate primeiro numa batida de frente (não calculado).");
+  console.log(s.join("\n"));
+}
