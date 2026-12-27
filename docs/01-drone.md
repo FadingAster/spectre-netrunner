@@ -18,12 +18,41 @@ As peças abaixo estão **no carrinho, não compradas**. O frame só deve ser co
 | ESC | **SpeedyBee BLS 55A** 4 em 1 | **SELECIONADO** em 21/12, no carrinho. |
 | Hélices | **HQProp 5 × 4,3 × 3** (5,0") | **PROPOSTA**, no carrinho. As de 5,1" quase encostariam: são 130 mm entre os motores da frente e os de trás. |
 | Bateria | LiPo **6S 1.200 mAh**, 150C anunciados (Tattu R-Line 5.0) | **PROPOSTA**, no carrinho, no lugar da de 1.100. Os motores podem pedir ~133C juntos (ESTIMATIVA). |
-| Receptor, GPS, vídeo | HappyModel EP1 (ELRS); Flywoo GM10 Nano V3.1; Xiaomi 12 Pro + BL-M8812EU2 | EP1 e GPS no carrinho; celular e EU2 comprados. |
+| Receptor, GPS, vídeo | HappyModel EP1 (ELRS); GPS com bússola HGLRC M100-5883; Xiaomi 12 Pro + BL-M8812EU2 | EP1 e GPS no carrinho; celular e EU2 comprados. |
+
+**GPS com bússola (26/12/2026).** O autor decidiu trocar o GPS por um com bússola; o modelo é **PROPOSTA**.
+
+- **HGLRC M100-5883:** 21 × 21 × 8,02 mm e 7,73 g ([revenda](https://www.racedayquads.com/products/hglrc-m100-5883-gps-module-10th-gen)), contra 2,5 g do Flywoo GM10 Nano V3.1. Coube no estudo de CAD, atrás da bateria.
+- **Por que ele:** foi o mais rápido a achar 8 satélites (33 s) numa [comparação de Oscar Liang](https://oscarliang.com/gps-review/), e sai ~R$ 45 mais barato que o anterior.
+- **Para que serve a bússola:** saber para onde o drone aponta quando está parado. Os pontos flutuando na imagem precisam disso.
+- **Ligação:** seis fios em vez de quatro; os dois a mais (SDA e SCL) vão nos contatos da F405 V4 feitos para isso ([ficha](https://oscarliang.com/speedybee-f405-v4-bls-55a-60a-stack/)).
+- **Chip:** há anúncios com QMC5883L e com QMC5883P. O código do Betaflight 2025.12 trata os dois; o 4.5 só tem o L.
+- **Risco:** os fios da bateria e dos motores geram campo magnético e atrapalham a bússola. Montar o GPS longe deles, calibrar e conferir antes de confiar. Se errar muito, subir o GPS num suporte.
+
+**Antenas do rádio de vídeo (26/12/2026).** **SELECIONADO** pelo autor: circulares ("cogumelo"), todas LHCP. Para o drone, duas iFlight Albatross V2.1 u.FL de 90 mm. No carrinho, não compradas.
+
+- **CATÁLOGO:** 5,3 a 6 GHz, ~2,9 dBi, VSWR até 1,76 ([iFlight](https://shop.iflight.com/fpv-gears-cat59/Mini-Quads-cat358/quad-parts-cat20/Albatross-5.8GHz-V2-Antenna-UFL-LHCP-Pro2201)).
+- **Por que circular:** entre duas lineares, o alcance cai quando o drone inclina de lado, uns 30% a 45° e 50% a 60° (**ESTIMATIVA**, só pela geometria). A circular quase não sente isso ([explicação](https://www.maartenbaert.be/quadcopters/antennas/polarization/)).
+- **As duas pontas iguais:** tudo LHCP. Misturar linear com circular perde cerca de 3 dB, uns 30% de alcance (**ESTIMATIVA**).
+- **Superado no mesmo dia:** 5 antenas sem marca, sem VSWR no anúncio, e depois a Flywoo Bipolar de 90 mm, linear.
+- **Faixa (pesquisa de 26/12/2026):** manter o vídeo em 5.725 a 5.850 MHz, canais 149 a 165, na bancada e no voo. Limites do [Ato 14.448 da Anatel](https://informacoes.anatel.gov.br/legislacao/atos-de-certificacao-de-produtos/2017/1139-ato-14448), com a revisão de 2025:
+  - 5.725 a 5.850 MHz: até 1 W no transmissor;
+  - 5.470 a 5.725 MHz: até 250 mW;
+  - 5.150 a 5.250 MHz: até 1 W para ponto de acesso e 250 mW para cliente; ao ar livre, só 125 mW irradiados acima de 30° de elevação;
+  - nas duas faixas de baixo, sem controle automático de potência (TPC), o limite é 500 mW irradiados, já com o ganho da antena. O nosso programa não tem esse controle.
+
+  O limite não é autorização para o nosso equipamento.
+- **Bancada:** usar a menor potência do rádio. **ESTIMATIVA:** a 3 m, 0,8 W chega ao receptor com cerca de −20 dBm, forte demais para um teste normal.
+- **O que o OpenIPC diz (26/12/2026):** não achei marca nem modelo recomendado. A wiki pede [duas antenas de 5 GHz no EU2 antes de transmitir](https://github.com/OpenIPC/wiki/blob/master/en/fpv-bl-m8812eu2-wifi-adaptors.md), e a página do modo por Wi-Fi comum sugere [misturar direcional e omnidirecional](https://docs.openipc.org/use-cases/fpv/apfpv). O transmissor EMAX de 200 mW feito para ele vem com [duas antenas lineares u.FL](https://www.rotorama.com/product/emax-openipc-wyvern-link-alpha-200mw-vtx).
+- **Quem voou longe com OpenIPC** (relato dos autores dos vídeos, não medido por nós):
+  - [28 km, 2023](https://www.youtube.com/watch?v=lESVx8rLqSI), num avião: circular "cloverleaf" no ar; no chão, uma helicoidal e uma patch de ~12 dBi; rádio AR9271, MCS 1, 8 Mbps. O AR9271 é de 2,4 GHz, então o número não vale para 5,8 GHz.
+  - [4 km, 2026](https://www.youtube.com/watch?v=Paw-68lK3Ro), com transmissor RunCam WiFiLink 2: no chão, dois rádios, um deles o **BL-M8812EU2** com duas helicoidais de 12 voltas num rastreador.
+- **A desenhar:** ajustar as duas luvas em "V" da cauda à medida real das antenas.
 
 Tudo abaixo é **ESTIMATIVA**, a conferir com as peças na mão:
 
 - **Tamanho:** 130 × 183 mm entre os motores ([dados de uma cópia do Apex](https://intofpv.com/t-hskrc-apex-5-frame-impulserc-apex-5-clone?pid=114057)); ~31 × 26 cm com as hélices.
-- **Massa:** ~640 a 710 g com a bateria. O menor valor é do [estudo de CAD](#a-placa-do-celular-no-apex-5-25-12-2026), que só conta o carbono pelo volume; o maior usa os 138 g que a loja dá para o frame com ferragens. Pesar. Acima de 250 g: exige cadastro na ANAC; regras do espaço aéreo e dos rádios a conferir antes de voar.
+- **Massa:** ~650 a 720 g com a bateria. O menor valor é do [estudo de CAD](#a-placa-do-celular-no-apex-5-25-12-2026), que só conta o carbono pelo volume; o maior usa os 138 g que a loja dá para o frame com ferragens. Pesar. Acima de 250 g: exige cadastro na ANAC; regras do espaço aéreo e dos rádios a conferir antes de voar.
 - **Força/peso:** ~9 com a bateria cheia, já contando a queda de tensão.
 - **Tempo:** ~10 min em voo calmo; metade ou menos acelerando forte. A meta de mais de 14 min não é alcançada.
 - **Placa do celular:** atravessada numa bandeja impressa, entre as colunas e embaixo da placa de cima. Ver o estudo abaixo.
@@ -37,13 +66,46 @@ Tudo abaixo é **ESTIMATIVA**, a conferir com as peças na mão:
 ![Spectre no Apex 5" em quatro vistas: inteiro, sem a bateria, explodido e de lado](../hardware/drone/spectre-apex5.png)
 
 - **A placa vai atravessada**, com os 68 mm na largura do drone. No comprido ela bate nas colunas do frame, que deixam 19 mm livres.
-- **A bandeja entra onde ficava a placa de cima**, presa por orelhas de 2 mm entre as colunas originais e 8 espaçadores M3 novos de 15 mm. A placa de cima sobe 17 mm e a bateria continua no carbono. Nada do frame é cortado.
-- **Lugar para o dissipador** (**CONFIRMADO** pelo autor em 25/12/2026): é ele que pede os 17 mm; sem ele bastariam 12.
+- **A bandeja entra onde ficava a placa de cima**, presa por orelhas de 2 mm entre as colunas originais e espaçadores M3 novos (dois de 8 mm por coluna). A placa de cima sobe 19 mm e a bateria continua no carbono. Nada do frame é cortado.
+- **Lugar para o dissipador** (**CONFIRMADO** pelo autor em 25/12/2026): é ele que pede os 19 mm; sem ele bastariam 12.
+- **Chapa de alumínio presa nas colunas** (ideia do autor, 25/12/2026): a chapa de 1 mm dos dissipadores ganhou abas até as quatro colunas do meio e fica presa entre os dois espaçadores. Uma pancada em cima desce pelas colunas. Custou 2 mm de altura e ~7 g.
+- **Almofada térmica entre a chapa e a placa do celular** (ideia do autor): macia, isolante, de 1 mm, apertada para ~0,8 mm. Pasta térmica não serve aqui, porque precisa das peças encostadas e o vão varia com a altura de cada componente. Tamanho (30 × 30 mm) e posição são **HIPÓTESE** até medir a placa.
 - **Folgas até a hélice:** 8,0 mm na placa do celular e 6,8 mm na bandeja. Com as medidas do anúncio (130 × 183 mm), 7,7 e 6,4 mm. Nenhuma batida entre as peças do modelo.
-- **Equilíbrio:** centrado com a bateria 8,8 mm para trás.
+- **Equilíbrio:** centrado com a bateria ~8 mm para trás.
 - **Imagem:** com o nariz impresso à frente, a hélice ocupa 0,1% da imagem de pilotar e nada da principal.
+- **Câmera principal com inclinação própria** (pedido do autor, 26/12/2026): ela saiu do nariz fixo e foi para um berço que gira em dois parafusos M2. **25° para o rolê**, em voo rápido, e **10° para filmar evento**, devagar. Troca com uma chave, sem imprimir outra peça; dois riscos mostram os ângulos. A grande-angular, que pilota, continua fixa a 25°.
+
+![Nariz do Spectre com a câmera principal num berço laranja que gira: de frente, a 25° e a 10°](../hardware/drone/spectre-apex5-camera-principal.png)
+
+  - Conferido no modelo de 5 em 5 graus, de 0 a 25°: não bate em nada, não aparece na imagem de pilotar e nada do nariz entra na imagem da principal. Custou ~2,5 g, sem os parafusos.
+  - **HIPÓTESE:** as orelhas de TPU podem deixar a câmera tremer. Testar com os motores ligados antes de filmar para valer; se tremer, fazer as orelhas mais grossas.
 - **Flats das câmeras:** ~110 mm nas duas, porque os conectores ficam no meio da placa. Os 40 mm previstos em 25/12 não bastam. Se o sinal passa nesse comprimento é **HIPÓTESE**.
 - **Ponto fraco:** a lente fica ~28 mm à frente da placa de baixo e recebe a batida primeiro.
+
+**Conta de queda (25/12/2026), ESTIMATIVA** por `node scripts/spectre-queda.mjs`. É conta, não ensaio: chão rígido, sem contar hélice, motor nem terra macia, então serve mais para achar o ponto fraco do que para prever uma queda.
+
+| Batida no concreto | Aguenta até | O que cede |
+|---|---|---|
+| Queda sobre um motor | ~1,5 a 1,6 m (0,5 a 3,2 m, conforme o carbono) | Braço, junto à borda da placa |
+| Batida de lado num motor | ~17 km/h | Braço |
+| Queda de barriga | ~1,0 a 5,0 m (~2,2 no caso do meio) | Placa de cima encosta nos dissipadores da placa do celular |
+| Queda de cabeça para baixo | ~0,4 a 1,9 m (~0,8 no caso do meio) | O mesmo, com o peso do drone sobre a bateria |
+| Bateria presa pelas cintas | ~50 g de tranco (**HIPÓTESE**) | A bateria escapa antes de as colunas romperem |
+
+Força que chega na placa do celular, pela mesma conta (parada em 3 mm e maciez da almofada são **HIPÓTESE**):
+
+| Batida no concreto | Chapa apoiada na placa do celular (antes) | Chapa presa nas colunas (agora) |
+|---|---:|---:|
+| De barriga, 1 m | ~60 N | só o aperto normal |
+| De barriga, 2 m | ~210 N | só o aperto normal |
+| De cabeça para baixo, 1 m | ~360 N | ~100 N |
+| De cabeça para baixo, 1,5 m | ~820 N | ~400 N |
+
+- **Leitura:** de cabeça para baixo a força cai de 1,3 a 4,3 vezes, conforme a almofada e o apoio da placa de cima, mas não zera: a chapa de 1 mm é fina e entorta. Com 2 mm melhora pouco (~300 N a 1,5 m). Não se sabe quanta força a placa do celular aguenta.
+- Para comparar com o 4" (~3,1 m sobre um motor), a conta tem de usar a mesma distribuição de peso antiga: assim o Apex dá ~2,1 a 2,3 m. Ele aguenta menos altura porque é mais pesado e tem o braço mais comprido. A tabela usa a distribuição do modelo novo, mais severa.
+- **PROPOSTA 1:** apoiar a bateria em duas tiras de TPU de ~3 mm em cima das colunas do meio, e não no vão. É o que tira o peso do meio da placa de cima. TPU em vez de EVA, que amassaria; as tiras também afastam a bateria das cabeças dos parafusos dessas colunas, que hoje ficariam debaixo dela e não estão no modelo. A bateria termina no meio da coluna da frente e precisa ir ~3 mm para a frente, o que leva o centro de peso ~1 mm junto. Efeito ainda não calculado.
+- **PROPOSTA 2:** anel de metal de 2 mm dentro das orelhas impressas (bandeja e nariz). O plástico cede com o calor e o aperto, e o parafuso afrouxaria.
+- **Pendente:** ensaio de verdade com um braço de reserva; conferir a placa de cima com o frame na mão.
 
 ## Classe 4" de 6S (24/12/2026)
 
@@ -253,7 +315,7 @@ A tabela usa a documentação da controladora e dos sistemas de GPS e vídeo. [B
 
 | Sistema | Escolha | Dados de catálogo | Estado |
 |---|---|---|---|
-| GPS | Flywoo GOKU GM10 Nano V3.1, sem bússola | **12 × 16 × 4,5 mm**, **2,5 g**, chip M10050, alimentação de 3,3–5 V, quatro ilhas (RX, TX, VCC, GND), 115200 bps e 10 Hz por padrão, US$ 18,99 no site. UBLOX a partir do Betaflight 4.3. [Flywoo](https://flywoo.net/products/goku-gm10-nano-v3.1-gps) | **SELECIONADO** pelo autor em 18/12/2026. Corrente não publicada: medir. |
+| GPS | Flywoo GOKU GM10 Nano V3.1, sem bússola | **12 × 16 × 4,5 mm**, **2,5 g**, chip M10050, alimentação de 3,3–5 V, quatro ilhas (RX, TX, VCC, GND), 115200 bps e 10 Hz por padrão, US$ 18,99 no site. UBLOX a partir do Betaflight 4.3. [Flywoo](https://flywoo.net/products/goku-gm10-nano-v3.1-gps) | **SELECIONADO** pelo autor em 18/12/2026; **trocado em 26/12/2026** por um com bússola. Corrente não publicada: medir. |
 | Rádio de vídeo | LB-LINK BL-M8812EU2 | **32 × 32 × 3,4 mm** na LB-LINK. Pela página do OpenIPC: USB 2.0, **5,0 V ± 0,25 V até 1800 mA**, duas saídas IPEX, até 29 dBm. A potência autorizada é outra questão e não é assumida. [OpenIPC](https://docs.openipc.org/use-cases/fpv/net-cards/rtl8812eu/) · [LB-LINK](https://www.lb-link.com/M8812EU2-2T2R-802-11a-n-ac-WiFi-Module-pd548696668.html) | **SELECIONADO** pelo autor em 18/12/2026. O item do carrinho ditado como `PLM 882L2` foi **CONFIRMADO** pelo autor como o BL-M8812EU2 (18/12/2026). |
 | Placa de vídeo + câmera | Anjoy **MC800S**: SSC338Q + Sony IMX415, versão com cabo de 12 V, IR-cut e lente de foco ajustável de **2,8 mm** | Pelo anúncio relatado pelo autor: sensor de 8 MP, 1/2,8″, H.265/H.264, sem módulo Wi-Fi, entrada **DC 12 V, 170 mA** (≈ 2,0 W; valor do anúncio, provavelmente típico, a medir em operação e na partida). Opções de lente de 2,8, 3,6, 4 e 6 mm e versões de 48 V, 12 V e só o módulo. **R$ 392 antes de impostos.** Os fps do anúncio (até 20 fps em 3840 e 30 fps em 3072 ou menos) são da câmera de segurança com firmware de fábrica, não do OpenIPC. A OpenIPC documenta a placa Anjoy SSC338Q + IMX415 com NOR na wiki SigmaStar. Num teste de estação terrestre do OpenIPC com SSC338Q + IMX415 (NOR 16 MB) foram usados 1280×720 a 90 fps e 1920×1080 a 30/60 fps. Uma discussão do wfb-ng cita 720p120. Dimensões, furação, massa, tensão do módulo e consumo: **medir**. [Wiki SigmaStar](https://github.com/OpenIPC/wiki/blob/master/en/fpv-sigmastar.md) · [Teste OpenIPC Steam Deck](https://www.github.com/OpenIPC/steam-groundstations) · [Discussão wfb-ng](https://www.github.com/svpcom/wfb-ng/discussions/336) · [MC800S-V3 na Flymod](https://flymod.net/en/item/ssc338q_imx415) | **SELECIONADO** pelo autor em 18/12/2026. Substitui a SSC30KQ + IMX335 (R$ 275 antes de impostos), que passa a alternativa econômica: dois núcleos reduzem o principal risco da rota. |
 | Bateria | LiPo 4S e Li-ion 4S em comparação | Ver [estimativa abaixo](#comparacao-lipo-e-li-ion). | Autor pediu para avaliar a Li-ion também (18/12/2026). |

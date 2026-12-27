@@ -10,7 +10,7 @@ Níveis: OBSERVADO (no arquivo da ROM ou num teste do PC), ESTIMATIVA (conta), H
 
 **PROPOSTA (22/12/2026).** O celular roda o Android de fábrica, com o kernel, os drivers e os serviços do fabricante. O que é nosso é um app comum. Não se escreve sistema operacional.
 
-- **Por quê:** a câmera depende do CamX/CHI da Qualcomm, dos arquivos de cada sensor e do ajuste de imagem, que só existem como binários do fabricante. O codificador depende do firmware do VPU e do Codec2. No Linux oficial, as câmeras do SM8450 [ainda não funcionam](03-video.md#estudo-placa-e-câmeras-de-um-xiaomi-12-no-lugar-da-mc800s-20-12-2026). Trocar o Android seria perder o ISP, que é a parte difícil.
+- **Por quê:** a câmera depende do CamX/CHI da Qualcomm, dos arquivos de cada sensor e do ajuste de imagem, que só existem como binários do fabricante. O codificador depende do firmware do VPU e do Codec2. No Linux oficial, as câmeras do SM8450 [ainda não funcionam](03-video.md#estudo-placa-e-câmeras-de-um-xiaomi-12-no-lugar-da-mc800s-20-12-2026); em versões não oficiais as câmeras e o compressor já funcionam em aparelhos parecidos, mas não foi encontrado um porte do 12 Pro com os dois (26/12/2026). Trocar o Android seria perder o ISP, que é a parte difícil.
 - **O controle de voo não passa pelo celular.** O controle é SpeedyBee F405 V4 + ELRS ([01-drone.md](01-drone.md)), ligado direto à NETRUNNER. Se o celular travar, cai o vídeo e o drone continua sendo controlado, com pouso à vista (VLOS).
 
 **Três níveis de mudança, só se a medição pedir o próximo:**
@@ -74,6 +74,7 @@ flowchart LR
 **Conclusões (ESTIMATIVA):**
 
 - **30 ms é plausível no papel**, com quatro condições: 120 fps **sem lotes**; ISP em até ~6 ms; tela da NETRUNNER de 144 Hz ou mais, sem sincronismo vertical nem compositor; decodificador de hardware em modo de baixo atraso. Nenhuma está provada.
+- **12 Pro sem mexer no bootloader (ESTIMATIVA de 26/12/2026):** grande-angular a 60 fps, app atual, EU2 e a página no notebook de 60 Hz: **~80 ms, entre ~60 e ~110**. O valor do meio é a coluna de 60 fps com o FEC fechado no quadro e a tela medida neste notebook (~13 ms com o decodificador, mais ~5 do painel). O pior caso soma os ~91 ms do Motorola até o PC com ar simulado. O melhor supõe câmera e ISP em ~12 ms, não 36. Não foi encontrada medida pública de atraso de vídeo do 12 Pro. Referência da mesma família de processador, em placa para drones e com sistema próprio: a [ModalAI](https://docs.modalai.com/camera-video/low-latency-video-streaming/) publica 26 a 27 ms do começo da leitura do sensor em 4K ao quadro de 720p comprimido.
 - **A estação pesa tanto quanto o celular.** Uma tela de 60 Hz com sincronismo e compositor gasta ~33 ms sozinha, mais que a meta inteira. A escolha do monitor e do jeito de mostrar o vídeo no Linux da maleta faz parte da meta.
 - **Lotes matam a meta:** se a 120 fps a câmera só entregar de 4 em 4 (HIPÓTESE da ROM), são ~12 ms a mais em média. O app já mede isso (`semlote` para comparar).
 - **15 ms é HIPÓTESE improvável com o Android de fábrica.** Exige ao mesmo tempo: modo de 240 fps no sensor (não existe na ROM; nível 1), ISP de meio quadro, compressor e decodificador por **fatias** com saída parcial (não há prova de que o Codec2 da Qualcomm entregue fatias separadas) e tela de 240 Hz. Mesmo com o celular perfeito, a 120 fps só a espera pelo quadro e a leitura já levam ~8 ms. Fica como investigação, depois de medir o caminho de 30 ms.
@@ -386,14 +387,17 @@ Cada linha acima é uma rodada só. Repetindo a conta do ar 40 vezes por caso (`
 - **Voo** (bateria do drone, GPS, atitude, sinal): controladora → ELRS → NETRUNNER, pela telemetria do próprio ELRS. Não depende do celular. É daí que sai o radar da tela de 3,5″.
   - **Lado do notebook programado (24/12/2026, só com dados simulados):** `pc/crsf.mjs` lê os pacotes no formato público do ELRS ([CRSF](https://github.com/tbs-fpv/tbs-crsf-spec)), conferido com pacotes dos testes do Betaflight 4.5. `pc/voo.mjs` calcula tensão por célula, distância e direção a partir de onde armou, para onde anda e tempo de voo.
   - Avisos: bateria abaixo de 3,5 V por célula por 3 s (volte) e de 3,3 V (pouse), que são os limites de fábrica do Betaflight; controle sem sinal; controle abaixo de 50%, valor de partida. Sem ter visto o drone parado antes de armar, a distância não aparece.
+  - **Versões do Betaflight (26/12/2026, lido no código publicado; testado só com dados simulados):** o leitor entende da 4.5.5 à 2026.12.2. Da 2025.12 em diante, o modo de um drone desarmado termina em `*`, `!` ou `?`. Da 2026.6 em diante, a altura do pacote de GPS é a do mar. A estação usa a do barômetro ou, sem ele, desconta a do ponto de decolagem.
+  - **ArduPilot (4.7.3, lido no código):** os pacotes são os mesmos, e bateria, posição e altura aparecem. Para a estação saber se os motores estão ligados, é preciso somar 4096 em `RC_OPTIONS`. Os nomes dos modos aparecem como o ArduPilot os manda, e o Diário só aceita a caixa-preta do Betaflight.
   - **HIPÓTESE:** o rádio para de mandar o pacote de sinal quando perde o drone. A tela trata 1,5 s sem ele como sem sinal. Falta conferir na placa, junto com a entrada pela serial USB.
 - **Celular** (gravação, temperatura, folga térmica, espaço livre): pelo SPC1.
 - O Linux da maleta junta os dois na tela do vídeo.
+- **Diário de voo (26/12/2026, só com dados simulados):** a estação guarda sozinha cada voo, e a ficha é preenchida depois do pouso. Junta o vídeo do celular e a caixa-preta da controladora, copiados por cabo. "Rever o voo" toca o vídeo junto com o mapa e a altura; o encaixe usa o relógio da câmera, anotado pela estação durante o voo. [Como usar](../software/spectre-diario/README.md).
 - **Adiado:** OSD da Betaflight pelo vídeo (MSP), que exigiria ligar a controladora ao celular por um hub USB e um adaptador serial. Fica para depois de o básico voar.
 
 ## USB e alimentação do EU2
 
-- O EU2 é o **único** aparelho no USB do celular. O botão "Rádio USB: verificar" do app confere se ele aparece em USB 2.0 de alta velocidade (saídas de 512 bytes).
+- O EU2 é o **único** aparelho no USB do celular. O botão "Verificar o rádio USB" do app confere se ele aparece em USB 2.0 de alta velocidade (saídas de 512 bytes).
 - **Alimentação (PROPOSTA, a medir):** o EU2 sai do regulador de 5 V do drone, não do celular ([03-video.md](03-video.md#ligação-do-eu2-no-celular-proposta-22-12-2026)). **Cuidado:** em modo host o celular também põe 5 V no VBUS. Dois 5 V ligados juntos brigam. **PROPOSTA:** o VBUS do celular não vai ao 5 V do regulador; só D+, D−, GND e o resistor que avisa "sou acessório" no CC. **HIPÓTESE:** o celular aceita ser host assim. Medir antes de ligar o rádio.
 - **OBSERVADO na ROM:** o firmware de energia desliga o OTG quando o conector USB esquenta (`Anti_Burn_Detect`). Manter o conector longe do dissipador.
 
@@ -412,7 +416,7 @@ Cada linha acima é uma rodada só. Repetindo a conta do ar 40 vezes por caso (`
   2. tela "ligada" pelo app (manter acesa), sem bloqueio de tela, tempo de desligar no máximo;
   3. serviço em primeiro plano do tipo câmera como reserva;
   4. o app se reabre se a câmera ou o USB cair.
-  **Programado em 23/12/2026; compila e as decisões passaram no PC, mas nada disso rodou num celular ainda:**
+  **Programado em 23/12/2026; compila e as decisões passaram no PC. Em 26/12/2026, abrir e começar o vídeo sozinho funcionou num Android virtual; num celular, ainda não rodou:**
   - **Modo drone (1 e 2):** botão no app, desligado de fábrica. O app vira a tela inicial, o Android o abre ao ligar e o reabre se cair, e o vídeo começa em 5 s com os últimos ajustes. **Com `radio` nos ajustes, ele transmite sozinho ao ligar: antenas sempre no lugar.** Exige celular sem senha de bloqueio.
   - **Religar (4):** `Vigia.java`. Dois segundos sem quadro novo, ou aviso de queda da câmera, do compressor ou do rádio, e o app religa o vídeo, com esperas crescentes. Depois de 6 tentativas seguidas, no modo drone, reinicia o app. A gravação tem um vigia próprio e não derruba o vídeo de pilotar. Se o app cair gravando, volta a gravar se faz menos de 1 min.
   - **Permissão do rádio USB:** o app se oferece para abrir quando o EU2 é ligado. **HIPÓTESE:** marcando "sempre" uma vez, com a tela, a permissão fica e não é pedida de novo.

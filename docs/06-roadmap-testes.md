@@ -36,6 +36,20 @@ Fases 2, 3, 4 e 5 podem evoluir em paralelo conforme disponibilidade de ferramen
 | Autonomia | Perfil de voo controlado, energia utilizada, reserva | Pendente |
 | Integração | Comportamento em perda separada de controle e vídeo | Pendente |
 
+## Registro de voo e regras da ANAC (26/12/2026)
+
+Lido no texto do [RBAC nº 100, Emenda 00](https://pergamum.anac.gov.br/arquivos/RBAC100EMD00.pdf), de junho de 2026. Não é consultoria jurídica: reler antes do primeiro voo. **Não conferidos:** Anatel, DECEA e por quanto tempo guardar os registros.
+
+| Situação | O que o texto diz |
+|---|---|
+| Voo de lazer, até 120 m de altura, com o piloto ou um observador vendo o drone | Fica fora do RBAC 100 (100.1(d)) |
+| Outros voos, como trabalho | Todo piloto precisa passar na prova teórica (100.13(b)). Segundo a [página da ANAC](https://www.gov.br/anac/pt-br/assuntos/regulados/aviacao-geral/drones/pilotos), a partir de 01/01/2027 |
+| Registro de todos os voos | Obrigatório para o operador da categoria específica, salvo dispensa, ou certificada (100.19(d)). Nos outros casos, é bom hábito |
+| Pilotar olhando a tela ou os óculos | O piloto não vê o drone direto: precisa de um observador que veja, sem binóculo (100.3) |
+| Drone que voa sozinho | O piloto precisa poder intervir em qualquer fase do voo (100.19(c)) |
+
+O [Diário de voo](../software/spectre-diario/README.md) guarda os campos do modelo da ANAC e gera o PDF. Se um dia o registro for obrigatório para o Spectre, confirmar com a ANAC se este formato é aceito.
+
 ## Riscos e mitigação
 
 - Elétrica: polaridade, curto, nível UART, reguladores, picos de RF; usar medição, isolamento, proteção e testes por etapa.

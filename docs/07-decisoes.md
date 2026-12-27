@@ -150,9 +150,28 @@ O autor autorizou baixar e compilar o devourer e o PixelPilot para o celular. C�
 - **SELECIONADO** pelo autor: **5" de 6S com frame pronto**, no lugar do 4" de 24/12. O autor reabriu a dúvida e preferiu mais força para voar rápido com a placa do celular. [01-drone.md](01-drone.md#classe-5-de-6s-com-frame-pronto-25-12-2026)
 - **PROPOSTA:** frame Apex 5". Comparado com Mark4 (mais barato e mais estreito), Mark5 DC (hélices menos visíveis, mais caro e pesado) e SpeedyBee Mario 5 (feito para câmera DJI, montagem difícil). Comprar só depois de medir a placa do celular.
 - **PROPOSTA:** bateria 6S de 1.200 mAh no lugar da de 1.100, pelo pico de corrente dos motores.
-- **PROPOSTA:** placa do celular atravessada entre as colunas do Apex, com a placa de cima 17 mm mais alta. Comparado com a placa no comprido (bate nas colunas) e em cima de tudo (precisa de uma caixa para segurar a bateria). [01-drone.md](01-drone.md#a-placa-do-celular-no-apex-5-25-12-2026)
+- **PROPOSTA:** placa do celular atravessada entre as colunas do Apex, com a placa de cima 19 mm mais alta (17 na primeira versão) e a chapa dos dissipadores presa nas colunas do meio, com almofada térmica embaixo (ideias do autor, 25/12/2026). Comparado com a placa no comprido (bate nas colunas) e em cima de tudo (precisa de uma caixa para segurar a bateria). [01-drone.md](01-drone.md#a-placa-do-celular-no-apex-5-25-12-2026)
 - **CONFIRMADO** pelo autor: deixar lugar para o dissipador da placa, mesmo com o drone mais alto. Muda o que ficou em 21/12. A câmara de vapor do celular não passa entre as colunas.
 - **Consequência:** as peças do 4" saíram do carrinho e as do 5" entraram. O orçamento do frame sob medida (rev. M) continua sem aprovação. Nada foi comprado.
+
+## Diário de voo — 26/12/2026
+
+- **CONFIRMADO** pelo autor: registrar os voos num programa só, com quem pilotou (obrigatório), quem observou (opcional), tipo de voo, problema e conserto. A ficha é preenchida depois do pouso. [Diário de voo](../software/spectre-diario/README.md)
+- **CONFIRMADO** pelo autor (26/12/2026): marcar o momento durante o voo e rever o voo depois. Uma melhoria por vez, terminada e provada antes da próxima. Marcar o momento está pronto e testado só com celular falso.
+- **Descartado** pelo autor: a tela dizer se "dá para voltar". Os números interessam, mas sem pergunta nem resposta pronta.
+- **CONFIRMADO** pelo autor (26/12/2026): depois do voo, procurar no vídeo gravado onde aparece pessoa, bicho ou carro. Ainda não feito. Saber de quem é o rosto fica de fora por enquanto: não funciona de longe e envolve dado sensível.
+- **CONFIRMADO** pelo autor (26/12/2026): copiloto por voz na estação, com programas de código aberto que rodam em Linux. Nada da fala do Windows. Usa o Vosk para ouvir e o Piper para falar; o Whisper fica de plano B. Pronto e testado só com voz sintética. [Copiloto por voz](../software/spectre-copiloto/README.md)
+- **CONFIRMADO** pelo autor (26/12/2026): um programa só, aberto por um ícone. Primeiro a tela do voo e o Diário, que estão prontos; depois, a tela das gravações. [Como abrir](../software/README.md)
+- **CONFIRMADO** pelo autor (26/12/2026): o app do celular com o mesmo visual da estação. Pronto e testado num Android virtual; falta num celular. [App](../software/spectre-camera-teste/README.md)
+- **PEDIDO** do autor (26/12/2026), ainda não feito: ter posição, altura e velocidade por dois caminhos, o rádio do controle e o GPS do próprio celular. A tela usa os do drone e só troca se eles pararem. **HIPÓTESE:** o GPS do 12 Pro funciona fora da carcaça; a antena dele pode ficar nela.
+- **PEDIDO** do autor (26/12/2026), ainda não feito: ver o que o app da Xiaomi e os de código aberto pedem à câmera em vídeo e trazer o que servir, sem copiar código fechado. Comparar a mesma cena com o 12 Pro na mão.
+- **PROPOSTA:** a caixa-preta e o vídeo entram por cabo, em casa. Pelo rádio não compensa: disputariam espaço com o vídeo de pilotar.
+- **PROPOSTA:** começar com Betaflight. ArduPilot só se o voo sozinho virar objetivo. Conferido em 26/12/2026: no Betaflight 2026.12, segurar altura, parar no ar e voltar sozinho funcionam em drone de quatro motores, mas as missões por pontos ainda são experimentais ([notas da versão](https://betaflight.com/docs/wiki/release/Betaflight-2026-12-Release-Notes)). O ArduPilot 4.7.3 tem versão para a SpeedyBee F405 V4, sem seguir pessoa e sem scripts ([lista](https://firmware.ardupilot.org/Copter/stable/speedybeef4v4/features.txt)).
+- **CONFIRMADO** pelo autor (26/12/2026): GPS com bússola no lugar do Flywoo GM10 Nano V3.1. O modelo, HGLRC M100-5883, é **PROPOSTA** e está no carrinho. [01-drone.md](01-drone.md)
+- **CONFIRMADO** pelo autor (26/12/2026): a câmera principal ganha inclinação própria, separada da grande-angular: rápido no rolê, devagar em evento. **PROPOSTA:** 25° e 10°, num berço impresso que gira ([estudo](01-drone.md#a-placa-do-celular-no-apex-5-25-12-2026)). Nada impresso.
+- **CONFIRMADO** pelo autor (26/12/2026): a grande-angular do 12 Pro **sempre** pilota; a principal só filma. **Descartada** a ideia de pilotar pela principal em 720p a 120 fps com a Kenko. Meta de atraso dita por ele: ~70 ms é bom, ~100 já incomoda. Sem o desbloqueio, a grande-angular fica em 60 fps (~80 ms, **ESTIMATIVA**).
+- **SELECIONADO** pelo autor (26/12/2026): antenas circulares ("cogumelo"), LHCP, no rádio de vídeo. No drone, duas iFlight Albatross de 90 mm, no lugar da Flywoo linear escolhida horas antes. Não compradas. A maleta precisa ser LHCP também. [01-drone.md](01-drone.md)
+- O que a ANAC exige: [06-roadmap-testes.md](06-roadmap-testes.md#registro-de-voo-e-regras-da-anac-26-12-2026)
 
 ## Rádio de vídeo — 24/12/2026
 

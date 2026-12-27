@@ -31,6 +31,27 @@ Valores em reais, registros históricos de dezembro de 2026. Não são cotaçõe
 - Com esta compra, o desembolso em peças passa de ~R$ 1.007,17 para **~R$ 1.378,66**.
 - Não ligar os rádios sem as antenas.
 
+## Bancada da NETRUNNER: compra cancelada em 27/12/2026
+
+**CONFIRMADO** pelo autor: ele fez a compra das peças de bancada e cancelou tudo. **Nada novo comprado**; o desembolso em peças continua em ~R$ 1.378,66.
+
+**PROPOSTA**, montada no carrinho com as prioridades dele e o teto de R$ 100 que ele deu:
+
+| Item | R$ |
+|---|---:|
+| Peça LB/RB preta do Xbox Elite 1 | 11,18 |
+| Botões ABXY verdes | 12,26 |
+| Escova antiestática de duas pontas | 10,90 |
+| 40 fios Dupont fêmea-fêmea | 11,79 |
+| 20 barras de pinos | 10,90 |
+| Frete | 24,00 |
+| ICMS | 16,70 |
+| **Total mostrado pela loja** | **97,73** |
+
+- **LB/RB do Elite 1 no controle 1697:** ideia do autor. Lojas vendem a mesma peça para os dois modelos ([ZedLabz](https://www.zedlabz.com/products/replacement-lb-rb-shoulder-trigger-button-bumpers-microsoft-xbox-one-1697-1698-elite-controller-black-zedlabz), [TOMSIN](https://www.tomsinus.com/product-page/tomsin-lb-rb-replacement-bumper-buttons-for-xbox-one-elite-controller-2-pcs-s)). É informação de vendedor, não encaixe testado.
+- **O que adianta:** consertar o controle, com os analógicos Hall já comprados, e fazer a etapa 2 das [ligações do controle](02-netrunner.md#ligações-do-controle-proposta-de-20-12-2026), que é ler o Xbox no ESP32-S3, sem solda na placa perfurada. Medir os 5 V antes, com o multímetro emprestado.
+- **Fica para depois:** placa perfurada, resistores, capacitores, transistores, porta-fusíveis, conectores JST, multímetro próprio e tela.
+
 ## Orçamento do Spectre 5" com frame pronto (25/12/2026)
 
 Preços lidos no carrinho do AliExpress em 25/12/2026, com o imposto estimado por ele (~25%; na compra de 24/12 foi cobrado ~20,5%) e o frete. **Nada comprado.**
@@ -43,10 +64,11 @@ Preços lidos no carrinho do AliExpress em 25/12/2026, com o imposto estimado po
 | SpeedyBee BLS 55A (ESC) | ~298 |
 | 4 jogos de hélice HQProp 5 × 4,3 × 3 | ~105 |
 | 2 × LiPo 6S 1.200 mAh, uma por pedido | ~589 |
-| Receptor EP1, GPS, carregador ToolkitRC M7, cabo, limitador, velcros e antenas | ~614 |
-| **Total** | **~2.593** |
+| Receptor EP1, GPS, carregador ToolkitRC M7, cabo, limitador, velcros e antenas | ~658 |
+| **Total** | **~2.638** |
 
-- **Fora desta conta:** 8 espaçadores M3 macho-fêmea de 15 mm, chapa de alumínio de 1 mm (64 × 42 mm) com almofada térmica, impressão das quatro peças e os flats das câmeras. Vieram do [estudo de encaixe](01-drone.md#a-placa-do-celular-no-apex-5-25-12-2026); preços não pesquisados.
+- **26/12/2026:** o GPS passou a ser o HGLRC M100-5883, com bússola: R$ 119,54 com o imposto estimado, contra R$ 165,04 do anterior. As antenas do drone passaram a ser duas iFlight Albatross LHCP de 90 mm: R$ 107,03, contra R$ 16,75 das 5 sem marca.
+- **Fora desta conta:** 16 espaçadores M3 macho-fêmea de 8 mm, 8 arruelas M3 de 0,5 mm, chapa de alumínio de 1 mm (~70 × 65 mm antes de cortar), almofada térmica macia de 1 mm, impressão das quatro peças e os flats das câmeras. Vieram do [estudo de encaixe](01-drone.md#a-placa-do-celular-no-apex-5-25-12-2026); preços não pesquisados.
 - **Um item por pedido:** duas baterias no mesmo pedido pagariam ~R$ 242 de imposto, contra ~R$ 118 separadas. O mesmo vale para a controladora e o ESC, que são da mesma loja.
 - Pela mesma conta, o 4" ficava em ~R$ 2.120: o 5" custa ~R$ 470 a mais, quase tudo na controladora com ESC e nas baterias.
 - **A confirmar:** a CBS, de ~10%, passaria a valer também para compras pequenas em 01/01/2027 ([Remessa Online, 14/12/2026](https://www.remessaonline.com.br/blog/cbs-2027-aliquota/)). Não está nesta conta.

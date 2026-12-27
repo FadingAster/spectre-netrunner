@@ -1,5 +1,64 @@
 # Changelog
 
+## 2026-12-27 — Publicação do que foi feito em 26/12
+
+- Enviados ao GitHub: Diário de voo, copiloto por voz, janela única da estação, visual novo do app, marcas de momento, leitura do Betaflight novo, berço da câmera principal e pesquisas de antena, GPS e regras da ANAC.
+- `docs/05-inventario-orcamento.md`: compra da bancada feita e cancelada pelo autor; nova proposta de até R$ 100.
+
+## 2026-12-26 — Spectre: a câmera principal com inclinação própria
+
+- CAD do Apex 5": a câmera que filma saiu do nariz fixo e ganhou um berço próprio, preso por dois parafusos. Riscos marcam 25° (voo rápido) e 10° (voo devagar). A câmera que pilota não mudou.
+- O gerador confere o giro inteiro: batidas, imagem de pilotar e imagem da principal. Só modelo, nada impresso nem medido.
+
+## 2026-12-26 — Spectre: o app do celular com o visual da estação
+
+- App: tela nova em duas abas, Pilotar e Testes, com as cores e os cantos cortados da estação, ícone próprio e avisos no mesmo padrão. Mostra o que está acontecendo sem precisar ler o registro. Nenhuma função saiu.
+- **Defeito antigo corrigido:** o app podia cair ao parar o vídeo ou trocar quadros e formato, se o compressor entregasse um quadro naquele instante. Com a janela do defeito alargada de propósito, o app caiu na 8ª de 12 ordens; corrigido, passou pelas 16 de 16.
+- Testado num Android 14 virtual (câmeras e compressor simulados), com a estação de verdade mandando os comandos. Falta num celular.
+
+## 2026-12-26 — Spectre: uma janela só
+
+- Novo `software/spectre.ps1`: abre a tela do voo e o Diário na mesma janela, sem terminal. Com `-Icone`, põe o ícone na área de trabalho. O copiloto e o drone simulado viraram botões, e tudo fecha junto com a janela.
+- Com os motores ligados, só a tela do voo abre. Sem sinal do drone há 30 s, o Diário destrava, porque a última posição está nele.
+- Testado com vídeo gerado no computador e voo simulado, sem celular nem drone.
+
+## 2026-12-26 — Spectre: a estação entende o Betaflight novo
+
+- Estação: dois defeitos corrigidos, achados ao comparar o leitor com o código publicado do Betaflight. Com as versões de 2025.12 em diante, a tela acharia que os motores estavam ligados com o drone parado. Com as de 2026.6 em diante, mostraria a altura do mar em vez da altura do chão. A altura agora vem do barômetro, quando o drone a manda. Testado com voo simulado.
+
+## 2026-12-26 — Spectre: rever o voo
+
+- `software/spectre-diario/`: botão "Rever o voo", com vídeo, mapa e altura no mesmo instante. A estação passou a anotar o relógio da câmera durante o voo, para o vídeo cair na hora certa. Testado com voo simulado, celular falso e uma gravação de bancada do Motorola.
+
+## 2026-12-26 — Spectre: antena do rádio de vídeo
+
+- O autor escolheu antenas circulares ("cogumelo"): duas iFlight Albatross LHCP de 90 mm no drone. A Flywoo linear, escolhida antes no mesmo dia, saiu. `docs/01-drone.md`, `docs/02-netrunner.md`, orçamento e decisões. Nada comprado.
+
+## 2026-12-26 — Spectre: GPS com bússola
+
+- O autor trocou o GPS por um com bússola. Proposta: HGLRC M100-5883, no lugar do Flywoo GM10 Nano V3.1. Atualizados `docs/01-drone.md`, orçamento, decisões, página inicial e o estudo de CAD do Apex 5" (coube; ~5 g a mais). Nada comprado.
+
+## 2026-12-26 — Spectre: copiloto por voz
+
+- Novo `software/spectre-copiloto/`: "copiloto, marca", "copiloto, bateria". Ouve com o Vosk e responde com o Piper, em Linux e sem internet. Testado só com voz sintética e celular falso.
+- Estação: `receber.ps1 -Copiloto` liga, a tecla O cala ou volta a ouvir, e uma linha no alto mostra o que ele entendeu.
+
+## 2026-12-26 — Spectre: marcar o momento
+
+- Estação: tecla M (Marcar). O instante fica guardado no relógio da câmera, sem mudar o app do celular.
+- `software/spectre-pos/`: mostra os segundos marcados e corta todos com `gerar --marcas`. `software/spectre-diario/`: mostra os momentos no mapa. Testado com celular falso.
+
+## 2026-12-26 — Spectre: Diário de voo
+
+- Novo `software/spectre-diario/`: lista dos voos, mapa, gráficos, ficha depois do pouso, vídeo e caixa-preta no mesmo lugar e registro em PDF com os campos da ANAC. Testado só com voo simulado.
+- Estação (`software/spectre-camera-teste/pc/`): guarda cada voo sozinha e ganhou a tecla Diário, que só abre com os motores desligados.
+- `docs/06-roadmap-testes.md`: o que o RBAC 100 diz sobre lazer, prova, observador e registro. Decisões em `docs/07-decisoes.md`.
+
+## 2026-12-25 — Spectre: conta de queda do Apex 5"
+
+- `scripts/spectre-queda.mjs`: seção do Apex 5" com a placa do celular, com controle contra o resultado da rev. K. Inclui a placa de cima levantada e a emenda das colunas. Resultados e duas propostas em `docs/01-drone.md`.
+- `hardware/drone/cad/spectre-apex5-estudo/`: chapa de alumínio presa nas colunas do meio, para a pancada não passar pela placa do celular, e almofada térmica de 1 mm como peça do modelo (ideias do autor). Placa de cima 2 mm mais alta.
+
 ## 2026-12-25 — Spectre: a placa do celular no frame Apex 5"
 
 - Estudo de CAD em `hardware/drone/cad/spectre-apex5-estudo/`: frame medido por fotos, placa do Xiaomi 12 Pro atravessada entre as colunas e placa de cima mais alta, com lugar para o dissipador. Não é desenho de corte. Resultados em `docs/01-drone.md`, decisões em `docs/07-decisoes.md` e página inicial atualizada.

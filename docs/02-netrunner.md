@@ -128,6 +128,7 @@ Fontes: [pinagem do alvo E28](https://github.com/ExpressLRS/targets/blob/master/
 ## Antenas
 
 - As antenas de 3 dBi e 5 dBi **não foram compradas** (correção do autor em 19/12/2026). O E28 precisa de uma antena de 2,4 GHz antes de ser energizado. Ao escolher, confirmar faixa, conectores, impedância e função antes de usar. Ganho informado não é medida.
+- **26/12/2026:** são três antenas na estação: duas de 5,8 GHz para o vídeo e uma de 2,4 GHz para o controle. As de vídeo têm que ser circulares LHCP, como as do drone; a de controle é de haste. No vídeo, uma circular para todo lado e uma direcional, uma em cada saída do EU2. **SELECIONADO** pelo autor: a para todo lado é a GEPRC Momoda2 LHCP SMA de 90 mm, no carrinho, não comprada. A direcional fica para depois; até lá, a segunda saída usa uma de haste, porque o EU2 não pode ligar com saída vazia.
 - Direcional terrestre é opção futura para o vídeo; antena compacta no drone. Separar enlaces de controle e vídeo, medir interferência e desempenho.
 
 ## Módulo futuro: Antenna Tracker
