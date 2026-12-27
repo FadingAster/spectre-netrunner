@@ -1,0 +1,11 @@
+/* Spectre: a faixa do alto da janela única. Serve à tela do voo e ao Diário, que têm folhas de estilo próprias. */
+#abas { grid-column: 1 / -1; height: 36px; display: flex; align-items: stretch; background: #0c0d0c; border-bottom: 1px solid #3a382f; color: #d8d2c2; font: 400 15px/1 Bahnschrift, "Segoe UI", sans-serif; user-select: none; }
+#abas[hidden] { display: none; }
+#abas nav { display: flex; flex-direction: row; border: 0; max-height: none; }
+#abas a { display: flex; align-items: center; padding: 0 20px; color: #a39c8b; text-decoration: none; } #abas a:hover { color: #d8d2c2; background: #13140f; }
+#abas a[aria-current] { color: #d8d2c2; box-shadow: inset 0 -2px #f4b122; } #abas a[aria-disabled=true] { color: #5f5b50; background: none; cursor: default; }
+#abas > div { margin-left: auto; display: flex; align-items: center; gap: 8px; padding-right: 10px; white-space: nowrap; }
+#abas button { height: 24px; padding: 0 12px; font: inherit; font-size: 14px; color: #d8d2c2; background: #24251f; border: 1px solid #4a4738; cursor: pointer; } #abas button:hover { background: #33342a; }
+#abas button[aria-pressed=true] { background: #f4b122; border-color: #f4b122; color: #140e00; }
+#abas :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+#abas .endereco { margin-right: 8px; color: #a39c8b; font-size: 14px; } #abas .endereco b { font-weight: 400; color: #d8d2c2; user-select: text; }

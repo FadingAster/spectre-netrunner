@@ -29,6 +29,6 @@ export async function abrirEdge(url, porta, { visivel = false } = {}) {
     async clicar(s) { const r = await v(`(()=>{const r=document.querySelector(${JSON.stringify(s)}).getBoundingClientRect();return[r.x+r.width/2,r.y+r.height/2]})()`); for (const type of ['mousePressed', 'mouseReleased']) await c('Input.dispatchMouseEvent', { type, x: r[0], y: r[1], button: 'left', clickCount: 1 }); },
     async mouse(x, y) { await c('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y }); },
     async foto(arquivo) { fs.writeFileSync(arquivo, Buffer.from((await c('Page.captureScreenshot', { format: 'png' })).data, 'base64')); },
-    async fechar() { await c('Browser.close').catch(() => {}); ws.close(); await new Promise((r) => { p.once('exit', r); setTimeout(() => { p.kill(); r(); }, 3000); }); try { fs.rmSync(pasta, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* o Edge ainda segura um arquivo; a pasta é temporária */ } },
+    async fechar() { if (ws.readyState !== WebSocket.OPEN) return; await c('Browser.close').catch(() => {}); ws.close(); await new Promise((r) => { p.once('exit', r); setTimeout(() => { p.kill(); r(); }, 3000); }); try { fs.rmSync(pasta, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* o Edge ainda segura um arquivo; a pasta é temporária */ } },
   };
 }

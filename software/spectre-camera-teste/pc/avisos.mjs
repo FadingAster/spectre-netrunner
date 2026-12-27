@@ -3,11 +3,11 @@
 // Um aviso por vez, o mais grave primeiro. "grave" é o que pode custar o celular, o drone ou a filmagem.
 import { SEM_CONTATO } from './canal.mjs';
 
-const BREVE = 6000, RECUSA = 4000, POUCO_GB = 10, JANELA = 2000, VOZ = 2000, REINICIO = 20_000; // ms, GB
+const BREVE = 6000, RECUSA = 4000, POUCO_GB = 10, JANELA = 2000, VOZ = 2000, REINICIO = 20_000, MARCOU = 2500; // ms, GB
 const MOTIVOS = { sem_quadros: 'a câmera parou de mandar imagem', sem_espaco: 'acabou o espaço', sem_camera_de_filmar: 'não achou a câmera de filmar', sem_tamanho_de_video: 'a câmera não tem esse tamanho de vídeo' };
 const NOMES = { foco: 'o foco', quali: 'a qualidade', cor: 'a cor', borrao: 'o limite de borrão', vol: 'o volume', fps: 'os quadros por segundo', formato: 'o formato do vídeo', piloto: 'o vídeo de pilotar', reiniciar: 'reiniciar' };
 /** Nomes que o Betaflight manda (crsf.c). AIR é o acro com os motores sempre girando. */
-const MODOS = { ACRO: 'Acro', AIR: 'Acro', STAB: 'Nivelado', HOR: 'Horizonte', RTH: 'Voltando', MANU: 'Manual', WAIT: 'Sem GPS', '!FS!': 'Falha' };
+const MODOS = { ACRO: 'Acro', AIR: 'Acro', STAB: 'Nivelado', HOR: 'Horizonte', RTH: 'Voltando', MANU: 'Manual', ANGL: 'Nivelado', PASS: 'Manual', ALTH: 'Segura altura', POSH: 'Parado no ar', PHFL: 'Perdeu o ponto', WAIT: 'Sem GPS', '!FS!': 'Falha' };
 const LQ_FRACO = 70, LQ_RUIM = 50; // %; valores de partida, para acertar em voo
 const VAZIA = 3.3, CHEIA = 4.2, DECOLA = 4, SATELITES = 8; // V por célula; decola com quase cheia; os dois últimos também são de partida
 const numero = (v) => (v === undefined || v === null || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
@@ -67,7 +67,7 @@ export class Avisos {
 
   /**
    * entrada: { estado, tEstado, pendente, desejado, erro, querendo, pedido, recusado, falando, erroVoz, tFala, tReinicio } do Canal, { sinal, atraso }
-   * do vídeo, { voo } de Voo.medir se houver ELRS, ou { semCanal: motivo } se a porta dos comandos não abriu.
+   * do vídeo, { voo } de Voo.medir se houver ELRS, noAr: motores ligados e com notícia recente, { diario: { pronto, erro } } se os voos são guardados, { marcas: { quantas, ultima, erro } } se dá para marcar o momento, ou { semCanal: motivo } se a porta dos comandos não abriu.
    */
   montar(x, agora) {
     const contato = !x.semCanal && !!x.estado && agora - x.tEstado <= SEM_CONTATO, e = contato ? x.estado : {};
@@ -82,6 +82,9 @@ export class Avisos {
     const falha = e.falha && !abrindo && e.falha !== 'calor' ? e.falha : contato && x.erro ? x.erro : null;
     const ligado = e.piloto !== '0', trocando = ligado && e.trocando === '1', cego = x.sinal?.texto === 'sem imagem';
     const naoTrocou = this.#breve('piloto', e.piloto_falha ? `O celular não conseguiu ${doPiloto(e.piloto_falha)}: voltou ao que estava` : null, agora, BREVE);
+    const guardado = this.#breve('diario', x.diario?.pronto && !x.diario.erro ? 'Voo guardado. Complete no Diário (tecla D)' : null, agora, BREVE);
+    const marca = x.marcas?.ultima, naoMarcou = !!x.marcas?.erro && agora - x.marcas.erro.t <= RECUSA, marcou = !!marca && agora - marca.t <= MARCOU;
+    const daMarca = naoMarcou ? 'A marca não foi guardada' : !marcou ? null : !marca.filmando ? (x.estado ? 'Marcado, mas o celular não está gravando' : 'Marcado só no Diário: sem contato com o celular') : marca.cel === null ? 'Marcado só no Diário: ligue o vídeo de pilotar' : 'Momento marcado';
     const reiniciando = !!x.tReinicio && agora - x.tReinicio < REINICIO;
     const sinal = !ligado ? { texto: 'parado', nivel: 'ruim' } : trocando && cego ? { texto: 'trocando', nivel: '' } : x.sinal;
     const calado = x.falando && e.voz !== '1' && agora - x.tFala > VOZ;
@@ -95,9 +98,12 @@ export class Avisos {
       [termico >= 5, 'Celular vai desligar de quente: POUSE', true],
       [noAr && x.voo.bateria === 'ruim', 'Bateria do drone baixa: volte'],
       [noAr && drone.controle.nivel === 'pior', 'Sinal do controle fraco: volte'],
+      [!!daMarca, daMarca],
       [!!x.semCanal, `Só vídeo: ${x.semCanal}`],
       [!x.semCanal && !contato && reiniciando, 'Reiniciando o app do celular'],
       [!x.semCanal && !contato && !reiniciando && !!x.estado, 'Sem contato com o celular' + (x.estado?.gravar === '1' ? '. A gravação continua nele' : ''), true],
+      [!!x.diario?.erro, 'Este voo não está sendo guardado no Diário'],
+      [!!guardado, guardado],
       [!x.semCanal && !x.estado, 'Procurando o celular'],
       [!!falha, `Não está gravando: ${MOTIVOS[falha] ?? falha}`, true],
       [!!x.erroVoz, `Voz: ${x.erroVoz}`],
@@ -129,7 +135,7 @@ export class Avisos {
       ajustes: { foco: e.foco ?? null, quali: e.quali ?? null, cor: e.cor ?? null, borrao: e.borrao ?? null, fps: trocando ? null : e.fps ?? null, formato: trocando ? null : e.formato ?? null, vol },
       mudando: { ...(e.cor === 'travada' && e.cor_travada === '0' ? { cor: 'travada' } : {}), ...(trocando ? { fps: e.fps, formato: e.formato } : {}), ...x.pedido },
       naoAceita: [...(e.borrao_falha ? ['borrao'] : []), ...(contato && e.piloto === undefined ? ['fps', 'formato', 'piloto'] : [])], // o segundo caso é um app antigo
-      piloto: { ligado, trocando },
+      piloto: { ligado, trocando }, diario: !x.diario ? null : { livre: !(x.noAr ?? noAr) }, marcas: x.marcas?.quantas ?? null,
       voz, aviso: a ? { texto: a[1], grave: !!a[2] } : null,
     };
   }

@@ -26,7 +26,13 @@
 //                         avisos (estacao.mjs). Usa a porta do vídeo + 4 (5604), a mesma do comandos.mjs: só um dos dois abre
 //   --elrs simulado       com --comandos: mostra também um drone inventado, nos mesmos pacotes do ELRS (voo.mjs). A entrada
 //                         pela serial espera a placa da NETRUNNER
+//   --voos PASTA          com --elrs: guarda cada voo em PASTA, para o Diário de voo (software/spectre-diario). Os inventados
+//                         ficam à parte, em PASTA/simulados. Os momentos marcados (tecla M) vão para PASTA/marcas.jsonl
 //   --porta-celular N     onde o celular escuta os comandos (padrão 5604)     --microfone "nome"   (ver voz.mjs --listar)
+//   --copiloto            copiloto por voz (spectre-copiloto): ouve "copiloto, marca" pelo microfone deste PC; precisa de --comandos
+//   --janela              a janela única (software/spectre.ps1): --visor navegador --comandos --ltr, com o Diário ao lado, os botões do
+//                         copiloto e do drone simulado, e fecha sozinha. Precisa de --voos. Se já houver uma aberta, só a mostra. Ver janela.mjs
+//   --videos PASTA        com --janela: onde estão os vídeos copiados do celular (padrão: o do Diário)
 //   --visor-opcoes "..."  opções passadas ao visor (--tela-cheia, --sincronismo, --desenho direct3d11...)
 //   --salvar-visor ARQ    um quadro por linha: número, chegou, começou, decodificou, mostrou (ns) e md5 da imagem (teste)
 //   --ar "CENA; CENA"      o vídeo vem do app pelo WFB-ng, com o ar simulado: distância, obstáculos e velocidade
@@ -49,14 +55,18 @@ import dgram from 'node:dgram';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { Cadeia, lerExtensao, nalsH264, annexB } from './ltr.mjs';
 import { Ordem } from './ordem.mjs';
-import { Montador, Navegador, Visor, nalsH265 } from './visor.mjs';
+import { Montador, Navegador, Visor, abrirPagina, nalsH265 } from './visor.mjs';
 import { dividir } from './faixas.mjs';
 import { Fluxos } from './recomeco.mjs';
 import { Estacao } from './estacao.mjs';
 import { Voo } from './voo.mjs';
-import { Simulado } from './voo-simulado.mjs';
+import { inventar } from './voo-simulado.mjs';
+import { Janela } from './janela.mjs';
+import { Gravador } from '../../spectre-diario/lib/gravador.mjs';
+import { Marcas } from '../../spectre-diario/lib/marcas.mjs';
 import { ArSimulado, lerCenas } from './ar.mjs';
 
 const arg = process.argv.slice(2);
@@ -67,7 +77,8 @@ const SEM_VIDEO = arg.includes('--sem-video');
 const SEGUNDOS = Number(opcao('--segundos', 0));
 const PASTA = opcao('--pasta', null);
 const FFPLAY = opcao('--ffplay', null);
-const LTR = arg.includes('--ltr');
+const JANELA = arg.includes('--janela');
+const LTR = JANELA || arg.includes('--ltr'); // sem o "ltr" no app, o vídeo aparece igual: só não há recuperação
 const RETORNO = opcao('--retorno', null);
 const PERDA = Number(opcao('--perda', 0));
 const PERDA_DEPOIS = Number(opcao('--perda-depois', 0));
@@ -76,15 +87,24 @@ const SALVAR_BONS = opcao('--salvar-bons', null);
 const SALVAR_TUDO = opcao('--salvar-tudo', null);
 const FAIXAS = Number(opcao('--faixas', 1));
 const PERDA_FAIXA = Number(opcao('--perda-faixa', -1));
-const VISOR = opcao('--visor', null);
+const VISOR = JANELA ? 'navegador' : opcao('--visor', null);
 const SALVAR_VISOR = opcao('--salvar-visor', null);
 let cenasAr = null;
 try { const t = opcao('--ar', null); if (t !== null) cenasAr = lerCenas(t); } catch (e) { console.error(e.message); process.exit(2); }
 if (cenasAr && !cenasAr.length) { console.error('--ar precisa de pelo menos uma cena, por exemplo "100m".'); process.exit(2); }
 if (VISOR && FAIXAS > 1) { console.error('--visor ainda não junta faixas.'); process.exit(2); }
-const COMANDOS = arg.includes('--comandos');
+const COMANDOS = JANELA || arg.includes('--comandos');
 if (COMANDOS && VISOR !== 'navegador') { console.error('--comandos precisa de --visor navegador.'); process.exit(2); }
+if (JANELA && !opcao('--voos', null)) { console.error('--janela precisa de --voos.'); process.exit(2); }
+if (JANELA) { // uma estação só: abrir de novo mostra a que já está de pé
+  const url = `http://127.0.0.1:${PORTA + 3}/`, ja = await fetch(url + 'ola').then((r) => r.json()).then((x) => x.spectre === 1).catch(() => false);
+  if (ja) { console.log('O Spectre já estava aberto.'); if (!SEM_VIDEO) await new Promise((ok) => abrirPagina(url).on('close', ok)); process.exit(0); }
+}
+/** Outro programa já usa esta porta: sem ela não há o que mostrar. */
+const semPorta = (e) => { console.error(e.code === 'EADDRINUSE' ? `A porta ${e.port} já está em uso. Feche o outro receptor de vídeo e abra de novo.` : e.message); process.exit(3); };
 const agora = () => process.hrtime.bigint(); // ns, relógio do PC que não volta para trás
+/** A hora agora no relógio da câmera (ms), pelo último acerto, ou null. Depois de 10 min sem notícia o celular pode ter reiniciado. */
+const relogioDoCelular = () => (idaVolta >= 0 && agora() - ultimaLinha.chegou < 600_000_000_000n ? Number(agora() - ultimaLinha.dif) / 1e6 : null);
 
 // ------------------------------------------------------------------ vídeo
 const video = dgram.createSocket({ type: 'udp4', recvBufferSize: 8 << 20 });
@@ -107,8 +127,23 @@ const perde = () => {
 const ELRS = opcao('--elrs', null);
 if (ELRS && (ELRS !== 'simulado' || !COMANDOS)) { console.error('--elrs só aceita "simulado" por enquanto, e precisa de --comandos'); process.exit(1); }
 const voo = ELRS ? new Voo({ simulado: true }) : null;
-if (voo) { const s = new Simulado(), t0 = Date.now(); let k = 0; setInterval(() => { for (; k * 100 <= Date.now() - t0; k++) for (const p of s.em(k * 100)) voo.bytes(p, Date.now()); }, 50).unref(); }
-const estacao = COMANDOS ? new Estacao({ voo, celular: cenasAr ? '127.0.0.1' : null, portaCelular: cenasAr ? PORTA + 12 : Number(opcao('--porta-celular', 5604)), portaLocal: PORTA + 4, microfone: opcao('--microfone', null) }) : null;
+if (voo) inventar(voo);
+const VOOS = opcao('--voos', null), pastaVoos = VOOS && (ELRS === 'simulado' ? path.join(VOOS, 'simulados') : VOOS);
+const abrirDiario = VOOS ? () => spawn(process.execPath, [fileURLToPath(new URL('../../spectre-diario/diario.mjs', import.meta.url)), '--voos', VOOS, ...(ELRS === 'simulado' ? ['--simulados'] : [])], { stdio: 'ignore', detached: true, windowsHide: true }).on('error', () => {}).unref() : null;
+const estacao = COMANDOS ? new Estacao({ voo, diario: voo && VOOS ? new Gravador({ pasta: pastaVoos, simulado: ELRS === 'simulado' }) : null, abrirDiario, marcas: VOOS ? new Marcas(pastaVoos) : null, relogio: relogioDoCelular, celular: cenasAr ? '127.0.0.1' : null, portaCelular: cenasAr ? PORTA + 12 : Number(opcao('--porta-celular', 5604)), portaLocal: PORTA + 4, microfone: opcao('--microfone', null) }) : null;
+if (estacao) setInterval(() => estacao.guardar(), 100).unref(); // a janela única liga o diário depois
+if (JANELA) {
+  const { doComputador, instalado } = await import('../../spectre-copiloto/lib/copiloto.mjs');
+  estacao.janela = new Janela({ estacao, voos: VOOS, videos: opcao('--videos', null), portaDiario: PORTA + 6, telaLigada: () => !!visor?.saida, aoFechar: () => { console.log('A janela fechou.'); terminar(); },
+    copiloto: { instalado, criar: () => doComputador(estacao, { microfone: opcao('--microfone', null) }) } });
+  setInterval(() => estacao.janela.passo(), 250).unref();
+}
+if (arg.includes('--copiloto')) {
+  if (!estacao) { console.error('--copiloto precisa de --comandos.'); process.exit(2); }
+  const { doComputador, instalado } = await import('../../spectre-copiloto/lib/copiloto.mjs');
+  if (!(await instalado())) { console.error('O copiloto ainda não foi instalado: ver software/spectre-copiloto/README.md'); process.exit(2); }
+  estacao.copiloto = doComputador(estacao, { microfone: opcao('--microfone', null) }); estacao.copiloto.ligar();
+}
 let quadroFurado = false; // faltou pacote desde o fim do quadro anterior
 
 // ------------------------------------------------------------------ visor
@@ -279,7 +314,8 @@ tele.on('message', (m, de) => {
 const ms = (ns) => Number(ns) / 1e6;
 const etapas = ['exposição', 'leitura', 'processamento', 'compressor', 'saída', 'Wi-Fi', 'até o PC', ...(FAIXAS > 1 ? ['até a 1ª faixa'] : [])];
 let janela = etapas.map(() => []);
-const todos = [];
+const todos = []; // só quando alguém vai ler no fim: a janela única fica horas aberta, e são até 120 quadros por segundo
+const SOMAR = !JANELA;
 let quadrosInteiros = 0, quadrosIncompletos = 0, quadrosSemHorario = 0;
 
 function juntar(ts) {
@@ -301,7 +337,7 @@ function juntar(ts) {
   quadrosInteiros++;
   if (usarVisor) { sensorNoPc.set(ts, noPc(q.sensor)); ateATela(ts); }
   v.forEach((x, i) => { if (Number.isFinite(x)) janela[i].push(x); });
-  todos.push([q.n, q.ts, ...v.map((x) => x.toFixed(3)), q.bytes, q.pacotes]);
+  if (SOMAR) todos.push([q.n, q.ts, ...v.map((x) => x.toFixed(3)), q.bytes, q.pacotes]);
 }
 
 // quadro que ficou para trás sem completar: perdido no Wi-Fi (ou horário perdido)
@@ -327,18 +363,19 @@ const acumulado = etapas.map(() => []);
 setInterval(() => {
   limpar();
   const r = janela.map(resumo);
-  janela.forEach((l, i) => acumulado[i].push(...l));
+  if (SOMAR) janela.forEach((l, i) => acumulado[i].push(...l));
   janela = etapas.map(() => []);
   const fps = r[6] ? r[6].n : 0;
   const perda = pacotesRecebidos + pacotesPerdidos > 0 ? (100 * pacotesPerdidos) / (pacotesRecebidos + pacotesPerdidos) : 0;
   if (usarVisor) {
     const v = janelaVisor.map(resumo);
-    janelaVisor.forEach((l, i) => acumuladoVisor[i].push(...l));
+    if (SOMAR) janelaVisor.forEach((l, i) => acumuladoVisor[i].push(...l));
     janelaVisor = etapasVisor.map(() => []);
     if (estacao) estacao.atraso = r[6] && v[0] && v[1] ? r[6].media + v[0].media + v[1].media : null;
     for (const m of [sensorNoPc, mostrados, doVisor]) while (m.size > 600) m.delete(m.keys().next().value);
     if (v[0]) console.log('visor: ' + etapasVisor.map((e, i) => (v[i] ? `${e} ${v[i].media.toFixed(1)} (95%: ${v[i].p95.toFixed(1)})` : '')).filter(Boolean).join(' · ') + ` ms · ${v[1] ? v[1].n : 0} na tela, pulados ${visorPulados}, segurados ${visorSegurados}`);
   }
+  if (JANELA && !fps) return; // horas aberta sem vídeo: não enche o registro
   if (LTR) for (const { i, cadeia } of faixas) {
     const q = cadeia.resumo();
     console.log((FAIXAS > 1 ? `faixa ${i}: ` : '') + (q.quadros === 0 ? 'LTR: o vídeo chega sem número de quadro (ligue a opção "ltr" no app).'
@@ -387,7 +424,7 @@ async function terminar() {
   console.log('\nRESUMO ' + JSON.stringify(final));
   if (!usarVisor) console.log('Decodificar + tela: atraso total pelo relógio menos "até o PC".');
   visor?.fechar();
-  estacao?.fechar();
+  estacao?.fechar(); await estacao?.janela?.fechar();
   if (PASTA) {
     fs.mkdirSync(PASTA, { recursive: true });
     fs.writeFileSync(path.join(PASTA, 'etapas-por-quadro.csv'),
@@ -400,8 +437,8 @@ async function terminar() {
 process.on('SIGINT', terminar);
 
 // ------------------------------------------------------------------ início
-video.bind(PORTA);
-tele.bind(PORTA + 1);
+video.on('error', semPorta).bind(PORTA);
+tele.on('error', semPorta).bind(PORTA + 1);
 if (cenasAr) ar = new ArSimulado(PORTA, cenasAr, opcao('--ar-opcoes', ''), {
   aoVideo: chegouVideo, aoComecar: comecarCena, aoFechar: fecharCena,
   aoPronto: () => { iniciou = Date.now(); console.log('ar simulado: pronto. No app, no campo do IP: wfb:<IP deste PC>'); },
@@ -417,10 +454,11 @@ function semVisor(e) {
 estacao?.abrir().then((ok) => { if (!ok) console.log(estacao.tela().aviso.texto + '. Feche o comandos.mjs para usar os botões da tela.'); });
 if (!VISOR) { if (!SEM_VIDEO) abrirFFplay(); }
 else if (VISOR === 'navegador') visor = new Navegador(PORTA + 3, { hevc: HEVC, abrir: !SEM_VIDEO, legenda: () => ar?.legenda() ?? '',
-  tela: () => estacao?.tela() ?? null, aoComando: (c) => estacao?.comando(c) ?? false,
+  tela: () => estacao?.tela() ?? null, aoComando: (c) => estacao?.comando(c) ?? false, outras: (...a) => estacao?.janela?.atender(...a) ?? false,
   aoRecomecar: () => { if (LTR) { faixas[0].cadeia.esquecer(Number(agora()) / 1e6); mandarRetorno(faixas[0]); } },
   aoMedir: (dec, des) => { janelaVisor[0].push(dec); janelaVisor[1].push(des); } });
-else try { visor = new Visor(VISOR, [...(SEM_VIDEO ? ['--sem-janela'] : []), ...(SALVAR_VISOR ? ['--md5'] : []),
+if (VISOR === 'navegador') visor.servidor.on('error', semPorta);
+else if (VISOR) try { visor = new Visor(VISOR, [...(SEM_VIDEO ? ['--sem-janela'] : []), ...(SALVAR_VISOR ? ['--md5'] : []),
   ...opcao('--visor-opcoes', '').split(' ').filter(Boolean)], { hevc: HEVC, aoMostrar, aoSair: terminar, aoFalhar: semVisor });
 } catch (e) { semVisor(e); }
 function abrirFFplay() { for (let i = 0, topo = 40; i < FAIXAS; i++) {

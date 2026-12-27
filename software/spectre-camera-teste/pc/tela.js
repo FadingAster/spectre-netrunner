@@ -4,7 +4,9 @@
 //
 // Duas vistas: VOANDO (vídeo inteiro, mostradores nos cantos, teclas só quando o mouse mexe) e PAINEL (vídeo menor,
 // tudo à vista; classe "aberta"). Com o ELRS a tela troca sozinha: armou, vídeo inteiro; desarmou, painel.
-// Teclas: G V F K B C A + - J (ajustes) Tab (troca a vista) Esc. Tela cheia: F11.
+// Teclas: G V M (marca o momento) O (copiloto por voz: cala ou volta a ouvir) F K B C A + - D (Diário de voo, no chão) J (ajustes) Tab (troca a vista) Esc. Tela cheia: F11.
+
+import { montarAbas } from '/abas.js';
 
 const AJUSTES = [
   ['foco', 'Foco', [['auto', 'Auto'], ['3', '3 m'], ['5', '5 m'], ['10', '10 m'], ['longe', 'Longe']]],
@@ -41,14 +43,33 @@ ui.innerHTML = `
 <div class="voando"><div class="vidro alto status">${linha('sinal', 'Vídeo')}${linha('celular', 'Celular')}${linha('espaco', 'Espaço')}${linha('perdidos', 'Perdidos')}<div class="do-drone">${linha('gps', 'Satélites')}</div></div>
   <div class="vidro esq do-drone">${radar(96)}${anel(96, 'drone', 'Bateria')}${anel(96, 'controle', 'Controle')}</div><div class="vidro dir do-drone">${caixa('altura', 'Altura')}${caixa('distancia', 'Distância')}${caixa('velocidade', 'Velocidade')}${caixa('modo', 'Modo')}${caixa('tempo', 'Voando há')}</div>
   <div class="so-teclas">${quadro(16, 592, 1248, 112)}</div></div>
-<div class="rec"><i></i><span data-tempo></span><small></small></div><div class="simulado"><span>Drone </span>simulado</div>
-<div class="teclas">${tecla('Gravar', 'G', 'data-acao="gravar"', 'cheia larga')}${tecla('Foco', 'F', 'data-seguinte="foco"')}${tecla('Cor', 'C', 'data-seguinte="cor"')}${tecla('Qualidade', 'K', 'data-seguinte="quali"')}${tecla('Pilotar', '', 'data-ajustes')}${tecla('Falar', 'V', 'data-acao="falar"')}${tecla('Ajustes', 'J', 'data-ajustes')}${tecla('', 'Tab', 'data-vista')}
+<div class="rec"><i></i><span data-tempo></span><small></small><b data-marcas hidden></b></div><button class="copiloto" data-acao="copiloto" hidden><span></span><kbd>O</kbd></button><div class="simulado"><span>Drone </span>simulado</div>
+<div class="teclas">${tecla('Gravar', 'G', 'data-acao="gravar"', 'cheia larga')}${tecla('Marcar', 'M', 'data-acao="marcar" hidden')}${tecla('Foco', 'F', 'data-seguinte="foco"')}${tecla('Cor', 'C', 'data-seguinte="cor"')}${tecla('Qualidade', 'K', 'data-seguinte="quali"')}${tecla('Pilotar', '', 'data-ajustes')}${tecla('Falar', 'V', 'data-acao="falar"')}${tecla('Ajustes', 'J', 'data-ajustes')}${tecla('', 'Tab', 'data-vista')}${tecla('Diário', 'D', 'data-acao="diario" hidden')}
   <div class="placa">NETRUNNER<i class="listras"></i></div><div class="volume" data-ajuste="vol"><svg class="anel" width="86" height="86" viewBox="0 0 100 100" aria-hidden="true"><circle class="trilho" cx="50" cy="50" r="44"/><circle class="arco" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 50 50)"/></svg><button data-volume="-10" aria-label="Baixar o volume">−</button><p><b data-vol></b>Volume</p><button data-volume="10" aria-label="Aumentar o volume">+</button></div></div>
 <div class="ajustes"><h2><span></span><i class="listras"></i></h2><div class="conferir">${[['drone', 'Bateria'], ['controle', 'Controle'], ['gps', 'GPS'], ['sinal', 'Vídeo'], ['celular', 'Celular'], ['espaco', 'Espaço']].map(confere).join('')}</div>
   <h3>Filmagem (não muda esta imagem)<span data-nota></span></h3>${AJUSTES.map(ajuste).join('')}<div class="piloto"><h3>Imagem de pilotar</h3>${PILOTO.map(ajuste).join('')}<div class="pes"><button data-acao="video"></button><button data-acao="reiniciar"></button></div></div></div>
 <div class="aviso" role="alert" hidden></div>`;
 
-let some, atual = null;
+let some, atual = null, abas = null;
+const ABAS = 36; // px, a altura da faixa (abas.css)
+
+/** A janela única (janela.mjs): a faixa do alto, com as outras partes, o endereço para o celular e o que se liga daqui. */
+function mostrarAbas(j) {
+  if (!j) return;
+  if (!abas) {
+    document.title = 'Spectre'; abas = montarAbas('/'); abas.querySelector('div').innerHTML = '<span class="endereco"></span><button data-ouvir>Copiloto</button><button data-simular>Drone simulado</button>';
+    abas.addEventListener('click', (ev) => {
+      const b = ev.target.closest('button, a[href^="/diario"]'); if (!b) return; if (b.tagName === 'A') { ev.preventDefault(); irAoDiario(); return; }
+      if (ev.detail > 0) b.blur(); mandar({ acao: 'ouvir' in b.dataset ? 'ouvir' : 'simular', ligar: b.getAttribute('aria-pressed') !== 'true' });
+    });
+    if (!atual.voo?.armado) abrir(true); // no chão, começa no painel, com tudo à vista
+  }
+  const [ouvir, simular] = abas.querySelectorAll('button'), diario = abas.querySelector('a[href^="/diario"]'), onde = abas.querySelector('.endereco');
+  ouvir.hidden = j.copiloto === null; ouvir.setAttribute('aria-pressed', !!j.copiloto); simular.setAttribute('aria-pressed', j.simulado); diario.setAttribute('aria-disabled', !j.livre); diario.title = j.livre ? '' : 'Só com os motores desligados';
+  const texto = atual.contato || !j.enderecos.length ? '' : j.enderecos.join(' ou '); if (onde.dataset.texto !== texto) { onde.dataset.texto = texto; onde.innerHTML = texto ? 'No celular, digite <b></b>' : ''; if (texto) onde.querySelector('b').textContent = texto; }
+}
+/** Na janela única, o Diário toma o lugar desta página; o receptor continua guardando tudo. Senão, abre outra janela. */
+function irAoDiario() { if (!atual?.janela) mandar({ acao: 'diario' }); else if (atual.janela.livre) location.href = '/diario/' + (atual.janela.simulado ? '?simulados=1' : ''); }
 const estaAberta = () => corpo.classList.contains('aberta'), comAjustes = () => ui.classList.contains('com-ajustes');
 
 /** Parar o vídeo ou reiniciar o app pode cegar quem pilota: só no segundo clique, e um clique duplo sem querer não conta. */
@@ -65,7 +86,7 @@ const relogio = (s) => { const d = (n) => String(n).padStart(2, '0'); return (s 
 
 /** O desenho é 1280 x 720 e acompanha a janela. No painel, o vídeo fica à direita, menor. */
 function caber() {
-  const z = Math.min(innerWidth / 1280, innerHeight / 720), x = (innerWidth - 1280 * z) / 2, y = (innerHeight - 720 * z) / 2, s = quadroVideo.style;
+  const topo = abas && estaAberta() && !ui.hidden ? ABAS : 0, alto = innerHeight - topo, z = Math.min(innerWidth / 1280, alto / 720), x = (innerWidth - 1280 * z) / 2, y = topo + (alto - 720 * z) / 2, s = quadroVideo.style;
   ui.style.transform = `translate(${x}px, ${y}px) scale(${z})`;
   if (estaAberta() && !ui.hidden) { s.inset = 'auto'; s.left = x + 288 * z + 'px'; s.top = y + 16 * z + 'px'; s.width = 976 * z + 'px'; s.height = 549 * z + 'px'; } else s.cssText = '';
 }
@@ -112,12 +133,13 @@ export function mostrarTela(m) {
   ui.hidden = !m; atual = m;
   if (era !== ui.hidden) caber();
   if (!m) return;
+  mostrarAbas(m.janela);
   trocarSozinha(m.voo);
   ui.classList.toggle('com-drone', !!m.voo); ui.classList.toggle('de-mentira', !!m.voo?.simulado);
   mostrarVoo(m.voo);
 
   const tempo = !m.contato ? '--:--' : m.gravando ? relogio(m.seg) : m.pedindo === 'gravar' ? 'Abrindo…' : 'Sem gravar';
-  um('.rec').classList.toggle('grava', m.gravando); por(um('.rec [data-tempo]'), tempo); por(um('.rec small'), m.gravando ? m.video : '');
+  um('.rec').classList.toggle('grava', m.gravando); por(um('.rec [data-tempo]'), tempo); por(um('.rec small'), m.gravando ? m.video : ''); por(um('.rec [data-marcas]'), String(m.marcas ?? 0)); um('.rec [data-marcas]').hidden = !m.marcas;
 
   const s = { ...m.status, celula: { ...NADA, texto: /^[\d,]+ V/.exec(m.status.drone?.nota ?? '')?.[0] ?? '—' } };
   for (const e of todos('[data-status]')) {
@@ -141,17 +163,21 @@ export function mostrarTela(m) {
   }
   por(um('[data-nota]'), m.lente === 'inf' ? 'lente no infinito' : m.lente ? 'lente em ' + metros(m.lente) : m.ajustes.foco && !AJUSTES[0][2].some(([v]) => v === m.ajustes.foco) ? 'foco em ' + metros(m.ajustes.foco) : '');
 
-  const [gravar, , , , pilotar, falar, ajustes, vista] = todos('.tecla'), rotulo = (e, a, b) => { por(e.querySelector('span'), a); por(e.querySelector('small'), b); };
+  const [gravar, marcar, , , , pilotar, falar, ajustes, vista, diario] = todos('.tecla'), rotulo = (e, a, b) => { por(e.querySelector('span'), a); por(e.querySelector('small'), b); };
   rotulo(gravar, m.pedindo === 'parar' ? 'Parando…' : m.pedindo === 'gravar' ? 'Abrindo…' : m.parar ? 'Parar' : 'Gravar', m.gravando ? tempo : '');
+  marcar.hidden = m.marcas === null; rotulo(marcar, 'Marcar', m.marcas ? (m.marcas === 1 ? '1 marca' : m.marcas + ' marcas') : 'momento');
   rotulo(pilotar, 'Pilotar', !m.contato ? '—' : !m.piloto.ligado ? 'parado' : m.piloto.trocando ? 'trocando' : m.ajustes.fps ? m.ajustes.fps + ' q/s' : '—');
   rotulo(falar, 'Falar', { falando: 'no ar', abrindo: 'abrindo', falha: 'falhou' }[m.voz] ?? 'mudo'); falar.classList.toggle('cheia', m.voz === 'falando');
   rotulo(ajustes, 'Ajustes', comAjustes() ? 'fechar' : 'abrir'); ajustes.classList.toggle('cheia', comAjustes());
   rotulo(vista, estaAberta() ? 'Vídeo' : 'Painel', estaAberta() ? 'inteiro' : 'abrir');
+  const d = m.janela ?? m.diario; diario.hidden = !d; diario.disabled = !d?.livre; rotulo(diario, 'Diário', d?.livre ? 'abrir' : 'após o voo');
   por(um('[data-vol]'), m.ajustes.vol === null ? '—' : `${m.mudando.vol ?? m.ajustes.vol}%`); um('.volume .arco').setAttribute('stroke-dasharray', `${m.mudando.vol ?? m.ajustes.vol ?? 0} 100`);
 
   por(um('.ajustes h2 span'), m.pronto.texto); um('.ajustes h2').classList.toggle('falta', !m.pronto.ok);
   for (const e of todos('[data-confere]')) { const id = e.dataset.confere, x = s[id] ?? NADA; e.classList.toggle('falta', m.pronto.faltam.includes(id)); por(e.querySelector('b'), id === 'gps' && x.texto !== '—' ? x.texto + ' satélites' : id === 'sinal' && x.nota ? `${x.texto}, ${x.nota}` : x.texto); }
   for (const b of todos('.piloto [data-acao]')) { b.disabled = m.naoAceita.includes('piloto') || !m.contato; por(b, confirmando === b.dataset.acao ? 'Confirma?' : b.dataset.acao === 'reiniciar' ? 'Reiniciar app' : m.piloto.ligado ? 'Parar vídeo' : 'Ligar vídeo'); }
+
+  const p = um('.copiloto'); p.hidden = !m.copiloto; if (m.copiloto) { por(p.querySelector('span'), m.copiloto.texto); p.classList.toggle('ruim', m.copiloto.ruim); }
 
   const a = um('.aviso');
   a.hidden = !m.aviso; a.classList.toggle('grave', !!m.aviso?.grave); if (m.aviso) por(a, m.aviso.texto);
@@ -168,6 +194,7 @@ ui.addEventListener('click', (ev) => {
   const d = b.dataset, campo = b.closest('[data-ajuste]')?.dataset.ajuste;
   if (d.acao === 'video') { if (!atual?.piloto.ligado) mandar({ acao: 'video', ligar: true }); else if (confirmar('video')) mandar({ acao: 'video', ligar: false }); }
   else if (d.acao === 'reiniciar') { if (confirmar('reiniciar')) mandar({ acao: 'reiniciar' }); }
+  else if (d.acao === 'diario') irAoDiario();
   else if (d.acao) mandar({ acao: d.acao });
   else if ('vista' in d) abrir();
   else if ('ajustes' in d) ajustar();
@@ -175,13 +202,13 @@ ui.addEventListener('click', (ev) => {
   else if (d.volume) mandar({ acao: 'volume', d: Number(d.volume) });
   else if (d.valor && !atual?.naoAceita.includes(campo)) mandar({ acao: 'ajuste', campo, valor: d.valor });
 });
-const TECLAS = { g: { acao: 'gravar' }, v: { acao: 'falar' }, f: { acao: 'seguinte', campo: 'foco' }, k: { acao: 'seguinte', campo: 'quali' }, b: { acao: 'seguinte', campo: 'borrao' }, c: { acao: 'ajuste', campo: 'cor', valor: 'travada' }, a: { acao: 'ajuste', campo: 'cor', valor: 'auto' }, '+': { acao: 'volume', d: 10 }, '=': { acao: 'volume', d: 10 }, '-': { acao: 'volume', d: -10 } };
+const TECLAS = { g: { acao: 'gravar' }, v: { acao: 'falar' }, d: { acao: 'diario' }, m: { acao: 'marcar' }, o: { acao: 'copiloto' }, f: { acao: 'seguinte', campo: 'foco' }, k: { acao: 'seguinte', campo: 'quali' }, b: { acao: 'seguinte', campo: 'borrao' }, c: { acao: 'ajuste', campo: 'cor', valor: 'travada' }, a: { acao: 'ajuste', campo: 'cor', valor: 'auto' }, '+': { acao: 'volume', d: 10 }, '=': { acao: 'volume', d: 10 }, '-': { acao: 'volume', d: -10 } };
 addEventListener('keydown', (ev) => {
   if (!atual || ev.ctrlKey || ev.altKey || ev.metaKey) return; // atalhos do navegador não são comandos
   const k = ev.key.toLowerCase(), c = Object.hasOwn(TECLAS, k) ? TECLAS[k] : null;
   if (k === 'tab') { ev.preventDefault(); if (!ev.repeat) abrir(); } else if (k === 'j') { if (!ev.repeat) ajustar(); } else if (k === 'escape') { if (comAjustes()) ajustar(false); else if (estaAberta()) abrir(false); ui.classList.remove('faixa'); } else if (c && (!ev.repeat || c.acao === 'volume') && !atual.naoAceita.includes(c.campo)) {
-    if (k !== 'g' && k !== 'v') mexeu(); // gravar e falar já aparecem no alto e no aviso
-    mandar(c);
+    if (k !== 'g' && k !== 'v' && k !== 'm' && k !== 'o') mexeu(); // gravar, falar, marcar e copiloto já aparecem no alto e no aviso
+    if (c.acao === 'diario') irAoDiario(); else mandar(c);
   }
 });
 let ultimoMouse = '';

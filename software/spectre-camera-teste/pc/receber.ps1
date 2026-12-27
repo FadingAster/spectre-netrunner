@@ -10,10 +10,12 @@
 #       .\receber.ps1 -Ltr -Ar "50m; 300m; 100m arvore; 100m parede 10m/s 20s"   (o vídeo passa pelo WFB-ng e por um
 #                                 ar simulado, sem a placa de rádio; no app, digite wfb:<IP> no lugar do IP. Ver ar.mjs)
 #       .\receber.ps1 -Elrs simulado   (mostra também a bateria, o sinal e o voo de um drone inventado)
+#       .\receber.ps1 -Copiloto  (ouve o microfone deste PC: "copiloto, marca"; ver software\spectre-copiloto)
 #       .\receber.ps1 -SoVideo   (sem os botões da estação, por exemplo com o comandos.mjs aberto ao lado)
 # Sem escolha, abre a tela da estação numa página do Edge: vídeo, gravação, ajustes, voz, números e avisos.
+# Com o drone ligado, cada voo fica guardado em local\voos, para o Diário de voo (tecla D, ou software\spectre-diario\diario.ps1).
 # Teclas: G grava/para, V fala/cala, F foco, C trava a cor, A cor automática, K qualidade, B borrão, + e - volume,
-# J ajustes, Tab troca entre vídeo inteiro e painel, F11 tela cheia. Moldura vermelha: a imagem parou há mais de 0,25 s. Com faixas, usa o ffplay.
+# O cala ou liga o copiloto, J ajustes, Tab troca entre vídeo inteiro e painel, F11 tela cheia. Moldura vermelha: a imagem parou há mais de 0,25 s. Com faixas, usa o ffplay.
 # Mostra o vídeo e divide o atraso por etapa (exposição, leitura, processamento, compressor, saída, Wi-Fi).
 # Sem -Ltr, só recebe e responde ao acerto de relógio. Com -Ltr, diz ao celular quais quadros chegaram bons. O IP mostrado fica só na sua tela: não copie para o repositório.
 param(
@@ -27,6 +29,7 @@ param(
     [switch]$Visor,
     [switch]$SoVideo,
     [string]$Microfone,
+    [switch]$Copiloto,
     [ValidateSet('simulado')][string]$Elrs,
     [int]$Porta = 5600,
     [string]$FFplay = 'C:\Tools\ffmpeg-master-latest-win64-gpl\bin\ffplay.exe'
@@ -53,7 +56,7 @@ if ($Relogio) { Start-Process (Join-Path $PSScriptRoot "relogio.html") }
 $pasta = Join-Path $PSScriptRoot ("..\..\..\local\logs\wifi-pc-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
 $extra = @()
 if ($usarVisor) { $extra += @("--visor", $(if ($Visor) { $exeVisor } else { "navegador" })) }
-if ($usarVisor -and -not $Visor -and -not $SoVideo) { $extra += "--comandos"; if ($Microfone) { $extra += @("--microfone", $Microfone) }; if ($Elrs) { $extra += @("--elrs", $Elrs) } }
+if ($usarVisor -and -not $Visor -and -not $SoVideo) { $extra += "--comandos"; if ($Microfone) { $extra += @("--microfone", $Microfone) }; if ($Copiloto) { $extra += "--copiloto" }; if ($Elrs) { $extra += @("--elrs", $Elrs) }; $extra += @("--voos", (Join-Path $PSScriptRoot "..\..\..\local\voos")) }
 if ($Hevc) { $extra += "--hevc" }
 if ($Ltr) { $extra += "--ltr" }
 if ($Faixas -gt 1) { $extra += @("--faixas", $Faixas) }

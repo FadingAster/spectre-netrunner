@@ -44,3 +44,8 @@ test('porta dos comandos ocupada: a tela segue só com o vídeo e recusa comando
   assert.equal(await a.abrir(), true); assert.equal(await b.abrir(), false);
   assert.match(b.tela().aviso.texto, /^Só vídeo: outra estação/); assert.equal(b.comando({ acao: 'gravar' }), false);
 });
+
+test('copiloto: aparece na tela, a página cala e liga, e fecha junto com a estação', () => {
+  const est = new Estacao({}), feito = []; assert.equal(est.tela().copiloto, null); assert.equal(est.comando({ acao: 'copiloto' }), false);
+  est.copiloto = { estado: () => ({ texto: 'Copiloto ouvindo' }), alternar: () => feito.push('alternar'), fechar: () => feito.push('fechar') }; assert.equal(est.tela().copiloto.texto, 'Copiloto ouvindo'); assert.equal(est.comando({ acao: 'copiloto' }), true); est.fechar(); assert.deepEqual(feito, ['alternar', 'fechar']);
+});

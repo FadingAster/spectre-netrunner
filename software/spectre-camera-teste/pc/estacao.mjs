@@ -2,15 +2,45 @@
 import { Avisos, Sinal } from './avisos.mjs';
 import { Canal, LISTAS } from './canal.mjs';
 
+const SEM_NOTICIA = 30_000; // ms sem sinal com os motores ligados até destravar o Diário
 const tem = (campo) => Object.hasOwn(LISTAS, campo ?? '');
 
 export class Estacao {
-  #avisos = new Avisos(); #semCanal = 'os comandos ainda não abriram';
+  #avisos = new Avisos(); #semCanal = 'os comandos ainda não abriram'; #tMarca = 0; #parado = 0; #tContato = -Infinity;
   sinal = new Sinal();
   /** Média do início da exposição até o quadro ser desenhado (ms), ou null. */
   atraso = null;
-  /** voo: o que chega do drone pelo ELRS (voo.mjs), ou null. */
-  constructor({ voo = null, ...canal }) { this.canal = new Canal(canal); this.voo = voo; }
+  /** Copiloto por voz (spectre-copiloto), ou null. Quem o cria é o receber.mjs, porque ele também usa esta estação. */
+  copiloto = null;
+  /** A janela única (janela.mjs), com o Diário e os botões de ligar, ou null se a tela foi aberta sozinha. */
+  janela = null;
+  /**
+   * voo: o que chega do drone pelo ELRS (voo.mjs), ou null. diario: guarda cada voo (spectre-diario), ou null.
+   * abrirDiario(): abre a página dele, em outro programa. marcas: guarda os momentos marcados (spectre-diario), ou null.
+   * relogio(): a hora agora no relógio da câmera do celular (ms), ou null se ainda não se sabe.
+   */
+  constructor({ voo = null, diario = null, abrirDiario = null, marcas = null, relogio = () => null, ...canal }) { this.canal = new Canal(canal); this.voo = voo; this.diario = diario; this.abrirDiario = abrirDiario; this.marcas = marcas; this.relogio = relogio; }
+
+  /** Motores ligados, até onde se sabe. Se o sinal sumiu há mais tempo, ele pode ter caído: a última posição está no Diário. */
+  noAr(agora = Date.now()) {
+    const v = this.voo?.medir(agora); if (!v?.armado) return false; if (v.contato) this.#tContato = agora;
+    return agora - this.#tContato < SEM_NOTICIA;
+  }
+
+  /** Algumas vezes por segundo: o diário guarda o instante. Um erro dele não pode derrubar o vídeo. */
+  guardar(agora = Date.now()) {
+    if (!this.diario || !this.voo) return;
+    const e = this.canal.estado; try { this.diario.passo(this.voo.ponto(agora), agora, e && this.canal.vivo(agora) ? { gravando: e.gravar === '1' && !e.falha } : null, this.relogio()); } catch (x) { this.diario.erro = x.message; }
+  }
+
+  /** O que o celular disse por último. Sem contato ele continua gravando, então ainda vale. */
+  #filmando() { const e = this.canal.estado; return !!e && e.gravar === '1' && !e.falha; }
+
+  /** Marca o momento para achar depois, no vídeo e no Diário. Aperto repetido em menos de 1 s é o mesmo. */
+  marcar(agora = Date.now()) {
+    if (!this.marcas) return false; if (agora - this.#tMarca < 1000) return true;
+    this.#tMarca = agora; const cel = this.relogio(); this.marcas.marcar({ t: agora, cel: cel === null ? null : Math.round(cel), filmando: this.#filmando() }); return true;
+  }
 
   /** Falso se a porta dos comandos não abriu: aí a tela mostra só o vídeo. */
   async abrir() {
@@ -18,8 +48,16 @@ export class Estacao {
     return !this.#semCanal;
   }
 
-  tela(agora = Date.now()) {
-    const c = this.canal, video = { sinal: this.sinal.medir(agora), atraso: this.atraso, voo: this.voo?.medir(agora) };
+  /** Quantas marcas há na gravação de agora. */
+  #contar(agora) {
+    if (!this.marcas) return null; if (!this.#filmando()) this.#parado = agora;
+    return { quantas: this.marcas.lista.filter((m) => m.filmando && m.t > this.#parado).length, ultima: this.marcas.lista.at(-1) ?? null, erro: this.marcas.erro };
+  }
+
+  tela(agora = Date.now()) { return { ...this.#montar(agora), copiloto: this.copiloto?.estado(agora) ?? null, janela: this.janela?.estado(agora) ?? null }; }
+
+  #montar(agora) {
+    const c = this.canal, video = { sinal: this.sinal.medir(agora), atraso: this.atraso, voo: this.voo?.medir(agora), noAr: this.noAr(agora), diario: this.diario && { pronto: this.diario.pronto, erro: this.diario.erro }, marcas: this.#contar(agora) };
     if (this.#semCanal) return this.#avisos.montar({ semCanal: this.#semCanal, ...video }, agora);
     return this.#avisos.montar({ estado: c.estado, tEstado: c.tEstado, pendente: c.pendente, desejado: c.desejado, erro: c.erro, querendo: c.querendo(), pedido: c.ajustador.pedido, recusado: c.ajustador.erro,
       falando: c.voz.falando, erroVoz: c.erroVoz, tFala: c.tFala, tReinicio: c.tReinicio, ...video }, agora);
@@ -27,6 +65,11 @@ export class Estacao {
 
   /** Comando vindo da página. Falso se não for um dos conhecidos: nada do que ela manda vai direto para o celular. */
   comando(c) {
+    if (c?.acao === 'marcar') return this.marcar();
+    if (c?.acao === 'copiloto') { if (!this.copiloto) return false; this.copiloto.alternar(); return true; }
+    if (c?.acao === 'simular' || c?.acao === 'ouvir') return !!this.janela && typeof c.ligar === 'boolean' && this.janela[c.acao](c.ligar);
+    // Funciona mesmo sem o celular. Com o drone armado, não: abriria uma janela na frente do vídeo.
+    if (c?.acao === 'diario') { if (!this.abrirDiario || this.noAr()) return false; this.abrirDiario(); return true; }
     if (this.#semCanal || !c || typeof c !== 'object') return false;
     switch (c.acao) {
       case 'gravar': this.canal.alternar(); return true;
@@ -40,5 +83,5 @@ export class Estacao {
     }
   }
 
-  fechar() { this.canal.fechar(); }
+  fechar() { this.copiloto?.fechar(); try { this.diario?.fechar(); } catch { /* o que já foi guardado continua lá */ } this.canal.fechar(); }
 }

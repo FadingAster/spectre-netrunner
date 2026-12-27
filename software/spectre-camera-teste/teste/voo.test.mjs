@@ -37,7 +37,25 @@ test('distância conta de onde armou; quem abriu a tela com o drone no ar não r
   assert.equal(Math.round(d.em(T + 300, { lat: -10, lon: -20 + 100 / (111_195 * Math.cos(Math.PI / 18)) }).distancia), 100);
   assert.equal(drone().em(T, { modo: 'ACRO' }).distancia, null, 'já estava no ar');
   const cego = drone(); cego.em(T, { sats: 0, lat: 0, lon: 0 }); cego.em(T + 100, { modo: 'ACRO' }); assert.equal(cego.em(T + 200, { sats: 12, lat: -10, lon: -20 }).distancia, null, 'armou sem GPS');
-  assert.equal(cego.em(T + 300, { sats: 0, lat: 0, lon: 0 }).altura !== null, true);
+  assert.equal(cego.em(T + 300).altura, null, 'sem a altura do chão, a do GPS pode ser a do mar'); assert.equal(cego.em(T + 400, { sats: 0, lat: 0, lon: 0, baro: 12 }).altura, 12, 'o barômetro não precisa de GPS');
+});
+
+test('altura é a do chão de onde armou, mesmo que o drone mande a do mar', () => {
+  const d = drone(); assert.equal(d.em(T, { alt: 758 }).altura, 0, 'parado'); d.em(T + 1000, { alt: 760 }); d.em(T + 1100, { modo: 'ANGL' });
+  assert.equal(d.em(T + 2000, { alt: 785 }).altura, 25); assert.equal(d.em(T + 3000, { alt: 751 }).altura, -9, 'desceu o morro'); assert.equal(d.em(T + 4000, { sats: 2 }).altura, null, 'poucos satélites');
+  assert.equal(drone().em(T, { alt: 785, modo: 'ANGL' }).altura, null, 'tela aberta com o drone no ar: não se sabe a do chão');
+});
+
+test('com barômetro, a altura vem dele; se ele parar de mandar, volta a do GPS', () => {
+  const d = drone(); d.em(T, { alt: 760, baro: 0.4 }); d.em(T + 100, { modo: 'ACRO' }); assert.equal(d.em(T + 1000, { alt: 779, baro: 25.6 }).altura, 25);
+  d.em(T + 1100, { baro: undefined }); assert.equal(d.em(T + 6200, { alt: 790 }).altura, 30);
+  assert.equal(drone().em(T, { alt: 785, baro: 25.4, modo: 'ACRO' }).altura, 25, 'tela aberta no ar: ele conta de onde o drone foi ligado');
+});
+
+test('Betaflight novo: ligar na bancada não vira voo, e perder o controle não muda se os motores estão ligados', () => {
+  const d = drone(); assert.equal(d.em(T, { modo: 'ACRO!' }).armado, false); assert.equal(d.v.medir(T).voando, null); assert.equal(d.em(T + 500, { modo: '!FS!' }).armado, false, 'controle desligado na bancada');
+  d.em(T + 1000, { modo: 'ACRO?' }); assert.equal(d.em(T + 2000, { modo: 'ACRO' }).armado, true); const m = d.em(T + 3000, { modo: '!FS!' }); assert.equal(m.armado, true); assert.equal(m.modo, '!FS!'); assert.equal(d.em(T + 4000, { modo: 'ACRO!' }).armado, false);
+  const s = drone(); s.em(T, { modo: '!FS!' }); assert.equal(s.v.ponto(T).modo, null, 'o diário espera saber se estão ligados'); assert.equal(s.v.medir(T).modo, '!FS!');
 });
 
 test('radar: para que lado da partida está e para onde anda; parado, a proa do GPS não vale', () => {
@@ -55,8 +73,9 @@ test('tempo de voo: conta do armar ao desarmar, mesmo sem sinal, e para', () => 
 
 test('voo simulado: decola, volta, passa pelos sustos, e diz que é simulado', () => {
   const v = new Voo({ simulado: true }), s = new Simulado(), viu = { niveis: new Set(), modos: new Set(), longe: 0, semSinal: 0 };
-  for (let t = 0; t < Simulado.VOLTA; t += 100) { for (const p of s.em(t)) v.bytes(p, T + t); const m = v.medir(T + t); viu.niveis.add(m.bateria); viu.modos.add(m.modo); viu.longe = Math.max(viu.longe, m.distancia ?? 0); if (m.armado && !m.contato && t > 5000) viu.semSinal++; }
-  assert.deepEqual([...viu.niveis].sort(), ['', 'pior', 'ruim']); for (const x of ['WAIT', 'ACRO', '!FS!', 'STAB']) assert.ok(viu.modos.has(x), x);
+  for (let t = 0; t < Simulado.VOLTA; t += 100) { for (const p of s.em(t)) v.bytes(p, T + t); const m = v.medir(T + t); viu.niveis.add(m.bateria); viu.modos.add(m.modo); viu.longe = Math.max(viu.longe, m.distancia ?? 0); viu.alto = Math.max(viu.alto ?? 0, m.altura ?? 0); if (m.armado && !m.contato && t > 5000) viu.semSinal++; }
+  assert.deepEqual([...viu.niveis].sort(), ['', 'pior', 'ruim']); for (const x of ['ACRO', '!FS!', 'ANGL']) assert.ok(viu.modos.has(x), x);
   assert.ok(viu.longe > 120 && viu.longe < 400, String(viu.longe)); assert.ok(viu.semSinal > 5 && viu.semSinal < 40, String(viu.semSinal));
+  assert.equal(viu.alto, 25, 'do chão, não do mar');
   const fim = v.medir(T + Simulado.VOLTA); assert.equal(fim.armado, false); assert.equal(fim.simulado, true); assert.ok(v.medir(T + Simulado.VOLTA).voando > 60);
 });

@@ -448,14 +448,16 @@ class Transmissor {
 
         @Override public void onOutputBufferAvailable(MediaCodec c, int i, MediaCodec.BufferInfo info) {
             long comprimido = agora();
-            ByteBuffer bb = c.getOutputBuffer(i);
             byte[] dados = null;
-            if (bb != null && info.size > 0) {
-                dados = new byte[info.size];
-                bb.position(info.offset);
-                bb.get(dados, 0, info.size);
-            }
-            c.releaseOutputBuffer(i, false);
+            try {
+                ByteBuffer bb = c.getOutputBuffer(i);
+                if (bb != null && info.size > 0) {
+                    dados = new byte[info.size];
+                    bb.position(info.offset);
+                    bb.get(dados, 0, info.size);
+                }
+                c.releaseOutputBuffer(i, false);
+            } catch (IllegalStateException e) { return; } // parar() fechou o compressor com este quadro na fila; sem isto, o app caía
             if (dados == null) return;
             boolean config = (info.flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0;
             int pacotes = 0;
@@ -560,7 +562,8 @@ class Transmissor {
         }
         for (Faixa x : faixas) if (x.ltr != null) t += "\n   " + (faixas.length > 1 ? "faixa " + x.i + ": " : "") + x.ltr.texto();
         log.L(t);
-        if (relogioStats != null) relogioStats.postDelayed(this::relatar, 1000);
+        Handler relogio = relogioStats; // parar() pode zerar o campo no meio
+        if (relogio != null) relogio.postDelayed(this::relatar, 1000);
     }
 
     // ---------------------------------------------------------------- câmera
@@ -609,9 +612,12 @@ class Transmissor {
             try { if (x.codec != null) { x.codec.stop(); x.codec.release(); } } catch (Exception ignored) { }
             if (x.entrada != null) x.entrada.release();
         }
+        if (encThread != null) { // o último quadro ainda pode estar sendo enviado: espera antes de fechar o que ele usa
+            encThread.quitSafely();
+            try { encThread.join(500); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        }
         if (sock != null) sock.close();
         try { if (csv != null) csv.close(); } catch (IOException ignored) { }
-        if (encThread != null) encThread.quitSafely();
         sessao = null; dev = null; faixas = new Faixa[0]; cortador = null; sock = null; csv = null; encThread = null;
         log.L("Transmissão parada.");
     }

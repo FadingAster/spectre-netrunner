@@ -32,14 +32,14 @@ if ($Acao -in 'parear','conectar') {
   & $Adb shell pm grant spectre.camerateste android.permission.CAMERA
   & $Adb shell pm grant spectre.camerateste android.permission.RECORD_AUDIO
   & $Adb shell am start -n spectre.camerateste/.MainActivity
-  'App aberto no celular: toque em "Rodar todos os testes" e deixe o celular parado ~2 min.'
+  'App aberto no celular: na aba Testes, toque em "Rodar todos os testes" e deixe o celular parado ~2 min.'
 } elseif ($Acao -eq 'logcat') {
   $dest = Join-Path $raiz ('local\logs\logcat-' + (Get-Date -Format 'yyyy-MM-dd-HHmm'))
   New-Item -ItemType Directory -Force $dest | Out-Null
   $bruto = Join-Path $dest 'logcat-bruto.txt'
   $filtro = 'Session_parameters|session_parameters is NULL|AE_TARGET_FPS_RANGE|minFps|m_usecaseMaxFPS|Selected: modeIndex|HALOutputBufferCombined|HFR entry|HFR Feature2|operation mode|numBatchedFrames|batch size|LowLatencyMode|VBV Delay|Blur|Content adaptive|bitrate savings|CVP Metadata|output\.delay|B-frame|HierB|SingleNonRefB|SliceSize'
   & $Adb logcat -c
-  "Gravando o log em $bruto. Use o app agora (Wi-Fi: começar) e pare com Ctrl+C."
+  "Gravando o log em $bruto. Use o app agora (Começar o vídeo) e pare com Ctrl+C."
   try {
     & $Adb logcat -v threadtime | Tee-Object -FilePath $bruto | Select-String -Pattern $filtro
   } finally {

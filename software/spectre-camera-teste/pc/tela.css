@@ -16,6 +16,9 @@ body.aberta #quadro { background: #000; }
 #espera { position: absolute; inset: 48% 0 auto; text-align: center; }
 #legenda { position: absolute; left: 2.7%; top: 13%; }
 
+/* a faixa da janela única: só no painel, porque o vídeo inteiro é de quem está voando */
+#abas { position: fixed; inset: 0 0 auto; z-index: 1; } body:not(.aberta) #abas { display: none; }
+
 /* a tela por cima */
 #ui { position: fixed; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; color: var(--osso); font: 400 14px/1.25 Bahnschrift, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; user-select: none; }
 #ui[hidden], #ui [hidden] { display: none; }
@@ -33,7 +36,13 @@ body.aberta #quadro { background: #000; }
 .rec i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--osso), 0 0 3px #000; }
 .rec.grava i { background: var(--grave); box-shadow: 0 0 3px #000; }
 .rec small { font-size: 14px; }
+.rec [data-marcas]:not([hidden]) { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600; } .rec [data-marcas]::before { content: ''; width: 8px; height: 8px; background: var(--ambar); transform: rotate(45deg); }
 .aberta .rec { left: 312px; top: 36px; }
+#ui .copiloto { position: absolute; left: 262px; top: 28px; height: 25px; max-width: 462px; display: flex; align-items: center; gap: 8px; font-size: 16px; text-shadow: 0 0 2px #000, 0 0 3px #000, 0 1px 4px #000; }
+#ui .copiloto[hidden] { display: none; }
+.copiloto span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .copiloto kbd { font: 400 11px Bahnschrift, "Segoe UI", sans-serif; color: #a8a292; border: 1px solid #6b6656; padding: 0 4px; } /* sem a caixa, o O ao lado de um número parece zero */
+#ui .copiloto.ruim { background: var(--ambar); color: var(--tinta); padding: 0 8px; text-shadow: none; } .copiloto.ruim kbd { color: #3a2700; }
+#ui.aberta .copiloto { left: 560px; top: 36px; max-width: 680px; }
 .simulado { position: absolute; left: 34px; top: 60px; padding: 1px 8px; background: var(--ambar); color: var(--tinta); font-size: 13px; pointer-events: none; }
 .aberta .simulado { left: 180px; top: 29px; } .aberta .simulado span { display: none; }
 #ui:not(.de-mentira) .simulado { display: none; }
@@ -95,6 +104,7 @@ body.aberta #quadro { background: #000; }
 #ui .tecla:hover { background: #26271f; } #ui .tecla:active { background: #33342a; }
 .tecla > * { display: block; } .tecla small { font-size: 13px; color: var(--ambar); min-height: 1.25em; }
 .tecla kbd { position: absolute; right: 7px; top: 4px; font: 400 11px Bahnschrift, "Segoe UI", sans-serif; color: #a8a292; }
+#ui .tecla:disabled { color: #7d7768; cursor: default; background: #1a1b17; }
 #ui .tecla.larga { flex-basis: 124px; font-size: 17px; }
 #ui .tecla.cheia { color: var(--tinta); background: var(--ambar); border-color: var(--ambar); } #ui .tecla.cheia:hover { background: #ffc64a; } .tecla.cheia :is(small, kbd) { color: #3a2700; }
 .tecla.larga small:empty { display: none; } #ui .tecla.larga:has(small:empty) { padding-top: 24px; }

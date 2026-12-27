@@ -12,7 +12,9 @@ function entre(a, b) { const g = Math.PI / 180, x = (b.lon - a.lon) * g * Math.c
 export class Voo {
   #leitor = new Leitor(); #ultimo = {}; #simulado; #celulas;
   #abaixo = { ruim: null, pior: null }; // desde quando a tensão está abaixo de cada limite
-  #armado = false; #viuParado = false; #armou = null; #pousou = null; #chao = null; #casa = null;
+  #armado = false; #sabe = false; #viuParado = false; #armou = null; #pousou = null; #chao = null; #casa = null;
+  #solo = null; // última altura do barômetro com o drone parado: { alt, t }
+  #pe = { baro: 0, gps: null }; // a altura do chão de onde armou, em cada fonte
 
   constructor({ celulas = 6, simulado = false } = {}) { this.#celulas = celulas; this.#simulado = simulado; }
 
@@ -25,7 +27,8 @@ export class Voo {
       this.#ultimo[nome] = { ...valor, t: agora };
       if (nome === 'bateria') this.#tensao(valor.v / this.#celulas, agora);
       else if (nome === 'gps' && !this.#armado && this.#temPosicao(valor)) this.#chao = { ...valor, t: agora };
-      else if (nome === 'modo') this.#modo(valor.armado, agora);
+      else if (nome === 'baro' && !this.#armado) this.#solo = { ...valor, t: agora };
+      else if (nome === 'modo' && valor.armado !== null) this.#modo(valor.armado, agora);
     }
   }
 
@@ -39,16 +42,28 @@ export class Voo {
   }
 
   #modo(armado, agora) {
+    this.#sabe = true;
     if (armado && !this.#armado) {
       this.#armou = agora; this.#pousou = null;
       // Só é o ponto de partida se vimos o drone parado ali: com a tela aberta no meio do voo, a distância sairia errada.
       this.#casa = this.#viuParado && this.#chao && agora - this.#chao.t <= VELHO ? this.#chao : null;
+      this.#pe = { baro: this.#viuParado && this.#solo && agora - this.#solo.t <= VELHO ? this.#solo.alt : 0, gps: this.#casa?.alt ?? null };
     } else if (!armado && this.#armado) this.#pousou = agora;
     if (!armado) this.#viuParado = true;
     this.#armado = armado;
   }
 
   #temPosicao(g) { return g.sats >= SATELITES && (g.lat !== 0 || g.lon !== 0); }
+
+  /**
+   * Metros acima do chão de onde armou, ou null. O barômetro vale mais: é mais fino, e já conta de onde o drone foi ligado.
+   * A do GPS pode ser a do mar, então só serve se vimos a do chão antes de armar.
+   */
+  #altura(baro, gps) {
+    if (!this.#sabe) return null;
+    const pe = this.#armado ? this.#pe : { baro: this.#solo?.alt ?? 0, gps: this.#chao?.alt ?? null };
+    const m = baro ? baro.alt - pe.baro : gps && this.#temPosicao(gps) && pe.gps !== null ? gps.alt - pe.gps : null; return m === null ? null : Math.round(m) + 0; // + 0: sem "-0"
+  }
 
   medir(agora) {
     const novo = (nome, ms = VELHO) => { const d = this.#ultimo[nome]; return d && agora - d.t <= ms ? d : null; };
@@ -59,9 +74,15 @@ export class Voo {
       simulado: this.#simulado, visto: Object.keys(this.#ultimo).length > 0, contato, lq: contato ? s.lq : null, dbm: contato ? s.dbm : null,
       armado: this.#armado, modo: this.#ultimo.modo?.nome ?? null,
       v: b ? b.v : null, celula: b ? b.v / this.#celulas : null, mah: b ? b.mah : null, bateria: b ? (firme('pior') ? 'pior' : firme('ruim') ? 'ruim' : '') : '',
-      altura: g ? g.alt : null, velocidade: g ? g.kmh : null, sats: g ? g.sats : null,
+      altura: this.#altura(novo('baro'), g), velocidade: g ? g.kmh : null, sats: g ? g.sats : null,
       distancia: daCasa?.metros ?? null, direcao: daCasa?.direcao ?? null, proa: g && g.kmh >= ANDANDO ? g.rumo : null,
       voando: this.#armou === null ? null : Math.floor(((this.#pousou ?? agora) - this.#armou) / 1000),
     };
+  }
+
+  /** O instante cru, para o diário de voo (spectre-diario): o mesmo da tela, mais a posição e a corrente. */
+  ponto(agora) {
+    const m = this.medir(agora), g = this.#ultimo.gps, vale = m.sats !== null && this.#temPosicao(g);
+    return { ...m, modo: this.#sabe ? m.modo : null, lat: vale ? g.lat : null, lon: vale ? g.lon : null, a: m.v === null ? null : this.#ultimo.bateria.a };
   }
 }

@@ -86,22 +86,27 @@ export class Visor {
   fechar() { const p = this.p; this.p = null; p?.stdin.end(); }
 }
 
-const ARQUIVOS = { '/': ['./visor.html', 'text/html'], '/tela.css': ['./tela.css', 'text/css'], '/tela.js': ['./tela.js', 'text/javascript'] };
+const ARQUIVOS = { '/': ['./visor.html', 'text/html'], '/tela.css': ['./tela.css', 'text/css'], '/tela.js': ['./tela.js', 'text/javascript'], '/abas.js': ['./abas.js', 'text/javascript'], '/abas.css': ['./abas.css', 'text/css'], '/icone.svg': ['./icone.svg', 'image/svg+xml'] };
 const json = (r, codigo, o) => { r.writeHead(codigo, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); r.end(JSON.stringify(o)); };
+
+/** Abre numa janela sem as barras do navegador. */
+export const abrirPagina = (url) => { const [c, a] = process.platform === 'win32' ? ['cmd', ['/c', 'start', '', 'msedge', '--app=' + url]] : ['xdg-open', [url]]; return spawn(c, a, { stdio: 'ignore', windowsHide: true }).on('error', () => {}); };
 
 /** A mesma coisa numa página do navegador (visor.html), para quando o Windows bloqueia o visor. Só atende em 127.0.0.1. */
 export class Navegador extends Visor {
   /**
    * aoRecomecar: uma página ligou com o vídeo já andando e precisa de um quadro-chave. legenda(): texto por cima do vídeo.
    * tela(): o que a tela da estação mostra (avisos.mjs), ou null para só o vídeo. aoComando(c): botão da página; falso recusa.
+   * outras(q, r, rota): as outras partes da janela única (janela.mjs); verdadeiro se atendeu.
    */
-  constructor(porta, { hevc, aoMedir, aoRecomecar = () => {}, legenda = () => '', tela = () => null, aoComando = () => false, abrir = true }) {
+  constructor(porta, { hevc, aoMedir, aoRecomecar = () => {}, legenda = () => '', tela = () => null, aoComando = () => false, outras = () => false, abrir = true }) {
     super(null, [], { hevc });
     this.saida = null; // a página ligada agora
     this.servidor = http.createServer((q, r) => {
       const rota = q.url.split('?')[0];
       // Outro site aberto no mesmo navegador não pode puxar nem derrubar o vídeo.
       if (q.headers.host !== `127.0.0.1:${porta}` || !['same-origin', 'none', undefined].includes(q.headers['sec-fetch-site'])) { r.writeHead(403); r.end(); return; }
+      if (outras(q, r, rota)) return;
       if (rota === '/video') {
         this.saida?.end();
         this.saida = r;
@@ -130,7 +135,7 @@ export class Navegador extends Visor {
     this.servidor.listen(porta, '127.0.0.1', () => {
       const url = `http://127.0.0.1:${porta}/`;
       console.log('Tela do receptor: ' + url);
-      if (abrir) spawn('cmd', ['/c', 'start', '', 'msedge', '--app=' + url], { stdio: 'ignore' }).on('error', () => {});
+      if (abrir) abrirPagina(url);
     });
   }
 

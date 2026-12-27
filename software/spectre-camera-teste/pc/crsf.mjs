@@ -1,7 +1,8 @@
 // Spectre: lê os dados que o drone manda pelo ELRS, no formato CRSF (https://github.com/tbs-fpv/tbs-crsf-spec).
 // Pacote: [início] [tamanho] [tipo] [dados…] [verificador]; o tamanho conta do tipo ao verificador. Números com o byte
-// maior primeiro. Só o que a tela usa; o Betaflight 4.5 manda bateria, posição e modo, e o rádio manda o sinal.
-export const TIPO = { GPS: 0x02, BATERIA: 0x08, SINAL: 0x14, MODO: 0x21 };
+// maior primeiro. Só o que a tela usa; o Betaflight manda bateria, posição, modo e, desde a
+// 2025.12, a altura do barômetro; o rádio manda o sinal. Conferido no crsf.c das versões 4.5.5, 2025.12.5, 2026.6.2 e 2026.12.2.
+export const TIPO = { GPS: 0x02, BATERIA: 0x08, BARO: 0x09, SINAL: 0x14, MODO: 0x21 };
 const INICIO = [0xc8, 0xea, 0xee]; // controladora, controle remoto e módulo de rádio
 const MAIOR = 62; // tamanho máximo do campo; o pacote inteiro tem até 64 bytes
 
@@ -32,14 +33,18 @@ export class Leitor {
   }
 }
 
-/** Do pacote para valores com unidade: { bateria } | { gps } | { sinal } | { modo }, ou null se não interessa ou veio curto. */
+/** Do pacote para valores com unidade: { bateria } | { gps } | { baro } | { sinal } | { modo }, ou null se não interessa ou veio curto. */
 export function ler({ tipo, dados: d }) {
   if (tipo === TIPO.BATERIA && d.length >= 8) return { bateria: { v: d.readInt16BE(0) / 10, a: d.readInt16BE(2) / 10, mah: d.readUIntBE(4, 3), pct: d[7] } };
-  // A altura do Betaflight é contada do chão de onde decolou, não do mar (crsf.c).
+  // Altura do GPS: até a 2025.12 o Betaflight manda a contada do chão; da 2026.6 em diante, e no ArduPilot, a do mar. Ver voo.mjs.
   if (tipo === TIPO.GPS && d.length >= 15) return { gps: { lat: d.readInt32BE(0) / 1e7, lon: d.readInt32BE(4) / 1e7, kmh: d.readUInt16BE(8) / 10, rumo: d.readUInt16BE(10) / 100, alt: d.readUInt16BE(12) - 1000, sats: d[14] } };
+  // Contada de onde o drone foi ligado: decímetros com 10000 somados, ou metros se o bit mais alto estiver ligado.
+  if (tipo === TIPO.BARO && d.length >= 2) { const n = d.readUInt16BE(0); return { baro: { alt: n & 0x8000 ? n & 0x7fff : (n - 10_000) / 10 } }; }
   // Da estação para o drone, que é o sentido do controle; a força é a da antena em uso.
   if (tipo === TIPO.SINAL && d.length >= 10) return { sinal: { lq: d[2], dbm: -d[d[4] === 1 ? 1 : 0] } };
-  // O Betaflight põe "*" no fim enquanto os motores estão desarmados.
-  if (tipo === TIPO.MODO && d.length) { const s = d.toString('latin1').split('\0')[0]; return { modo: { nome: s.replace(/\*$/, ''), armado: !s.endsWith('*') } }; }
+  // Desarmado, o Betaflight põe um sinal no fim: "*" pronto para armar; desde a 2025.12, também "!" (algo impede) e "?" (sem
+  // satélites para a volta sozinha). Em emergência ("!FS!") ele não diz se está armado: null. O ArduPilot só põe o "*" com a
+  // opção 4096 somada em RC_OPTIONS; sem ela, pareceria sempre armado.
+  if (tipo === TIPO.MODO && d.length) { const s = d.toString('latin1').split('\0')[0]; return { modo: { nome: s === '!FS!' ? s : s.replace(/[*!?]$/, ''), armado: s === '!FS!' ? null : !/[*!?]$/.test(s) } }; }
   return null;
 }

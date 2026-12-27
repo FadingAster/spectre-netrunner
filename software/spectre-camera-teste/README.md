@@ -10,9 +10,16 @@ App Android mínimo, sem bibliotecas, que mede o que o celular aceita **sem mexe
 | 3 | As duas juntas pela câmera lógica: 4K + 720p a 60 e a 30 fps |
 | 4 | As duas como câmeras separadas: 4K a 60 + 720p a 120 (ou 60) |
 
-**Modo Wi-Fi (atraso):** na linha de baixo do botão, digite o IP do PC, o fps (60 ou 120), a exposição em µs (vazio = automática) e toque em "Wi-Fi: começar". O app manda a câmera de pilotar em 720p, H.264 ou H.265, por RTP/UDP para a porta 5600, e mostra a cada segundo fps, Mbps e o tempo da câmera até o codificador (média e 95%). O CSV por quadro fica em `wifi-atraso-por-quadro.csv`. "pela lógica (zoom 0,6)" tenta chegar na grande-angular pela câmera principal, caso a Xiaomi a esconda.
+**Tela do app (26/12/2026; provada num Android 14 virtual, falta num celular):** o mesmo visual da tela da estação.
 
-- **No PC:** `powershell -ExecutionPolicy Bypass -File software\spectre-camera-teste\pc\receber.ps1 -Relogio` (com `-Hevc` se marcou H.265). Ele mostra os IPs do PC e abre o vídeo numa página do Edge e o relógio (`-ComFFplay` usa o ffplay, em `C:\Tools\ffmpeg-master-latest-win64-gpl`, que atrasa mais de 100 ms a mais). Aponte o celular para o relógio, ponha a janela do vídeo ao lado e tire uns 10 prints: atraso total = número do relógio − número dentro do vídeo.
+- **Pilotar:** à esquerda, os ajustes e a tecla de começar, que diz por onde o vídeo vai sair e avisa quando o rádio **transmite**. À direita, o que está acontecendo (vídeo, notebook, filmagem, calor, espaço) e o registro. Âmbar cheio é atenção; vermelho cheio é grave.
+- Com o vídeo no ar, os ajustes ficam travados. Se saírem bem menos quadros do que o pedido, aparece "19 de 30 fps".
+- **Testes:** rodar tudo, filmar anotando o movimento e verificar o rádio USB.
+- As peças estão em `Visual.java`; os textos e avisos, em `Resumo.java`. Teste no PC (WSL): `bash software/spectre-camera-teste/teste/resumo-teste.sh`.
+
+**Modo Wi-Fi (atraso):** na aba Pilotar, digite o endereço do notebook, escolha os quadros por segundo, a exposição em µs (vazio = automática) e toque em "Começar o vídeo". O app manda a câmera de pilotar em 720p, H.264 ou H.265, por RTP/UDP para a porta 5600, e mostra a cada segundo fps, Mbps e o tempo da câmera até o codificador (média e 95%). O CSV por quadro fica em `wifi-atraso-por-quadro.csv`. "Lógica 0,6x" tenta chegar na grande-angular pela câmera principal, caso a Xiaomi a esconda.
+
+- **No PC:** `powershell -ExecutionPolicy Bypass -File software\spectre-camera-teste\pc\receber.ps1 -Relogio` (com `-Hevc` se escolheu H.265). Ele mostra os IPs do PC e abre o vídeo numa página do Edge e o relógio (`-ComFFplay` usa o ffplay, em `C:\Tools\ffmpeg-master-latest-win64-gpl`, que atrasa mais de 100 ms a mais). Aponte o celular para o relógio, ponha a janela do vídeo ao lado e tire uns 10 prints: atraso total = número do relógio − número dentro do vídeo.
 - **Atraso por etapa:** o receptor do PC (`pc/receber.mjs`, chamado pelo `receber.ps1`) mostra a cada segundo, em ms: exposição, leitura do sensor, processamento, compressor, saída no celular, Wi-Fi e o total até o PC. Mostra também os quadros pulados pela câmera, os perdidos no compressor e a perda de pacotes e quadros no Wi-Fi. Ctrl+C mostra o resumo e salva `etapas-por-quadro.csv` e `resumo.json` em `local\logs\wifi-pc-<data>`. A parte de decodificar e mostrar sai do relógio: atraso total − "até o PC". Firewall: liberar UDP 5600 e 5601 (o script mostra o comando).
 - **Teste no PC (WSL, sem celular):** `bash software/spectre-camera-teste/teste/rtp-teste.sh`. Confere o empacotamento (H.264 e H.265) e a divisão do atraso, com um "celular falso" que usa o mesmo código de envio do app.
 
@@ -31,9 +38,13 @@ App Android mínimo, sem bibliotecas, que mede o que o celular aceita **sem mexe
 - A página do Edge também comanda o celular: gravar, foco, cor, qualidade, borrão, volume e voz, com sinal, temperatura, espaço e quadros perdidos sempre à vista. Abre com o mesmo `receber.ps1`; `-SoVideo` abre sem os comandos e `-Microfone "nome"` escolhe o microfone.
 - **A imagem é da câmera de pilotar.** Foco, cor, qualidade e borrão mudam só a de **filmar**, que não aparece ali. O foco mostra onde a lente está durante a gravação.
 - **Vídeo de pilotar (24/12/2026, provado num Motorola pelo Wi-Fi):** nos ajustes (J), a parte "Imagem de pilotar" para e começa o vídeo, muda os quadros por segundo e o formato, e reinicia o app. Parar e reiniciar pedem um segundo clique. Se o celular não conseguir a troca, volta ao que funcionava e a tela avisa. Com um app antigo no celular, os botões ficam apagados.
-- **Teclas:** G grava e para, V fala e cala, F foco, C trava a cor, A cor automática, K qualidade, B borrão, + e − volume, J abre os ajustes, Tab troca entre vídeo inteiro e painel, Esc fecha, F11 tela cheia.
-- **Drone simulado:** `receber.ps1 -Elrs simulado` mostra bateria, sinal do controle, altura, distância e modo de um voo inventado de ~2,5 min, marcado como "Drone simulado". Os dados de verdade dependem da placa da NETRUNNER. Testes: `node --test teste/crsf.test.mjs teste/voo.test.mjs`.
+- **Teclas:** G grava e para, V fala e cala, M marca o momento, O cala ou liga o copiloto por voz, F foco, C trava a cor, A cor automática, K qualidade, B borrão, + e − volume, J abre os ajustes, Tab troca entre vídeo inteiro e painel, D abre o Diário, Esc fecha, F11 tela cheia.
+- **Janela única (26/12/2026, testada com vídeo gerado no computador e voo simulado):** `software\spectre.ps1` abre esta tela com o Diário ao lado (`pc/janela.mjs`). O Diário roda em outro programa, para não travar a imagem. O endereço a digitar no celular aparece no alto. O `receber.ps1` continua servindo para os testes de bancada. Testes: `node --test teste/janela.test.mjs` e `teste/janela-pagina.test.mjs`.
+- **Drone simulado:** `receber.ps1 -Elrs simulado` mostra bateria, sinal do controle, altura, distância e modo de um voo inventado de ~2,5 min, marcado como "Drone simulado". Os dados de verdade dependem da placa da NETRUNNER. Versões do Betaflight e ArduPilot: [docs/09](../../docs/09-spectre-sistema-embarcado.md). Testes: `node --test teste/crsf.test.mjs teste/voo.test.mjs`.
 - **Vídeo inteiro e painel (24/12/2026, testado só com dados simulados):** com os dados do ELRS, a tela troca sozinha: armou, vídeo inteiro; desarmou por 5 s, painel com tudo à vista. Sem sinal do drone ela não troca. Antes de decolar, os ajustes dizem se está pronto ou marcam o que falta (bateria a partir de 4,0 V por célula, 8 satélites, sinal, vídeo, calor e espaço: valores de partida). O radar mostra o drone em relação ao ponto onde armou, com o norte para cima.
+- **Diário de voo (26/12/2026, testado só com dados simulados):** a estação guarda cada voo sozinha, de ligar a desligar os motores, em `local/voos`. Depois do pouso, um aviso pede para completar a ficha. A tecla D não abre nada com os motores ligados. Se a gravação falhar, a tela avisa. Ver [spectre-diario](../spectre-diario/README.md).
+- **Marcar o momento (26/12/2026, testado com celular falso):** a tecla M guarda o instante em `local/voos/marcas.jsonl`, na hora do notebook e no relógio da câmera do celular. O [pós-voo](../spectre-pos/README.md) acha o segundo no vídeo, e o [Diário](../spectre-diario/README.md) mostra o lugar no mapa. Para o vídeo, precisa do vídeo de pilotar ligado, porque é ele que acerta os relógios; sem ele, a tela avisa. Teste de ponta a ponta: `node --test teste/marcas-ponta.test.mjs`.
+- **Copiloto por voz (26/12/2026, testado com voz sintética e celular falso):** `receber.ps1 -Copiloto` ouve "copiloto, marca" pelo microfone do notebook e responde em voz alta. A tecla O cala ou volta a ouvir. Frases, instalação e medidas em [spectre-copiloto](../spectre-copiloto/README.md).
 - As teclas da tela somem depois de 3 s sem mexer o mouse, no vídeo inteiro. Fechar a janela não para a gravação.
 - A tela mostra o que o celular confirmou. Sem notícia dele por 1,5 s, avisa em vermelho e apaga os números.
 - Não abra junto com o `comandos.mjs`: os dois usam a mesma porta. Se ele já estiver aberto, a página mostra só o vídeo e avisa.
@@ -50,12 +61,12 @@ Cada gravação salva o vídeo, o horário de cada quadro (`*-quadros.csv`) e o 
 - O passo 0 grava também, por câmera, a profundidade do pipeline e as chaves de fornecedor (`chaves-fornecedor-camera-<id>.txt`).
 - O passo 0b lista os recursos e os parâmetros de fornecedor de cada codificador de hardware (`parametros-<codificador>.txt`). É de lá que saem os nomes completos para a opção `v:`.
 - No modo Wi-Fi, a cada segundo, aparecem as etapas do pipeline, se a câmera entrega em lotes e quantos quadros saíram fora de ordem (quadros B). O CSV ganhou a coluna `prof_pipeline`.
-- A segunda linha da tela aceita estas opções, separadas por espaço:
+- O campo Opções aceita estas, entre outras, separadas por espaço:
   - `ir=30`: intra-refresh em 30 quadros, sem quadro-chave grande;
   - `preview`: modelo de pedido de pré-visualização;
   - `semlote`: sessão normal acima de 60 fps;
   - `v:<nome completo>=<inteiro>`: parâmetro de fornecedor do codificador.
-- O botão **"Rádio USB: verificar"** só lista e lê os descritores do EU2 (`0bda:a81a`). Não toma a interface nem transmite. Ligue o EU2 sempre com as antenas e pelo regulador de 5 V.
+- O botão **"Verificar o rádio USB"**, na aba Testes, só lista e lê os descritores do EU2 (`0bda:a81a`). Não toma a interface nem transmite. Ligue o EU2 sempre com as antenas e pelo regulador de 5 V.
 
 **Gravação comandada pela estação (22/12/2026):**
 
@@ -74,7 +85,7 @@ Cada gravação salva o vídeo, o horário de cada quadro (`*-quadros.csv`) e o 
 - **Calor:** se o celular esquentar, o app diminui por etapas, e a estação mostra o que ele fez: filmagem até 1080p, depois a qualidade do vídeo de pilotar, e só então para de filmar. Os quadros por segundo do vídeo de pilotar não mudam (`Calor.java`, testado em `teste/sozinho-teste.sh`). Para simular: `adb shell cmd thermalservice override-status 3` (de 0 a 6) e, no fim, **sempre** `adb shell cmd thermalservice reset`.
 - **Endereço do celular:** `--celular` virou opcional. A estação acha o celular pelo estado que ele manda e acompanha se o endereço mudar no Wi-Fi.
 - Foco e volume mudam na hora, mesmo gravando. A qualidade vale na próxima gravação. "Lente em X m" é o que a câmera informou no último quadro, não o que foi pedido.
-- O app guarda os ajustes. Quem aperta "Wi-Fi: começar" com `foco=` digitado manda no foco; no modo drone, voltando sozinho, vale o que a estação mandou.
+- O app guarda os ajustes. Quem aperta "Começar o vídeo" com `foco=` digitado manda no foco; no modo drone, voltando sozinho, vale o que a estação mandou.
 - Teste no PC (WSL): `bash software/spectre-camera-teste/teste/ajustes-teste.sh`.
 
 **Som da filmagem e voz no alto-falante (23/12/2026; provado num Motorola pelo Wi-Fi):**
@@ -90,7 +101,7 @@ Cada gravação salva o vídeo, o horário de cada quadro (`*-quadros.csv`) e o 
 
 - **"Modo drone"** (desligado de fábrica) faz do app a tela inicial: abre ao ligar o celular e começa o vídeo em 5 s com os últimos ajustes. Se o ajuste for `radio`, **transmite sozinho**. Só para o celular do drone, sem senha de bloqueio. Para sair, toque no botão de novo.
 - Se a câmera, o compressor ou o rádio cair, o app religa sozinho. Fora do modo drone, desiste depois de 6 tentativas.
-- `foco=longe`, `foco=auto` ou `foco=<metros>` na linha de opções: foco da câmera de filmar. Sem a opção, fica o último ajuste da estação; de fábrica, trava longe.
+- `foco=longe`, `foco=auto` ou `foco=<metros>` no campo Opções: foco da câmera de filmar. Sem a opção, fica o último ajuste da estação; de fábrica, trava longe.
 - Teste no PC (WSL): `bash software/spectre-camera-teste/teste/sozinho-teste.sh`.
 
 **Recuperação de perdas (LTR) e fatias (23/12/2026; LTR provado num Motorola, fatias só no PC):**

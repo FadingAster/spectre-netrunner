@@ -24,7 +24,7 @@ const cortado = () => e.v(`(()=>{const m=[];for(const c of document.querySelecto
 before(async () => {
   if (pular) return;
   cel = await Celular.abrir(6830, 6831, { gravando: true }); // já estava gravando quando a estação abriu
-  est = new Estacao({ portaCelular: 6830, portaLocal: 6831 }); await est.abrir();
+  est = new Estacao({ portaCelular: 6830, portaLocal: 6831, diario: { pronto: false, erro: null, fechar() {} }, abrirDiario() {}, marcas: { lista: [], erro: null, marcar() {} } }); /* todas as teclas, para conferir se cabem */ await est.abrir();
   nav = new Navegador(6833, { hevc: false, abrir: false, aoMedir() {}, tela: () => est.tela(), aoComando: (c) => est.comando(c) });
   e = await abrirEdge('http://127.0.0.1:6833/', 6839);
   await espera(() => e.ve('.rec'), 'a tela apareceu');
@@ -121,7 +121,7 @@ const NO_AR = { simulado: true, visto: true, contato: true, lq: 100, dbm: -104, 
 const sem = async () => { est.voo = null; await espera(async () => !(await e.ve('.simulado')), 'sem ELRS, some'); if (await e.ve('.ajustes')) await e.tecla('j'); if (await aberta()) await e.tecla('Tab'); };
 
 test('com o ELRS: mostradores certos nas duas vistas, nada encavalado nem cortado', { skip: pular }, async () => {
-  let voo = NO_AR; est.voo = { medir: () => voo };
+  let voo = NO_AR; est.voo = { medir: () => voo }; est.marcas.lista = Array.from({ length: 12 }, () => ({ t: Date.now() + 500, filmando: true, cel: 1 })); // já conta como marca velha quando o teste olha
   const v = (id, onde = '.vidro') => e.v(`[...document.querySelectorAll('${onde} [data-status=${id}] :is([data-v],[data-u])')].map(x=>x.textContent).join('|')`);
   try {
     await espera(async () => (await v('drone')) === '25,2|V', 'bateria'); assert.equal(await v('controle'), '100|%'); assert.equal(await v('distancia'), '1180|m'); assert.equal(await v('velocidade'), '142|km/h'); assert.equal(await v('modo'), 'Nivelado|'); assert.equal(await v('tempo'), '12:34|'); assert.equal(await e.texto('.simulado'), 'Drone simulado');
@@ -131,7 +131,7 @@ test('com o ELRS: mostradores certos nas duas vistas, nada encavalado nem cortad
     voo = { ...NO_AR, contato: false, lq: null, dbm: null }; await espera(async () => (await e.texto('.aviso')) === 'Drone sem sinal do controle', 'sem sinal'); assert.equal(await v('controle'), 'sem|sinal'); assert.equal(await e.v("document.querySelector('.vidro [data-status=controle]').classList.contains('pior')"), true); assert.deepEqual(cruza(await caixas(aVista)), []); await foto('9-drone-sem-sinal');
     voo = { ...NO_AR, direcao: null, distancia: null, proa: null }; await espera(async () => (await v('distancia')) === '—|', 'sem partida'); assert.equal(await e.v("document.querySelector('.vidro [data-alvo]').style.display"), 'none', 'radar não inventa posição');
     voo = NO_AR; await e.mouse(500, 300); await e.mouse(520, 310); await e.tecla('j'); await espera(async () => (await e.texto('.ajustes h2 span')) === 'No ar', 'ajustes'); assert.equal(await e.ve('.teclas'), true); assert.deepEqual(cruza(await caixas(aVista)), []); await e.tecla('j');
-    await e.tecla('Tab'); await espera(async () => (await v('distancia', '.modulo')) === '1180|m', 'painel'); const l = await caixas('#quadro, .modulo, .teclas'); assert.deepEqual(cruza(l), []); assert.ok(l.every((c) => c.x >= 0 && c.y >= 0 && c.X <= 1280 && c.Y <= 720)); assert.deepEqual(await cortado(), []); await foto('10-drone-painel');
+    await e.tecla('Tab'); await espera(async () => (await v('distancia', '.modulo')) === '1180|m', 'painel'); const l = await caixas('#quadro, .modulo, .teclas'); assert.deepEqual(cruza(l), []); assert.ok(l.every((c) => c.x >= 0 && c.y >= 0 && c.X <= 1280 && c.Y <= 720)); assert.deepEqual(await cortado(), []); assert.equal(await e.texto('[data-acao=marcar] small'), '12 marcas'); await foto('10-drone-painel');
     voo = { ...NO_AR, modo: '!FS!' }; await espera(async () => (await v('modo', '.modulo')) === 'Falha|', 'falha'); assert.deepEqual(await cortado(), []); await foto('11-drone-emergencia');
     voo = { ...NO_AR, modo: 'HOR' }; await espera(async () => (await v('modo', '.modulo')) === 'Horizonte|', 'horizonte'); assert.deepEqual(await cortado(), []);
   } finally { await sem(); }
@@ -147,4 +147,16 @@ test('a vista troca sozinha: no chão o painel com os ajustes, armou vídeo inte
     voo = chao; await pausa(2500); voo = NO_AR; await pausa(3500); assert.equal(await aberta(), false, 'bateu e rearmou logo: continua');
     voo = chao; await espera(aberta, 'pousou', 7000); assert.equal(await e.ve('.ajustes'), false); assert.deepEqual(e.erros, []);
   } finally { await sem(); }
+});
+
+test('copiloto por voz: a linha dele, a tecla O e o aviso quando ele para', { skip: pular }, async () => {
+  let estado = { texto: 'Copiloto ouvindo', ruim: false, ouvindo: true }, vezes = 0; assert.equal(await e.ve('.copiloto'), false, 'desligado por padrão');
+  est.copiloto = { estado: () => estado, alternar: () => { vezes++; estado = { texto: 'Copiloto calado', ruim: false, ouvindo: false }; }, fechar() {} }; est.voo = { medir: () => NO_AR };
+  const aVista = '.rec, .simulado, .vidro, .aviso, .teclas, .ajustes, .copiloto', linha = () => e.texto('.copiloto span');
+  try {
+    await espera(async () => (await linha()) === 'Copiloto ouvindo' && !(await aberta()) && !(await e.ve('.teclas')), 'ouvindo', 6000); await e.tecla('o'); await espera(async () => (await linha()) === 'Copiloto calado', 'calou'); assert.equal(vezes, 1); assert.equal(await e.ve('.teclas'), false, 'a tecla O não cobre o vídeo');
+    estado = { texto: 'Copiloto: 2 minutos e 5 segundos', ruim: false, ouvindo: true }; await espera(async () => (await linha()).endsWith('5 segundos'), 'resposta'); assert.deepEqual(cruza(await caixas(aVista)), []); assert.deepEqual(await cortado(), []); await foto('13-copiloto');
+    estado = { texto: 'Copiloto parou: ' + 'o microfone fechou de repente por algum motivo comprido '.repeat(3), ruim: true, ouvindo: false }; await espera(() => e.v("document.querySelector('.copiloto').classList.contains('ruim')"), 'parou'); assert.deepEqual(cruza(await caixas(aVista)), []);
+    await e.tecla('Tab'); await espera(aberta, 'painel'); assert.deepEqual(cruza(await caixas('#quadro, .modulo, .teclas')), []); assert.deepEqual(cruza(await caixas('.rec, .copiloto, .modulo, .teclas')), []); estado = { texto: 'Copiloto: gravando', ruim: false, ouvindo: true }; await espera(async () => (await linha()) === 'Copiloto: gravando'); await foto('14-copiloto-painel'); await e.clicar('.copiloto'); await espera(() => vezes === 2, 'o clique também cala'); assert.deepEqual(e.erros, []);
+  } finally { est.copiloto = null; await sem(); }
 });

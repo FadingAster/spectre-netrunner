@@ -32,6 +32,17 @@ test('lê bateria, posição, sinal e modo nas unidades certas', () => {
   assert.deepEqual(um(quadro(TIPO.MODO, Buffer.from('STAB\0'))), { modo: { nome: 'STAB', armado: true } });
 });
 
+test('motores ligados ou não: os finais que o Betaflight usa desde a 2025.12, e o modo de emergência, que não diz', () => {
+  const modo = (s) => ler({ tipo: TIPO.MODO, dados: Buffer.from(s + '\0') }).modo;
+  assert.deepEqual(modo('ACRO!'), { nome: 'ACRO', armado: false }, 'algo impede de ligar os motores'); assert.deepEqual(modo('ANGL?'), { nome: 'ANGL', armado: false }, 'sem satélites para a volta sozinha');
+  assert.deepEqual(modo('ANGL'), { nome: 'ANGL', armado: true }); assert.deepEqual(modo('!FS!'), { nome: '!FS!', armado: null }); assert.deepEqual(modo('!FS!*'), { nome: '!FS!', armado: false }, 'Betaflight 4.5');
+});
+
+test('altura do barômetro: de 10 em 10 cm, ou em metros quando passa de 2276 m', () => {
+  const alt = (n) => { const b = Buffer.alloc(3); b.writeUInt16BE(n, 0); return ler({ tipo: TIPO.BARO, dados: b }).baro.alt; };
+  assert.equal(alt(10_253), 25.3); assert.equal(alt(9_980), -2); assert.equal(alt(0x8000 | 3000), 3000); assert.equal(ler({ tipo: TIPO.BARO, dados: Buffer.alloc(1) }), null);
+});
+
 test('tipo desconhecido ou curto demais não vira dado', () => {
   assert.equal(ler({ tipo: 0x1e, dados: Buffer.alloc(6) }), null); assert.equal(ler({ tipo: TIPO.GPS, dados: Buffer.alloc(5) }), null); assert.equal(ler({ tipo: TIPO.BATERIA, dados: Buffer.alloc(0) }), null);
 });

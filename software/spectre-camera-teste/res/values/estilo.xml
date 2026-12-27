@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- As cores da tela da estação (pc/tela.css); as peças da tela estão em Visual.java. -->
+<resources>
+    <color name="fundo">#ff080908</color>
+    <color name="chao">#ff0c0d0c</color>
+    <color name="ambar">#fff4b122</color>
+    <style name="Tela" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:statusBarColor">@color/chao</item>
+        <item name="android:navigationBarColor">@color/chao</item>
+        <item name="android:colorAccent">@color/ambar</item>
+        <item name="android:textColorHighlight">#66f4b122</item>
+        <item name="android:windowSplashScreenBackground">@color/fundo</item>
+    </style>
+</resources>

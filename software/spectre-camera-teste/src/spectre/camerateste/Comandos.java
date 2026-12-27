@@ -80,6 +80,9 @@ class Comandos {
     private InetAddress respAddr;
     private int respPorta;
     private long nEstado;
+    private volatile Map<String, String> ultimo = new LinkedHashMap<>();
+    /** System.nanoTime() da última mensagem da estação; 0 = nenhuma. */
+    private volatile long ouviu;
 
     /**
      * @param portaLocal  onde o celular escuta os comandos (5604 no teste pelo Wi-Fi; 5600 é o vídeo, 5601 os horários e 5602 o repasse ao ffplay no PC)
@@ -136,6 +139,7 @@ class Comandos {
                 return; // soquete fechado
             }
             if (p.getLength() > 4 && b[0] == 'S' && b[1] == 'P' && b[2] == 'V') { // voz: não mexe no endereço de resposta
+                ouviu = System.nanoTime();
                 Audio a = voz;
                 if (a != null) a.aoReceber(b, p.getLength());
                 continue;
@@ -144,16 +148,18 @@ class Comandos {
             Map<String, String> v = campos(txt, "V");
             if (v != null) {
                 // Não mexe no endereço de resposta: o receptor do vídeo pode ser outro programa.
+                ouviu = System.nanoTime();
                 Retorno r = retorno;
                 if (r != null) r.aoReceber(v);
                 continue;
             }
             Map<String, String> j = campos(txt, "J");
-            if (j != null) { pedirAjuste(j, p.getAddress(), p.getPort()); continue; }
+            if (j != null) { ouviu = System.nanoTime(); pedirAjuste(j, p.getAddress(), p.getPort()); continue; }
             Map<String, String> m = campos(txt, "C");
             if (m == null || !m.containsKey("gravar")) continue;
             long seq;
             try { seq = Long.parseLong(m.get("_n")); } catch (NumberFormatException e) { continue; }
+            ouviu = System.nanoTime();
             boolean quer = "1".equals(m.get("gravar"));
             boolean responderJa;
             synchronized (trava) {
@@ -260,15 +266,19 @@ class Comandos {
     private void informar() {
         while (ativo) {
             StringBuilder s = new StringBuilder();
+            Map<String, String> m = new LinkedHashMap<>();
             synchronized (trava) {
-                s.append(VERSAO).append(" E ").append(nEstado++).append(" gravar=").append(atual ? 1 : 0);
-                if (ultimoErro != null) s.append(" erro=").append(ultimoErro.replace(' ', '_'));
+                s.append(VERSAO).append(" E ").append(nEstado++);
+                m.put("gravar", atual ? "1" : "0");
+                if (ultimoErro != null) m.put("erro", ultimoErro);
             }
             try {
                 Map<String, String> e = ex.estado();
-                if (e != null) for (Map.Entry<String, String> v : e.entrySet())
-                    s.append(' ').append(v.getKey()).append('=').append(String.valueOf(v.getValue()).replace(' ', '_'));
+                if (e != null) m.putAll(e);
             } catch (RuntimeException ignored) { }
+            for (Map.Entry<String, String> v : m.entrySet())
+                s.append(' ').append(v.getKey()).append('=').append(String.valueOf(v.getValue()).replace(' ', '_'));
+            ultimo = m;
             mandar(s.toString(), estacao, portaEstacao);
             try { Thread.sleep(500); } catch (InterruptedException e) { return; }
         }
@@ -283,6 +293,12 @@ class Comandos {
 
     /** Pedido do próprio celular: o app caiu gravando e voltou. */
     void pedir(boolean gravar) { synchronized (trava) { desejado = gravar; trava.notifyAll(); } }
+
+    /** O último estado mandado à estação, para a tela do app. Só para ler. */
+    Map<String, String> ultimo() { return ultimo; }
+
+    /** Há quantos ms chegou uma mensagem da estação; -1 = nenhuma ainda. */
+    long haQuantoOuviu() { long t = ouviu; return t == 0 ? -1 : (System.nanoTime() - t) / 1_000_000; }
 
     boolean gravando() { synchronized (trava) { return atual; } }
 

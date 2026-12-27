@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A seta do ícone da janela (pc/icone.svg), dentro da área que o Android não recorta. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#f4b122" android:pathData="M54,28L77,82.7L54,69L31,82.7Z" />
+</vector>

@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const PASTA = 'C:/Tools/ffmpeg-master-latest-win64-gpl/bin/ffmpeg.exe';
-const FFMPEG = process.env.FFMPEG ?? (fs.existsSync(PASTA) ? PASTA : 'ffmpeg');
+export const FFMPEG = process.env.FFMPEG ?? (fs.existsSync(PASTA) ? PASTA : 'ffmpeg');
 
 /** Nomes dos microfones do Windows. */
 export const microfones = () => new Promise((ok, falha) => {

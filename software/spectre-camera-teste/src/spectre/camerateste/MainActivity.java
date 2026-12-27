@@ -32,7 +32,8 @@ import android.util.Size;
 import android.util.SizeF;
 import android.view.Surface;
 import android.view.WindowManager;
-import android.widget.Button;
+import android.view.View;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -57,7 +58,6 @@ import android.content.SharedPreferences;
 import android.net.wifi.WifiManager;
 import android.os.PowerManager;
 import android.text.InputType;
-import android.widget.CheckBox;
 import android.widget.EditText;
 
 /**
@@ -81,10 +81,10 @@ public class MainActivity extends Activity {
     private Handler camHandler;
     private Executor camExec;
     private final Map<String, Info> cams = new LinkedHashMap<>();
-    private Transmissor tx;
+    private volatile Transmissor tx;
     private WifiManager.WifiLock wifiLock;
     private PowerManager.WakeLock wakeLock;
-    private Button btWifi;
+    private Visual.Tecla btWifi;
 
     /** Dados de uma câmera (listada, física ou oculta). */
     static class Info {
@@ -101,28 +101,18 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- interface
 
+    private Visual vis;
+    private TextView abaPilotar, abaTestes;
+    private LinearLayout pilotar, testes, situacao;
+    private View riscoSituacao;
+    private ScrollView rolo;
+    private Visual.Linha lnVideo, lnNotebook, lnFilmagem, lnCalor, lnEspaco;
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        Button bt = new Button(this);
-        bt.setText("Rodar todos os testes (~2 min)");
-        Button btFilmar = new Button(this);
-        btFilmar.setText("Filmar anotando o movimento (15 s por câmera)");
-        tela = new TextView(this);
-        tela.setTextIsSelectable(true);
-        tela.setTextSize(11);
-        ScrollView sv = new ScrollView(this);
-        sv.addView(tela);
-        col.addView(bt);
-        col.addView(btFilmar);
-        col.addView(linhaWifi());
-        col.addView(linhaExtra());
-        col.addView(botaoDrone());
-        col.addView(sv);
-        setContentView(col);
+        setContentView(montarTela());
 
         cm = (CameraManager) getSystemService(Context.CAMERA_SERVICE);
         HandlerThread ht = new HandlerThread("camera");
@@ -130,13 +120,78 @@ public class MainActivity extends Activity {
         camHandler = new Handler(ht.getLooper());
         camExec = camHandler::post;
 
+        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
+                || checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO}, 1);
+        }
+        escreverTela("Pronto.\nOpções que o campo aceita: " + OPCOES + "\n");
+        // O app se reiniciou, por ordem da estação ou porque a câmera não voltava: recomeça o que fazia, sem ninguém tocar.
+        long em = getSharedPreferences("wifi", MODE_PRIVATE).getLong("voltar_em", 0);
+        voltou = em > 0 && Math.abs(System.currentTimeMillis() - em) < 60_000;
+        if (em > 0) getSharedPreferences("wifi", MODE_PRIVATE).edit().remove("voltar_em").apply();
+        if (voltou || modoDrone()) comecarSozinho(voltou ? 1000 : 5000);
+    }
+
+    /** Faixa do alto com as abas; embaixo, o que se mexe à esquerda e o que está acontecendo à direita. */
+    private View montarTela() {
+        vis = new Visual(this);
+        abaPilotar = vis.aba("Pilotar", v -> abrirAba(true));
+        abaTestes = vis.aba("Testes", v -> abrirAba(false));
+        LinearLayout faixa = vis.fila(Visual.em(abaPilotar, -2, -1, 0, 0, 0, 0, 0), Visual.em(abaTestes, -2, -1, 0, 0, 0, 0, 0),
+                Visual.em(new View(this), 0, 1, 1, 0, 0, 0, 0), Visual.em(teclaDrone(), -2, -1, 0, 0, vis.dp(7), vis.dp(12), vis.dp(7)));
+        faixa.setBackgroundColor(Visual.CHAO);
+
+        pilotar = moduloPilotar();
+        testes = moduloTestes();
+
+        lnVideo = vis.new Linha("Vídeo", false);
+        lnNotebook = vis.new Linha("Notebook", false);
+        lnFilmagem = vis.new Linha("Filmagem", false);
+        lnCalor = vis.new Linha("Calor do celular", true);
+        lnEspaco = vis.new Linha("Espaço livre", false);
+        situacao = vis.coluna(lnVideo, lnNotebook, lnFilmagem, lnCalor, lnEspaco);
+        tela = vis.texto("", 12, Visual.OSSO);
+        tela.setTextIsSelectable(true);
+        rolo = new ScrollView(this);
+        rolo.addView(tela);
+        riscoSituacao = vis.risco();
+        LinearLayout direita = vis.modulo(situacao, Visual.em(riscoSituacao, -1, 1, 0, 0, vis.dp(6), 0, vis.dp(6)), Visual.em(rolo, -1, 0, 1, vis.dp(6), 0, vis.dp(6), 0));
+
+        int f = vis.dp(10);
+        LinearLayout meio = vis.fila(Visual.em(pilotar, 0, -1, 1.15f, f, f, 0, f), Visual.em(testes, 0, -1, 1.15f, f, f, 0, f), Visual.em(direita, 0, -1, 1, f, f, f, f));
+        LinearLayout tudo = vis.coluna(Visual.em(faixa, -1, vis.dp(46), 0, 0, 0, 0, 0), Visual.em(vis.risco(), -1, 1, 0, 0, 0, 0, 0), Visual.em(meio, -1, 0, 1, 0, 0, 0, 0));
+        abrirAba(true);
+        return tudo;
+    }
+
+    private void abrirAba(boolean voo) {
+        vis.marcarAba(abaPilotar, voo);
+        vis.marcarAba(abaTestes, !voo);
+        pilotar.setVisibility(voo ? View.VISIBLE : View.GONE);
+        testes.setVisibility(voo ? View.GONE : View.VISIBLE);
+        situacao.setVisibility(voo ? View.VISIBLE : View.GONE); // nos testes, o registro ganha a altura toda
+        riscoSituacao.setVisibility(situacao.getVisibility());
+        View foco = getCurrentFocus();
+        if (foco instanceof EditText) {
+            foco.clearFocus();
+            ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(foco.getWindowToken(), 0);
+        }
+    }
+
+    private LinearLayout moduloTestes() {
+        Visual.Tecla bt = vis.new Tecla("Rodar todos os testes", "cerca de 2 min, com o celular parado");
+        Visual.Tecla btFilmar = vis.new Tecla("Filmar anotando o movimento", "15 s por câmera, mexendo o celular");
+        Visual.Tecla btUsb = vis.new Tecla("Verificar o rádio USB", "só lê, não transmite");
         bt.setOnClickListener(v -> {
             if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
                 requestPermissions(new String[]{Manifest.permission.CAMERA}, 1);
                 return;
             }
             v.setEnabled(false);
-            new Thread(this::rodarTudo, "testes").start();
+            new Thread(() -> {
+                rodarTudo();
+                runOnUiThread(() -> v.setEnabled(true));
+            }, "testes").start();
         });
         btFilmar.setOnClickListener(v -> {
             if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
@@ -149,55 +204,103 @@ public class MainActivity extends Activity {
                 runOnUiThread(() -> v.setEnabled(true));
             }, "filmar").start();
         });
-        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED
-                || checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO}, 1);
+        btUsb.setOnClickListener(v -> new Thread(() -> RadioUsb.verificar(this, this::L), "usb").start());
+        int f = vis.dp(10);
+        ScrollView rola = new ScrollView(this);
+        rola.addView(vis.coluna(Visual.em(vis.texto("Aponte a câmera para algo com detalhes. O resultado aparece ao lado e fica guardado no celular.", 15, Visual.FRACO), -1, -2, 0, 0, 0, 0, f),
+                Visual.em(bt, -1, -2, 0, 0, 0, 0, f), Visual.em(btFilmar, -1, -2, 0, 0, 0, 0, f), Visual.em(btUsb, -1, -2, 0, 0, 0, 0, 0)));
+        return vis.modulo(Visual.em(rola, -1, -1, 0, 0, 0, 0, 0));
+    }
+
+    /** Relógio da tela: só anda com ela à vista. */
+    private final Handler relogio = new Handler(android.os.Looper.getMainLooper());
+    private final Runnable tique = new Runnable() {
+        @Override public void run() { pintar(); relogio.postDelayed(this, 500); }
+    };
+    @Override protected void onResume() { super.onResume(); relogio.removeCallbacks(tique); relogio.post(tique); }
+    @Override protected void onPause() { relogio.removeCallbacks(tique); super.onPause(); }
+
+    private Transmissor txVisto;
+    private long quadrosVistos, tQuadro, tParado, tRitmo, qRitmo;
+    /** Quadros por segundo que estão saindo de verdade; -1 = ainda não medido. */
+    private double ritmo = -1;
+    private Map<String, String> aparelho = new LinkedHashMap<>();
+
+    /** Escreve na tela o que está acontecendo. Com o vídeo ligado, só lê o que já foi medido para a estação. */
+    private void pintar() {
+        long agora = SystemClock.elapsedRealtime();
+        boolean ligado = vigia != null || tx != null || RadioWfb.ligado();
+        Comandos k = cmd;
+        Transmissor x = tx;
+        long q = x == null ? 0 : x.total();
+        if (x != txVisto) { ritmo = -1; tRitmo = 0; }
+        if (x != txVisto || q != quadrosVistos) { txVisto = x; quadrosVistos = q; tQuadro = agora; }
+        if (q > 0 && agora - tRitmo >= 2000) { // a primeira volta só marca o começo da conta
+            if (tRitmo > 0) ritmo = (q - qRitmo) * 1000.0 / (agora - tRitmo);
+            tRitmo = agora; qRitmo = q;
         }
-        escreverTela("Pronto. Toque no botão. O celular deve ficar parado e apontado para algo com detalhes.\n");
-        // O app se reiniciou, por ordem da estação ou porque a câmera não voltava: recomeça o que fazia, sem ninguém tocar.
-        long em = getSharedPreferences("wifi", MODE_PRIVATE).getLong("voltar_em", 0);
-        voltou = em > 0 && Math.abs(System.currentTimeMillis() - em) < 60_000;
-        if (em > 0) getSharedPreferences("wifi", MODE_PRIVATE).edit().remove("voltar_em").apply();
-        if (voltou || modoDrone()) comecarSozinho(voltou ? 1000 : 5000);
+        Map<String, String> e = k == null ? null : k.ultimo();
+        if (e == null || e.size() < 3) { // o primeiro estado ainda não saiu, ou o vídeo está desligado
+            if (agora - tParado > 2000) { tParado = agora; aparelho = new LinkedHashMap<>(); medirAparelho(aparelho); }
+            e = aparelho;
+        }
+        lnVideo.mostrar(Resumo.video(ligado, q == 0 ? -1 : agora - tQuadro, tentativas, ritmo, e));
+        lnNotebook.mostrar(Resumo.notebook(k != null, k == null ? -1 : k.haQuantoOuviu()));
+        lnFilmagem.mostrar(Resumo.filmagem(e));
+        lnCalor.mostrar(Resumo.calor(e));
+        lnEspaco.mostrar(Resumo.espaco(e));
+        String ip = edIp.getText().toString();
+        btWifi.escrever(ligado ? "Parar o vídeo" : "Começar o vídeo", ligado && vigia == null ? "parando" : Resumo.destino(ip));
+        btWifi.encher(!ligado);
+        if (ligado != camposTravados) {
+            camposTravados = ligado;
+            campos.setAlpha(ligado ? 0.55f : 1);
+            Visual.travar(campos, ligado);
+        }
+    }
+    private boolean camposTravados;
+
+    /** Bateria, calor e espaço, para a tela e para o estado mandado à estação. */
+    private void medirAparelho(Map<String, String> m) {
+        File onde = pasta != null ? pasta : getExternalFilesDir(null);
+        if (onde != null) m.put("livre_gb", String.format(Locale.US, "%.1f", onde.getUsableSpace() / 1e9));
+        m.put("termico", String.valueOf(((PowerManager) getSystemService(Context.POWER_SERVICE)).getCurrentThermalStatus()));
+        android.content.Intent bat = registerReceiver(null, new android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED));
+        if (bat != null) {
+            m.put("bat_c", String.format(Locale.US, "%.1f", bat.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, 0) / 10.0));
+            m.put("bat_mv", String.valueOf(bat.getIntExtra(android.os.BatteryManager.EXTRA_VOLTAGE, 0)));
+        }
     }
 
     // ---------------------------------------------------------------- atraso pelo Wi-Fi
 
-    private EditText edIp, edFps, edExp;
-    private CheckBox cbHevc, cbZoom;
+    private EditText edIp, edExp, edOpc;
+    private Visual.Escolha esFps, esFormato, esCamera;
+    private LinearLayout campos;
 
-    private LinearLayout linhaWifi() {
+    /** Comparações do vídeo de pilotar (Transmissor.Opcoes). */
+    private static final String OPCOES = "foco=longe cam=0 ltr faixas=2 fatias=4 mbps=8 decl=60 ir=30 preview semlote v:chave=valor";
+
+    /** Duas peças lado a lado, do mesmo tamanho. */
+    private LinearLayout par(View a, View b, int cima) {
+        return Visual.em(vis.fila(Visual.em(a, 0, -2, 1, 0, 0, vis.dp(12), 0), Visual.em(b, 0, -2, 1, 0, 0, 0, 0)), -1, -2, 0, 0, cima, 0, 0);
+    }
+
+    private LinearLayout moduloPilotar() {
         SharedPreferences p = getSharedPreferences("wifi", MODE_PRIVATE);
-        LinearLayout l = new LinearLayout(this);
-        l.setOrientation(LinearLayout.HORIZONTAL);
-        edIp = new EditText(this);
-        edIp.setHint("IP do PC");
-        edIp.setText(p.getString("ip", ""));
         // Letras também ("radio", "wfb:<IP>"), sem corretor.
-        edIp.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-        edIp.setEms(8);
-        edFps = new EditText(this);
-        edFps.setText(p.getString("fps", "60"));
-        edFps.setInputType(InputType.TYPE_CLASS_NUMBER);
-        edFps.setEms(3);
-        edExp = new EditText(this);
-        edExp.setHint("exp µs");
-        edExp.setText(p.getString("exp", ""));
-        edExp.setInputType(InputType.TYPE_CLASS_NUMBER);
-        edExp.setEms(4);
-        cbHevc = new CheckBox(this);
-        cbHevc.setText("H.265");
-        cbHevc.setChecked(p.getBoolean("hevc", false));
-        cbZoom = new CheckBox(this);
-        cbZoom.setText("pela lógica (zoom 0,6)");
-        btWifi = new Button(this);
-        btWifi.setText("Wi-Fi: começar");
-        l.addView(edIp);
-        l.addView(edFps);
-        l.addView(edExp);
-        l.addView(cbHevc);
-        l.addView(cbZoom);
-        l.addView(btWifi);
+        edIp = vis.campo(p.getString("ip", ""), "IP do PC, radio ou wfb:IP", Visual.SEM_CORRETOR);
+        esFps = vis.new Escolha(new String[]{"30", "60", "120"}, new String[]{"30", "60", "120"}, Resumo.fps(p.getString("fps", "60")));
+        esFormato = vis.new Escolha(new String[]{"h264", "h265"}, new String[]{"H.264", "H.265"}, p.getBoolean("hevc", false) ? "h265" : "h264");
+        esCamera = vis.new Escolha(new String[]{"direta", "logica"}, new String[]{"Direta", "Lógica 0,6x"}, "direta");
+        edExp = vis.campo(p.getString("exp", ""), "automática", InputType.TYPE_CLASS_NUMBER);
+        edOpc = vis.campo(p.getString("opc", ""), "nenhuma", Visual.SEM_CORRETOR); // a lista delas está em OPCOES
+        campos = vis.coluna(par(vis.rotulo("Endereço do notebook", edIp), vis.rotulo("Opções", edOpc), 0),
+                par(vis.rotulo("Quadros por segundo", esFps), vis.rotulo("Formato", esFormato), vis.dp(10)),
+                par(vis.rotulo("Câmera", esCamera), vis.rotulo("Exposição (µs)", edExp), vis.dp(10)));
+        ScrollView rola = new ScrollView(this);
+        rola.addView(campos);
+        btWifi = vis.new Tecla("Começar o vídeo", "");
         btWifi.setOnClickListener(v -> {
             if (vigia != null || tx != null || RadioWfb.ligado()) { new Thread(this::pararWifi, "parar").start(); return; }
             if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
@@ -205,13 +308,12 @@ public class MainActivity extends Activity {
                 return;
             }
             final String ip = edIp.getText().toString().trim();
-            final int fps;
-            try { fps = Integer.parseInt(edFps.getText().toString().trim()); } catch (NumberFormatException e) { escreverTela("fps inválido\n"); return; }
-            if (ip.isEmpty()) { escreverTela("Digite o IP do PC (o receber.ps1 mostra qual é) ou \"radio\" para o EU2, ou \"wfb:<IP do PC>\" para o ar simulado.\n"); return; }
+            final int fps = Integer.parseInt(esFps.valor());
+            if (ip.isEmpty()) { escreverTela("Digite o IP do PC (a janela do Spectre no notebook mostra qual é) ou \"radio\" para o EU2, ou \"wfb:<IP do PC>\" para o ar simulado.\n"); return; }
             final boolean pelaRadio = ip.startsWith("radio") || ip.startsWith("wfb:");
             final RadioWfb.Config rc;
             try { rc = pelaRadio ? RadioWfb.Config.ler(ip) : null; } catch (NumberFormatException e) { escreverTela("use radio, radio:canal, radio:canal:mcs ou wfb:IP:mcs\n"); return; }
-            final boolean hevc = cbHevc.isChecked(), zoom = cbZoom.isChecked();
+            final boolean hevc = esFormato.valor().equals("h265"), zoom = esCamera.valor().equals("logica");
             final String expTxt = edExp.getText().toString().trim();
             final int exp;
             try { exp = expTxt.isEmpty() ? 0 : Integer.parseInt(expTxt); } catch (NumberFormatException e) { escreverTela("exposição inválida\n"); return; }
@@ -220,7 +322,6 @@ public class MainActivity extends Activity {
             try { op = Transmissor.Opcoes.ler(opcTxt); } catch (IllegalArgumentException e) { escreverTela(e.getMessage() + "\n"); return; }
             p.edit().putString("ip", ip).putString("fps", String.valueOf(fps)).putBoolean("hevc", hevc).putString("exp", expTxt)
                     .putString("opc", opcTxt).apply();
-            btWifi.setText(pelaRadio && rc.ip == null ? "Rádio: parar" : "Wi-Fi: parar");
             final Ligacao lig = new Ligacao();
             // Pelo rádio, o vídeo e os comandos usam 127.0.0.1 (ver RadioWfb).
             lig.ip = pelaRadio ? "127.0.0.1" : ip;
@@ -229,28 +330,9 @@ public class MainActivity extends Activity {
             lig.sozinho = comecandoSozinho;
             vigia = new Thread(() -> comecarWifi(lig), "video");
             vigia.start();
+            pintar();
         });
-        return l;
-    }
-
-    private EditText edOpc;
-
-    /** Segunda linha: opções de comparação do vídeo de pilotar e a verificação do rádio pelo USB. */
-    private LinearLayout linhaExtra() {
-        LinearLayout l = new LinearLayout(this);
-        l.setOrientation(LinearLayout.HORIZONTAL);
-        edOpc = new EditText(this);
-        edOpc.setHint("opções: foco=longe cam=0 ltr faixas=2 fatias=4 decl=60 ir=30 preview semlote v:chave=valor");
-        edOpc.setText(getSharedPreferences("wifi", MODE_PRIVATE).getString("opc", ""));
-        // Como senha visível: é o que faz o teclado não corrigir "ltr" para "LTr" (só NO_SUGGESTIONS não bastou no Gboard).
-        edOpc.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
-        edOpc.setEms(22);
-        Button btUsb = new Button(this);
-        btUsb.setText("Rádio USB: verificar");
-        btUsb.setOnClickListener(v -> new Thread(() -> RadioUsb.verificar(this, this::L), "usb").start());
-        l.addView(edOpc);
-        l.addView(btUsb);
-        return l;
+        return vis.modulo(Visual.em(rola, -1, 0, 1, 0, 0, 0, 0), Visual.em(btWifi, -1, -2, 0, 0, vis.dp(10), 0, 0));
     }
 
     /** O que foi pedido na tela, guardado para religar igual. */
@@ -272,6 +354,8 @@ public class MainActivity extends Activity {
 
     /** Linha que liga o vídeo e toma conta dele; null = ninguém pediu vídeo. */
     private volatile Thread vigia;
+    /** Quantas vezes o vídeo já foi ligado desde a última imagem firme, para a tela. */
+    private volatile int tentativas;
     private final Object travaVideo = new Object();
 
     private void comecarWifi(Ligacao lig) {
@@ -376,6 +460,7 @@ public class MainActivity extends Activity {
             }
             Filmagem f = filmagem;
             if (f != null) f.vigiar(SystemClock.elapsedRealtime());
+            tentativas = v.falhas();
             try { pl.esperar(500); } catch (InterruptedException e) { return; }
         }
     }
@@ -385,7 +470,7 @@ public class MainActivity extends Activity {
         final String fps = String.valueOf(pl.fps());
         final boolean hevc = pl.hevc();
         getSharedPreferences("wifi", MODE_PRIVATE).edit().putString("fps", fps).putBoolean("hevc", hevc).apply();
-        runOnUiThread(() -> { edFps.setText(fps); cbHevc.setChecked(hevc); });
+        runOnUiThread(() -> { esFps.marcar(fps); esFormato.marcar(hevc ? "h265" : "h264"); });
     }
 
     /** Só com travaVideo. */
@@ -506,7 +591,7 @@ public class MainActivity extends Activity {
             try { if (log != null) log.close(); } catch (IOException ignored) { }
             log = null;
         }
-        runOnUiThread(() -> btWifi.setText("Wi-Fi: começar"));
+        runOnUiThread(this::pintar);
     }
 
     // ---------------------------------------------------------------- modo drone
@@ -517,9 +602,10 @@ public class MainActivity extends Activity {
      * Modo drone: o app vira a tela inicial (o Android o abre ao ligar o celular e o reabre se cair) e o vídeo começa
      * sozinho com os últimos ajustes. Só para o celular do drone, sem senha de bloqueio.
      */
-    private Button botaoDrone() {
-        Button b = new Button(this);
-        Runnable texto = () -> b.setText(modoDrone() ? "Modo drone: LIGADO (o vídeo começa sozinho)" : "Modo drone: desligado");
+    private Visual.Tecla teclaDrone() {
+        Visual.Tecla b = vis.new Tecla("", "");
+        b.pequena();
+        Runnable texto = () -> { b.escrever(modoDrone() ? "Modo drone ligado" : "Modo drone desligado", ""); b.encher(modoDrone()); };
         texto.run();
         b.setOnClickListener(v -> {
             boolean liga = !modoDrone();
@@ -577,7 +663,7 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- gravação comandada pela NETRUNNER
 
-    private Comandos cmd;
+    private volatile Comandos cmd;
     private Filmagem filmagem;
     private volatile Falante falante;
 
@@ -849,17 +935,10 @@ public class MainActivity extends Activity {
                 if (fa.falha() != null) m.put("voz_falha", fa.falha());
                 m.put("vol", String.valueOf(fa.volume()));
             }
-            if (pasta != null) m.put("livre_gb", String.format(Locale.US, "%.1f", pasta.getUsableSpace() / 1e9));
-            PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
-            m.put("termico", String.valueOf(pm.getCurrentThermalStatus()));
+            medirAparelho(m);
             if (Build.VERSION.SDK_INT >= 30) {
-                float f = pm.getThermalHeadroom(0);
+                float f = ((PowerManager) getSystemService(Context.POWER_SERVICE)).getThermalHeadroom(0);
                 if (!Float.isNaN(f)) m.put("folga", String.format(Locale.US, "%.2f", f));
-            }
-            android.content.Intent bat = registerReceiver(null, new android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED));
-            if (bat != null) {
-                m.put("bat_c", String.format(Locale.US, "%.1f", bat.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, 0) / 10.0));
-                m.put("bat_mv", String.valueOf(bat.getIntExtra(android.os.BatteryManager.EXTRA_VOLTAGE, 0)));
             }
             return m;
         }
@@ -878,8 +957,16 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Letras do registro à vista; ele inteiro fica no resultado.txt. */
+    private static final int REGISTRO_MAX = 40_000;
+
     private void escreverTela(String s) {
-        runOnUiThread(() -> tela.append(s));
+        runOnUiThread(() -> {
+            boolean noFim = rolo.getScrollY() + rolo.getHeight() >= tela.getBottom() - vis.dp(24); // quem subiu para ler fica onde está
+            tela.append(s);
+            if (tela.length() > REGISTRO_MAX) tela.setText(Resumo.cortar(tela.getText().toString(), REGISTRO_MAX * 3 / 4));
+            if (noFim) rolo.post(() -> rolo.scrollTo(0, tela.getBottom()));
+        });
     }
 
     private synchronized void L(String s) {
