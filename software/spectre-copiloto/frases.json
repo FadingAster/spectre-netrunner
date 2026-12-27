@@ -1,0 +1,12 @@
+{
+  "chamado": "copiloto",
+  "certeza": 0.7,
+  "frases": {
+    "marca": "marcar", "marca o momento": "marcar", "marca isso": "marcar",
+    "grava": "gravar", "começa a gravar": "gravar", "para de gravar": "parar",
+    "foco longe": "foco longe", "foco perto": "foco perto", "foco automático": "foco automático",
+    "cor travada": "cor travada", "cor automática": "cor automática",
+    "bateria": "bateria", "distância": "distância", "altura": "altura", "velocidade": "velocidade", "sinal": "sinal",
+    "tempo de voo": "tempo", "satélites": "satélites", "temperatura": "temperatura", "espaço": "espaço"
+  }
+}

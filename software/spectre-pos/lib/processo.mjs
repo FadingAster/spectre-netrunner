@@ -48,7 +48,7 @@ export async function preparar(v, pasta) {
 }
 
 /** Hora do primeiro quadro do vídeo no relógio da câmera, que é também o do giroscópio e o do som; null se faltar. */
-function horaDoComeco(v, cam) {
+export function horaDoComeco(v, cam) {
   if (!v.quadros) return null;
   const q = lerQuadros(readFileSync(v.quadros, 'utf8')); if (!q.length) return null;
   let zero = q[0]; const lista = join(v.dir, v.nome + '-pedacos.csv');

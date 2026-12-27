@@ -11,6 +11,8 @@ node software\spectre-pos\pos.mjs gerar  festa-01 filmar-01 --trecho 0:35-0:50
 2. Abra as cópias leves e anote os segundos de que gostou.
 3. **`gerar`** processa em qualidade total só o trecho pedido. Opções: `--centro 0.3` (posição do corte em pé), `--suave 0.5`, `--som` (põe o som gravado pelo celular), `--controladora voo.csv` (compara os dois giroscópios).
 
+**Momentos marcados (26/12/2026):** se você apertou M na [tela da estação](../spectre-camera-teste/README.md), `copiar` e `listar` mostram os segundos marcados de cada gravação, e `gerar festa-01 --marcas` faz um vídeo para cada um, de 8 s antes até 4 s depois. Marcas próximas viram um vídeo só.
+
 `listar` mostra as gravações e em que segundo faltou quadro. Os vídeos ficam em `local/pos/<evento>/`: `original`, `leve`, `trabalho` e `pronto`.
 
 ## Limites
@@ -19,7 +21,7 @@ node software\spectre-pos\pos.mjs gerar  festa-01 filmar-01 --trecho 0:35-0:50
 - Borrão de movimento não sai na edição; depende de mais luz ou de exposição mais curta.
 - O som só existe nas gravações feitas com o app de 23/12/2026 em diante. Sem `--som`, o vídeo sai mudo.
 - A controladora entra por CSV do Blackbox Explorer; o `.bbl` direto ainda não é lido.
-- **Não testado:** dados reais da controladora.
+- **Não testado:** dados reais da controladora; marca feita com um celular de verdade. A conta foi conferida com um celular falso e com os horários de uma gravação do Motorola.
 
 ## Medido em 23/12/2026
 
