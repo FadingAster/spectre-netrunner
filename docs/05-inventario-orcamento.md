@@ -31,9 +31,32 @@ Valores em reais, registros históricos de dezembro de 2026. Não são cotaçõe
 - Com esta compra, o desembolso em peças passa de ~R$ 1.007,17 para **~R$ 1.378,66**.
 - Não ligar os rádios sem as antenas.
 
+## Compra de 28/12/2026 — bancada da NETRUNNER
+
+**COMPRADO/REGISTRADO** (visto nos pedidos do AliExpress em 29/12/2026). São 8 pedidos, todos aguardando a entrega. Valores já com desconto e imposto, frete grátis:
+
+| Item | Total |
+|---|---:|
+| 10 suportes magnéticos com garra, com a caixinha | R$ 26,06 |
+| 3 rolos de fio: 22 AWG preto, 22 AWG vermelho e 30 AWG amarelo | R$ 22,61 |
+| 5 placas perfuradas de 7 × 9 cm | R$ 14,38 |
+| 300 resistores, 30 valores | R$ 11,73 |
+| 40 fios Dupont fêmea-fêmea de 20 cm | R$ 10,65 |
+| 20 barras de pinos, macho e fêmea | R$ 9,87 |
+| Escova antiestática | R$ 9,86 |
+| 5 pares de conector JST de 2 vias, 20 cm | R$ 9,60 |
+| **Soma** | **R$ 114,76** |
+
+- A lista de pedidos não abre os três fios um a um; o valor bate com o combo montado em 27/12.
+- Com esta compra, o desembolso em peças passa de ~R$ 1.378,66 para **~R$ 1.493,42**.
+- **O que adianta:** ler o Xbox no ESP32-S3 e começar as [ligações do controle](02-netrunner.md#ligações-do-controle-proposta-de-20-12-2026). Medir os 5 V antes, com o multímetro emprestado.
+- **Fica para depois:** LB/RB preta, botões verdes, capacitores, transistores, porta-fusíveis, chaves, multímetro próprio e tela.
+
 ## Bancada da NETRUNNER: compra cancelada em 27/12/2026
 
-**CONFIRMADO** pelo autor: ele fez a compra das peças de bancada e cancelou tudo. **Nada novo comprado**; o desembolso em peças continua em ~R$ 1.378,66.
+> **Superado em 28/12/2026** pela compra acima. A lista de R$ 97,73 não foi comprada. Fica como histórico.
+
+**CONFIRMADO** pelo autor: ele fez a compra das peças de bancada e cancelou tudo. **Nada novo comprado** naquele dia; o desembolso em peças continuava em ~R$ 1.378,66.
 
 **PROPOSTA**, montada no carrinho com as prioridades dele e o teto de R$ 100 que ele deu:
 
@@ -119,6 +142,7 @@ Corpo impresso em 3D, em [estudo de CAD](../hardware/netrunner/cad/oculos-fpv-es
 - **Por que duas telas menores custam mais:** cada painel de 2,9" sai por R$ 209, contra R$ 156 do painel de 5,5" sozinho. O kit de duas passa de US$ 50 e o imposto vai de R$ 70 para R$ 386. Comprar as peças separadas daria ~R$ 992, só ~R$ 66 a menos, e a placa avulsa aparece na foto com o adaptador de um painel só.
 - **As duas opções rodam a 60 Hz** segundo compradores, então mostram metade dos quadros do vídeo de 120 fps. O atraso das placas HDMI é desconhecido.
 - **Trocar depois é possível:** o CAD já tem a moldura para os dois painéis de 2,9" no mesmo corpo.
+- **Formato (CONFIRMADO pelo autor em 29/12/2026):** fica a caixa quadrada deste estudo. Duas cascas facetadas foram modeladas em 27/12 e descartadas.
 - **Tamanho e massa (ESTIMATIVA do CAD):** ~164 × 116 × 95 mm e ~400 g com cinta, contra ~290 g do Goggles 2. [Vistas](../hardware/netrunner/oculos-fpv-estudo.png).
 - **Ordem sugerida:** comprar a tela e medir o atraso antes de imprimir; provar a máscara do rosto com a espuma antes do resto.
 

@@ -4,6 +4,8 @@
 
 Óculos com tela própria, ligado por HDMI ao computador que mostra o vídeo e alimentado por USB-C (5 V). O autor descartou o celular como tela.
 
+**29/12/2026, CONFIRMADO** pelo autor: a casca fica quadrada, como neste estudo. Duas versões facetadas foram modeladas em 27/12 e descartadas.
+
 ## Como funciona
 
 - **Uma tela de 5,5"** (1440 × 2560) deitada. Metade para cada olho, com uma parede no meio.

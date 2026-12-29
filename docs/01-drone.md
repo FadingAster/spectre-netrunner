@@ -79,7 +79,7 @@ Tudo abaixo é **ESTIMATIVA**, a conferir com as peças na mão:
 
   - Conferido no modelo de 5 em 5 graus, de 0 a 25°: não bate em nada, não aparece na imagem de pilotar e nada do nariz entra na imagem da principal. Custou ~2,5 g, sem os parafusos.
   - **HIPÓTESE:** as orelhas de TPU podem deixar a câmera tremer. Testar com os motores ligados antes de filmar para valer; se tremer, fazer as orelhas mais grossas.
-- **Flats das câmeras:** ~110 mm nas duas, porque os conectores ficam no meio da placa. Os 40 mm previstos em 25/12 não bastam. Se o sinal passa nesse comprimento é **HIPÓTESE**.
+- **Flats das câmeras:** ~110 mm nas duas, porque os conectores ficam no meio da placa. Os 40 mm previstos em 25/12 não bastam; o alvo passou a 120 mm, e [cabo pronto não foi encontrado](03-video.md). Se o sinal passa nesse comprimento é **HIPÓTESE**.
 - **Ponto fraco:** a lente fica ~28 mm à frente da placa de baixo e recebe a batida primeiro.
 
 **Conta de queda (25/12/2026), ESTIMATIVA** por `node scripts/spectre-queda.mjs`. É conta, não ensaio: chão rígido, sem contar hélice, motor nem terra macia, então serve mais para achar o ponto fraco do que para prever uma queda.

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-29 — Spectre: a tela das Gravações
+
+- A janela única ganhou a terceira parte, **Gravações**: copiar do celular, assistir, escolher o trecho e gerar os vídeos deitado e em pé, sem linha de comando. Os momentos marcados no voo aparecem na régua do vídeo.
+- O trabalho pesado roda à parte e para quando os motores ligam; recomeça depois do pouso. No teste, parou em 36 ms.
+- Copiar para um evento novo não traz de novo o que já está em outro.
+- Testado com vídeo gerado no computador, num Edge escondido, e com uma gravação do Motorola em 4K (49% menos tremor no trecho de 9 a 12 s, igual ao medido por comando em 23/12). Falta copiar pela tela com um celular de verdade.
+
+## 2026-12-29 — Compra da bancada, óculos e flats
+
+- `docs/05-inventario-orcamento.md` e página inicial: peças de bancada da NETRUNNER compradas em 28/12 (R$ 114,76). O desembolso em peças vai a ~R$ 1.493,42.
+- Óculos: o autor ficou com a caixa quadrada do estudo; as cascas facetadas foram descartadas.
+- `docs/03-video.md`: cabo pronto para as câmeras não encontrado. O autor achou o conector das câmeras (LCN, série 0508); ficha, teste de medida e opções de fabricação registrados. Conector conferido por foto contra os desenhos da LCN: marca e proporções batem nas duas câmeras.
+
 ## 2026-12-27 — Publicação do que foi feito em 26/12
 
 - Enviados ao GitHub: Diário de voo, copiloto por voz, janela única da estação, visual novo do app, marcas de momento, leitura do Betaflight novo, berço da câmera principal e pesquisas de antena, GPS e regras da ANAC.

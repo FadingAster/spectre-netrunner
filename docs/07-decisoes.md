@@ -161,7 +161,7 @@ O autor autorizou baixar e compilar o devourer e o PixelPilot para o celular. C�
 - **Descartado** pelo autor: a tela dizer se "dá para voltar". Os números interessam, mas sem pergunta nem resposta pronta.
 - **CONFIRMADO** pelo autor (26/12/2026): depois do voo, procurar no vídeo gravado onde aparece pessoa, bicho ou carro. Ainda não feito. Saber de quem é o rosto fica de fora por enquanto: não funciona de longe e envolve dado sensível.
 - **CONFIRMADO** pelo autor (26/12/2026): copiloto por voz na estação, com programas de código aberto que rodam em Linux. Nada da fala do Windows. Usa o Vosk para ouvir e o Piper para falar; o Whisper fica de plano B. Pronto e testado só com voz sintética. [Copiloto por voz](../software/spectre-copiloto/README.md)
-- **CONFIRMADO** pelo autor (26/12/2026): um programa só, aberto por um ícone. Primeiro a tela do voo e o Diário, que estão prontos; depois, a tela das gravações. [Como abrir](../software/README.md)
+- **CONFIRMADO** pelo autor (26/12/2026): um programa só, aberto por um ícone. Primeiro a tela do voo e o Diário; a tela das Gravações ficou pronta em 29/12/2026, testada sem um celular de verdade ligado. [Como abrir](../software/README.md)
 - **CONFIRMADO** pelo autor (26/12/2026): o app do celular com o mesmo visual da estação. Pronto e testado num Android virtual; falta num celular. [App](../software/spectre-camera-teste/README.md)
 - **PEDIDO** do autor (26/12/2026), ainda não feito: ter posição, altura e velocidade por dois caminhos, o rádio do controle e o GPS do próprio celular. A tela usa os do drone e só troca se eles pararem. **HIPÓTESE:** o GPS do 12 Pro funciona fora da carcaça; a antena dele pode ficar nela.
 - **PEDIDO** do autor (26/12/2026), ainda não feito: ver o que o app da Xiaomi e os de código aberto pedem à câmera em vídeo e trazer o que servir, sem copiar código fechado. Comparar a mesma cena com o 12 Pro na mão.
@@ -172,6 +172,11 @@ O autor autorizou baixar e compilar o devourer e o PixelPilot para o celular. C�
 - **CONFIRMADO** pelo autor (26/12/2026): a grande-angular do 12 Pro **sempre** pilota; a principal só filma. **Descartada** a ideia de pilotar pela principal em 720p a 120 fps com a Kenko. Meta de atraso dita por ele: ~70 ms é bom, ~100 já incomoda. Sem o desbloqueio, a grande-angular fica em 60 fps (~80 ms, **ESTIMATIVA**).
 - **SELECIONADO** pelo autor (26/12/2026): antenas circulares ("cogumelo"), LHCP, no rádio de vídeo. No drone, duas iFlight Albatross de 90 mm, no lugar da Flywoo linear escolhida horas antes. Não compradas. A maleta precisa ser LHCP também. [01-drone.md](01-drone.md)
 - O que a ANAC exige: [06-roadmap-testes.md](06-roadmap-testes.md#registro-de-voo-e-regras-da-anac-26-12-2026)
+
+## Óculos e flats das câmeras — 29/12/2026
+
+- **CONFIRMADO** pelo autor: o óculos fica com a **caixa quadrada** do estudo de 25/12. **Descartadas** as duas cascas facetadas de 27/12. O óculos continua adiado: nada comprado nem impresso. [Estudo](../hardware/netrunner/cad/oculos-fpv-estudo/handoff.md)
+- **Flat das câmeras:** nenhum cabo pronto foi encontrado. O autor achou o modelo do conector: LCN (Linkconn), série 0508. A conferência por foto, no mesmo dia, bateu com o desenho da LCN nas duas câmeras; na principal falta separar de um modelo descontinuado, mais alto. **PROPOSTA:** conferir no celular e mandar fazer os dois cabos como placa flexível já montada. [03-video.md](03-video.md)
 
 ## Rádio de vídeo — 24/12/2026
 
