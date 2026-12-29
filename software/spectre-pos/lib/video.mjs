@@ -7,10 +7,17 @@ const PASTA = 'C:/Tools/ffmpeg-master-latest-win64-gpl/bin/';
 export const ffmpeg = existsSync(PASTA + 'ffmpeg.exe') ? PASTA + 'ffmpeg.exe' : 'ffmpeg';
 export const ffprobe = existsSync(PASTA + 'ffprobe.exe') ? PASTA + 'ffprobe.exe' : 'ffprobe';
 
+const rodando = new Set(); let parado = false;
+/** Guarda o programa enquanto ele roda, para pararProgramas() o alcançar. */
+export function vigiar(p) { if (parado) p.kill(); rodando.add(p); const saiu = () => rodando.delete(p); p.on('close', saiu); p.on('error', saiu); return p; }
+/** Termina o que estiver rodando e não deixa começar mais nada. Quem esperava recebe um erro e limpa o que deixou pela metade. */
+export function pararProgramas() { parado = true; for (const p of rodando) p.kill(); }
+
 /** Roda um programa e devolve o que ele escreveu; erro se ele falhar. */
 export function rodar(prog, args, { aoReceber } = {}) {
   return new Promise((ok, falha) => {
-    const p = spawn(prog, args, { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }), saida = []; let erro = '';
+    if (parado) return falha(new Error('parado'));
+    const p = vigiar(spawn(prog, args, { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })), saida = []; let erro = '';
     p.stdout.on('data', d => aoReceber ? aoReceber(d, p) : saida.push(d)); p.stderr.on('data', d => { erro = (erro + d).slice(-4000); });
     p.on('error', falha); p.on('close', c => c === 0 ? ok(Buffer.concat(saida)) : falha(new Error(`${prog.split('/').pop()} terminou com ${c}: ${erro.trim().slice(-600)}`)));
   });
@@ -24,6 +31,9 @@ export async function dadosDoVideo(arquivo) {
   const chaves = (j.packets ?? []).filter(p => p.flags?.startsWith('K')).map(p => +p.pts_time - t[0]).sort((a, b) => a - b); // quadros inteiros: dá para cortar neles sem recomprimir
   return { largura: s.width, altura: s.height, fps: a / b, codec: s.codec_name, t: t.map(v => v - t[0]), chaves };
 }
+
+/** Só largura e altura: não lê o arquivo inteiro. */
+export async function tamanhoDoVideo(arquivo) { const [largura, altura] = (await rodar(ffprobe, ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', arquivo])).toString().split(',').map(Number); return { largura, altura }; }
 
 /** Onde faltou quadro: [{ em: segundo do último quadro bom, quantos }]. O primeiro meio segundo fica de fora: a câmera sempre pula algum ao arrancar. */
 export function perdas(t) {

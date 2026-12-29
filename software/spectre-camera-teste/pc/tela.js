@@ -59,13 +59,13 @@ function mostrarAbas(j) {
   if (!abas) {
     document.title = 'Spectre'; abas = montarAbas('/'); abas.querySelector('div').innerHTML = '<span class="endereco"></span><button data-ouvir>Copiloto</button><button data-simular>Drone simulado</button>';
     abas.addEventListener('click', (ev) => {
-      const b = ev.target.closest('button, a[href^="/diario"]'); if (!b) return; if (b.tagName === 'A') { ev.preventDefault(); irAoDiario(); return; }
+      const b = ev.target.closest('button, a:not([href="/"])'); if (!b) return; if (b.tagName === 'A') { ev.preventDefault(); if (b.pathname === '/diario/') irAoDiario(); else if (atual.janela.livre) location.href = b.pathname; return; }
       if (ev.detail > 0) b.blur(); mandar({ acao: 'ouvir' in b.dataset ? 'ouvir' : 'simular', ligar: b.getAttribute('aria-pressed') !== 'true' });
     });
     if (!atual.voo?.armado) abrir(true); // no chão, começa no painel, com tudo à vista
   }
-  const [ouvir, simular] = abas.querySelectorAll('button'), diario = abas.querySelector('a[href^="/diario"]'), onde = abas.querySelector('.endereco');
-  ouvir.hidden = j.copiloto === null; ouvir.setAttribute('aria-pressed', !!j.copiloto); simular.setAttribute('aria-pressed', j.simulado); diario.setAttribute('aria-disabled', !j.livre); diario.title = j.livre ? '' : 'Só com os motores desligados';
+  const [ouvir, simular] = abas.querySelectorAll('button'), onde = abas.querySelector('.endereco');
+  ouvir.hidden = j.copiloto === null; ouvir.setAttribute('aria-pressed', !!j.copiloto); simular.setAttribute('aria-pressed', j.simulado); for (const a of abas.querySelectorAll('a:not([href="/"])')) { a.setAttribute('aria-disabled', !j.livre); a.title = j.livre ? '' : 'Só com os motores desligados'; }
   const texto = atual.contato || !j.enderecos.length ? '' : j.enderecos.join(' ou '); if (onde.dataset.texto !== texto) { onde.dataset.texto = texto; onde.innerHTML = texto ? 'No celular, digite <b></b>' : ''; if (texto) onde.querySelector('b').textContent = texto; }
 }
 /** Na janela única, o Diário toma o lugar desta página; o receptor continua guardando tudo. Senão, abre outra janela. */

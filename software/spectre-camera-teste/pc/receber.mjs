@@ -30,9 +30,9 @@
 //                         ficam à parte, em PASTA/simulados. Os momentos marcados (tecla M) vão para PASTA/marcas.jsonl
 //   --porta-celular N     onde o celular escuta os comandos (padrão 5604)     --microfone "nome"   (ver voz.mjs --listar)
 //   --copiloto            copiloto por voz (spectre-copiloto): ouve "copiloto, marca" pelo microfone deste PC; precisa de --comandos
-//   --janela              a janela única (software/spectre.ps1): --visor navegador --comandos --ltr, com o Diário ao lado, os botões do
+//   --janela              a janela única (software/spectre.ps1): --visor navegador --comandos --ltr, com o Diário e as Gravações ao lado, os botões do
 //                         copiloto e do drone simulado, e fecha sozinha. Precisa de --voos. Se já houver uma aberta, só a mostra. Ver janela.mjs
-//   --videos PASTA        com --janela: onde estão os vídeos copiados do celular (padrão: o do Diário)
+//   --videos PASTA        com --janela: onde estão os vídeos copiados do celular (padrão: local/pos)
 //   --visor-opcoes "..."  opções passadas ao visor (--tela-cheia, --sincronismo, --desenho direct3d11...)
 //   --salvar-visor ARQ    um quadro por linha: número, chegou, começou, decodificou, mostrou (ns) e md5 da imagem (teste)
 //   --ar "CENA; CENA"      o vídeo vem do app pelo WFB-ng, com o ar simulado: distância, obstáculos e velocidade
@@ -134,7 +134,7 @@ const estacao = COMANDOS ? new Estacao({ voo, diario: voo && VOOS ? new Gravador
 if (estacao) setInterval(() => estacao.guardar(), 100).unref(); // a janela única liga o diário depois
 if (JANELA) {
   const { doComputador, instalado } = await import('../../spectre-copiloto/lib/copiloto.mjs');
-  estacao.janela = new Janela({ estacao, voos: VOOS, videos: opcao('--videos', null), portaDiario: PORTA + 6, telaLigada: () => !!visor?.saida, aoFechar: () => { console.log('A janela fechou.'); terminar(); },
+  estacao.janela = new Janela({ estacao, voos: VOOS, videos: opcao('--videos', null), portaDiario: PORTA + 6, portaGravacoes: PORTA + 7, telaLigada: () => !!visor?.saida, aoFechar: () => { console.log('A janela fechou.'); terminar(); },
     copiloto: { instalado, criar: () => doComputador(estacao, { microfone: opcao('--microfone', null) }) } });
   setInterval(() => estacao.janela.passo(), 250).unref();
 }

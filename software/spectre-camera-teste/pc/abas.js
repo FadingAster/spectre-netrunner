@@ -1,5 +1,5 @@
 // Spectre: a faixa do alto da janela única, igual em todas as partes. Na tela do voo ela some com o vídeo inteiro.
-const PARTES = [['/', 'Voar'], ['/diario/', 'Diário']];
+const PARTES = [['/', 'Voar'], ['/diario/', 'Diário'], ['/gravacoes/', 'Gravações']];
 
 /** Põe a faixa no alto da página e a devolve. O que é só de uma parte vai no <div> dela. */
 export function montarAbas(atual) {

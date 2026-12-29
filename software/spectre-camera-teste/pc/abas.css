@@ -1,4 +1,4 @@
-/* Spectre: a faixa do alto da janela única. Serve à tela do voo e ao Diário, que têm folhas de estilo próprias. */
+/* Spectre: a faixa do alto da janela única. Serve à tela do voo, ao Diário e às Gravações, que têm folhas de estilo próprias. */
 #abas { grid-column: 1 / -1; height: 36px; display: flex; align-items: stretch; background: #0c0d0c; border-bottom: 1px solid #3a382f; color: #d8d2c2; font: 400 15px/1 Bahnschrift, "Segoe UI", sans-serif; user-select: none; }
 #abas[hidden] { display: none; }
 #abas nav { display: flex; flex-direction: row; border: 0; max-height: none; }

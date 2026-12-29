@@ -1,4 +1,4 @@
-﻿# Spectre: abre a janela única, com a tela do voo e o Diário. Não deixa terminal aberto e fecha tudo quando a janela fecha.
+﻿# Spectre: abre a janela única, com a tela do voo, o Diário e as Gravações. Não deixa terminal aberto e fecha tudo quando a janela fecha.
 #   .\spectre.ps1           abre (se já estiver aberto, só mostra)
 #   .\spectre.ps1 -Icone    põe o ícone do Spectre na área de trabalho
 # Os voos ficam em local\voos. O que o programa disse da última vez fica em local\logs\spectre.txt. Para testar com opções
@@ -13,7 +13,7 @@ if ($Icone) {
     $a.IconLocation = Join-Path $PSScriptRoot 'spectre.ico'
     $a.WorkingDirectory = $raiz
     $a.WindowStyle = 7
-    $a.Description = 'Spectre: tela do voo e Diário'
+    $a.Description = 'Spectre: tela do voo, Diário e Gravações'
     $a.Save()
     Write-Host 'O ícone do Spectre está na área de trabalho.'
     return

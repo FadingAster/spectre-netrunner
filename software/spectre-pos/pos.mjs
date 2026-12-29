@@ -4,11 +4,10 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { lerMarcas } from '../spectre-diario/lib/marcas.mjs';
-import { lerCamera } from './lib/camera.mjs';
 import { copiar, dePasta, doCelular } from './lib/copiar.mjs';
-import { momentos, trechosDe } from './lib/marcas.mjs';
-import { achar, gerar, horaDoComeco, lerTrecho, preparar } from './lib/processo.mjs';
+import { marcados as marcadosDe, nomeServe } from './lib/gravacoes.mjs';
+import { trechosDe } from './lib/marcas.mjs';
+import { achar, explicar, gerar, lerTrecho, preparar } from './lib/processo.mjs';
 import { dadosDoVideo, perdas } from './lib/video.mjs';
 
 const RAIZ = process.env.SPECTRE_VIDEOS ?? resolve(dirname(fileURLToPath(import.meta.url)), '../../local/pos');
@@ -35,12 +34,12 @@ const mb = b => (b / 1e6).toFixed(0) + ' MB', tempo = s => `${Math.floor(s / 60)
 const faltas = t => { const p = perdas(t), n = p.reduce((s, x) => s + x.quantos, 0), onde = p.slice(0, 6).map(x => tempo(x.em)).join(', '); return n ? `\n    ${n === 1 ? 'faltou 1 quadro' : `faltaram ${n} quadros`} em ${onde}${p.length > 6 ? ` e mais ${p.length - 6} pontos` : ''}` : ''; };
 
 /** Os segundos marcados neste vídeo, e quanto ele dura. */
-const marcados = (v, todas, d) => { const fim = d.t.at(-1) + 1 / d.fps, zero = horaDoComeco(v, v.camera ? lerCamera(readFileSync(v.camera, 'utf8')) : {}); return { fim, l: momentos(v, todas, [VOOS, join(VOOS, 'simulados')].flatMap(lerMarcas), zero, fim) }; };
+const marcados = (v, todas, d) => { const fim = d.t.at(-1) + 1 / d.fps; return { fim, l: marcadosDe(v, todas, fim, VOOS) }; };
 
 async function principal() {
   const faz = o.celular && !acao ? 'copiar' : acao, nome = evento ?? (o.celular ? new Date().toLocaleDateString('sv') : undefined); // o app sugere "pos.mjs --celular"
   if (!['copiar', 'listar', 'gerar'].includes(faz) || !nome) { console.log(AJUDA); process.exitCode = acao ? 1 : 0; return; }
-  if (!/^[\p{L}\p{N}][\p{L}\p{N} ._-]*$/u.test(nome)) throw new Error('o nome do evento só pode ter letras, números, espaço, ponto, traço e sublinhado');
+  if (!nomeServe(nome)) throw new Error('o nome do evento só pode ter letras, números, espaço, ponto, traço e sublinhado, e no máximo 60');
   const pasta = join(RAIZ, nome); if (faz !== 'copiar' && !existsSync(pasta)) throw new Error('não existe o evento ' + pasta);
   if (faz === 'copiar') {
     if (o.de && !existsSync(o.de)) throw new Error('não existe a pasta ' + o.de);
@@ -69,9 +68,7 @@ async function principal() {
       for (const trecho of trechos) {
       const t0 = Date.now(); feitos++; console.log(v.id + (o.marcas ? `, ${tempo(trecho.de)} a ${tempo(trecho.ate)}` : ''));
       const r = await gerar(v, pasta, { trecho, centro, suave, controladora, som: o.som, aviso: s => console.log('  ' + s + '...') });
-      const como = { celular: 'o giroscópio do celular', controladora: 'o giroscópio da controladora', juntos: 'a média dos dois giroscópios', trechos: 'o melhor giroscópio de cada segundo' }[r.giroscopio];
-      console.log(r.giroscopio ? `  Usou ${como}. Tremor ${(100 * (1 - r.depois / r.antes)).toFixed(0)}% menor.` : r.piorou ? '  NÃO tirei o tremor: a câmera passou rente a algo e a correção deixaria o vídeo pior. Entreguei como foi gravado; tente um trecho menor.' : '  NÃO tirei o tremor: nenhum giroscópio combina com este vídeo.');
-      if (o.som) console.log(r.som ? '  Com o som do celular.' : '  SEM SOM: esta gravação não tem o arquivo de som.');
+      for (const frase of explicar(r, o.som)) console.log('  ' + frase);
       console.log(`  deitado: ${r.deitado}\n  em pé:   ${r.emPe}\n  ${((Date.now() - t0) / 1000).toFixed(0)} s`);
       }
     } catch (e) { ruins++; console.error('  ERRO: ' + e.message); }

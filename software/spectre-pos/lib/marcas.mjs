@@ -3,7 +3,7 @@ const ANTES = 8, DEPOIS = 4;     // s: quem marca aperta depois que a cena acont
 const FOLGA = 60_000, DIA = 86_400_000; // ms: diferença entre a hora do celular e a do PC; quanto o app pode ficar aberto
 
 /** Quando o app abriu, pelo nome da pasta (wifi-20261226-150000), ou null. */
-const abriu = (id) => { const m = /(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/.exec(id); if (!m) return null; const [, a, me, d, h, mi, s] = m.map(Number); return new Date(a, me - 1, d, h, mi, s).getTime(); };
+export const abriu = (id) => { const m = /(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/.exec(id); if (!m) return null; const [, a, me, d, h, mi, s] = m.map(Number); return new Date(a, me - 1, d, h, mi, s).getTime(); };
 
 /**
  * Os segundos do vídeo `v` que foram marcados.

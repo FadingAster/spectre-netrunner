@@ -1,4 +1,4 @@
-// A janela única: Voar e Diário no mesmo lugar, o que trava com os motores ligados e quando ela se fecha.
+// A janela única: Voar, Diário e Gravações no mesmo lugar, o que trava com os motores ligados e quando ela se fecha.
 //   node --test teste/janela.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,12 +18,12 @@ const espera = async (f, oque, ms = 8000) => { const t0 = Date.now(); while (!(a
 const drone = (voo, modo, agora = Date.now()) => { for (const p of pacotes({ v: 25, a: 0, mah: 0, pct: 100, lq: 100, dbm: -50, lat: -10, lon: -20, alt: 0, kmh: 0, rumo: 0, sats: 12, modo })) voo.bytes(p, agora); };
 const estacao = (mais) => new Estacao({ portaCelular: 1, portaLocal: 1, ...mais });
 
-/** A estação, a página dela e o Diário de verdade ao lado, sem o Edge. */
+/** A estação, a página dela e as outras partes de verdade ao lado, sem o Edge. */
 async function abrir(t, porta, voos, mais = {}) {
-  const est = estacao({ voo: mais.voo ?? null }), j = est.janela = new Janela({ estacao: est, voos, videos: path.join(voos, 'nada'), portaDiario: porta + 1, enderecos: () => [] });
+  const est = estacao({ voo: mais.voo ?? null }), j = est.janela = new Janela({ estacao: est, voos, videos: path.join(voos, 'nada'), portaDiario: porta + 1, portaGravacoes: porta + 2, enderecos: () => [] });
   const nav = new Navegador(porta, { hevc: false, abrir: false, aoMedir() {}, tela: () => est.tela(), aoComando: (c) => est.comando(c), outras: (...a) => j.atender(...a) });
   t.after(() => { nav.fechar(); nav.servidor.closeAllConnections(); return j.fechar(); });
-  const url = `http://127.0.0.1:${porta}`; await espera(async () => (await fetch(url + '/diario/voos').catch(() => null))?.status === 200, 'o Diário abriu ao lado');
+  const url = `http://127.0.0.1:${porta}`; await espera(async () => (await fetch(url + '/diario/voos').catch(() => null))?.status === 200, 'o Diário abriu ao lado'); await espera(async () => (await fetch(url + '/gravacoes/ola').catch(() => null))?.status === 200, 'as Gravações abriram ao lado');
   return { est, j, nav, url };
 }
 
@@ -33,7 +33,8 @@ test('o Diário inteiro funciona na mesma janela, e outro site continua de fora'
   const so = await fetch(url + '/diario', { redirect: 'manual' }); assert.equal(so.status, 302); assert.equal(so.headers.get('location'), '/diario/');
   assert.equal((await (await fetch(url + '/diario/voos')).json()).voos[0].id, id);
   assert.equal((await fetch(`${url}/diario/ficha?id=${id}`, { method: 'POST', headers: J, body: '{"piloto":"Ana","tipo":"lazer"}' })).status, 200); assert.equal((await (await fetch(`${url}/diario/voo?id=${id}`)).json()).ficha.piloto, 'Ana');
-  for (const rota of ['/diario/', '/diario/voos', '/presenca']) assert.equal((await fetch(url + rota, { headers: { 'Sec-Fetch-Site': 'cross-site' } })).status, 403, rota);
+  assert.match(await (await fetch(url + '/gravacoes/')).text(), /<h1>Gravações/); assert.deepEqual(await (await fetch(url + '/gravacoes/eventos')).json(), []); assert.equal((await fetch(url + '/gravacoes', { redirect: 'manual' })).headers.get('location'), '/gravacoes/');
+  for (const rota of ['/diario/', '/diario/voos', '/gravacoes/', '/gravacoes/fila', '/presenca']) assert.equal((await fetch(url + rota, { headers: { 'Sec-Fetch-Site': 'cross-site' } })).status, 403, rota);
   assert.equal(await new Promise((r) => http.get({ host: '127.0.0.1', port: 6970, path: '/diario/voos', headers: { Host: 'mau.exemplo:6970' } }, (x) => { x.resume(); r(x.statusCode); })), 403, 'nome trocado por DNS');
   assert.deepEqual(await (await fetch(url + '/ola')).json(), { spectre: 1 });
 });
@@ -44,7 +45,7 @@ test('motores ligados: o Diário trava e avisa quem está nele; 30 s sem sinal d
   const fim = new AbortController(); t.after(() => fim.abort());
   (async () => { const r = (await fetch(url + '/presenca', { signal: fim.signal })).body.getReader(); for (;;) { const { value, done } = await r.read(); if (done) return; for (const m of Buffer.from(value).toString().matchAll(/data: (.*)\n\n/g)) ouviu.push(JSON.parse(m[1]).noAr); } })().catch(() => {});
   await espera(() => ouviu.length === 1, 'diz como está ao ligar'); drone(voo, 'ACRO'); j.passo(); await espera(() => ouviu.length === 2, 'avisa que armou'); j.passo(); assert.deepEqual(ouviu, [false, true]);
-  assert.equal(est.tela().janela.livre, false); const p = await fetch(url + '/diario/', { redirect: 'manual' }); assert.equal(p.status, 302); assert.equal(p.headers.get('location'), '/'); assert.equal((await fetch(url + '/diario/voos')).status, 423);
+  assert.equal(est.tela().janela.livre, false); const p = await fetch(url + '/diario/', { redirect: 'manual' }); assert.equal(p.status, 302); assert.equal(p.headers.get('location'), '/'); assert.equal((await fetch(url + '/diario/voos')).status, 423); assert.equal((await fetch(url + '/gravacoes/fila')).status, 423);
   const agora = Date.now(); assert.equal(est.noAr(agora), true); assert.equal(est.noAr(agora + 25_000), true, 'pode ser só uma falha'); assert.equal(est.noAr(agora + 32_000), false); assert.equal(est.tela(agora + 32_000).janela.livre, true);
   drone(voo, 'ACRO', agora + 40_000); assert.equal(est.noAr(agora + 40_000), true, 'o sinal voltou');
 });

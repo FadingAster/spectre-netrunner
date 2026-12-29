@@ -2,34 +2,19 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
 import { conferirCaixa, lerCaixa, videosDoVoo } from './lib/anexos.mjs';
 import { fazerPdf, papel } from './lib/papel.mjs';
 import { Diario, TIPOS } from './lib/voos.mjs';
+import { abrirArquivo, corpo, deFora, json, mandarVideo } from './lib/web.mjs';
 
 const ARQUIVOS = { '/': ['pagina.html', 'text/html'], '/pagina.css': ['pagina.css', 'text/css'], '/pagina.js': ['pagina.js', 'text/javascript'], '/desenho.mjs': ['lib/desenho.mjs', 'text/javascript'], '/rever.js': ['rever.js', 'text/javascript'], '/rever.mjs': ['lib/rever.mjs', 'text/javascript'] };
 const MAIOR_CAIXA = 1024 ** 3;
 // O mapa de ruas é a única coisa que vem de fora, e só quando a pessoa liga.
 const REGRAS = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; frame-ancestors 'none'";
 
-/** Abre com o programa padrão do computador. */
-export function abrirArquivo(f) { const [c, a] = process.platform === 'win32' ? ['explorer.exe', [f]] : ['xdg-open', [f]]; spawn(c, a, { stdio: 'ignore', detached: true }).on('error', () => {}).unref(); }
-
-/** Entrega o vídeo no pedaço que o navegador pedir: sem isso ele não consegue pular para outro instante. */
-function mandarVideo(q, r, arquivo) {
-  const total = fs.statSync(arquivo).size, m = /^bytes=(\d*)-(\d*)$/.exec(q.headers.range ?? ''), pediu = m && (m[1] || m[2]);
-  const de = !pediu ? 0 : m[1] ? +m[1] : Math.max(0, total - +m[2]), ate = pediu && m[1] && m[2] ? Math.min(+m[2], total - 1) : total - 1;
-  const h = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'no-store' };
-  if (de > ate) { r.writeHead(416, { ...h, 'Content-Range': 'bytes */' + total }); r.end(); return; }
-  r.writeHead(pediu ? 206 : 200, { ...h, 'Content-Length': ate - de + 1, ...(pediu ? { 'Content-Range': `bytes ${de}-${ate}/${total}` } : {}) });
-  const s = fs.createReadStream(arquivo, { start: de, end: ate }); s.on('error', () => r.destroy()); r.on('close', () => s.destroy()); s.pipe(r);
-}
-
 /** pastas: { voos, videos }. Devolve o servidor http, já escutando. */
 export function servir({ porta, voos, videos, abrir = abrirArquivo }) {
   const reais = new Diario(voos), falsos = new Diario(path.join(voos, 'simulados')), de = (q) => (q.get('simulado') === '1' ? falsos : reais);
-  const json = (r, codigo, o) => { r.writeHead(codigo, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); r.end(JSON.stringify(o)); };
-  const corpo = (q, max) => new Promise((ok, ruim) => { const p = []; let n = 0; q.on('data', (d) => { n += d.length; if (n > max) { ruim(new Error('grande demais')); q.destroy(); } else p.push(d); }); q.on('end', () => ok(Buffer.concat(p))); q.on('error', ruim); });
 
   // Cada pulo no vídeo é um pedido: procurar a gravação de novo a cada um atrasaria a imagem.
   const copias = new Map(); // voo e vídeo -> arquivo
@@ -49,8 +34,7 @@ export function servir({ porta, voos, videos, abrir = abrirArquivo }) {
 
   const s = http.createServer(async (q, r) => {
     const { pathname: rota, searchParams: busca } = new URL(q.url, 'http://x');
-    // Outro site aberto no mesmo navegador não pode ler os voos nem mexer neles.
-    if (q.headers.host !== `127.0.0.1:${s.address()?.port}` || !['same-origin', 'none', undefined].includes(q.headers['sec-fetch-site'])) { r.writeHead(403); r.end(); return; }
+    if (deFora(q, s)) { r.writeHead(403); r.end(); return; }
     try {
       if (q.method === 'GET' && Object.hasOwn(ARQUIVOS, rota)) { const [f, tipo] = ARQUIVOS[rota]; r.writeHead(200, { 'Content-Type': tipo + '; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Security-Policy': REGRAS }); r.end(fs.readFileSync(new URL(f, import.meta.url))); return; }
       if (q.method === 'GET' && rota === '/ola') return json(r, 200, { diario: 1 });

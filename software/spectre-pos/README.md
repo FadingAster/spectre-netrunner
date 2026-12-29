@@ -2,6 +2,18 @@
 
 Copia as gravações do celular, tira o tremor e entrega cada trecho deitado (16:9) e em pé (9:16). Roda no notebook, sem internet e sem dependências do Node.
 
+## Pela tela (29/12/2026)
+
+Na [janela do Spectre](../README.md), a parte **Gravações**. Sozinha: `node software\spectre-pos\gravacoes.mjs`.
+
+1. Ligue o celular pelo cabo, dê um nome ao evento e clique em **Copiar**. O que já foi para outro evento não vem de novo. Nada é apagado do celular.
+2. Assista à cópia leve e marque o trecho: tecla **I** onde começa, **O** onde termina. Ou clique num momento marcado no voo. Espaço toca e para, as setas pulam 5 s, vírgula e ponto andam um quadro.
+3. Escolha quanto tirar de tremor e onde cortar o vídeo em pé (as linhas na imagem mostram o corte) e clique em **Gerar**. O original nunca é cortado.
+
+Os trabalhos entram numa fila, um por vez, num programa separado e de prioridade baixa. Se os motores ligarem, o trabalho para, limpa o que fez pela metade e recomeça depois do pouso.
+
+## Por comando
+
 ```
 node software\spectre-pos\pos.mjs copiar festa-01
 node software\spectre-pos\pos.mjs gerar  festa-01 filmar-01 --trecho 0:35-0:50
@@ -20,8 +32,8 @@ node software\spectre-pos\pos.mjs gerar  festa-01 filmar-01 --trecho 0:35-0:50
 - Nunca entrega mais tremido do que foi gravado. Se a câmera passou rente a algo, o giroscópio não corrige o deslocamento: o programa avisa e entrega o trecho como veio.
 - Borrão de movimento não sai na edição; depende de mais luz ou de exposição mais curta.
 - O som só existe nas gravações feitas com o app de 23/12/2026 em diante. Sem `--som`, o vídeo sai mudo.
-- A controladora entra por CSV do Blackbox Explorer; o `.bbl` direto ainda não é lido.
-- **Não testado:** dados reais da controladora; marca feita com um celular de verdade. A conta foi conferida com um celular falso e com os horários de uma gravação do Motorola.
+- A tela ainda não usa o arquivo da controladora; isso é só por comando. Ela entra por CSV do Blackbox Explorer; o `.bbl` direto ainda não é lido.
+- **Não testado:** copiar pela tela com um celular de verdade (nos testes, uma pasta faz o papel dele; por comando, já foi feito com o Motorola); dados reais da controladora; marca feita com um celular de verdade. A conta foi conferida com um celular falso e com os horários de uma gravação do Motorola.
 
 ## Medido em 23/12/2026
 
@@ -38,6 +50,9 @@ Gravação do Motorola em 4K a 30 fps, celular na mão, neste notebook. Copiar p
 | Arquivo | O que faz |
 |---|---|
 | `pos.mjs` | Linha de comando |
+| `gravacoes.mjs`, `servidor.mjs`, `pagina.*` | A tela das Gravações; só atende neste computador |
+| `trabalho.mjs`, `lib/fila.mjs` | O trabalho pesado, à parte, e a fila que o para com os motores ligados |
+| `lib/gravacoes.mjs` | Lê o que há em cada evento: duração, faltas, momentos marcados e vídeos prontos |
 | `lib/copiar.mjs` | Copia e confere, do celular ou de uma pasta. Não copia chaves do rádio |
 | `lib/processo.mjs` | Acha as gravações, cria as cópias leves e gera os vídeos |
 | `lib/camera.mjs` | Lê a ficha da câmera gravada pelo app |
@@ -49,5 +64,6 @@ Gravação do Motorola em 4K a 30 fps, celular na mão, neste notebook. Copiar p
 | `lib/gyroflow.mjs`, `lib/gcsv.mjs` | Entregam o movimento escolhido ao Gyroflow, que tira o tremor |
 
 - **Precisa de:** FFmpeg em `C:\Tools` (ou no PATH) e Gyroflow 1.7.1 em `local/ferramentas/gyroflow-1.7.1/` (ou a variável `GYROFLOW`).
-- **Testes:** `node --test software/spectre-pos/teste/pos.test.mjs`. Usam vídeo e giroscópios falsos, com o movimento conhecido.
+- **Testes:** `node --test` em `software/spectre-pos/teste/`. Usam vídeo e giroscópios falsos, com o movimento conhecido, e o Edge escondido para a página.
+- **Programas abertos olhados antes de fazer a tela (29/12/2026):** [postflight](https://github.com/Okhr/postflight) (Apache-2.0) faz quase o mesmo para câmeras da DJI, mas precisa de Docker e não conhece os nossos dois giroscópios nem a trava dos motores; [LosslessCut](https://github.com/mifi/lossless-cut) (GPL-2.0) escolhe trechos muito bem, mas abriria outra janela. Ficaram as ideias, nenhum código.
 - **Gravações reais** mostram o ambiente do autor: ficam só em `local/pos/`, fora do Git.

@@ -34,14 +34,17 @@ export function achar(pasta) {
   return l.sort((a, b) => a.id < b.id ? -1 : 1);
 }
 
-const lugar = (pasta, tipo, id, fim) => { const f = join(pasta, tipo, ...id.split('/')) + fim; mkdirSync(dirname(f), { recursive: true }); return f; };
+export const lugarDe = (pasta, tipo, id, fim) => join(pasta, tipo, ...id.split('/')) + fim;
+const lugar = (...a) => { const f = lugarDe(...a); mkdirSync(dirname(f), { recursive: true }); return f; };
+/** A gravação não terminou direito (faltou energia ou o app caiu)? O último pedaço, de até uns 10 s, fica de fora. */
+export const incompleta = v => !v.video && readdirSync(v.dir).some(f => f.startsWith(v.nome + '-') && f.endsWith('.parcial'));
 /** Faz o arquivo com outro nome e só no fim dá o nome certo: um que ficou pela metade não passa por pronto. */
 async function fazer(destino, faz) { const t = destino.replace(/\.mp4$/, '.parcial.mp4'); try { await faz(t); renameSync(t, destino); } finally { rmSync(t, { force: true }); } return destino; }
 
 /** Emenda os pedaços e cria a cópia leve. Aproveita o que já estiver feito. */
 export async function preparar(v, pasta) {
-  let video = v.video, incompleto = false;
-  if (!video) { video = lugar(pasta, 'trabalho', v.id, '.mp4'); incompleto = readdirSync(v.dir).some(f => f.startsWith(v.nome + '-') && f.endsWith('.parcial')); if (!existsSync(video)) await fazer(video, t => juntar(v.dir, v.nome, t)); }
+  let video = v.video; const incompleto = incompleta(v);
+  if (!video) { video = lugar(pasta, 'trabalho', v.id, '.mp4'); if (!existsSync(video)) await fazer(video, t => juntar(v.dir, v.nome, t)); }
   const leve = lugar(pasta, 'leve', v.id, '.mp4');
   if (!existsSync(leve)) await fazer(leve, t => rodar(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-y', '-hwaccel', 'auto', '-i', video, '-map', '0:v:0', '-an', '-fps_mode', 'passthrough', '-vf', "scale='min(1280,iw)':-2:flags=area,format=yuv420p", '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-g', '30', '-enc_time_base', '1:90000', '-video_track_timescale', '90000', '-movflags', '+faststart', t]));
   return { video, leve, incompleto };
@@ -107,4 +110,11 @@ export async function gerar(v, pasta, { trecho = null, centro = 0.5, controlador
     await fazer(deitado, a => fazer(emPe, b => rodar(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-y', '-ss', Math.max(0, pula - meio).toFixed(6), '-t', (ate - de).toFixed(6), '-i', fonte, ...(s ? s.entrada : []), '-filter_complex', `[0:v]split[a][c];[c]crop=${larg}:${d.altura}:${x}:0${d.altura >= 1920 ? ',scale=1080:1920:flags=lanczos' : ''},setsar=1[b]${s ? `;${s.filtro},asplit[s1][s2]` : ''}`, '-map', '[a]', ...faixa('[s1]'), ...comum, a, '-map', '[b]', ...faixa('[s2]'), ...comum, b])));
     return { deitado, emPe, giroscopio: piorou ? null : r?.melhor ?? null, piorou, som: !!s, medidas: r?.medidas, trechos: r?.trechos, focal, antes, depois, incompleto };
   } finally { for (const f of temp) rmSync(f, { force: true }); }
+}
+
+/** O que aconteceu em gerar(), em frases. */
+export function explicar(r, pediuSom) {
+  const como = { celular: 'o giroscópio do celular', controladora: 'o giroscópio da controladora', juntos: 'a média dos dois giroscópios', trechos: 'o melhor giroscópio de cada segundo' }[r.giroscopio];
+  return [como ? `Usou ${como}. Tremor ${(100 * (1 - r.depois / r.antes)).toFixed(0)}% menor.` : r.piorou ? 'NÃO tirei o tremor: a câmera passou rente a algo e a correção deixaria o vídeo pior. Entreguei como foi gravado; tente um trecho menor.' : 'NÃO tirei o tremor: nenhum giroscópio combina com este vídeo.',
+    ...(pediuSom ? [r.som ? 'Com o som do celular.' : 'SEM SOM: esta gravação não tem o arquivo de som.'] : [])];
 }

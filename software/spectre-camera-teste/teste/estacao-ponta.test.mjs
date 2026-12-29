@@ -25,7 +25,7 @@ test('vídeo, números e comandos na mesma tela; o vídeo para e a tela diz', { 
   // h264_mode0 e fatias pequenas: sem isso o FFmpeg junta SPS e PPS num pacote só (STAP-A), o que o app nunca faz.
   const ff = spawn(FFMPEG, ['-v', 'error', '-re', '-f', 'lavfi', '-i', 'testsrc2=size=1280x720:rate=60', '-c:v', 'libx264', '-preset', 'ultrafast', '-tune', 'zerolatency', '-pix_fmt', 'yuv420p', '-g', '60', '-b:v', '6M', '-x264-params', 'slice-max-size=1100', '-bsf:v', 'dump_extra', '-f', 'rtp', '-rtpflags', 'h264_mode0', `rtp://127.0.0.1:${P}?pkt_size=1200`], { stdio: 'ignore' });
   t.after(() => ff.kill());
-  await espera(async () => (await e.texto('.status [data-status=sinal] b')).startsWith('bom'), 'sinal bom'); await espera(async () => (await e.texto('#espera')) === '', 'o primeiro quadro na tela');
+  await espera(async () => (await e.texto('.status [data-status=sinal] b'))?.startsWith('bom'), 'sinal bom'); await espera(async () => (await e.texto('#espera')) === '', 'o primeiro quadro na tela');
   const cor = await e.v("(()=>{const c=document.getElementById('tela'),d=document.createElement('canvas');d.width=d.height=8;const x=d.getContext('2d');x.drawImage(c,0,0,8,8);return [...x.getImageData(0,0,8,8).data].reduce((a,b)=>a+b,0)})()");
   assert.ok(cor > 8 * 8 * 255 * 1.2, 'o vídeo está desenhado');
   await e.tecla('g'); await ate(() => cel.gravando); await espera(async () => /^00:0/.test(await e.texto('.rec [data-tempo]')), 'mostra gravando');
@@ -59,6 +59,7 @@ test('o app começa outro vídeo, em outro formato e contando do zero: a imagem 
   await espera(() => saida.includes('Tela do receptor'), 'o receptor abriu');
   const e = await abrirEdge(`http://127.0.0.1:${Q + 3}/`, Q + 8); t.after(() => e.fechar());
   const temHevc = await e.v("VideoDecoder.isConfigSupported({codec:'hev1.1.6.L120.B0'}).then(r=>r.supported)"); if (!temHevc) t.diagnostic('este Edge não decodifica H.265: só o H.264 foi conferido');
+  await new Promise((r) => setTimeout(r, 2000)); // recém-aberto, o Edge leva cerca de 1 s para mostrar qualquer imagem; aqui interessa a troca
   const sock = dgram.createSocket('udp4'); t.after(() => sock.close()); let ts = 5000;
   const cor = () => e.v("(()=>{const d=document.createElement('canvas');d.width=d.height=1;const x=d.getContext('2d');x.drawImage(document.getElementById('tela'),0,0,1,1);const p=[...x.getImageData(0,0,1,1).data];return p[0]>150?'red':p[2]>150?'blue':p[1]>150?'lime':'nada'})()");
   for (const v of videos) {

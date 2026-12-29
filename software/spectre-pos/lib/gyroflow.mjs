@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { escreverGcsv } from './gcsv.mjs';
+import { vigiar } from './video.mjs';
 
 export const gyroflow = process.env.GYROFLOW ?? resolve(dirname(fileURLToPath(import.meta.url)), '../../../local/ferramentas/gyroflow-1.7.1/Gyroflow.exe');
 const barra = s => resolve(s).replace(/\\/g, '/');
@@ -35,7 +36,7 @@ export async function estabilizar({ video, dados, movimento, focal, leitura, sai
     const ajuste = JSON.stringify({ version: 2, offsets: { 0: 0 }, stabilization: { fov: 1, method: 'Default', smoothing_params: [{ name: 'smoothness', value: suave }], adaptive_zoom_window: 4, ...(leitura > 0 && { frame_readout_time: leitura }) } });
     const sai = JSON.stringify({ codec: 'H.264/AVC', bitrate: mbps, use_gpu: true, audio: false, output_width: largura, output_height: altura, output_path: destino });
     const texto = await new Promise((ok, falha) => {
-      const p = spawn(gyroflow, [barra(video), barra(len), '-g', barra(mov), '-f', '--preset', ajuste.replace(/"/g, "'"), '-p', sai.replace(/"/g, "'")], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true }); let s = '';
+      const p = vigiar(spawn(gyroflow, [barra(video), barra(len), '-g', barra(mov), '-f', '--preset', ajuste.replace(/"/g, "'"), '-p', sai.replace(/"/g, "'")], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })); let s = '';
       const junta = d => { s = (s + d).slice(-20000); }; p.stdout.on('data', junta); p.stderr.on('data', junta);
       const x = setTimeout(() => { p.kill(); falha(new Error(`o Gyroflow passou de ${limite} s`)); }, limite * 1000); p.on('error', falha); p.on('close', c => { clearTimeout(x); c === 0 ? ok(s) : falha(new Error(`o Gyroflow terminou com ${c}: ${s.slice(-800)}`)); });
     });

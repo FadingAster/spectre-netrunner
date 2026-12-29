@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectre - Gravações</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="pagina.css">
+<nav><header><h1>Gravações</h1><p id="resumo"></p></header>
+<label class="campo evento"><span>Evento</span><select id="evento"></select></label>
+<div id="lista"></div>
+<div id="fila" aria-live="polite"></div>
+<form id="copiar" novalidate><label class="campo"><span>Copiar do celular para</span><input type="text" name="evento" maxlength="60" autocomplete="off"></label><button class="botao">Copiar</button></form></nav>
+<main id="gravacao"></main>
+<div id="recado" role="status" hidden></div>
+<script type="module" src="pagina.js"></script>
+</html>
