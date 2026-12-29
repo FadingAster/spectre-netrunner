@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { Avisos, Sinal } from '../pc/avisos.mjs';
 
 const T = 1_000_000, bom = { nivel: '', texto: 'bom' };
-const cel = (mais = {}) => ({ gravar: '1', video: '2160p30', seg: '134', foco: '5', quali: '4k30', cor: 'travada', cor_travada: '1', borrao: 'auto', vol: '80', perdidos: '0', livre_gb: '212.4', termico: '0', bat_c: '34.0', piloto: '1', fps: '60', formato: 'h264', ...mais });
+const cel = (mais = {}) => ({ gravar: '1', video: '2160p30', seg: '134', foco: '5', quali: '4k30', cor: 'travada', cor_travada: '1', borrao: 'auto', filma: 'frente', vol: '80', perdidos: '0', livre_gb: '212.4', termico: '0', bat_c: '34.0', piloto: '1', fps: '60', formato: 'h264', ...mais });
 const entra = (estado, mais = {}) => ({ estado, tEstado: T, pendente: false, desejado: 1, erro: null, pedido: null, recusado: null, querendo: true, falando: false, erroVoz: null, tFala: 0, sinal: bom, atraso: 98.4, ...mais });
 const de = (estado, mais, t = T) => new Avisos().montar(entra(estado, mais), t);
 
@@ -12,7 +12,7 @@ test('voando sem problema: números certos e nenhum aviso', () => {
   const m = de(cel());
   assert.equal(m.contato, true); assert.equal(m.gravando, true); assert.equal(m.parar, true); assert.equal(m.seg, 134); assert.equal(m.video, '4K 30'); assert.equal(m.aviso, null);
   assert.deepEqual(m.status, { sinal: { texto: 'bom', nota: '98 ms', nivel: '' }, celular: { texto: '34 °C', nota: 'temperatura normal', nivel: '' }, espaco: { texto: '212 GB', nota: 'livres', nivel: '' }, perdidos: { texto: '0', nota: 'nesta gravação', nivel: '' } });
-  assert.deepEqual(m.ajustes, { foco: '5', quali: '4k30', cor: 'travada', borrao: 'auto', fps: '60', formato: 'h264', vol: 80 });
+  assert.deepEqual(m.ajustes, { foco: '5', quali: '4k30', cor: 'travada', borrao: 'auto', filma: 'frente', fps: '60', formato: 'h264', vol: 80 });
 });
 
 test('sem contato: aviso grave, números viram traço e diz se a gravação continua', () => {
@@ -56,6 +56,8 @@ test('o que o celular recusou aparece por 4 s; o que ele não aceita fica apagad
   assert.equal(e('borrao', T).aviso.texto, 'O celular não aceitou o limite de borrão'); assert.equal(e('borrao', T + 3900).aviso?.texto, 'O celular não aceitou o limite de borrão'); assert.equal(e('borrao', T + 4100).aviso, null);
   assert.equal(e(null, T + 5000).aviso, null); assert.equal(e('foco', T + 6000).aviso.texto, 'O celular não aceitou o foco');
   assert.deepEqual(de(cel({ borrao_falha: 'nao_aceita' })).naoAceita, ['borrao']);
+  assert.deepEqual(de(cel({ chao: '0' })).naoAceita, ['filma'], 'celular sem câmera de zoom'); assert.deepEqual(de(cel({ chao: '1', filma: 'chao' })).naoAceita, []);
+  assert.equal(e('filma', T).aviso.texto, 'O celular não aceitou trocar de câmera');
 });
 
 test('enquanto o celular não confirma, mostra o pedido como pedido', () => {

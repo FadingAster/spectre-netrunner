@@ -37,9 +37,9 @@ function fala(e) {
 function linha() {
   if (!canal.vivo()) return 'SEM ESTADO DO CELULAR (enlace caído? a gravação continua no celular)';
   const e = canal.estado;
-  const g = e.gravar === '1', juntos = new Set(['gravar', 'falha', 'calor', 'video', 'seg', 'foco', 'lente', 'quali', 'cor', 'cor_travada', 'borrao', 'borrao_falha', 'exp', 'iso', 'branco']);
+  const g = e.gravar === '1', juntos = new Set(['gravar', 'falha', 'calor', 'video', 'seg', 'foco', 'lente', 'quali', 'cor', 'cor_travada', 'borrao', 'borrao_falha', 'filma', 'chao', 'exp', 'iso', 'branco']);
   // Primeiro o que decide alguma coisa em voo: numa tela estreita o fim da linha é cortado.
-  const extra = [e.foco && `foco ${e.foco}${e.lente ? ` (lente em ${e.lente} m)` : ''}`, e.cor && `cor ${e.cor === 'auto' ? 'automática' : !g || e.cor_travada === '1' ? 'travada' : 'medindo…'}`,
+  const extra = [e.filma && `câmera ${e.filma === 'chao' ? 'do chão' : 'da frente'}`, e.foco && `foco ${e.foco}${e.lente ? ` (lente em ${e.lente} m)` : ''}`, e.cor && `cor ${e.cor === 'auto' ? 'automática' : !g || e.cor_travada === '1' ? 'travada' : 'medindo…'}`,
     e.borrao && (e.borrao_falha ? 'BORRÃO: a câmera não aceita limite' : `borrão ${e.borrao === 'auto' ? 'livre' : `até 1/${e.borrao}`}`) + (e.exp ? ` (${e.exp} s, ISO ${e.iso})` : ''),
     e.quali && `${g ? 'próxima em' : 'qualidade'} ${e.quali}`,
     ...Object.entries(e).filter(([k]) => !juntos.has(k)).map(([k, v]) => `${k} ${v}`)].filter(Boolean).join(' · ');
@@ -52,7 +52,7 @@ function linha() {
 canal.abrir().catch((e) => { console.error(`Não abri a porta ${PORTA_LOCAL}: ${e.code === 'EADDRINUSE' ? 'outra estação já está aberta' : e.message}`); process.exit(2); }).then(() => {
   if (TESTE) return teste();
   if (opcao('--ajustar', null)) return ajustarESair(opcao('--ajustar'));
-  console.log(`${canal.celular ? `Canal de comandos com ${canal.celular}` : 'Procurando o celular'}. Teclas: g grava/para · v fala/cala · f foco · k qualidade · b borrão · c trava a cor · a cor automática · + e - volume · q sai`);
+  console.log(`${canal.celular ? `Canal de comandos com ${canal.celular}` : 'Procurando o celular'}. Teclas: g grava/para · v fala/cala · f foco · k qualidade · b borrão · t câmera da frente ou do chão · c trava a cor · a cor automática · + e - volume · q sai`);
   setInterval(() => { const l = (process.stdout.columns ?? 111) - 1; process.stdout.write('\r' + linha().slice(0, l).padEnd(l)); }, 250);
   if (process.stdin.isTTY) process.stdin.setRawMode(true);
   process.stdin.on('data', (d) => {
@@ -62,6 +62,7 @@ canal.abrir().catch((e) => { console.error(`Não abri a porta ${PORTA_LOCAL}: ${
       if (c === 'f' || c === 'F') canal.seguinte('foco');
       if (c === 'k' || c === 'K') canal.seguinte('quali');
       if (c === 'b' || c === 'B') canal.seguinte('borrao');
+      if (c === 't' || c === 'T') canal.seguinte('filma');
       if (c === 'c' || c === 'C') ajustador.pedir({ cor: 'travada' }); // já travada: mede de novo
       if (c === 'a' || c === 'A') ajustador.pedir({ cor: 'auto' });
       if (c === '+' || c === '=') canal.volume(10);

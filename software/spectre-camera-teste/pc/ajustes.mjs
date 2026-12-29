@@ -1,6 +1,6 @@
 // Lado da estação dos ajustes em voo (Ajustes.java): manda o que se quer, repete até o celular responder e diz o que
 // ele confirmou. Repetir não faz mal: o celular aplica cada número uma vez só.
-export const FOCOS = ['auto', 'longe', '3', '5', '10'], QUALIDADES = ['4k', '4k30', '1080'], BORROES = ['auto', '60', '120', '250'];
+export const FOCOS = ['auto', 'longe', '3', '5', '10'], QUALIDADES = ['4k', '4k30', '1080'], BORROES = ['auto', '60', '120', '250'], FILMAS = ['frente', 'chao'];
 /** Do vídeo de pilotar (Piloto.java). */
 export const QUADROS = ['30', '60', '120'], FORMATOS = ['h264', 'h265'];
 /** O seguinte da lista, dando a volta; se o atual não estiver nela, o primeiro. */

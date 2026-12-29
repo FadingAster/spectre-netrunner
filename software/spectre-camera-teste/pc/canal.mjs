@@ -4,11 +4,11 @@
 // O comando é o estado desejado ("gravar=1"), reenviado a cada 100 ms até o celular confirmar; repetir não faz mal.
 // Sem endereço, ou se ele mudar no Wi-Fi, acha o celular pelo estado que ele manda a este PC.
 import dgram from 'node:dgram';
-import { Ajustador, BORROES, FOCOS, FORMATOS, QUADROS, QUALIDADES, seguinte } from './ajustes.mjs';
+import { Ajustador, BORROES, FILMAS, FOCOS, FORMATOS, QUADROS, QUALIDADES, seguinte } from './ajustes.mjs';
 import { Voz, doMicrofone, microfones } from './voz.mjs';
 
 /** O que cada ajuste aceita, na ordem em que a tecla troca. */
-export const LISTAS = { foco: FOCOS, quali: QUALIDADES, borrao: BORROES, cor: ['auto', 'travada'], fps: QUADROS, formato: FORMATOS };
+export const LISTAS = { foco: FOCOS, quali: QUALIDADES, borrao: BORROES, cor: ['auto', 'travada'], filma: FILMAS, fps: QUADROS, formato: FORMATOS };
 export const SEM_CONTATO = 1500; // ms sem estado
 
 /** "SPC1 X n k=v ..." -> { tipo, n, campos } ou null. */

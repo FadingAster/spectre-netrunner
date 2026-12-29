@@ -29,6 +29,7 @@ Roteiro para o dia em que o celular chegar. Copie os resultados para um registro
    - `powershell -ExecutionPolicy Bypass -File software\spectre-camera-teste\celular.ps1 instalar`;
    - no celular, toque em "Rodar todos os testes" e deixe ele parado por ~2 min;
    - `powershell -ExecutionPolicy Bypass -File software\spectre-camera-teste\celular.ps1 puxar`.
+   - **Teleobjetiva:** ver no teste 5 se ela abre pelo número, se abre junto com a grande-angular e que lente responde em cada zoom. Se não aparecer, instalar a cópia com outro nome de pacote e repetir.
    - Ele testa 720p a 120 e a 60 fps, 4K a 60 com o estabilizador ligado e desligado, as duas câmeras juntas e separadas, e grava o giroscópio junto.
    - **Atraso pelo Wi-Fi:** celular e PC na mesma rede de 5 GHz. No PC, `powershell -ExecutionPolicy Bypass -File software\spectre-camera-teste\pc\receber.ps1 -Relogio`. No app, digitar o IP que o script mostrar e tocar "Wi-Fi: começar". Rodar 1 min de cada: 60 fps; 120 fps; 60 fps com exposição 2000 µs; e, se a grande-angular não aparecer, "pela lógica". Em cada um, deixar o receptor do PC dividir o atraso por etapa (Ctrl+C no fim salva o resumo em `local\logs`) e tirar ~10 prints do relógio com o vídeo ao lado, para a parte de decodificar e mostrar. Não copiar o IP para a ficha.
 6. **Câmeras no app da Xiaomi**, para comparar:
@@ -38,6 +39,7 @@ Roteiro para o dia em que o celular chegar. Copie os resultados para um registro
 7. **Calor.** Tela no brilho mínimo, gravar 1080p a 60 fps na grande-angular e, ao mesmo tempo, rodar:
    `powershell -ExecutionPolicy Bypass -File tests\celular-cameras.ps1 -Calor 10`
    - Anotar se a gravação para sozinha ou se aparece aviso de temperatura.
+   - Anotar a porcentagem da bateria antes e depois, sem carregar. Para comparar: num teste de terceiros, 4K a 60 fps gastou 12% em 30 min (~4,2 W).
    - É a referência para o dissipador e para a folha de grafite.
 8. **Anti-rollback e slot**, só leitura, antes de qualquer gravação (e, se possível, antes de atualizar o sistema):
    - `C:\Tools\platform-tools\adb.exe reboot bootloader`;

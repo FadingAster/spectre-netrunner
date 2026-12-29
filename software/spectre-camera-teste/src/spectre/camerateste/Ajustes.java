@@ -10,19 +10,20 @@ import java.util.Map;
  *   quali=4k|4k30|1080         melhor vídeo até esse limite; vale a partir da próxima gravação
  *   cor=auto|travada          travada: espera o branco assentar e segura; pedir de novo mede outra vez
  *   borrao=auto|60|120|250    tempo máximo de exposição, em 1/N s (Luz.java)
+ *   filma=frente|chao         câmera que filma: a principal ou a de zoom, que olha para baixo (Lentes.java)
  *   vol=0..100                 alto-falante; sem ele, fica o volume em que o celular está
  *
  * O app guarda o texto de toString(), para valer também depois de reiniciar. Sem dependência do Android, para ser
  * testado no PC (teste/AjustesTeste.java).
  */
 final class Ajustes {
-    final String foco, qualidade, cor, borrao;
+    final String foco, qualidade, cor, borrao, filma;
     /** -1 = não mexer. */
     final int volume;
 
-    Ajustes() { this("longe", "4k", "auto", "auto", -1); }
-    private Ajustes(String foco, String qualidade, String cor, String borrao, int volume) {
-        this.foco = foco; this.qualidade = qualidade; this.cor = cor; this.borrao = borrao; this.volume = volume;
+    Ajustes() { this("longe", "4k", "auto", "auto", "frente", -1); }
+    private Ajustes(String foco, String qualidade, String cor, String borrao, String filma, int volume) {
+        this.foco = foco; this.qualidade = qualidade; this.cor = cor; this.borrao = borrao; this.filma = filma; this.volume = volume;
     }
 
     /** Lê o que o app guardou; se estiver estragado, volta ao de fábrica. */
@@ -37,7 +38,7 @@ final class Ajustes {
 
     /** Aplica os pedidos por cima destes. Se um estiver errado, nenhum vale: lança IllegalArgumentException com o nome dele. */
     Ajustes com(Map<String, String> pedidos) {
-        String f = foco, q = qualidade, c = cor, b = borrao;
+        String f = foco, q = qualidade, c = cor, b = borrao, l = filma;
         int v = volume;
         for (Map.Entry<String, String> p : pedidos.entrySet()) {
             String nome = p.getKey(), valor = p.getValue();
@@ -50,6 +51,7 @@ final class Ajustes {
                         break;
                     case "cor": c = um(valor, "auto", "travada"); break;
                     case "borrao": b = um(valor, "auto", "60", "120", "250"); break;
+                    case "filma": l = um(valor, "frente", "chao"); break;
                     case "vol":
                         v = Integer.parseInt(valor);
                         if (v < 0 || v > 100) throw new IllegalArgumentException(nome);
@@ -58,7 +60,7 @@ final class Ajustes {
                 }
             } catch (RuntimeException e) { throw new IllegalArgumentException(nome); }
         }
-        return new Ajustes(f, q, c, b, v);
+        return new Ajustes(f, q, c, b, l, v);
     }
 
     private static String um(String valor, String... aceitos) {
@@ -85,6 +87,7 @@ final class Ajustes {
     /** Como Foco.escolher espera: negativo = automático, NaN = longe, senão 1/metros. */
     float dioptrias() { return foco.equals("auto") ? -1 : foco.equals("longe") ? Float.NaN : 1 / Float.parseFloat(foco); }
 
+    boolean chao() { return filma.equals("chao"); }
     boolean corTravada() { return cor.equals("travada"); }
     /** Tempo máximo de exposição (ns); 0 = sem limite. */
     long limiteNs() { return borrao.equals("auto") ? 0 : 1_000_000_000L / Integer.parseInt(borrao); }
@@ -92,5 +95,5 @@ final class Ajustes {
     /** Este tamanho de vídeo está dentro do limite pedido? */
     boolean serve(int altura, int fps) { return qualidade.equals("4k") || (qualidade.equals("4k30") ? altura < 2160 || fps <= 30 : altura <= 1080); }
 
-    @Override public String toString() { return "foco=" + foco + " quali=" + qualidade + " cor=" + cor + " borrao=" + borrao + (volume >= 0 ? " vol=" + volume : ""); }
+    @Override public String toString() { return "foco=" + foco + " quali=" + qualidade + " cor=" + cor + " borrao=" + borrao + " filma=" + filma + (volume >= 0 ? " vol=" + volume : ""); }
 }

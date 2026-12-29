@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-29 — Spectre: três câmeras, nariz firme, antenas e calor
+
+- **App e estação:** trocar em voo a câmera que filma, da frente para a do chão (tecla T). Gravando, fecha um arquivo e abre outro, sem mexer no vídeo de pilotar; se a câmera não abrir, volta à que estava. Provado só num Android virtual.
+- **CAD do Apex 5":** nariz e berço da câmera principal em PETG, com para-choque de TPU; teleobjetiva embaixo e pés de pouso, opcionais (`--tele`); antena do controle, que faltava no desenho. Sem batidas entre as peças. Nada impresso.
+- **Contas novas, todas estimativas, com as fontes nos documentos:** tremor das câmeras (`geometry/tremor.py`), calor da placa do celular (`geometry/calor.py`), posição das antenas (`scripts/spectre-antenas.mjs`) e força/peso.
+- **Documentos:** passo do conector das câmeras medido em 0,35 mm, medidas da grande-angular, alternativa à lente Kenko, consumo do 12 Pro gravando em 4K. Folha de grafite descartada; celular velho como controladora adiado.
+- **A corrigir antes de imprimir:** o bolso da grande-angular no nariz está maior que a câmera.
+
 ## 2026-12-29 — Spectre: a tela das Gravações
 
 - A janela única ganhou a terceira parte, **Gravações**: copiar do celular, assistir, escolher o trecho e gerar os vídeos deitado e em pé, sem linha de comando. Os momentos marcados no voo aparecem na régua do vídeo.

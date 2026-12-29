@@ -5,7 +5,7 @@ import { SEM_CONTATO } from './canal.mjs';
 
 const BREVE = 6000, RECUSA = 4000, POUCO_GB = 10, JANELA = 2000, VOZ = 2000, REINICIO = 20_000, MARCOU = 2500; // ms, GB
 const MOTIVOS = { sem_quadros: 'a câmera parou de mandar imagem', sem_espaco: 'acabou o espaço', sem_camera_de_filmar: 'não achou a câmera de filmar', sem_tamanho_de_video: 'a câmera não tem esse tamanho de vídeo' };
-const NOMES = { foco: 'o foco', quali: 'a qualidade', cor: 'a cor', borrao: 'o limite de borrão', vol: 'o volume', fps: 'os quadros por segundo', formato: 'o formato do vídeo', piloto: 'o vídeo de pilotar', reiniciar: 'reiniciar' };
+const NOMES = { foco: 'o foco', quali: 'a qualidade', cor: 'a cor', borrao: 'o limite de borrão', filma: 'trocar de câmera', vol: 'o volume', fps: 'os quadros por segundo', formato: 'o formato do vídeo', piloto: 'o vídeo de pilotar', reiniciar: 'reiniciar' };
 /** Nomes que o Betaflight manda (crsf.c). AIR é o acro com os motores sempre girando. */
 const MODOS = { ACRO: 'Acro', AIR: 'Acro', STAB: 'Nivelado', HOR: 'Horizonte', RTH: 'Voltando', MANU: 'Manual', ANGL: 'Nivelado', PASS: 'Manual', ALTH: 'Segura altura', POSH: 'Parado no ar', PHFL: 'Perdeu o ponto', WAIT: 'Sem GPS', '!FS!': 'Falha' };
 const LQ_FRACO = 70, LQ_RUIM = 50; // %; valores de partida, para acertar em voo
@@ -132,9 +132,9 @@ export class Avisos {
       /** Para os mostradores e o radar; carga: de 0 (vazia) a 1 (cheia), só pela tensão. */
       voo: x.voo ? { simulado: x.voo.simulado, contato: x.voo.contato, armado: x.voo.armado, carga: x.voo.celula === null ? null : Math.round(Math.min(1, Math.max(0, (x.voo.celula - VAZIA) / (CHEIA - VAZIA))) * 100) / 100, lq: x.voo.lq, kmh: x.voo.velocidade, distancia: x.voo.distancia, direcao: x.voo.direcao, proa: x.voo.proa } : null,
       pronto: conferir(x.voo, status, contato, termico),
-      ajustes: { foco: e.foco ?? null, quali: e.quali ?? null, cor: e.cor ?? null, borrao: e.borrao ?? null, fps: trocando ? null : e.fps ?? null, formato: trocando ? null : e.formato ?? null, vol },
+      ajustes: { foco: e.foco ?? null, quali: e.quali ?? null, cor: e.cor ?? null, borrao: e.borrao ?? null, filma: e.filma ?? null, fps: trocando ? null : e.fps ?? null, formato: trocando ? null : e.formato ?? null, vol },
       mudando: { ...(e.cor === 'travada' && e.cor_travada === '0' ? { cor: 'travada' } : {}), ...(trocando ? { fps: e.fps, formato: e.formato } : {}), ...x.pedido },
-      naoAceita: [...(e.borrao_falha ? ['borrao'] : []), ...(contato && e.piloto === undefined ? ['fps', 'formato', 'piloto'] : [])], // o segundo caso é um app antigo
+      naoAceita: [...(e.borrao_falha ? ['borrao'] : []), ...(contato && (e.chao === '0' || e.filma === undefined) ? ['filma'] : []), ...(contato && e.piloto === undefined ? ['fps', 'formato', 'piloto'] : [])], // 'chao=0': o celular não achou a câmera de zoom; o que ele não informa é de um app antigo
       piloto: { ligado, trocando }, diario: !x.diario ? null : { livre: !(x.noAr ?? noAr) }, marcas: x.marcas?.quantas ?? null,
       voz, aviso: a ? { texto: a[1], grave: !!a[2] } : null,
     };

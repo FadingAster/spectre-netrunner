@@ -4,16 +4,18 @@
 //
 // Duas vistas: VOANDO (vídeo inteiro, mostradores nos cantos, teclas só quando o mouse mexe) e PAINEL (vídeo menor,
 // tudo à vista; classe "aberta"). Com o ELRS a tela troca sozinha: armou, vídeo inteiro; desarmou, painel.
-// Teclas: G V M (marca o momento) O (copiloto por voz: cala ou volta a ouvir) F K B C A + - D (Diário de voo, no chão) J (ajustes) Tab (troca a vista) Esc. Tela cheia: F11.
+// Teclas: G V M (marca o momento) O (copiloto por voz: cala ou volta a ouvir) T (câmera da frente ou do chão) F K B C A + - D (Diário de voo, no chão) J (ajustes) Tab (troca a vista) Esc. Tela cheia: F11.
 
 import { montarAbas } from '/abas.js';
 
 const AJUSTES = [
+  ['filma', 'Câmera', [['frente', 'Frente'], ['chao', 'Chão']]],
   ['foco', 'Foco', [['auto', 'Auto'], ['3', '3 m'], ['5', '5 m'], ['10', '10 m'], ['longe', 'Longe']]],
   ['cor', 'Cor', [['auto', 'Auto'], ['travada', 'Travada']]],
   ['quali', 'Qualidade', [['4k', '4K 60'], ['4k30', '4K 30'], ['1080', '1080p']]],
   ['borrao', 'Limite de borrão', [['auto', 'Livre'], ['60', '1/60'], ['120', '1/120'], ['250', '1/250']]],
 ];
+const FOCO = AJUSTES.find(([id]) => id === 'foco');
 const PILOTO = [['fps', 'Quadros', [['30', '30'], ['60', '60'], ['120', '120']]], ['formato', 'Formato', [['h264', 'H.264'], ['h265', 'H.265']]]];
 const NADA = { texto: '—', nota: '', nivel: '' };
 const QUIETA = 3000, POUSOU = 5000; // ms: sem mexer até as teclas sumirem; desarmado até voltar ao painel
@@ -44,7 +46,7 @@ ui.innerHTML = `
   <div class="vidro esq do-drone">${radar(96)}${anel(96, 'drone', 'Bateria')}${anel(96, 'controle', 'Controle')}</div><div class="vidro dir do-drone">${caixa('altura', 'Altura')}${caixa('distancia', 'Distância')}${caixa('velocidade', 'Velocidade')}${caixa('modo', 'Modo')}${caixa('tempo', 'Voando há')}</div>
   <div class="so-teclas">${quadro(16, 592, 1248, 112)}</div></div>
 <div class="rec"><i></i><span data-tempo></span><small></small><b data-marcas hidden></b></div><button class="copiloto" data-acao="copiloto" hidden><span></span><kbd>O</kbd></button><div class="simulado"><span>Drone </span>simulado</div>
-<div class="teclas">${tecla('Gravar', 'G', 'data-acao="gravar"', 'cheia larga')}${tecla('Marcar', 'M', 'data-acao="marcar" hidden')}${tecla('Foco', 'F', 'data-seguinte="foco"')}${tecla('Cor', 'C', 'data-seguinte="cor"')}${tecla('Qualidade', 'K', 'data-seguinte="quali"')}${tecla('Pilotar', '', 'data-ajustes')}${tecla('Falar', 'V', 'data-acao="falar"')}${tecla('Ajustes', 'J', 'data-ajustes')}${tecla('', 'Tab', 'data-vista')}${tecla('Diário', 'D', 'data-acao="diario" hidden')}
+<div class="teclas">${tecla('Gravar', 'G', 'data-acao="gravar"', 'cheia larga')}${tecla('Marcar', 'M', 'data-acao="marcar" hidden')}${tecla('Foco', 'F', 'data-seguinte="foco"')}${tecla('Cor', 'C', 'data-seguinte="cor"')}${tecla('Câmera', 'T', 'data-seguinte="filma"')}${tecla('Pilotar', '', 'data-ajustes')}${tecla('Falar', 'V', 'data-acao="falar"')}${tecla('Ajustes', 'J', 'data-ajustes')}${tecla('', 'Tab', 'data-vista')}${tecla('Diário', 'D', 'data-acao="diario" hidden')}
   <div class="placa">NETRUNNER<i class="listras"></i></div><div class="volume" data-ajuste="vol"><svg class="anel" width="86" height="86" viewBox="0 0 100 100" aria-hidden="true"><circle class="trilho" cx="50" cy="50" r="44"/><circle class="arco" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 50 50)"/></svg><button data-volume="-10" aria-label="Baixar o volume">−</button><p><b data-vol></b>Volume</p><button data-volume="10" aria-label="Aumentar o volume">+</button></div></div>
 <div class="ajustes"><h2><span></span><i class="listras"></i></h2><div class="conferir">${[['drone', 'Bateria'], ['controle', 'Controle'], ['gps', 'GPS'], ['sinal', 'Vídeo'], ['celular', 'Celular'], ['espaco', 'Espaço']].map(confere).join('')}</div>
   <h3>Filmagem (não muda esta imagem)<span data-nota></span></h3>${AJUSTES.map(ajuste).join('')}<div class="piloto"><h3>Imagem de pilotar</h3>${PILOTO.map(ajuste).join('')}<div class="pes"><button data-acao="video"></button><button data-acao="reiniciar"></button></div></div></div>
@@ -139,7 +141,7 @@ export function mostrarTela(m) {
   mostrarVoo(m.voo);
 
   const tempo = !m.contato ? '--:--' : m.gravando ? relogio(m.seg) : m.pedindo === 'gravar' ? 'Abrindo…' : 'Sem gravar';
-  um('.rec').classList.toggle('grava', m.gravando); por(um('.rec [data-tempo]'), tempo); por(um('.rec small'), m.gravando ? m.video : ''); por(um('.rec [data-marcas]'), String(m.marcas ?? 0)); um('.rec [data-marcas]').hidden = !m.marcas;
+  um('.rec').classList.toggle('grava', m.gravando); por(um('.rec [data-tempo]'), tempo); por(um('.rec small'), m.gravando ? m.video + (m.ajustes.filma === 'chao' ? ' chão' : '') : ''); por(um('.rec [data-marcas]'), String(m.marcas ?? 0)); um('.rec [data-marcas]').hidden = !m.marcas;
 
   const s = { ...m.status, celula: { ...NADA, texto: /^[\d,]+ V/.exec(m.status.drone?.nota ?? '')?.[0] ?? '—' } };
   for (const e of todos('[data-status]')) {
@@ -156,12 +158,12 @@ export function mostrarTela(m) {
   for (const lista of [AJUSTES, PILOTO]) for (const [id, nome] of lista) {
     const e = um(`.ajuste[data-ajuste=${id}]`), nao = m.naoAceita.includes(id), indo = m.mudando[id];
     e.classList.toggle('nao-aceita', nao);
-    por(e.querySelector('span'), id === 'borrao' && nao ? 'Borrão: não aceita' : id === 'quali' && m.gravando ? 'Próxima gravação' : nome);
+    por(e.querySelector('span'), id === 'borrao' && nao ? 'Borrão: não aceita' : id === 'filma' && nao ? 'Só a da frente' : id === 'quali' && m.gravando ? 'Próxima gravação' : nome);
     for (const b of e.querySelectorAll('button')) { b.classList.toggle('on', !nao && b.dataset.valor === m.ajustes[id]); b.classList.toggle('indo', !nao && b.dataset.valor === indo); }
     const t = um(`[data-seguinte=${id}]`);
-    if (t) { por(t.querySelector('small'), nomeDe(lista, id, indo ?? m.ajustes[id])); t.classList.toggle('indo', indo !== undefined); }
+    if (t) { por(t.querySelector('small'), nomeDe(lista, id, indo ?? m.ajustes[id])); t.classList.toggle('indo', indo !== undefined); t.disabled = nao; }
   }
-  por(um('[data-nota]'), m.lente === 'inf' ? 'lente no infinito' : m.lente ? 'lente em ' + metros(m.lente) : m.ajustes.foco && !AJUSTES[0][2].some(([v]) => v === m.ajustes.foco) ? 'foco em ' + metros(m.ajustes.foco) : '');
+  por(um('[data-nota]'), m.lente === 'inf' ? 'lente no infinito' : m.lente ? 'lente em ' + metros(m.lente) : m.ajustes.foco && !FOCO[2].some(([v]) => v === m.ajustes.foco) ? 'foco em ' + metros(m.ajustes.foco) : '');
 
   const [gravar, marcar, , , , pilotar, falar, ajustes, vista, diario] = todos('.tecla'), rotulo = (e, a, b) => { por(e.querySelector('span'), a); por(e.querySelector('small'), b); };
   rotulo(gravar, m.pedindo === 'parar' ? 'Parando…' : m.pedindo === 'gravar' ? 'Abrindo…' : m.parar ? 'Parar' : 'Gravar', m.gravando ? tempo : '');
@@ -202,7 +204,7 @@ ui.addEventListener('click', (ev) => {
   else if (d.volume) mandar({ acao: 'volume', d: Number(d.volume) });
   else if (d.valor && !atual?.naoAceita.includes(campo)) mandar({ acao: 'ajuste', campo, valor: d.valor });
 });
-const TECLAS = { g: { acao: 'gravar' }, v: { acao: 'falar' }, d: { acao: 'diario' }, m: { acao: 'marcar' }, o: { acao: 'copiloto' }, f: { acao: 'seguinte', campo: 'foco' }, k: { acao: 'seguinte', campo: 'quali' }, b: { acao: 'seguinte', campo: 'borrao' }, c: { acao: 'ajuste', campo: 'cor', valor: 'travada' }, a: { acao: 'ajuste', campo: 'cor', valor: 'auto' }, '+': { acao: 'volume', d: 10 }, '=': { acao: 'volume', d: 10 }, '-': { acao: 'volume', d: -10 } };
+const TECLAS = { g: { acao: 'gravar' }, v: { acao: 'falar' }, d: { acao: 'diario' }, m: { acao: 'marcar' }, o: { acao: 'copiloto' }, f: { acao: 'seguinte', campo: 'foco' }, k: { acao: 'seguinte', campo: 'quali' }, b: { acao: 'seguinte', campo: 'borrao' }, t: { acao: 'seguinte', campo: 'filma' }, c: { acao: 'ajuste', campo: 'cor', valor: 'travada' }, a: { acao: 'ajuste', campo: 'cor', valor: 'auto' }, '+': { acao: 'volume', d: 10 }, '=': { acao: 'volume', d: 10 }, '-': { acao: 'volume', d: -10 } };
 addEventListener('keydown', (ev) => {
   if (!atual || ev.ctrlKey || ev.altKey || ev.metaKey) return; // atalhos do navegador não são comandos
   const k = ev.key.toLowerCase(), c = Object.hasOwn(TECLAS, k) ? TECLAS[k] : null;

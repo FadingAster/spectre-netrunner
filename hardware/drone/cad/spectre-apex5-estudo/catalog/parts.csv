@@ -10,10 +10,11 @@ FER-01,Instalado,Ferragens,Espaçador M3 macho-fêmea de 8 mm,16,ea,A comprar,Do
 FER-02,Instalado,Ferragens,Arruela M3 (1 mm no total),4,ea,A comprar,Duas de 0.5 mm por coluna; só nas colunas da frente e de trás; compensa a espessura da chapa.,
 FER-03,Instalado,Ferragens,Parafuso M2 x 6 mm com porca,2,ea,A comprar,Eixo e trava do berço da principal; a porca fica embutida por dentro. Fora do modelo.,
 IMP-01,Instalado,Impressas,Bandeja da placa do celular,1,ea,Impressão PETG (proposta),Quatro orelhas de 2 mm nas colunas do meio; prateleira da plaquinha do USB atrás.,print/bandeja.stl
-IMP-02,Instalado,Impressas,Nariz das câmeras,1,ea,Impressão TPU (proposta),Grande-angular a 25° com a lente Kenko; duas orelhas para o berço da principal; dois anéis nas colunas da frente.,print/nariz.stl
+IMP-02,Instalado,Impressas,Nariz das câmeras,1,ea,Impressão PETG (proposta),Grande-angular a 25° com a lente Kenko; duas orelhas para o berço da principal; dois tubos nas colunas da frente que entram apertados entre as placas.,print/nariz.stl
 IMP-03,Instalado,Impressas,Berço do EU2,1,ea,Impressão PETG (proposta),Na furação 20 x 20 da traseira.,print/berco_eu2.stl
-IMP-04,Instalado,Impressas,Cauda com as antenas,1,ea,Impressão TPU (proposta),Nos dois espaçadores de trás; luvas em V.,print/cauda.stl
-IMP-05,Instalado,Impressas,Berço da câmera principal,1,ea,Impressão TPU (proposta),Gira de 0 a 25° em dois parafusos M2; riscos em 10° (curto) e 25° (comprido).,print/berco_principal.stl
+IMP-04,Instalado,Impressas,Cauda com as antenas,1,ea,Impressão TPU (proposta),Nos dois espaçadores de trás; luvas em V para o vídeo e uma em pé para o controle.,print/cauda.stl
+IMP-05,Instalado,Impressas,Berço da câmera principal,1,ea,Impressão PETG (proposta),Gira de 0 a 25° em dois parafusos M2; riscos em 10° (curto) e 25° (comprido). A câmera entra por trás e prende em duas línguas.,print/berco_principal.stl
+IMP-06,Instalado,Impressas,Para-choque da lente,1,ea,Impressão TPU (proposta),Veste a ponta do nariz; segura a lente Kenko pela beirada.,print/para_choque.stl
 ELE-01,Instalado,Eletrônica,ESC SpeedyBee BLS 55A 4 em 1,1,ea,Selecionado (não comprado),45.6 x 44 x 8 mm (catálogo).,
 ELE-02,Instalado,Eletrônica,Controladora SpeedyBee F405 V4,1,ea,Selecionada (não comprada),41.6 x 39.4 x 7.8 mm (catálogo).,
 ELE-03,Instalado,Eletrônica,Placa do Xiaomi 12 Pro,1,ea,Comprado (a caminho),68 x 46 mm por foto (erro de ~2 mm); 3.5 mm e 22 g HIPÓTESE.,
@@ -25,8 +26,9 @@ ELE-08,Instalado,Eletrônica,Rádio BL-M8812EU2 com dissipador,1,ea,Comprado (a 
 ELE-09,Instalado,Eletrônica,Plaquinha do USB do celular,1,ea,Do celular,23 x 23 x 8 mm RESERVA.,
 ELE-10,Instalado,Eletrônica,GPS com bússola HGLRC M100-5883,1,ea,Proposta (não comprado),21 x 21 x 8.02 mm (catálogo).,
 ELE-11,Instalado,Eletrônica,Antena de 5.8 GHz do EU2,2,ea,Comprada (a caminho),Ø5 x 40 mm HIPÓTESE.,
-ELE-12,Instalado,Eletrônica,Flat prolongador das câmeras,2,ea,A pesquisar,~110 mm; macho e fêmea; 24 vias (grande-angular) e 34 vias (principal).,
-ELE-13,Instalado,Eletrônica,Receptor ELRS 2.4 GHz,1,ea,No carrinho,HappyModel EP1; posição a definir.,
+ELE-12,Instalado,Eletrônica,Flat prolongador das câmeras,2,ea,A pesquisar,12 cm; macho e fêmea; 24 vias (grande-angular) e 34 vias (principal). Com a teleobjetiva embaixo: mais um de 30 vias.,
+ELE-13,Instalado,Eletrônica,Receptor ELRS 2.4 GHz,1,ea,No carrinho,HappyModel EP1; 10 x 10 x 6 mm (anúncio); no suporte da antena; atrás da cauda.,
+ELE-14,Instalado,Eletrônica,Antena de 2.4 GHz do controle,1,ea,Vem com o receptor,40 mm (anúncio); diâmetro HIPÓTESE; em pé; 4 cm atrás da cauda; ponta para baixo.,
 TER-01,Instalado,Calor,Chapa de alumínio de 1 mm,1,ea,A comprar,64 x 42 mm com abas de 34 mm até as colunas do meio (69 mm no total); presa entre os espaçadores.,
 TER-02,Instalado,Calor,Dissipadores de 14 x 14 x 6 mm (bloco de 6),1,ea,Comprados (a caminho),6 dos 10 comprados em 24/12.,
 TER-03,Instalado,Calor,Almofada térmica isolante de 1 mm,1,ea,A comprar,30 x 30 mm; macia; apertada para ~0.8 mm; posição do processador HIPÓTESE.,

@@ -134,9 +134,9 @@ O `pc/visor/visor.c` (C, libavcodec e SDL2) recebe cada quadro inteiro do `receb
 |---|---|---|
 | Estação → celular | `SPC1 C <seq> gravar=<0\|1>` | No botão; reenviado a cada 100 ms até a resposta |
 | Celular → estação | `SPC1 A <seq> gravar=<0\|1> ok` ou `erro:<motivo>` | Ao chegar ao estado pedido |
-| Estação → celular | `SPC1 J <seq> foco= quali= cor= borrao= vol= piloto= fps= formato= reiniciar=` (só os que mudam) | Ao ajustar; reenviado a cada 100 ms até a resposta |
+| Estação → celular | `SPC1 J <seq> foco= quali= cor= borrao= filma= vol= piloto= fps= formato= reiniciar=` (só os que mudam) | Ao ajustar; reenviado a cada 100 ms até a resposta |
 | Celular → estação | `SPC1 R <seq> ok` ou `erro:<ajuste>`, e o que está valendo | Depois de aplicar |
-| Celular → estação | `SPC1 E <n> gravar=<0\|1> calor= foco= quali= cor= borrao= video= lente= exp= iso= branco= cor_travada= perdidos= seg= salvos= falha= livre_gb= termico= folga= som= voz= vol= bat_c= bat_mv= piloto= fps= formato= trocando= piloto_falha=` | A cada 500 ms |
+| Celular → estação | `SPC1 E <n> gravar=<0\|1> calor= foco= quali= cor= borrao= filma= chao= video= lente= exp= iso= branco= cor_travada= perdidos= seg= salvos= falha= livre_gb= termico= folga= som= voz= vol= bat_c= bat_mv= piloto= fps= formato= trocando= piloto_falha=` | A cada 500 ms |
 | Estação → celular | `SPV1` (binário): fluxo, número, quadro Opus atual e cópia do anterior | A cada 20 ms, só enquanto alguém fala |
 
 - **O comando é o estado desejado,** não um evento: reenvios não começam duas gravações, e perda de pacote só atrasa. A estação só acende "● GRAVANDO" quando o **estado vindo do celular** diz que grava.
@@ -146,6 +146,11 @@ O `pc/visor/visor.c` (C, libavcodec e SDL2) recebe cada quadro inteiro do `receb
   - A trava funciona: o automático levou ~0,8 s para acertar no começo e ~0,6 s depois que uma mão saiu da frente; travado, a imagem não procurou foco.
   - Nitidez medida numa cadeira a uns 3 m (distância estimada; maior é melhor): automático 132, `foco=3` 98, `foco=longe` 79. Numa estante mais ao fundo: 165, 169 e 139. "Longe" perde detalhe em cena próxima.
   - Não testado além de ~5 m, que é o caso do voo. O padrão continua "longe" até haver esse teste.
+- **Troca da câmera que filma (29/12/2026, OBSERVADO só num Android virtual; falta o 12 Pro):** `filma=frente` ou `filma=chao`, tecla T na estação. "Chão" é a teleobjetiva, achada pelo ângulo mais fechado (`Lentes.java`); a opção `chao=<número>` manda na escolha.
+  - Gravando, o app fecha o arquivo e abre outro na câmera nova. O vídeo de pilotar seguiu durante a troca: maior intervalo entre pacotes de 233 ms, contra 399 ms sem trocar.
+  - Se a outra câmera não abre, ele volta à que estava e continua gravando (provado com um defeito posto de propósito).
+  - No virtual, a troca deixou 3 a 6 s sem filmar. Num celular de verdade deve ser menos (**HIPÓTESE**: ~2 s, pelos 1,3 s de abrir e 0,5 s de fechar medidos no Motorola).
+  - **No 12 Pro, falta saber** se a teleobjetiva abre pelo número. O teste 5 do app responde: tenta o número, tenta junto com a de pilotar e anota que lente o sistema usa em cada zoom. Se ela não aparecer, `PACOTE=org.codeaurora.snapcam bash build.sh` gera uma cópia do app com um nome que está na lista do aparelho.
 - **Ajustes pela estação (23/12/2026, OBSERVADO num Motorola pelo Wi-Fi; falta o 12 Pro e o rádio):** foco, qualidade e volume mudam sem tocar na tela (`Ajustes.java`, `pc/ajustes.mjs`).
   - O celular respondeu em 8 a 18 ms. Pedindo longe, 1 m e 3 m durante a gravação, a câmera informou 8,6 m, 1,0 m e 2,9 m. Em 8 trocas de foco, nenhum quadro se perdeu na hora da troca.
   - A qualidade vale na próxima gravação: de 1080p para 4K a 30 fps, confirmado.
@@ -404,7 +409,7 @@ Cada linha acima é uma rodada só. Repetindo a conta do ar 40 vezes por caso (`
 ## Energia e temperatura
 
 - **Alimentação do celular (HIPÓTESE da ROM):** pela plaquinha de proteção da bateria, que fica, porque o medidor de carga e a autenticação da bateria estão nela. **No bootloader (leitura do ABL pelo Crabby, 22/12/2026):** basta o protocolo de carga ler a tensão acima do limite (~3,2 V no caminho antigo) ou não achar bateria, e as duas coisas deixam ligar. O regulador de ~4 V passa nessa etapa. A autenticação da bateria é outra camada, no Android e no ADSP, e continua sendo **o risco** (HIPÓTESE). A queda de tensão nos picos corta CPU e GPU (BCL): o regulador de ~4 V precisa segurar os picos. Consumo: **não medido**. Medir no aparelho inteiro, com o app, e depois na bancada.
-- **Temperatura:** o perfil térmico da Xiaomi é escolhido pelo app em primeiro plano, e os limites são criptografados. O app manda `termico` e `folga` à estação a cada 500 ms.
+- **Temperatura:** o perfil térmico da Xiaomi é escolhido pelo app em primeiro plano, e os limites são criptografados. **29/12/2026, OBSERVADO na ROM:** nos perfis de câmera e de 4K, o corte dos núcleos rápidos começa em 37 °C e aumenta até 48 °C; os avisos do sistema vão de 45 a 53 °C. A temperatura usada é uma conta com vários sensores da placa, feita para o celular fechado: sem a carcaça, pode errar. Qual perfil vale para o nosso app, falta ver. O app manda `termico` e `folga` à estação a cada 500 ms.
 - **PROPOSTA de prioridade quando esquentar:** primeiro a gravação cai (4K60 → 4K30 → para) e só depois o vídeo de pilotar (120 → 60 fps). Não implementado; definir os limites depois de medir.
 
 ## Operação sem tela

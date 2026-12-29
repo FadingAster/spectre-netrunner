@@ -4,7 +4,7 @@ import dgram from 'node:dgram';
 export const ate = async (f, ms = 5000) => { const t0 = Date.now(); while (!f()) { if (Date.now() - t0 > ms) throw new Error('não aconteceu em ' + ms + ' ms: ' + f); await new Promise((r) => setTimeout(r, 15)); } };
 
 export class Celular {
-  gravando = false; ajustes = { foco: 'auto', quali: '4k', cor: 'auto', borrao: 'auto', vol: '50', piloto: '1', fps: '60', formato: 'h264' };
+  gravando = false; ajustes = { foco: 'auto', quali: '4k', cor: 'auto', borrao: 'auto', filma: 'frente', vol: '50', piloto: '1', fps: '60', formato: 'h264' };
   /** Quantas vezes o app reiniciou, e o último pedido atendido (repetido não reinicia de novo). */
   reinicios = 0; #pedidoReinicio = null;
   extra = { livre_gb: '212.0', termico: '0', bat_c: '34.0' }; recusar = null; mudo = false; comandos = 0; voz = 0;

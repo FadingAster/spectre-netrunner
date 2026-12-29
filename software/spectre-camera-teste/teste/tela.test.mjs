@@ -97,6 +97,16 @@ test('o foco diz que é da filmagem, mostra o digitado no celular e, gravando, o
   assert.match(await e.texto('.ajustes h3'), /^Filmagem \(não muda esta imagem\)/);
 });
 
+test('T troca a câmera que filma: a da frente ou a do chão', { skip: pular }, async () => {
+  if (!cel.gravando) { await e.tecla('g'); await ate(() => cel.gravando); }
+  await espera(async () => (await tecla('filma')) === 'Frente' && (await e.texto('.rec small')) === '4K 30', 'começa na da frente');
+  await e.tecla('t'); await ate(() => cel.ajustes.filma === 'chao'); await espera(async () => (await tecla('filma')) === 'Chão' && (await e.texto('.rec small')) === '4K 30 chão', 'diz que filma o chão');
+  assert.deepEqual(await cortado(), []); await foto('9-chao');
+  await e.tecla('j'); assert.equal(await marcado('filma'), 'Chão'); assert.deepEqual(await cortado(), []); await foto('10-chao-ajustes'); await e.tecla('j');
+  await e.tecla('t'); await ate(() => cel.ajustes.filma === 'frente');
+  cel.extra.chao = '0'; await espera(() => e.v("document.querySelector('[data-seguinte=filma]').disabled"), 'sem câmera de zoom, apagada'); await e.tecla('t'); await pausa(300); assert.equal(cel.ajustes.filma, 'frente'); delete cel.extra.chao; await espera(() => e.v("!document.querySelector('[data-seguinte=filma]').disabled"), 'a tecla voltou');
+});
+
 test('o que o celular não aceita fica apagado e não manda nada', { skip: pular }, async () => {
   cel.extra.borrao_falha = 'nao_aceita'; await espera(() => e.v("!!document.querySelector('.ajustes .nao-aceita')"), 'apagado'); const antes = cel.ajustes.borrao;
   await e.tecla('b'); await e.v("document.querySelector('.ajuste[data-ajuste=borrao] [data-valor=\"250\"]').click()"); await new Promise((r) => setTimeout(r, 300));

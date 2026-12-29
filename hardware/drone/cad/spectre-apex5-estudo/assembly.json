@@ -397,7 +397,7 @@
      "node": "impressas/nariz",
      "center_mm": [
       0,
-      84.973,
+      83.918,
       27.26
      ],
      "component": "components/nariz.step",
@@ -431,7 +431,7 @@
      "node": "impressas/cauda",
      "center_mm": [
       0,
-      -76.767,
+      -93.9,
       37.45
      ],
      "component": "components/cauda.step",
@@ -448,13 +448,30 @@
      "node": "impressas/berco_principal",
      "center_mm": [
       0,
-      82.45,
-      49.815
+      82.178,
+      49.519
      ],
      "component": "components/berco_principal.step",
      "print": "print/berco_principal.stl",
      "print_rotation_deg": [
       -115,
+      0,
+      0
+     ]
+    }
+   ],
+   "IMP-06": [
+    {
+     "node": "impressas/para_choque",
+     "center_mm": [
+      0,
+      96.316,
+      23.51
+     ],
+     "component": "components/para_choque.step",
+     "print": "print/para_choque.stl",
+     "print_rotation_deg": [
+      65,
       0,
       0
      ]
@@ -578,6 +595,26 @@
      ]
     }
    ],
+   "ELE-13": [
+    {
+     "node": "eletronica/receptor_controle",
+     "center_mm": [
+      0,
+      -87.8,
+      33.8
+     ]
+    }
+   ],
+   "ELE-14": [
+    {
+     "node": "eletronica/antena_controle",
+     "center_mm": [
+      0,
+      -118,
+      23.9
+     ]
+    }
+   ],
    "TER-01": [
     {
      "node": "eletronica/chapa_aluminio",
@@ -681,7 +718,7 @@
      "node": "bateria/bateria",
      "center_mm": [
       0,
-      -8.2,
+      -8.3,
       66.5
      ]
     }
@@ -707,8 +744,7 @@
   },
   "unmodeled": {
    "FER-03": "Só na lista; os furos e o encaixe da porca estão nas peças impressas.",
-   "ELE-12": "Caminho calculado em esquina com 10 mm de folga; não foi desenhado.",
-   "ELE-13": "Só a massa entrou, junto dos fios."
+   "ELE-12": "Caminho calculado em esquina com 10 mm de folga; não foi desenhado."
   },
   "gaps": [
    {

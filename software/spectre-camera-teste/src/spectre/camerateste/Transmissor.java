@@ -80,6 +80,8 @@ class Transmissor {
         boolean preview, semLote;
         /** null = a câmera traseira de maior ângulo. */
         String camera;
+        /** Câmera que olha para o chão; null = achar pelo ângulo (Lentes.java). */
+        String chao;
         /** Dioptrias (1/metros) para a câmera de filmar; NaN = decidir sozinho; negativo = automático (ver Foco.java). */
         float foco = Float.NaN;
         final Map<String, Integer> fornecedor = new java.util.LinkedHashMap<>();
@@ -103,6 +105,7 @@ class Transmissor {
                         o.foco = 1 / m;
                     }
                     else if (t.startsWith("cam=") && t.length() > 4) o.camera = t.substring(4);
+                    else if (t.startsWith("chao=") && t.length() > 5) o.chao = t.substring(5);
                     else if (t.startsWith("faixas=")) {
                         o.faixas = positivo(t.substring(7));
                         if (o.faixas > 4) throw new IllegalArgumentException(t);

@@ -29,6 +29,8 @@ As peças abaixo estão **no carrinho, não compradas**. O frame só deve ser co
 - **Chip:** há anúncios com QMC5883L e com QMC5883P. O código do Betaflight 2025.12 trata os dois; o 4.5 só tem o L.
 - **Risco:** os fios da bateria e dos motores geram campo magnético e atrapalham a bússola. Montar o GPS longe deles, calibrar e conferir antes de confiar. Se errar muito, subir o GPS num suporte.
 
+**Antenas do drone: três.** Duas de 5,8 GHz, do vídeo (uma em cada saída do EU2), e uma de 2,4 GHz, do controle, que vem com o receptor EP1. A do GPS fica dentro do módulo dele. O autor notou em 29/12/2026 que a do controle faltava no 3D; agora está no [estudo](../hardware/drone/cad/spectre-apex5-estudo/handoff.md).
+
 **Antenas do rádio de vídeo (26/12/2026).** **SELECIONADO** pelo autor: circulares ("cogumelo"), todas LHCP. Para o drone, duas iFlight Albatross V2.1 u.FL de 90 mm. No carrinho, não compradas.
 
 - **CATÁLOGO:** 5,3 a 6 GHz, ~2,9 dBi, VSWR até 1,76 ([iFlight](https://shop.iflight.com/fpv-gears-cat59/Mini-Quads-cat358/quad-parts-cat20/Albatross-5.8GHz-V2-Antenna-UFL-LHCP-Pro2201)).
@@ -54,6 +56,7 @@ Tudo abaixo é **ESTIMATIVA**, a conferir com as peças na mão:
 - **Tamanho:** 130 × 183 mm entre os motores ([dados de uma cópia do Apex](https://intofpv.com/t-hskrc-apex-5-frame-impulserc-apex-5-clone?pid=114057)); ~31 × 26 cm com as hélices.
 - **Massa:** ~650 a 720 g com a bateria. O menor valor é do [estudo de CAD](#a-placa-do-celular-no-apex-5-25-12-2026), que só conta o carbono pelo volume; o maior usa os 138 g que a loja dá para o frame com ferragens. Pesar. Acima de 250 g: exige cadastro na ANAC; regras do espaço aéreo e dos rádios a conferir antes de voar.
 - **Força/peso:** ~9 com a bateria cheia, já contando a queda de tensão.
+  - **Conta refeita em 29/12/2026,** com o drone em 674 a 732 g (três câmeras, pés e frame pelo CAD ou pelo peso da loja): **~9 com a bateria cheia, ~7,5 no meio e ~6,5 no fim**. A margem é de ±1, porque o motor e a bateria não foram medidos. Base: [ensaio de bancada](https://www.miniquadtestbench.com/assets/components/motordata/motorinfo.php?uid=287) da HQ 5×4,3×3 num 2207 de KV parecido (1.960 gf a 23,7 V), corrigido para 1700KV e para a tensão caindo até ~130 A. Os 1,98 kg da loja dariam 11 a 12, sem contar essa queda.
 - **Tempo:** ~10 min em voo calmo; metade ou menos acelerando forte. A meta de mais de 14 min não é alcançada.
 - **Placa do celular:** atravessada numa bandeja impressa, entre as colunas e embaixo da placa de cima. Ver o estudo abaixo.
 - **Imagem de pilotar:** no lugar original da câmera, as hélices devem aparecer nos cantos; o nariz impresso mais à frente reduz isso.
@@ -78,8 +81,14 @@ Tudo abaixo é **ESTIMATIVA**, a conferir com as peças na mão:
 ![Nariz do Spectre com a câmera principal num berço laranja que gira: de frente, a 25° e a 10°](../hardware/drone/spectre-apex5-camera-principal.png)
 
   - Conferido no modelo de 5 em 5 graus, de 0 a 25°: não bate em nada, não aparece na imagem de pilotar e nada do nariz entra na imagem da principal. Custou ~2,5 g, sem os parafusos.
-  - **HIPÓTESE:** as orelhas de TPU podem deixar a câmera tremer. Testar com os motores ligados antes de filmar para valer; se tremer, fazer as orelhas mais grossas.
-- **Flats das câmeras:** ~110 mm nas duas, porque os conectores ficam no meio da placa. Os 40 mm previstos em 25/12 não bastam; o alvo passou a 120 mm, e [cabo pronto não foi encontrado](03-video.md). Se o sinal passa nesse comprimento é **HIPÓTESE**.
+  - **Tremor (ESTIMATIVA, 29/12/2026):** em TPU, o nariz balançava na mesma frequência dos motores com o drone pairando, e a principal tremia 7 a 20 vezes mais do que num suporte firme. Orelhas mais grossas, a ideia anterior, não resolviam.
+  - **CONFIRMADO** pelo autor (29/12/2026): nariz e berço refeitos em **PETG**, com um para-choque de TPU separado na frente da lente. Pela conta, o tremor fica igual ao de um suporte perfeito, desde que os tubos do nariz entrem apertados entre as placas. Numa batida de bico no concreto ele trinca fácil: imprimir um de reserva. [Conta e fontes](../hardware/drone/cad/spectre-apex5-estudo/handoff.md)
+  - **HIPÓTESE:** a lente do estabilizador da principal, pendurada em molas, pode tremer mesmo com o suporte firme. Testar com os motores ligados antes de filmar para valer.
+
+![Nariz do Spectre em azul, com o berço da câmera principal em azul-claro e o para-choque laranja em volta da lente de pilotar](../hardware/drone/spectre-apex5-nariz-petg.png)
+
+- **Flats das câmeras (29/12/2026, ESTIMATIVA):** ~119 mm na principal, ~98 mm na grande-angular e ~97 mm na teleobjetiva, se ela for embaixo do drone, já com 10 mm de sobra. **Cabos de 12 cm servem nas três; de 10 cm, não na principal.** [Estudo](../hardware/drone/cad/spectre-apex5-estudo/handoff.md)
+- **Flats das câmeras (25/12/2026, superado):** ~110 mm nas duas, porque os conectores ficam no meio da placa. Os 40 mm previstos em 25/12 não bastam; o alvo passou a 120 mm, e [cabo pronto não foi encontrado](03-video.md). Se o sinal passa nesse comprimento é **HIPÓTESE**.
 - **Ponto fraco:** a lente fica ~28 mm à frente da placa de baixo e recebe a batida primeiro.
 
 **Conta de queda (25/12/2026), ESTIMATIVA** por `node scripts/spectre-queda.mjs`. É conta, não ensaio: chão rígido, sem contar hélice, motor nem terra macia, então serve mais para achar o ponto fraco do que para prever uma queda.
@@ -626,7 +635,7 @@ O JeNo é da WE are FPV (nochamo e Jérôme "Jéjé FPV"), https://github.com/WE
 **ESTIMATIVA em CAD, só para reservar espaço.** Fonte: [`hardware/drone/cad/spectre-rev-l/`](../hardware/drone/cad/spectre-rev-l/handoff.md). [Planta](../hardware/drone/spectre-rev-l-planta.png) · [Vistas 3D](../hardware/drone/spectre-rev-l.png)
 
 - **Motivo.** O autor selecionou o Xiaomi 12 Pro como câmera (ver [vídeo](03-video.md)) e pediu o frame adaptado à placa. O celular ainda não foi comprado; placa e câmeras foram medidas em fotos. Não serve para cortar.
-- **Pedidos do autor:** placa bem ventilada por baixo; mudanças seguindo as curvas do JeNo; placas com bastante carbono, sem janelas grandes; folha de grafite sobre o processador a avaliar.
+- **Pedidos do autor:** placa bem ventilada por baixo; mudanças seguindo as curvas do JeNo; placas com bastante carbono, sem janelas grandes; folha de grafite sobre o processador a avaliar (descartada em 29/12/2026).
 - **O que mudou:**
   - placa do celular (~46 × 68 mm) deitada entre a Cube e a placa de cima, com dissipador por cima. Fica 1 mm de ar sobre a Cube, e ~65% da parte de baixo da placa fica sem nada embaixo, com laterais abertas;
   - espaçadores do meio nas laterais, em orelhas arredondadas, e os da frente adiantados, com frente arredondada nova na placa de cima. Os do JeNo cairiam dentro da placa do celular;
@@ -783,5 +792,6 @@ A lista da montagem precisa indicar, por ligação, origem, destino, conector, p
 3. **Disposição e alimentação.** Escolher a disposição do conjunto e a alimentação do vídeo, a validar em bancada. *Primeira disposição modelada em 18/12/2026 ([rev. A](#modelo-3d-de-envelopes-rev-a-18-12-2026)): Cube no centro, placa do processador acima, EU2 atrás, GPS na traseira da placa superior e sensor no nariz.*
 4. **Revisão B do CAD.** *Esqueleto feito em 18/12/2026 ([rev. B](#esqueleto-estrutural-rev-b-18-12-2026)); pendentes abaixo.* Braços de 4 mm (CONFIRMADO em 18/12/2026); parafusos M3 na junta e nos espaçadores e M2 nos motores e na Cube (recomendação registrada em [decisões](07-decisoes.md)). Posição dos furos da junta dos braços, alívios das placas, rota do flat, das antenas e dos fios dos motores, espaço do regulador e medição da MC800S e do sensor quando chegarem.
 5. **Proteção contra chuvisco (PROPOSTA, conversa com o autor em 18/12/2026).** Verniz de placa (conformal coating) em todas as placas, aplicado só depois dos testes de bancada, porque a gravação do OpenIPC pode precisar da UART da MC800S. Massa estimada de 1 a 3 g. Não cobrir conectores, USB, IPEX, o dissipador e a ventoinha do EU2, a lente, os botões e um eventual barômetro da Cube. Complemento: **capa modular** removível, usada só com tempo duvidoso. Fechada em cima e na frente, aberta embaixo e atrás com bordas viradas para baixo, para ventilar. Presa por clipes ou 2 parafusos nos espaçadores da placa superior. Massa estimada de 6 a 10 g em TPU ou PETG. A bateria em cima já cobre a pilha contra a chuva que cai de cima. **Risco:** o EU2 pode passar de 9 W. Reservar o espaço da capa na rev. B e fechar o desenho só depois de medir na bancada a temperatura do EU2 e da MC800S com e sem capa. É para chuvisco leve: com chuva de verdade, pousar, tirar a bateria e secar antes de religar. *Desenhada na [rev. G](#capa-modular-contra-chuvisco-com-visual-cyberpunk-rev-g-19-12-2026) (19/12/2026).*
+   - **Cabos das câmeras (29/12/2026).** O autor pediu o verniz neles também. **PROPOSTA:** verniz só nas soldas das duas pontas do cabo, com o conector tampado, porque ele [escorre para dentro dos contatos](https://forum.digikey.com/t/conformal-coating-processing-tips-for-samtec-connectors/10641) e pode deixar a câmera sem imagem. No resto do cabo, que já vem isolado, fita Kapton onde ele passa perto do carbono ou de um parafuso: o risco ali é raspar, não molhar. Depois de testar as câmeras, uma fita Kapton por cima de cada conector encaixado.
 
 A câmera do iPhone e o gravador não entram nesta revisão (adiados em 18/12/2026).

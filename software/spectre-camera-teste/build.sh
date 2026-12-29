@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Compila o app de teste das câmeras sem Gradle (rodar no WSL): bash build.sh
+# PACOTE=org.codeaurora.snapcam bash build.sh faz uma cópia com outro nome de pacote, para um celular que só mostra as
+# câmeras extras a alguns nomes (a lista é do próprio aparelho). Instala ao lado do app normal, com arquivos separados.
 # Precisa do Android SDK em ~/android-sdk (platforms;android-34 e build-tools;37.0.0).
 set -euo pipefail
+PACOTE="${PACOTE:-}"
+SAIDA="build/spectre-camera-teste${PACOTE:+-$PACOTE}.apk"
 cd "$(dirname "$0")"
 SDK="${ANDROID_SDK:-$HOME/android-sdk}"
 BT="$SDK/build-tools/${BUILD_TOOLS:-37.0.0}"
@@ -9,7 +13,7 @@ JAR="$SDK/platforms/android-34/android.jar"
 rm -rf build && mkdir -p build/classes build/dex
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -o build/base.apk -I "$JAR" --manifest AndroidManifest.xml build/res.zip \
-  --min-sdk-version 30 --target-sdk-version 34 --version-code 1 --version-name 0.1
+  ${PACOTE:+--rename-manifest-package "$PACOTE"} --min-sdk-version 30 --target-sdk-version 34 --version-code 1 --version-name 0.1
 javac -source 8 -target 8 -bootclasspath "$JAR:$BT/core-lambda-stubs.jar" -classpath "$JAR" -encoding UTF-8 -Xlint:-options \
   -d build/classes $(find src -name '*.java')
 "$BT/d8" --min-api 30 --lib "$JAR" --output build/dex $(find build/classes -name '*.class')
@@ -34,5 +38,5 @@ if [ ! -f "$KS" ]; then
     -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" >/dev/null
 fi
 "$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
-  --out build/spectre-camera-teste.apk build/alinhado.apk
-"$BT/apksigner" verify build/spectre-camera-teste.apk && ls -la build/spectre-camera-teste.apk
+  --out "$SAIDA" build/alinhado.apk
+"$BT/apksigner" verify "$SAIDA" && ls -la "$SAIDA"

@@ -69,6 +69,7 @@ import android.widget.EditText;
  *  2. câmera de filmar sozinha: 4K a 60 fps com o estabilizador ligado e desligado;
  *  3. as duas juntas pela câmera lógica (4K + 720p) a 60 e a 30 fps;
  *  4. as duas como câmeras separadas (se o sistema permitir), com fps diferentes.
+ *  5. a câmera de zoom, que vai embaixo do drone: sozinha, junto com a de pilotar, e pelo zoom da câmera lógica.
  * Cada gravação salva o vídeo, os horários de cada quadro e o giroscópio/acelerômetro (CSV),
  * na pasta do app: Android/data/spectre.camerateste/files/<execução>/.
  */
@@ -279,7 +280,7 @@ public class MainActivity extends Activity {
     private LinearLayout campos;
 
     /** Comparações do vídeo de pilotar (Transmissor.Opcoes). */
-    private static final String OPCOES = "foco=longe cam=0 ltr faixas=2 fatias=4 mbps=8 decl=60 ir=30 preview semlote v:chave=valor";
+    private static final String OPCOES = "foco=longe cam=0 chao=3 ltr faixas=2 fatias=4 mbps=8 decl=60 ir=30 preview semlote v:chave=valor";
 
     /** Duas peças lado a lado, do mesmo tamanho. */
     private LinearLayout par(View a, View b, int cima) {
@@ -388,6 +389,9 @@ public class MainActivity extends Activity {
             L("Ajustes: " + ajustes());
             // Antes do canal: o pedido de gravar pode chegar (ou voltar de uma queda) antes de o vídeo de pilotar abrir.
             if (cams.isEmpty()) preencherSemDescrever();
+            chaoPedida = lig.op.chao;
+            if (ajustes().chao() && escolherChao() == null) guardar(ajustes().com(java.util.Collections.singletonMap("filma", "frente"))); // a de zoom sumiu (cabo solto): filma com a principal
+            L("Câmera do chão: " + (escolherChao() == null ? "nenhuma com zoom neste celular" : escolherChao()));
             // Canal de comandos da NETRUNNER (porta 5604): gravar/parar a câmera de filmar e estado a cada 500 ms.
             // Fica de pé mesmo quando o vídeo cai. Pelo rádio, os comandos chegam do decifrador local e as respostas
             // vão para a entrada do transmissor.
@@ -610,7 +614,7 @@ public class MainActivity extends Activity {
         b.setOnClickListener(v -> {
             boolean liga = !modoDrone();
             getSharedPreferences("wifi", MODE_PRIVATE).edit().putBoolean("drone", liga).apply();
-            getPackageManager().setComponentEnabledSetting(new android.content.ComponentName(getPackageName(), getPackageName() + ".TelaInicial"),
+            getPackageManager().setComponentEnabledSetting(new android.content.ComponentName(getPackageName(), MainActivity.class.getPackage().getName() + ".TelaInicial"),
                     liga ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
             texto.run();
             if (!liga) { escreverTela("Modo drone desligado. O vídeo não começa mais sozinho.\n"); return; }
@@ -701,6 +705,8 @@ public class MainActivity extends Activity {
         private int termico;
         /** O vídeo de pilotar que já recebeu a qualidade menor (ele pode ter sido religado). */
         private Transmissor reduzido;
+        /** Enquanto troca de câmera, o estado que a estação recebe: a troca segura a trava por uns 2 s, e sem notícia ela daria o celular por perdido. */
+        private volatile Map<String, String> trocando;
 
         Filmagem() { filmagem = this; }
 
@@ -750,7 +756,7 @@ public class MainActivity extends Activity {
             int t = ((PowerManager) getSystemService(Context.POWER_SERVICE)).getCurrentThermalStatus();
             if (t != termico) L("Calor: nível " + termico + " -> " + t + (g == null ? "" : ", gravando " + video + " há " + (agora - inicio) / 1000 + " s"));
             termico = t;
-            String id = escolherFilmagem();
+            String id = quemFilma();
             Info c = id == null ? null : cams.get(id);
             boolean haMenor = t >= 3 && c != null && calor.degraus() < Calor.menores(modosDeVideo(c, ajustes()));
             Calor.Acao a = calor.olhar(agora, t, g != null, haMenor);
@@ -782,21 +788,26 @@ public class MainActivity extends Activity {
 
         /** Abre a câmera e começa um arquivo novo; devolve o motivo do erro (sem espaços) ou null. */
         private String abrirArquivos() {
-            String id = escolherFilmagem();
+            final Ajustes aj = ajustes();
+            String id = quemFilma();
             if (id == null) return "sem_camera_de_filmar";
             try {
                 String nome = String.format(Locale.US, "voo-filmar-%02d", ++n);
                 Info c = cams.get(id);
-                int[] m = c == null ? null : Calor.escolher(modosDeVideo(c, ajustes()), calor.degraus());
+                int[] m = c == null ? null : Calor.escolher(modosDeVideo(c, aj), calor.degraus());
                 if (m == null) return "sem_tamanho_de_video";
                 Size tam = new Size(m[0], m[1]);
                 Range<Integer> fps = new Range<>(m[2], m[2]);
                 while (new File(pasta, nome + "-pedacos.csv").exists()) nome = String.format(Locale.US, "voo-filmar-%02d", ++n); // o app pode ter reaberto
                 final String nomeFinal = nome;
                 g = new GravadorPedacos(pasta, nome, tam, m[2], m[1] > 1080 ? 60_000_000 : 25_000_000, PEDACO, MainActivity.this::L);
-                dev = abrir(id);
+                // Câmera que só existe dentro da lógica abre por ela, como em abrirVideo.
+                String logica = Arrays.asList(cm.getCameraIdList()).contains(id) ? null : acharLogica(id, id);
+                dev = abrir(logica == null ? id : logica);
+                OutputConfiguration saida = new OutputConfiguration(g.surface());
+                if (logica != null) saida.setPhysicalCameraId(id);
                 List<OutputConfiguration> outs = new ArrayList<>();
-                outs.add(new OutputConfiguration(g.surface()));
+                outs.add(saida);
                 CaptureRequest.Builder sp = dev.createCaptureRequest(CameraDevice.TEMPLATE_RECORD);
                 sp.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, fps);
                 s = criarSessao(dev, SessionConfiguration.SESSION_REGULAR, outs, sp.build());
@@ -804,12 +815,12 @@ public class MainActivity extends Activity {
                 b.addTarget(g.surface());
                 b.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, fps);
                 travarFoco(b, c);
-                Ajustes aj = ajustes();
                 Range<Integer> iso = c.ch.get(CameraCharacteristics.SENSOR_INFO_SENSITIVITY_RANGE);
                 luz = new Luz(aj.limiteNs(), aj.corTravada(), iso == null ? 100 : iso.getLower());
                 mov = new Movimento();
                 mov.iniciar(nome);
                 cont = new Contador();
+                cont.filma = aj.filma;
                 cont.anotar(nome);
                 cont.vigiarPerdas(nome, m[2], g::quadros);
                 final Contador ct = cont;
@@ -832,7 +843,7 @@ public class MainActivity extends Activity {
                 inicio = tVistos = SystemClock.elapsedRealtime();
                 vistos = 0;
                 som = new GravadorSom(MainActivity.this, pasta, nome, MainActivity.this::L); // por último: não atrasa a câmera nem a derruba
-                L("Gravando " + nome + " (câmera " + id + ", " + tam + " a " + m[2] + " fps, pedaços de " + PEDACO + " s) por pedido da estação");
+                L("Gravando " + nome + " (câmera " + id + (aj.chao() ? ", a do chão, " : ", ") + tam + " a " + m[2] + " fps, pedaços de " + PEDACO + " s) por pedido da estação");
                 return null;
             } catch (Exception e) {
                 L("Gravação não começou: " + e);
@@ -847,12 +858,47 @@ public class MainActivity extends Activity {
             }
         }
 
+        /**
+         * Passa a filmar com a outra câmera. Gravando, fecha o arquivo e abre outro na câmera nova, sem tocar no vídeo de
+         * pilotar; se ela não abrir, volta à que estava, para não ficar sem filmar.
+         */
+        private String trocarCamera(Ajustes novo) {
+            if (novo.chao() && escolherChao() == null) { L("Este celular não tem câmera de zoom para filmar o chão."); return "filma"; }
+            Ajustes antes = ajustes();
+            guardar(novo);
+            if (g == null) return null;
+            Map<String, String> m = estado();
+            m.put("falha", "abrindo");
+            trocando = m;
+            long t0 = SystemClock.elapsedRealtime();
+            try {
+                fecharArquivos();
+                motivo = abrirArquivos();
+                if (motivo != null) {
+                    L("A outra câmera não abriu (" + motivo + "). Voltando à que estava.");
+                    guardar(antes);
+                    motivo = abrirArquivos();
+                    return "filma";
+                }
+                L("Troca de câmera: " + (SystemClock.elapsedRealtime() - t0) + " ms sem filmar");
+                return null;
+            } finally {
+                vig.ligou(SystemClock.elapsedRealtime());
+                trocando = null;
+            }
+        }
+
         /** Ajuste mandado pela estação. Foco e volume mudam na hora; a qualidade, na próxima gravação. */
         @Override public synchronized String ajustar(Map<String, String> pedidos) {
             final Ajustes novo;
             try { novo = ajustes().com(pedidos); } catch (IllegalArgumentException e) { return e.getMessage(); }
-            if (pedidos.containsKey("foco")) {
-                String id = escolherFilmagem();
+            boolean troca = novo.chao() != ajustes().chao();
+            if (troca) { // a câmera nova já abre com o resto do pedido
+                String erro = trocarCamera(novo);
+                if (erro != null) return erro;
+            }
+            if (!troca && pedidos.containsKey("foco")) {
+                String id = quemFilma();
                 Info c = camera != null ? camera : id == null ? null : cams.get(id);
                 if (c != null && novo.dioptrias() >= 0 && Float.isNaN(dioptrias(c, novo.dioptrias()))) return "foco_fixo";
                 if (g != null && s != null && pedido != null) {
@@ -865,7 +911,7 @@ public class MainActivity extends Activity {
                     }
                 }
             }
-            if (g != null && s != null && pedido != null && (pedidos.containsKey("cor") || pedidos.containsKey("borrao"))) {
+            if (!troca && g != null && s != null && pedido != null && (pedidos.containsKey("cor") || pedidos.containsKey("borrao"))) {
                 if (pedidos.containsKey("cor")) luz.travarCor(novo.corTravada()); // repetir "travada" mede de novo
                 if (pedidos.containsKey("borrao")) luz.limitar(novo.limiteNs());
                 try { refazer(s, pedido, luz, cont); } catch (Exception e) { L("A luz não mudou: " + e); return "camera"; }
@@ -895,7 +941,12 @@ public class MainActivity extends Activity {
 
         @Override public String atuais() { return ajustes().toString(); }
 
-        @Override public synchronized Map<String, String> estado() {
+        @Override public Map<String, String> estado() {
+            Map<String, String> t = trocando;
+            return t != null ? new LinkedHashMap<>(t) : medir();
+        }
+
+        private synchronized Map<String, String> medir() {
             Map<String, String> m = new LinkedHashMap<>();
             Ajustes aj = ajustes();
             if (!calor.texto().isEmpty()) m.put("calor", calor.texto());
@@ -903,6 +954,8 @@ public class MainActivity extends Activity {
             m.put("quali", aj.qualidade);
             m.put("cor", aj.cor);
             m.put("borrao", aj.borrao);
+            m.put("filma", aj.filma);
+            m.put("chao", escolherChao() == null ? "0" : "1");
             Piloto pl = piloto;
             if (pl != null) m.putAll(pl.estado());
             if (g != null) {
@@ -1049,7 +1102,16 @@ public class MainActivity extends Activity {
         } else {
             L("\n=== 3. Não achei uma câmera lógica que contenha as duas; pulado.");
         }
-        passo("4. As duas como câmeras separadas (abertas ao mesmo tempo)", () -> separadas(piloto, filmar));
+        passo("4. As duas como câmeras separadas (abertas ao mesmo tempo)", () -> separadas("separadas", piloto, filmar));
+        final String chao = escolherChao();
+        if (chao == null) L("\n=== 5. Nenhuma câmera de zoom aparece pelo número.");
+        else {
+            int[] m = melhorVideo(cams.get(chao));
+            if (m != null) passo("5a. Câmera do chão (" + chao + ") sozinha: " + m[0] + "x" + m[1] + " a " + m[2] + " fps", () ->
+                    sessao("chao-" + m[1] + "p" + m[2], chao, Arrays.asList(cm.getCameraIdList()).contains(chao) ? null : chao, chao, new Size(m[0], m[1]), m[2], 60_000_000, false, null, 6));
+            passo("5b. A do chão junto com a de pilotar", () -> separadas("chao-separadas", piloto, chao));
+        }
+        passo("5c. Que câmera o sistema usa em cada zoom", this::zoomNaLogica);
 
         L("\nFIM. Copie a pasta para o PC com:\n  adb pull " + pasta.getAbsolutePath());
         try { if (log != null) log.close(); } catch (IOException ignored) { }
@@ -1244,6 +1306,19 @@ public class MainActivity extends Activity {
         return melhor;
     }
 
+    private volatile String chaoPedida;
+
+    /** Câmera de zoom, que vai embaixo do drone; null = este celular não tem. A opção "chao=" manda nela. */
+    private String escolherChao() {
+        if (chaoPedida != null) return cams.containsKey(chaoPedida) ? chaoPedida : null;
+        List<Lentes.Lente> l = new ArrayList<>();
+        for (Info c : cams.values()) l.add(new Lentes.Lente(c.id, c.facing == CameraCharacteristics.LENS_FACING_BACK, !c.fisicas.isEmpty(), c.fovDiag));
+        return Lentes.chao(l, escolherPiloto(), escolherFilmagem());
+    }
+
+    /** A câmera que a estação escolheu para filmar. */
+    private String quemFilma() { return ajustes().chao() ? escolherChao() : escolherFilmagem(); }
+
     private String acharLogica(String a, String b) {
         if (a == null || b == null) return null;
         for (Info c : cams.values()) if (c.fisicas.contains(a) && c.fisicas.contains(b)) return c.id;
@@ -1405,6 +1480,8 @@ public class MainActivity extends Activity {
         private volatile Long passoSensor;
         /** Roda uma vez, quando a câmera já informou exposição e tempo de leitura. */
         Runnable aoEstabilizar;
+        /** Para onde a câmera olha: "frente" ou "chao" (o giroscópio está na placa, e não junto dela). */
+        String filma = "frente";
 
         /** Guarda o horário de cada quadro durante a gravação, e não só no fim. */
         void anotar(String nome) throws IOException { w = new Seguro(new File(pasta, nome + "-quadros.csv"), "quadro,inicio_ns", 2000); }
@@ -1447,7 +1524,7 @@ public class MainActivity extends Activity {
         void camera(String nome, Info c, Size tam, int fps) throws IOException {
             android.util.SizeF mm = c.ch.get(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE);
             Integer rel = c.ch.get(CameraCharacteristics.SENSOR_INFO_TIMESTAMP_SOURCE);
-            Seguro w = new Seguro(new File(pasta, nome + "-camera.txt"), "camera=" + c.id + "\nlargura=" + tam.getWidth() + "\naltura=" + tam.getHeight() + "\nfps=" + fps
+            Seguro w = new Seguro(new File(pasta, nome + "-camera.txt"), "camera=" + c.id + "\nfilma=" + filma + "\nlargura=" + tam.getWidth() + "\naltura=" + tam.getHeight() + "\nfps=" + fps
                         + "\nfocal_mm=" + c.focal + "\nsensor_mm=" + mm
                         + "\nmatriz=" + c.ch.get(CameraCharacteristics.SENSOR_INFO_PIXEL_ARRAY_SIZE)
                         + "\nativa=" + c.ch.get(CameraCharacteristics.SENSOR_INFO_ACTIVE_ARRAY_SIZE) + "\nrecorte=" + recorte
@@ -1638,20 +1715,20 @@ public class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- 4: separadas
 
-    private void separadas(String piloto, String filmar) throws Exception {
+    private void separadas(String nome, String piloto, String filmar) throws Exception {
         if (Build.VERSION.SDK_INT < 30) { L("   precisa de Android 11+"); return; }
         if (piloto == null || filmar == null) { L("   faltou escolher as câmeras"); return; }
         Set<Set<String>> conc = cm.getConcurrentCameraIds();
         boolean anunciado = false;
         for (Set<String> par : conc) if (par.contains(piloto) && par.contains(filmar)) anunciado = true;
         L("   o par " + piloto + " + " + filmar + " está nas combinações anunciadas? " + anunciado + " (tentando assim mesmo)");
-        Gravador gf = new Gravador("separadas-filmar-4k60", new Size(3840, 2160), 60, 60_000_000);
-        Gravador gp = new Gravador("separadas-pilotar-720p120", new Size(1280, 720), 120, 20_000_000);
+        Gravador gf = new Gravador(nome + "-filmar-4k60", new Size(3840, 2160), 60, 60_000_000);
+        Gravador gp = new Gravador(nome + "-pilotar-720p120", new Size(1280, 720), 120, 20_000_000);
         CameraDevice df = null, dp = null;
         CameraCaptureSession sf = null, sp = null;
         Contador cf = new Contador(), cp = new Contador();
-        cf.anotar("separadas-filmar");
-        cp.anotar("separadas-pilotar");
+        cf.anotar(nome + "-filmar");
+        cp.anotar(nome + "-pilotar");
         try {
             df = abrir(filmar);
             L("   câmera de filmar aberta");
@@ -1669,7 +1746,7 @@ public class MainActivity extends Activity {
                 L("   120 fps em alta velocidade recusado junto com a outra (" + e.getMessage() + "); tentando 720p a 60");
                 hs = false;
                 gp.parar();
-                gp = new Gravador("separadas-pilotar-720p60", new Size(1280, 720), 60, 12_000_000);
+                gp = new Gravador(nome + "-pilotar-720p60", new Size(1280, 720), 60, 12_000_000);
                 op.clear();
                 op.add(new OutputConfiguration(gp.surface()));
                 sp = criarSessao(dp, SessionConfiguration.SESSION_REGULAR, op);
@@ -1698,8 +1775,51 @@ public class MainActivity extends Activity {
             gp.parar();
         }
         L("   filmar:");
-        cf.relatar("separadas-filmar");
+        cf.relatar(nome + "-filmar");
         L("   pilotar:");
-        cp.relatar("separadas-pilotar");
+        cp.relatar(nome + "-pilotar");
+    }
+
+    // ---------------------------------------------------------------- 5: a câmera de zoom sem o número dela
+
+    /**
+     * Pede cada zoom à câmera lógica, como o app da Xiaomi faz, e anota que lente respondeu. "Zoom 2x" pode ser só a principal
+     * ampliada: quem diz é a distância focal e o número da câmera que o sistema informa em cada quadro.
+     */
+    private void zoomNaLogica() throws Exception {
+        String id = null;
+        for (Info c : cams.values()) if (c.facing == CameraCharacteristics.LENS_FACING_BACK && (id == null || !c.fisicas.isEmpty())) id = c.id;
+        Range<Float> pode = id == null ? null : cams.get(id).ch.get(CameraCharacteristics.CONTROL_ZOOM_RATIO_RANGE);
+        if (pode == null) { L("   nenhuma câmera traseira aceita zoom"); return; }
+        L("   câmera " + id + ", zoom de " + pode);
+        Gravador g = new Gravador("zoom-na-logica", new Size(1280, 720), 30, 8_000_000);
+        CameraDevice dev = null;
+        CameraCaptureSession s = null;
+        try {
+            dev = abrir(id);
+            List<OutputConfiguration> outs = new ArrayList<>();
+            outs.add(new OutputConfiguration(g.surface()));
+            s = criarSessao(dev, SessionConfiguration.SESSION_REGULAR, outs);
+            g.iniciar();
+            for (float z : new float[]{0.6f, 1, 2, 2.1f, 3, 5}) {
+                if (!pode.contains(z)) { L("   zoom " + z + ": fora da faixa"); continue; }
+                CaptureRequest.Builder b = dev.createCaptureRequest(CameraDevice.TEMPLATE_RECORD);
+                b.addTarget(g.surface());
+                b.set(CaptureRequest.CONTROL_ZOOM_RATIO, z);
+                final TotalCaptureResult[] fim = new TotalCaptureResult[1];
+                s.setRepeatingRequest(b.build(), new CameraCaptureSession.CaptureCallback() {
+                    @Override public void onCaptureCompleted(CameraCaptureSession x, CaptureRequest r, TotalCaptureResult t) { fim[0] = t; }
+                }, camHandler);
+                Thread.sleep(1500);
+                TotalCaptureResult t = fim[0];
+                L("   zoom " + z + ": " + (t == null ? "nenhum quadro" : "focal " + t.get(CaptureResult.LENS_FOCAL_LENGTH) + " mm, câmera em uso "
+                        + t.get(CaptureResult.LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID) + ", zoom aplicado " + t.get(CaptureResult.CONTROL_ZOOM_RATIO)));
+            }
+            s.stopRepeating();
+        } finally {
+            if (s != null) s.close();
+            if (dev != null) dev.close();
+            g.parar();
+        }
     }
 }
