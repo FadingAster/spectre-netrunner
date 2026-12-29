@@ -4,7 +4,7 @@
 //
 // Duas vistas: VOANDO (vídeo inteiro, mostradores nos cantos, teclas só quando o mouse mexe) e PAINEL (vídeo menor,
 // tudo à vista; classe "aberta"). Com o ELRS a tela troca sozinha: armou, vídeo inteiro; desarmou, painel.
-// Teclas: G V M (marca o momento) O (copiloto por voz: cala ou volta a ouvir) T (câmera da frente ou do chão) F K B C A + - D (Diário de voo, no chão) J (ajustes) Tab (troca a vista) Esc. Tela cheia: F11.
+// Teclas: G V M (marca o momento) O (copiloto por voz: cala ou volta a ouvir) T (câmera da frente ou do chão) F K B C A + - P (pontos na imagem) D (Diário de voo, no chão) J (ajustes) Tab (troca a vista) Esc. Tela cheia: F11.
 
 import { montarAbas } from '/abas.js';
 
@@ -16,7 +16,7 @@ const AJUSTES = [
   ['borrao', 'Limite de borrão', [['auto', 'Livre'], ['60', '1/60'], ['120', '1/120'], ['250', '1/250']]],
 ];
 const FOCO = AJUSTES.find(([id]) => id === 'foco');
-const PILOTO = [['fps', 'Quadros', [['30', '30'], ['60', '60'], ['120', '120']]], ['formato', 'Formato', [['h264', 'H.264'], ['h265', 'H.265']]]];
+const PILOTO = [['fps', 'Quadros', [['30', '30'], ['60', '60'], ['120', '120']]], ['formato', 'Formato', [['h264', 'H.264'], ['h265', 'H.265']]], ['pontos', 'Pontos na imagem', [['1', 'Mostrar'], ['0', 'Esconder']]]];
 const NADA = { texto: '—', nota: '', nivel: '' };
 const QUIETA = 3000, POUSOU = 5000; // ms: sem mexer até as teclas sumirem; desarmado até voltar ao painel
 const HISTORIA = 44, PASSO = 500; // barras do sinal do controle e ms de cada uma
@@ -34,7 +34,7 @@ const caixa = (id, nome) => `<div class="cx" data-status="${id}"><span>${nome}</
 const linha = (id, nome, barra) => `<div class="linha" data-status="${id}"><span>${nome}</span><b data-v>—</b>${barra ? `<u><i data-barra="${id}"></i></u>` : ''}</div>`;
 const tecla = (nome, letra, attrs, classe = '') => `<button class="tecla ${classe}" ${attrs}><kbd>${letra}</kbd><span>${nome}</span><small></small></button>`;
 const ajuste = ([id, nome, opcoes]) => `<div class="ajuste" data-ajuste="${id}"><span>${nome}</span><div>${opcoes.map(([v, t]) => `<button data-valor="${v}">${t}</button>`).join('')}</div></div>`;
-const confere = ([id, nome]) => `<div data-confere="${id}" class="${['drone', 'controle', 'gps'].includes(id) ? 'do-drone' : ''}">${nome}<b></b></div>`;
+const confere = ([id, nome]) => `<div data-confere="${id}" class="${['drone', 'controle', 'gps', 'bussola'].includes(id) ? 'do-drone' : ''}">${nome}<b></b></div>`;
 
 ui.innerHTML = `
 <div class="painel">${quadro(287, 15, 978, 551)}
@@ -48,7 +48,7 @@ ui.innerHTML = `
 <div class="rec"><i></i><span data-tempo></span><small></small><b data-marcas hidden></b></div><button class="copiloto" data-acao="copiloto" hidden><span></span><kbd>O</kbd></button><div class="simulado"><span>Drone </span>simulado</div>
 <div class="teclas">${tecla('Gravar', 'G', 'data-acao="gravar"', 'cheia larga')}${tecla('Marcar', 'M', 'data-acao="marcar" hidden')}${tecla('Foco', 'F', 'data-seguinte="foco"')}${tecla('Cor', 'C', 'data-seguinte="cor"')}${tecla('Câmera', 'T', 'data-seguinte="filma"')}${tecla('Pilotar', '', 'data-ajustes')}${tecla('Falar', 'V', 'data-acao="falar"')}${tecla('Ajustes', 'J', 'data-ajustes')}${tecla('', 'Tab', 'data-vista')}${tecla('Diário', 'D', 'data-acao="diario" hidden')}
   <div class="placa">NETRUNNER<i class="listras"></i></div><div class="volume" data-ajuste="vol"><svg class="anel" width="86" height="86" viewBox="0 0 100 100" aria-hidden="true"><circle class="trilho" cx="50" cy="50" r="44"/><circle class="arco" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 50 50)"/></svg><button data-volume="-10" aria-label="Baixar o volume">−</button><p><b data-vol></b>Volume</p><button data-volume="10" aria-label="Aumentar o volume">+</button></div></div>
-<div class="ajustes"><h2><span></span><i class="listras"></i></h2><div class="conferir">${[['drone', 'Bateria'], ['controle', 'Controle'], ['gps', 'GPS'], ['sinal', 'Vídeo'], ['celular', 'Celular'], ['espaco', 'Espaço']].map(confere).join('')}</div>
+<div class="ajustes"><h2><span></span><i class="listras"></i></h2><div class="conferir">${[['drone', 'Bateria'], ['controle', 'Controle'], ['gps', 'GPS'], ['bussola', 'Bússola'], ['sinal', 'Vídeo'], ['celular', 'Celular'], ['espaco', 'Espaço']].map(confere).join('')}</div>
   <h3>Filmagem (não muda esta imagem)<span data-nota></span></h3>${AJUSTES.map(ajuste).join('')}<div class="piloto"><h3>Imagem de pilotar</h3>${PILOTO.map(ajuste).join('')}<div class="pes"><button data-acao="video"></button><button data-acao="reiniciar"></button></div></div></div>
 <div class="aviso" role="alert" hidden></div>`;
 
@@ -123,9 +123,9 @@ function mostrarVoo(v) {
   for (const e of todos('.radar')) {
     por(e.querySelector('[data-alcance]'), achou ? (alcance < 1000 ? alcance + ' m' : alcance / 1000 + ' km') : '');
     e.querySelector('[data-fio]').setAttribute('d', achou ? `M50 50L${x.toFixed(1)} ${y.toFixed(1)}` : '');
-    const alvo = e.querySelector('[data-alvo]'), andando = achou && v.proa !== null;
-    alvo.style.display = achou ? '' : 'none'; alvo.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(v?.proa ?? 0).toFixed(0)})`);
-    alvo.querySelector('[data-seta]').style.display = andando ? '' : 'none'; alvo.querySelector('[data-ponto]').style.display = andando ? 'none' : '';
+    const alvo = e.querySelector('[data-alvo]'), lado = v?.bussola ?? v?.proa ?? null, sabe = achou && lado !== null; // para onde o nariz aponta; sem isso, para onde ele anda
+    alvo.style.display = achou ? '' : 'none'; alvo.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(lado ?? 0).toFixed(0)})`);
+    alvo.querySelector('[data-seta]').style.display = sabe ? '' : 'none'; alvo.querySelector('[data-ponto]').style.display = sabe ? 'none' : '';
   }
 }
 
@@ -202,14 +202,15 @@ ui.addEventListener('click', (ev) => {
   else if ('ajustes' in d) ajustar();
   else if (d.seguinte) mandar({ acao: 'seguinte', campo: d.seguinte });
   else if (d.volume) mandar({ acao: 'volume', d: Number(d.volume) });
+  else if (campo === 'pontos') mandar({ acao: 'pontos', ligar: d.valor === '1' });
   else if (d.valor && !atual?.naoAceita.includes(campo)) mandar({ acao: 'ajuste', campo, valor: d.valor });
 });
-const TECLAS = { g: { acao: 'gravar' }, v: { acao: 'falar' }, d: { acao: 'diario' }, m: { acao: 'marcar' }, o: { acao: 'copiloto' }, f: { acao: 'seguinte', campo: 'foco' }, k: { acao: 'seguinte', campo: 'quali' }, b: { acao: 'seguinte', campo: 'borrao' }, t: { acao: 'seguinte', campo: 'filma' }, c: { acao: 'ajuste', campo: 'cor', valor: 'travada' }, a: { acao: 'ajuste', campo: 'cor', valor: 'auto' }, '+': { acao: 'volume', d: 10 }, '=': { acao: 'volume', d: 10 }, '-': { acao: 'volume', d: -10 } };
+const TECLAS = { g: { acao: 'gravar' }, v: { acao: 'falar' }, d: { acao: 'diario' }, m: { acao: 'marcar' }, p: { acao: 'pontos' }, o: { acao: 'copiloto' }, f: { acao: 'seguinte', campo: 'foco' }, k: { acao: 'seguinte', campo: 'quali' }, b: { acao: 'seguinte', campo: 'borrao' }, t: { acao: 'seguinte', campo: 'filma' }, c: { acao: 'ajuste', campo: 'cor', valor: 'travada' }, a: { acao: 'ajuste', campo: 'cor', valor: 'auto' }, '+': { acao: 'volume', d: 10 }, '=': { acao: 'volume', d: 10 }, '-': { acao: 'volume', d: -10 } };
 addEventListener('keydown', (ev) => {
   if (!atual || ev.ctrlKey || ev.altKey || ev.metaKey) return; // atalhos do navegador não são comandos
   const k = ev.key.toLowerCase(), c = Object.hasOwn(TECLAS, k) ? TECLAS[k] : null;
   if (k === 'tab') { ev.preventDefault(); if (!ev.repeat) abrir(); } else if (k === 'j') { if (!ev.repeat) ajustar(); } else if (k === 'escape') { if (comAjustes()) ajustar(false); else if (estaAberta()) abrir(false); ui.classList.remove('faixa'); } else if (c && (!ev.repeat || c.acao === 'volume') && !atual.naoAceita.includes(c.campo)) {
-    if (k !== 'g' && k !== 'v' && k !== 'm' && k !== 'o') mexeu(); // gravar, falar, marcar e copiloto já aparecem no alto e no aviso
+    if (k !== 'g' && k !== 'v' && k !== 'm' && k !== 'o' && k !== 'p') mexeu(); // gravar, falar, marcar e copiloto já aparecem no alto e no aviso
     if (c.acao === 'diario') irAoDiario(); else mandar(c);
   }
 });

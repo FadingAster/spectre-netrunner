@@ -17,8 +17,22 @@ export function lerExtensao(m) {
     carga: o + 4 + 4 * m.readUInt16BE(o + 2) };
 }
 
+/** Onde começa a carga de um pacote RTP: depois do cabeçalho e da extensão, se houver. */
+export function inicioDaCarga(m) { const o = 12 + 4 * (m[0] & 0x0f); return (m[0] & 0x10) === 0 || m.length < o + 4 ? o : o + 4 + 4 * m.readUInt16BE(o + 2); }
+
+/** Para onde a câmera apontava (Rtp.java, elemento 2 da extensão): { q: [w, x, y, z], focal: em larguras da imagem, quartos }, ou null. */
+export function lerRumo(m) {
+  const o = 12 + 4 * (m[0] & 0x0f), fim = Math.min(inicioDaCarga(m), m.length); if ((m[0] & 0x10) === 0 || fim < o + 4 || m.readUInt16BE(o) !== 0xbede) return null;
+  for (let i = o + 4; i < fim;) {
+    const id = m[i] >> 4, n = (m[i] & 15) + 1; if (m[i] === 0) { i++; continue; }
+    if (id === 2 && n >= 11 && i + 1 + n <= fim) { const q = [1, 3, 5, 7].map((k) => m.readInt16BE(i + k)), t = Math.hypot(...q), focal = m.readUInt16BE(i + 9) / 10_000; return t > 30_000 && focal > 0 ? { q: q.map((x) => x / t), focal, quartos: m[i + 11] & 3 } : null; }
+    i += 1 + n;
+  }
+  return null;
+}
+
 export class Cadeia {
-  /** aoEncerrar({ n, bom, pacotes, ts }) a cada quadro encerrado, na ordem (ts: carimbo RTP). */
+  /** aoEncerrar({ n, bom, pacotes, ts, rumo }) a cada quadro encerrado, na ordem (ts: carimbo RTP; rumo: lerRumo, ou null). */
   constructor(aoEncerrar = () => {}, guardarPacotes = false) {
     this.aoEncerrar = aoEncerrar;
     this.guardarPacotes = guardarPacotes;
@@ -46,12 +60,13 @@ export class Cadeia {
           encerrou = true;
         }
       }
-      a = { ...e, inteiro: e.primeiro, seq, pacotes: [], ts: m.readUInt32BE(4) };
+      a = { ...e, inteiro: e.primeiro, seq, pacotes: [], ts: m.readUInt32BE(4), rumo: null };
       this.atual = a;
     } else {
       if (seq !== ((a.seq + 1) & 0xffff)) a.inteiro = false;
       a.seq = seq;
     }
+    if (e.primeiro) a.rumo = lerRumo(m);
     if (this.guardarPacotes) a.pacotes.push(m.subarray(e.carga));
     if (marcador) {
       this.encerrar(a, a.inteiro && (a.semRef || this.bons.get(a.ref) === true), agoraMs);
@@ -74,7 +89,7 @@ export class Cadeia {
     this.visto = a.n;
     this.bons.set(a.n, bom);
     this.bons.delete((a.n - HISTORICO) & 0xffff);
-    this.aoEncerrar({ n: a.n, bom, pacotes: a.pacotes, ts: a.ts });
+    this.aoEncerrar({ n: a.n, bom, pacotes: a.pacotes, ts: a.ts, rumo: a.rumo });
   }
 
   /** O app começou um vídeo novo: os números voltam ao zero e nada do anterior serve de apoio. As contas continuam. */

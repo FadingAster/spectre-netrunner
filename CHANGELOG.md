@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-29 — Spectre: pontos flutuando na imagem
+
+- A casa e os momentos marcados aparecem presos na paisagem do vídeo de pilotar, com a distância; fora da imagem, a casa vira uma seta. Tecla P ou os ajustes escondem.
+- O app manda, em cada quadro, para onde a câmera apontava. A estação junta com o GPS, a altura e a direção do drone e desenha no próprio quadro.
+- Num mundo inventado, com a câmera girando, o ponto ficou a 0,9 grau do lugar no quadro do meio e a 2,7 no pior.
+- Com um Motorola na mão, ao ar livre, o ponto ficou a 0,3 grau de uma árvore distante no meio das imagens e a 2,2 no pior. Falta o 12 Pro e o drone.
+- `receber.ps1 -Elrs parado`: um drone inventado parado no ar, para testar com o celular na mão.
+- As marcas (tecla M) passam a guardar também o lugar e a altura do drone.
+- A conferência antes de decolar mostra a bússola ("223° sudoeste"), e a seta do radar aponta para onde o nariz está virado. Testado só com dados simulados.
+
 ## 2026-12-29 — Spectre: onde aparece
 
 - A tela das Gravações procura pessoas, bichos e veículos no vídeo gravado e mostra os momentos, com um recorte de cada. Clicando, o vídeo pula para lá e o trecho fica escolhido. Roda neste computador, sem internet, com o RF-DETR small (Apache-2.0).

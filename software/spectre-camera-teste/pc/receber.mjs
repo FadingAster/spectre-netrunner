@@ -25,7 +25,8 @@
 //   --comandos            só com "--visor navegador": a página vira a tela da estação, com gravação, ajustes, voz, números e
 //                         avisos (estacao.mjs). Usa a porta do vídeo + 4 (5604), a mesma do comandos.mjs: só um dos dois abre
 //   --elrs simulado       com --comandos: mostra também um drone inventado, nos mesmos pacotes do ELRS (voo.mjs). A entrada
-//                         pela serial espera a placa da NETRUNNER
+//                         pela serial espera a placa da NETRUNNER. Com parado, ele fica no ar no mesmo lugar, com a casa à frente:
+//                         é para experimentar os pontos na imagem (mundo.mjs) com o celular na mão
 //   --voos PASTA          com --elrs: guarda cada voo em PASTA, para o Diário de voo (software/spectre-diario). Os inventados
 //                         ficam à parte, em PASTA/simulados. Os momentos marcados (tecla M) vão para PASTA/marcas.jsonl
 //   --porta-celular N     onde o celular escuta os comandos (padrão 5604)     --microfone "nome"   (ver voz.mjs --listar)
@@ -125,12 +126,12 @@ const perde = () => {
 // ------------------------------------------------------------------ tela da estação
 // No ar simulado, os comandos entram pelo mesmo caminho do rádio (ver ar.mjs).
 const ELRS = opcao('--elrs', null);
-if (ELRS && (ELRS !== 'simulado' || !COMANDOS)) { console.error('--elrs só aceita "simulado" por enquanto, e precisa de --comandos'); process.exit(1); }
+if (ELRS && (!['simulado', 'parado'].includes(ELRS) || !COMANDOS)) { console.error('--elrs só aceita "simulado" ou "parado" por enquanto, e precisa de --comandos'); process.exit(1); }
 const voo = ELRS ? new Voo({ simulado: true }) : null;
-if (voo) inventar(voo);
-const VOOS = opcao('--voos', null), pastaVoos = VOOS && (ELRS === 'simulado' ? path.join(VOOS, 'simulados') : VOOS);
-const abrirDiario = VOOS ? () => spawn(process.execPath, [fileURLToPath(new URL('../../spectre-diario/diario.mjs', import.meta.url)), '--voos', VOOS, ...(ELRS === 'simulado' ? ['--simulados'] : [])], { stdio: 'ignore', detached: true, windowsHide: true }).on('error', () => {}).unref() : null;
-const estacao = COMANDOS ? new Estacao({ voo, diario: voo && VOOS ? new Gravador({ pasta: pastaVoos, simulado: ELRS === 'simulado' }) : null, abrirDiario, marcas: VOOS ? new Marcas(pastaVoos) : null, relogio: relogioDoCelular, celular: cenasAr ? '127.0.0.1' : null, portaCelular: cenasAr ? PORTA + 12 : Number(opcao('--porta-celular', 5604)), portaLocal: PORTA + 4, microfone: opcao('--microfone', null) }) : null;
+if (voo) inventar(voo, ELRS);
+const VOOS = opcao('--voos', null), pastaVoos = VOOS && (ELRS ? path.join(VOOS, 'simulados') : VOOS);
+const abrirDiario = VOOS ? () => spawn(process.execPath, [fileURLToPath(new URL('../../spectre-diario/diario.mjs', import.meta.url)), '--voos', VOOS, ...(ELRS ? ['--simulados'] : [])], { stdio: 'ignore', detached: true, windowsHide: true }).on('error', () => {}).unref() : null;
+const estacao = COMANDOS ? new Estacao({ voo, diario: voo && VOOS ? new Gravador({ pasta: pastaVoos, simulado: !!ELRS }) : null, abrirDiario, marcas: VOOS ? new Marcas(pastaVoos) : null, relogio: relogioDoCelular, celular: cenasAr ? '127.0.0.1' : null, portaCelular: cenasAr ? PORTA + 12 : Number(opcao('--porta-celular', 5604)), portaLocal: PORTA + 4, microfone: opcao('--microfone', null) }) : null;
 if (estacao) setInterval(() => estacao.guardar(), 100).unref(); // a janela única liga o diário depois
 if (JANELA) {
   const { doComputador, instalado } = await import('../../spectre-copiloto/lib/copiloto.mjs');
@@ -155,12 +156,12 @@ const mostrados = new Map(); // carimbo RTP -> hora em que o quadro foi entregue
 const etapasVisor = ['decodificar', 'desenhar', 'do último pacote à tela', 'da exposição à tela'];
 let janelaVisor = etapasVisor.map(() => []);
 const arqVisor = SALVAR_VISOR ? fs.openSync(SALVAR_VISOR, 'w') : null;
-function paraOVisor(cargas, ts, n) {
-  if (visor?.quadro(nVisor, cargas, chegouAgora)) { doVisor.set(nVisor, { n: n ?? nVisor, ts }); nVisor++; }
+function paraOVisor(cargas, ts, n, rumo) {
+  if (visor?.quadro(nVisor, cargas, chegouAgora, estacao?.pontos(rumo ?? null))) { doVisor.set(nVisor, { n: n ?? nVisor, ts }); nVisor++; }
 }
 // Com --ltr, só quadro bom. Sem --ltr ninguém pede a recuperação: mostra o que vier.
-function daCadeia(q) { if (q.pacotes.length && (q.bom || !LTR)) paraOVisor(q.pacotes, q.ts, q.n); }
-const montador = new Montador((cargas, ts) => paraOVisor(cargas, ts));
+function daCadeia(q) { if (q.pacotes.length && (q.bom || !LTR)) paraOVisor(q.pacotes, q.ts, q.n, q.rumo); }
+const montador = new Montador((cargas, ts, rumo) => paraOVisor(cargas, ts, undefined, rumo));
 function aoMostrar(v) {
   const q = doVisor.get(v.n);
   doVisor.delete(v.n);

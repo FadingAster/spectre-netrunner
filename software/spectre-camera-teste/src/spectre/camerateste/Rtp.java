@@ -31,11 +31,18 @@ class Rtp {
     /**
      * Extensão do cabeçalho RTP (RFC 8285, id 1, 5 bytes), só com LTR ligado: número do quadro (16 bits), número
      * do quadro em que ele se apoia (16 bits) e sinais (bit 0 = primeiro pacote do quadro, bit 1 = sem referência).
-     * Vai em todos os pacotes; quem não conhece a extensão (ffplay) pula.
+     * Vai em todos os pacotes; quem não conhece a extensão (ffplay) pula. O rumo da câmera (abaixo) não depende do LTR.
      */
     boolean ext;
     int extQuadro, extRef;
     boolean extSemRef;
+
+    /**
+     * Para onde a câmera apontava neste quadro (Rumo.java), ou null. Vai só no primeiro pacote do quadro, como segundo
+     * elemento da extensão (id 2): o quatérnio do aparelho em 4 números de 16 bits (x 32767), a distância focal em décimos de
+     * milésimo da largura da imagem (16 bits) e os quartos de volta do sensor (8 bits).
+     */
+    byte[] extRumo;
 
     Rtp(DatagramSocket sock, InetAddress destino, int porta, boolean hevc) { this(sock, destino, porta, hevc, 0); }
 
@@ -125,21 +132,29 @@ class Rtp {
         pacote[9] = (byte) (ssrc >> 16);
         pacote[10] = (byte) (ssrc >> 8);
         pacote[11] = (byte) ssrc;
-        if (!ext) return 12;
+        byte[] rumo = noQuadro == 0 ? extRumo : null;
+        if (!ext && rumo == null) return 12;
         pacote[0] = (byte) 0x90;
         pacote[12] = (byte) 0xBE;
         pacote[13] = (byte) 0xDE;
+        int p = 16;
+        if (ext) {
+            pacote[p++] = (1 << 4) | 4;
+            pacote[p++] = (byte) (extQuadro >> 8);
+            pacote[p++] = (byte) extQuadro;
+            pacote[p++] = (byte) (extRef >> 8);
+            pacote[p++] = (byte) extRef;
+            pacote[p++] = (byte) ((noQuadro == 0 ? 1 : 0) | (extSemRef ? 2 : 0));
+        }
+        if (rumo != null) {
+            pacote[p++] = (byte) ((2 << 4) | (rumo.length - 1));
+            System.arraycopy(rumo, 0, pacote, p, rumo.length);
+            p += rumo.length;
+        }
+        while (p % 4 != 0) pacote[p++] = 0; // a extensão é contada em palavras de 32 bits
         pacote[14] = 0;
-        pacote[15] = 2; // 2 palavras de 32 bits
-        pacote[16] = (1 << 4) | 4;
-        pacote[17] = (byte) (extQuadro >> 8);
-        pacote[18] = (byte) extQuadro;
-        pacote[19] = (byte) (extRef >> 8);
-        pacote[20] = (byte) extRef;
-        pacote[21] = (byte) ((noQuadro == 0 ? 1 : 0) | (extSemRef ? 2 : 0));
-        pacote[22] = 0;
-        pacote[23] = 0;
-        return 24;
+        pacote[15] = (byte) ((p - 16) / 4);
+        return p;
     }
 
     private void mandar(int len) throws IOException {

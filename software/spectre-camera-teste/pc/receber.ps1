@@ -9,7 +9,7 @@
 #       .\receber.ps1 -Visor     (mostra com o programa próprio, visor\visor.c, compilado por visor\compilar.sh no WSL)
 #       .\receber.ps1 -Ltr -Ar "50m; 300m; 100m arvore; 100m parede 10m/s 20s"   (o vídeo passa pelo WFB-ng e por um
 #                                 ar simulado, sem a placa de rádio; no app, digite wfb:<IP> no lugar do IP. Ver ar.mjs)
-#       .\receber.ps1 -Elrs simulado   (mostra também a bateria, o sinal e o voo de um drone inventado)
+#       .\receber.ps1 -Elrs simulado   (mostra também a bateria, o sinal e o voo de um drone inventado; com parado, ele fica no ar no mesmo lugar)
 #       .\receber.ps1 -Copiloto  (ouve o microfone deste PC: "copiloto, marca"; ver software\spectre-copiloto)
 #       .\receber.ps1 -SoVideo   (sem os botões da estação, por exemplo com o comandos.mjs aberto ao lado)
 # Sem escolha, abre a tela da estação numa página do Edge: vídeo, gravação, ajustes, voz, números e avisos.
@@ -30,7 +30,7 @@ param(
     [switch]$SoVideo,
     [string]$Microfone,
     [switch]$Copiloto,
-    [ValidateSet('simulado')][string]$Elrs,
+    [ValidateSet('simulado', 'parado')][string]$Elrs,
     [int]$Porta = 5600,
     [string]$FFplay = 'C:\Tools\ffmpeg-master-latest-win64-gpl\bin\ffplay.exe'
 )

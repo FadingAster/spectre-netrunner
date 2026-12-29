@@ -13,7 +13,7 @@ const FRASES = JSON.parse(fs.readFileSync(new URL('../frases.json', import.meta.
 const VOO = { simulado: false, visto: true, contato: true, lq: 87, dbm: -60, armado: true, modo: 'ACRO', v: 22.43, celula: 3.74, mah: 500, bateria: '', altura: 41.6, velocidade: 35.2, sats: 14, distancia: 312.4, direcao: 1, proa: 1, voando: 125 };
 async function abrir(t, porta, { voo = VOO, gravando = false, relogio = () => 5000 } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'spectre-copiloto-')), cel = await Celular.abrir(porta, porta + 1, { gravando });
-  const est = new Estacao({ portaCelular: porta, portaLocal: porta + 1, marcas: new Marcas(dir), relogio, voo: voo && { medir: () => voo } }); await est.abrir(); await ate(() => est.canal.vivo());
+  const est = new Estacao({ portaCelular: porta, portaLocal: porta + 1, marcas: new Marcas(dir), relogio, voo: voo && { medir: () => voo, lugar: () => null } }); await est.abrir(); await ate(() => est.canal.vivo());
   t.after(() => { est.fechar(); cel.fechar(); fs.rmSync(dir, { recursive: true, force: true }); }); return { cel, est, dir };
 }
 

@@ -44,5 +44,5 @@ test('altura do barômetro: de 10 em 10 cm, ou em metros quando passa de 2276 m'
 });
 
 test('tipo desconhecido ou curto demais não vira dado', () => {
-  assert.equal(ler({ tipo: 0x1e, dados: Buffer.alloc(6) }), null); assert.equal(ler({ tipo: TIPO.GPS, dados: Buffer.alloc(5) }), null); assert.equal(ler({ tipo: TIPO.BATERIA, dados: Buffer.alloc(0) }), null);
+  assert.equal(ler({ tipo: 0x29, dados: Buffer.alloc(6) }), null); assert.equal(ler({ tipo: TIPO.GPS, dados: Buffer.alloc(5) }), null); assert.equal(ler({ tipo: TIPO.BATERIA, dados: Buffer.alloc(0) }), null);
 });

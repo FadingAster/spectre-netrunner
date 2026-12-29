@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { Celular, ate } from './celular-falso.mjs';
 import { abrirEdge, EDGE } from './edge.mjs';
 import { Fluxo, lerQuadros } from './rtp-falso.mjs';
+import { FOCAL, celular } from './mundo-falso.mjs';
 
 const FFMPEG = 'C:/Tools/ffmpeg-master-latest-win64-gpl/bin/ffmpeg.exe', PC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'pc'), P = 6840;
 const pular = !(fs.existsSync(EDGE) && fs.existsSync(FFMPEG)) && 'sem o Edge ou o FFmpeg';
@@ -42,12 +43,17 @@ test('com o terminal de comandos já aberto, o receptor avisa e mostra só o ví
   await espera(() => s.includes('Só vídeo: outra estação já está aberta'), 'o aviso'); assert.equal(rx.exitCode, null);
 });
 
-test('com --elrs simulado, o drone inventado aparece na tela e diz que é simulado', { skip: pular, timeout: 20000 }, async (t) => {
+test('com --elrs simulado, o drone inventado aparece na tela e diz que é simulado; com o vídeo, a casa dele aparece na imagem', { skip: pular, timeout: 40000 }, async (t) => {
   const Q = P + 50, rx = spawn(process.execPath, [path.join(PC, 'receber.mjs'), '--visor', 'navegador', '--sem-video', '--comandos', '--elrs', 'simulado', '--porta', String(Q)], { stdio: ['ignore', 'pipe', 'pipe'] }); t.after(() => rx.kill());
   let saida = ''; for (const x of [rx.stdout, rx.stderr]) x.setEncoding('utf8').on('data', (d) => { saida += d; });
   await espera(() => saida.includes('Tela do receptor'), 'o receptor abriu');
   const e = await abrirEdge(`http://127.0.0.1:${Q + 3}/`, Q + 8); t.after(() => e.fechar());
-  await espera(async () => /^25,\d$/.test(await e.texto('.modulo [data-status=drone] [data-v]')), 'bateria'); assert.match(await e.texto('.modulo [data-status=controle] [data-v]'), /^\d+$/); assert.equal(await e.ve('.simulado'), true); assert.deepEqual(e.erros, []);
+  await espera(async () => /^25,\d$/.test(await e.texto('.modulo [data-status=drone] [data-v]')), 'bateria'); assert.match(await e.texto('.modulo [data-status=controle] [data-v]'), /^\d+$/); assert.equal(await e.ve('.simulado'), true);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'spectre-casa-')), arq = path.join(tmp, 'v'); t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  execFileSync(FFMPEG, ['-v', 'error', '-f', 'lavfi', '-i', 'color=gray:size=640x360:rate=20', '-t', '1', '-pix_fmt', 'yuv420p', '-bf', '0', '-g', '1', '-c:v', 'libx264', '-preset', 'ultrafast', '-x264-params', 'aud=1:slices=1:repeat-headers=1', '-f', 'h264', arq]);
+  const quadros = lerQuadros(fs.readFileSync(arq), false), fl = new Fluxo(), sock = dgram.createSocket('udp4'), rumo = { q: celular(0, -60, 0, 1), focal: FOCAL, quartos: 1 }; let k = 0; // o celular parado, olhando para baixo
+  const manda = setInterval(() => { for (const p of fl.pacotes(quadros[k % quadros.length], k * 4500, true, rumo)) sock.send(p, Q, '127.0.0.1'); k++; }, 50); t.after(() => { clearInterval(manda); sock.close(); });
+  await espera(async () => (await e.v('window.pontosNaTela?.[0]?.tipo')) === 'casa', 'a casa na imagem', 20000); const [c] = await e.v('window.pontosNaTela'); assert.ok(c.metros >= 10 && c.metros < 40, JSON.stringify(c)); assert.equal(c.seta, undefined); assert.deepEqual(e.erros, []);
 });
 
 test('o app começa outro vídeo, em outro formato e contando do zero: a imagem nova aparece logo', { skip: pular, timeout: 45000 }, async (t) => {

@@ -19,6 +19,10 @@ export const tamanho = (v) => { const m = /^(\d+)p(\d+)$/.exec(v ?? ''); return 
 /** "120_h265" -> "120 quadros em H.265". */
 const doPiloto = (v) => { const [q, f] = v.split('_'); return `${q} quadros em ${f === 'h265' ? 'H.265' : 'H.264'}`; };
 
+const LADOS = ['norte', 'nordeste', 'leste', 'sudeste', 'sul', 'sudoeste', 'oeste', 'noroeste'];
+/** 312 -> "312° noroeste". */
+const paraOnde = (g) => `${Math.round(g) % 360}° ${LADOS[Math.round(g / 45) % 8]}`;
+
 /** Os números do drone, a partir de Voo.medir. */
 function doDrone(v) {
   const caixa = (texto, nota = '', nivel = '') => ({ texto: texto ?? '—', nota: texto === null ? '' : nota, nivel }), n = (x, unidade) => (x === null ? null : `${Math.round(x)}${unidade}`), usb = v.celula !== null && v.celula < 1;
@@ -28,7 +32,7 @@ function doDrone(v) {
     controle: !v.visto ? { texto: '—', nota: 'esperando o drone', nivel: '' } : !v.contato ? { texto: 'sem sinal', nota: '', nivel: v.armado ? 'pior' : 'ruim' } : caixa(`${v.lq}%`, `−${Math.abs(v.dbm)} dBm`, v.lq < LQ_RUIM ? 'pior' : v.lq < LQ_FRACO ? 'ruim' : ''),
     altura: caixa(n(v.altura, ' m'), 'do chão'), distancia: caixa(n(v.distancia, ' m'), 'da partida'), velocidade: caixa(n(v.velocidade, ' km/h')),
     modo: caixa(v.modo === null ? null : MODOS[v.modo] ?? v.modo, v.armado ? 'armado' : 'desarmado', v.contato && v.modo === '!FS!' ? 'pior' : ''),
-    gps: caixa(n(v.sats, ''), 'satélites'), tempo: caixa(v.voando === null ? null : `${d(Math.floor(s / 60))}:${d(s % 60)}`, v.mah === null ? '' : `${v.mah} mAh gastos`),
+    gps: caixa(n(v.sats, ''), 'satélites'), bussola: caixa(v.bussola == null ? null : paraOnde(v.bussola)), tempo: caixa(v.voando === null ? null : `${d(Math.floor(s / 60))}:${d(s % 60)}`, v.mah === null ? '' : `${v.mah} mAh gastos`),
   };
 }
 
@@ -130,7 +134,7 @@ export class Avisos {
       pedindo: x.pendente ? (x.desejado ? 'gravar' : 'parar') : abrindo ? 'gravar' : null,
       status,
       /** Para os mostradores e o radar; carga: de 0 (vazia) a 1 (cheia), só pela tensão. */
-      voo: x.voo ? { simulado: x.voo.simulado, contato: x.voo.contato, armado: x.voo.armado, carga: x.voo.celula === null ? null : Math.round(Math.min(1, Math.max(0, (x.voo.celula - VAZIA) / (CHEIA - VAZIA))) * 100) / 100, lq: x.voo.lq, kmh: x.voo.velocidade, distancia: x.voo.distancia, direcao: x.voo.direcao, proa: x.voo.proa } : null,
+      voo: x.voo ? { simulado: x.voo.simulado, contato: x.voo.contato, armado: x.voo.armado, carga: x.voo.celula === null ? null : Math.round(Math.min(1, Math.max(0, (x.voo.celula - VAZIA) / (CHEIA - VAZIA))) * 100) / 100, lq: x.voo.lq, kmh: x.voo.velocidade, distancia: x.voo.distancia, direcao: x.voo.direcao, proa: x.voo.proa, bussola: x.voo.bussola ?? null } : null,
       pronto: conferir(x.voo, status, contato, termico),
       ajustes: { foco: e.foco ?? null, quali: e.quali ?? null, cor: e.cor ?? null, borrao: e.borrao ?? null, filma: e.filma ?? null, fps: trocando ? null : e.fps ?? null, formato: trocando ? null : e.formato ?? null, vol },
       mudando: { ...(e.cor === 'travada' && e.cor_travada === '0' ? { cor: 'travada' } : {}), ...(trocando ? { fps: e.fps, formato: e.formato } : {}), ...x.pedido },

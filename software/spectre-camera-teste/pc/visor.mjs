@@ -2,7 +2,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
-import { nalsH264, annexB } from './ltr.mjs';
+import { nalsH264, annexB, inicioDaCarga, lerRumo } from './ltr.mjs';
 import { Ordem } from './ordem.mjs';
 import { formato } from './recomeco.mjs';
 
@@ -22,17 +22,18 @@ export function nalsH265(cargas) {
 export class Montador {
   constructor(aoQuadro) { this.aoQuadro = aoQuadro; this.recomecar(); }
   /** O app começou um vídeo novo: o pedaço de quadro que sobrou do anterior não vale. */
-  recomecar() { this.ts = -1; this.cargas = []; }
+  recomecar() { this.ts = -1; this.cargas = []; this.rumo = null; }
 
   pacote(m) {
     const ts = m.readUInt32BE(4);
     if (this.cargas.length && ts !== this.ts) this.fechar(); // o fim do quadro anterior se perdeu
     this.ts = ts;
-    this.cargas.push(m.subarray(12 + 4 * (m[0] & 0x0f)));
+    this.rumo ??= lerRumo(m);
+    this.cargas.push(m.subarray(inicioDaCarga(m)));
     if (m[1] & 0x80) this.fechar();
   }
 
-  fechar() { const c = this.cargas; this.cargas = []; this.aoQuadro(c, this.ts); }
+  fechar() { const c = this.cargas, r = this.rumo; this.cargas = []; this.rumo = null; this.aoQuadro(c, this.ts, r); }
 }
 
 export class Visor {
@@ -71,13 +72,7 @@ export class Visor {
     this.soltas = [];
     if (!this.hevc) nals = this.ordem.arrumar(nals);
     this.entregues++;
-    const dados = annexB(nals), c = Buffer.alloc(24);
-    c.write('SPQ1', 0, 'ascii');
-    c.writeUInt32LE(dados.length, 4);
-    c.writeUInt32LE(n >>> 0, 8);
-    c.writeUInt32LE(this.hevc ? 1 : 0, 12); // só a página lê: ela troca de formato no meio
-    c.writeBigInt64LE(chegou, 16);
-    this.mandar(Buffer.concat([c, dados]));
+    this.mandar(registro('SPQ1', annexB(nals), n, this.hevc, chegou)); // o formato, só a página lê: ela troca no meio
     return true;
   }
 
@@ -86,7 +81,10 @@ export class Visor {
   fechar() { const p = this.p; this.p = null; p?.stdin.end(); }
 }
 
-const ARQUIVOS = { '/': ['./visor.html', 'text/html'], '/tela.css': ['./tela.css', 'text/css'], '/tela.js': ['./tela.js', 'text/javascript'], '/abas.js': ['./abas.js', 'text/javascript'], '/abas.css': ['./abas.css', 'text/css'], '/icone.svg': ['./icone.svg', 'image/svg+xml'] };
+/** Um registro do fluxo para a página: 'SPQ1', um quadro de vídeo, ou 'SPM1', os pontos do quadro n (JSON). */
+function registro(marca, dados, n, hevc = false, chegou = 0n) { const c = Buffer.alloc(24); c.write(marca, 0, 'ascii'); c.writeUInt32LE(dados.length, 4); c.writeUInt32LE(n >>> 0, 8); c.writeUInt32LE(hevc ? 1 : 0, 12); c.writeBigInt64LE(chegou, 16); return Buffer.concat([c, dados]); }
+
+const ARQUIVOS = { '/': ['./visor.html', 'text/html'], '/tela.css': ['./tela.css', 'text/css'], '/tela.js': ['./tela.js', 'text/javascript'], '/pontos.js': ['./pontos.js', 'text/javascript'], '/abas.js': ['./abas.js', 'text/javascript'], '/abas.css': ['./abas.css', 'text/css'], '/icone.svg': ['./icone.svg', 'image/svg+xml'] };
 const json = (r, codigo, o) => { r.writeHead(codigo, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); r.end(JSON.stringify(o)); };
 
 /** Abre numa janela sem as barras do navegador. */
@@ -139,10 +137,11 @@ export class Navegador extends Visor {
     });
   }
 
-  /** O formato pode mudar no meio, a pedido da estação: vale o que o vídeo diz. */
-  quadro(n, cargas, chegou) {
+  /** O formato pode mudar no meio, a pedido da estação: vale o que o vídeo diz. pontos: o que desenhar neste quadro (mundo.mjs). */
+  quadro(n, cargas, chegou, pontos = []) {
     const f = formato(cargas);
     if (f && (f === 'h265') !== !!this.hevc) { this.hevc = f === 'h265'; this.recomecar(); }
+    if (pontos.length) this.mandar(registro('SPM1', Buffer.from(JSON.stringify(pontos)), n)); // antes do quadro: chega com ele
     return super.quadro(n, cargas, chegou);
   }
 

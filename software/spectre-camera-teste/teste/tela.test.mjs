@@ -19,6 +19,8 @@ const tecla = (campo) => e.texto(`[data-seguinte=${campo}] small`), pausa = (ms)
 // O que está à vista: caixas que se cruzam e textos cortados.
 const caixas = (s) => e.v(`[...document.querySelectorAll(${JSON.stringify(s)})].filter(x=>x.checkVisibility()).map(x=>{const r=x.getBoundingClientRect();return{n:x.className.baseVal??x.className,x:r.left,y:r.top,X:r.right,Y:r.bottom}})`);
 const cruza = (l) => { const m = []; for (let i = 0; i < l.length; i++) for (let j = 0; j < i; j++) if (l[i].x < l[j].X - 0.5 && l[j].x < l[i].X - 0.5 && l[i].y < l[j].Y - 0.5 && l[j].y < l[i].Y - 0.5) m.push(l[i].n + ' x ' + l[j].n); return m; };
+/** Linhas da conferência em que o nome encosta no número. */
+const encostado = () => e.v(`[...document.querySelectorAll('.conferir>div')].filter(c=>c.checkVisibility()).filter(c=>{const r=document.createRange();r.selectNodeContents(c.firstChild);return c.querySelector('b').getBoundingClientRect().left-r.getBoundingClientRect().right<8}).map(c=>c.textContent)`);
 const cortado = () => e.v(`(()=>{const m=[];for(const c of document.querySelectorAll('.tecla,.cx,.linha,.ajuste,.conferir>div,.modulo,.vidro,.ajustes,.pes button')){if(!c.checkVisibility())continue;const r=c.getBoundingClientRect();for(const f of c.querySelectorAll('*')){if(!f.checkVisibility())continue;const q=f.getBoundingClientRect();if(q.width&&(q.left<r.left-1||q.right>r.right+1||q.bottom>r.bottom+1))m.push(c.className+': '+f.textContent)}if(c.scrollWidth>c.clientWidth+1)m.push('largo '+c.className+': '+c.textContent)}for(const t of document.querySelectorAll('.anel text')){if(t.checkVisibility()&&t.getBBox().width>76)m.push('anel: '+t.textContent)}for(const l of document.querySelectorAll('.linha,.ajuste,.conferir>div')){if(!l.checkVisibility()||l.children.length<2)continue;const[a,b]=[...l.children].map(x=>x.getBoundingClientRect());if(a.right>b.left+1&&a.bottom>b.top+1&&b.bottom>a.top+1)m.push('encosta '+l.textContent)}return m})()`);
 
 before(async () => {
@@ -78,6 +80,7 @@ test('vídeo de pilotar: quadros, formato, parar e reiniciar; o que pode cegar q
   assert.equal(await e.ve('.piloto'), false); await e.tecla('j'); assert.equal(await e.ve('.piloto'), true); assert.equal(await aberta(), false, 'os ajustes também abrem com o vídeo inteiro');
   await e.clicar('.piloto [data-valor="120"]'); await ate(() => cel.ajustes.fps === '120'); await espera(async () => (await marcado('fps')) === '120', '120 marcado');
   await e.clicar('.piloto [data-valor=h265]'); await ate(() => cel.ajustes.formato === 'h265'); await espera(async () => (await marcado('formato')) === 'H.265', 'H.265 marcado');
+  assert.equal(await marcado('pontos'), 'Mostrar'); await e.clicar('.piloto [data-ajuste=pontos] [data-valor="0"]'); await espera(async () => (await marcado('pontos')) === 'Esconder' && !est.comPontos, 'pontos escondidos'); await e.tecla('p'); await espera(async () => (await marcado('pontos')) === 'Mostrar' && est.comPontos, 'a tecla P mostra de novo');
   cel.extra.trocando = '1'; await espera(async () => (await marcado('fps')) === '' && await e.v("!!document.querySelector('.piloto [data-valor=\"120\"].indo')"), 'mostra que está trocando'); delete cel.extra.trocando;
   await clica('video'); await clica('video'); await pausa(200); assert.equal(await bt('video'), 'Confirma?'); assert.equal(cel.ajustes.piloto, '1', 'um clique duplo sem querer não para');
   assert.deepEqual(await cortado(), []); await foto('8-piloto');
@@ -138,9 +141,10 @@ test('com o ELRS: mostradores certos nas duas vistas, nada encavalado nem cortad
     const aVista = '.rec, .simulado, .vidro, .aviso, .teclas, .ajustes';
     await espera(async () => !(await e.ve('.teclas')), 'sem teclas', 5000); assert.deepEqual(cruza(await caixas(aVista)), []); assert.deepEqual(await cortado(), []);
     assert.equal(await e.texto('.vidro [data-alcance]'), '2 km'); const alvo = await e.v("document.querySelector('.vidro [data-alvo]').getAttribute('transform')"); assert.equal(alvo, 'translate(75.7 50.0) rotate(45)', 'a leste, um pouco além do meio');
+    voo = { ...NO_AR, bussola: 200 }; await espera(async () => (await e.v("document.querySelector('.vidro [data-alvo]').getAttribute('transform')")).endsWith('rotate(200)'), 'a seta segue o nariz, não o GPS'); voo = { ...NO_AR, proa: null, bussola: 200 }; await pausa(400); assert.equal(await e.v("document.querySelector('.vidro [data-seta]').style.display"), '', 'parado no ar, a seta continua');
     voo = { ...NO_AR, contato: false, lq: null, dbm: null }; await espera(async () => (await e.texto('.aviso')) === 'Drone sem sinal do controle', 'sem sinal'); assert.equal(await v('controle'), 'sem|sinal'); assert.equal(await e.v("document.querySelector('.vidro [data-status=controle]').classList.contains('pior')"), true); assert.deepEqual(cruza(await caixas(aVista)), []); await foto('9-drone-sem-sinal');
     voo = { ...NO_AR, direcao: null, distancia: null, proa: null }; await espera(async () => (await v('distancia')) === '—|', 'sem partida'); assert.equal(await e.v("document.querySelector('.vidro [data-alvo]').style.display"), 'none', 'radar não inventa posição');
-    voo = NO_AR; await e.mouse(500, 300); await e.mouse(520, 310); await e.tecla('j'); await espera(async () => (await e.texto('.ajustes h2 span')) === 'No ar', 'ajustes'); assert.equal(await e.ve('.teclas'), true); assert.deepEqual(cruza(await caixas(aVista)), []); await e.tecla('j');
+    voo = { ...NO_AR, bussola: 223 }; await e.mouse(500, 300); await e.mouse(520, 310); await e.tecla('j'); await espera(async () => (await e.texto('.ajustes h2 span')) === 'No ar' && (await e.texto('[data-confere=bussola] b')) === '223° sudoeste', 'ajustes'); assert.equal(await e.ve('.teclas'), true); assert.deepEqual(await cortado(), []); assert.deepEqual(await encostado(), []); await foto('15-voando-ajustes'); assert.deepEqual(cruza(await caixas(aVista)), []); await e.tecla('j');
     await e.tecla('Tab'); await espera(async () => (await v('distancia', '.modulo')) === '1180|m', 'painel'); const l = await caixas('#quadro, .modulo, .teclas'); assert.deepEqual(cruza(l), []); assert.ok(l.every((c) => c.x >= 0 && c.y >= 0 && c.X <= 1280 && c.Y <= 720)); assert.deepEqual(await cortado(), []); assert.equal(await e.texto('[data-acao=marcar] small'), '12 marcas'); await foto('10-drone-painel');
     voo = { ...NO_AR, modo: '!FS!' }; await espera(async () => (await v('modo', '.modulo')) === 'Falha|', 'falha'); assert.deepEqual(await cortado(), []); await foto('11-drone-emergencia');
     voo = { ...NO_AR, modo: 'HOR' }; await espera(async () => (await v('modo', '.modulo')) === 'Horizonte|', 'horizonte'); assert.deepEqual(await cortado(), []);
@@ -148,9 +152,9 @@ test('com o ELRS: mostradores certos nas duas vistas, nada encavalado nem cortad
 });
 
 test('a vista troca sozinha: no chão o painel com os ajustes, armou vídeo inteiro, pousou painel; sem sinal não troca', { skip: pular }, async () => {
-  const chao = { ...NO_AR, armado: false, modo: 'STAB', voando: null, distancia: null, direcao: null, proa: null }; let voo = chao; est.voo = { medir: () => voo };
+  const chao = { ...NO_AR, armado: false, modo: 'STAB', voando: null, distancia: null, direcao: null, proa: null, bussola: 223 }; let voo = chao; est.voo = { medir: () => voo };
   try {
-    await espera(aberta, 'no chão, painel'); assert.equal(await e.ve('.ajustes'), true); assert.deepEqual(await cortado(), []); await foto('12-chao');
+    await espera(aberta, 'no chão, painel'); assert.equal(await e.ve('.ajustes'), true); assert.equal(await e.texto('[data-confere=bussola] b'), '223° sudoeste'); assert.deepEqual(await cortado(), []); assert.deepEqual(await encostado(), []); await foto('12-chao');
     voo = NO_AR; await espera(async () => !(await aberta()), 'armou'); assert.equal(await e.ve('.ajustes'), false);
     await e.tecla('Tab'); await pausa(600); assert.equal(await aberta(), true, 'trocada na mão, fica'); await e.tecla('Tab');
     voo = { ...chao, contato: false, lq: null, dbm: null }; await pausa(5600); assert.equal(await aberta(), false, 'sem sinal pode estar no ar');

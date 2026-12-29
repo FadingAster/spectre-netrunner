@@ -62,20 +62,29 @@ export class Voo {
   #altura(baro, gps) {
     if (!this.#sabe) return null;
     const pe = this.#armado ? this.#pe : { baro: this.#solo?.alt ?? 0, gps: this.#chao?.alt ?? null };
-    const m = baro ? baro.alt - pe.baro : gps && this.#temPosicao(gps) && pe.gps !== null ? gps.alt - pe.gps : null; return m === null ? null : Math.round(m) + 0; // + 0: sem "-0"
+    return baro ? baro.alt - pe.baro : gps && this.#temPosicao(gps) && pe.gps !== null ? gps.alt - pe.gps : null;
   }
 
+  #novo(nome, agora, ms = VELHO) { const d = this.#ultimo[nome]; return d && agora - d.t <= ms ? d : null; }
+
+  /** Onde o drone está e de onde saiu, para os pontos na imagem (mundo.mjs). Sem arredondar; null se não há posição. Só com os motores ligados. */
+  lugar(agora) {
+    const g = this.#novo('gps', agora), a = this.#novo('atitude', agora, SEM_SINAL); if (!this.#armado || !g || !this.#temPosicao(g)) return null;
+    return { casa: this.#casa, lat: g.lat, lon: g.lon, altura: this.#altura(this.#novo('baro', agora), g), kmh: g.kmh, curso: g.rumo, tGps: g.t, proa: a?.proa ?? null, tAtitude: a?.t ?? null, armou: this.#armou, simulado: this.#simulado };
+  }
+
+  /** proa: para onde o drone anda, pelo GPS. bussola: para onde o nariz aponta, pela controladora; sem bússola ligada, ela manda um número assim mesmo. */
   medir(agora) {
-    const novo = (nome, ms = VELHO) => { const d = this.#ultimo[nome]; return d && agora - d.t <= ms ? d : null; };
+    const novo = (nome, ms) => this.#novo(nome, agora, ms);
     const s = novo('sinal', SEM_SINAL), b = novo('bateria'), g = novo('gps'), contato = !!s && s.lq > 0;
     const daCasa = g && this.#casa && this.#temPosicao(g) ? entre(this.#casa, g) : null;
-    const firme = (n) => this.#abaixo[n] !== null && agora - this.#abaixo[n] >= FIRME;
+    const alt = this.#altura(novo('baro'), g), firme = (n) => this.#abaixo[n] !== null && agora - this.#abaixo[n] >= FIRME;
     return {
       simulado: this.#simulado, visto: Object.keys(this.#ultimo).length > 0, contato, lq: contato ? s.lq : null, dbm: contato ? s.dbm : null,
       armado: this.#armado, modo: this.#ultimo.modo?.nome ?? null,
       v: b ? b.v : null, celula: b ? b.v / this.#celulas : null, mah: b ? b.mah : null, bateria: b ? (firme('pior') ? 'pior' : firme('ruim') ? 'ruim' : '') : '',
-      altura: this.#altura(novo('baro'), g), velocidade: g ? g.kmh : null, sats: g ? g.sats : null,
-      distancia: daCasa?.metros ?? null, direcao: daCasa?.direcao ?? null, proa: g && g.kmh >= ANDANDO ? g.rumo : null,
+      altura: alt === null ? null : Math.round(alt) + 0 /* sem "-0" */, velocidade: g ? g.kmh : null, sats: g ? g.sats : null,
+      distancia: daCasa?.metros ?? null, direcao: daCasa?.direcao ?? null, proa: g && g.kmh >= ANDANDO ? g.rumo : null, bussola: novo('atitude', SEM_SINAL)?.proa ?? null,
       voando: this.#armou === null ? null : Math.floor(((this.#pousou ?? agora) - this.#armou) / 1000),
     };
   }

@@ -18,14 +18,16 @@ export class Fluxo {
   #seq = Math.floor(Math.random() * 65536); #ssrc = 1 + Math.floor(Math.random() * 0x7ffffffe); #n = 0;
   constructor({ hevc = false, ltr = false } = {}) { this.hevc = hevc; this.ltr = ltr; }
 
-  /** Os pacotes de um quadro. Com ltr, cada quadro se apoia no anterior, menos os de `chave`. */
-  pacotes(nals, ts, chave = this.#n === 0) {
+  /** Os pacotes de um quadro. Com ltr, cada quadro se apoia no anterior, menos os de `chave`. rumo: { q, focal, quartos }, no primeiro pacote, como Rumo.java manda. */
+  pacotes(nals, ts, chave = this.#n === 0, rumo = null) {
     const r = [], hevc = this.hevc, h = hevc ? 2 : 1, CARGA = 1388;
     const p = (carga, fim) => {
-      const c = Buffer.alloc(this.ltr ? 24 : 12);
-      c[0] = this.ltr ? 0x90 : 0x80; c[1] = 96 | (fim ? 0x80 : 0); c.writeUInt16BE(this.#seq, 2); c.writeUInt32BE(ts >>> 0, 4); c.writeUInt32BE(this.#ssrc, 8);
+      const g = rumo && !r.length ? Buffer.alloc(12) : null, elem = (this.ltr ? 6 : 0) + (g ? 12 : 0), c = Buffer.alloc(elem ? 16 + Math.ceil(elem / 4) * 4 : 12);
+      c[0] = elem ? 0x90 : 0x80; c[1] = 96 | (fim ? 0x80 : 0); c.writeUInt16BE(this.#seq, 2); c.writeUInt32BE(ts >>> 0, 4); c.writeUInt32BE(this.#ssrc, 8);
       this.#seq = (this.#seq + 1) & 0xffff;
-      if (this.ltr) { c.writeUInt16BE(0xbede, 12); c.writeUInt16BE(2, 14); c[16] = 0x14; c.writeUInt16BE(this.#n & 0xffff, 17); c.writeUInt16BE((this.#n - 1) & 0xffff, 19); c[21] = (r.length ? 0 : 1) | (chave ? 2 : 0); }
+      if (elem) { c.writeUInt16BE(0xbede, 12); c.writeUInt16BE((c.length - 16) / 4, 14); }
+      if (g) { g[0] = 0x2a; rumo.q.forEach((x, i) => g.writeInt16BE(Math.round(x * 32767), 1 + 2 * i)); g.writeUInt16BE(Math.round(rumo.focal * 10_000), 9); g[11] = rumo.quartos; g.copy(c, this.ltr ? 22 : 16); }
+      if (this.ltr) { c[16] = 0x14; c.writeUInt16BE(this.#n & 0xffff, 17); c.writeUInt16BE((this.#n - 1) & 0xffff, 19); c[21] = (r.length ? 0 : 1) | (chave ? 2 : 0); }
       r.push(Buffer.concat([c, ...carga]));
     };
     nals.forEach((n, k) => {

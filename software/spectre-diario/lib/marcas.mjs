@@ -1,5 +1,6 @@
 // Spectre: os momentos marcados na estação (tecla M), em <pasta>/marcas.jsonl. Usado pelo Diário e pelo pós-voo (spectre-pos).
-// Cada marca: t, a hora deste computador; cel, a hora no relógio da câmera do celular (ms), ou null; filmando, se ele gravava.
+// Cada marca: t, a hora deste computador; cel, a hora no relógio da câmera do celular (ms), ou null; filmando, se ele gravava;
+// lat, lon e altura (m), onde o drone estava, se ele dizia.
 import fs from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

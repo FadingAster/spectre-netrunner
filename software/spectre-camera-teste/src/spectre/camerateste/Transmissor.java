@@ -1,5 +1,9 @@
 package spectre.camerateste;
 
+import android.hardware.Sensor;
+import android.hardware.SensorEvent;
+import android.hardware.SensorEventListener;
+import android.hardware.SensorManager;
 import android.hardware.camera2.CameraCaptureSession;
 import android.hardware.camera2.CameraConstrainedHighSpeedCaptureSession;
 import android.hardware.camera2.CameraDevice;
@@ -222,6 +226,44 @@ class Transmissor {
     }
 
     private boolean avisouRelogio;
+
+    /** Para onde a câmera aponta, para os pontos na imagem da estação. Sem o sensor, o vídeo vai igual, sem isso. */
+    private final Rumo rumo = new Rumo();
+    private volatile SensorManager sensores;
+    private double focal;
+    private int giroDoSensor;
+    private long meioDoQuadro;
+    private final SensorEventListener aoGirar = new SensorEventListener() {
+        @Override public void onSensorChanged(SensorEvent e) {
+            // O sensor usa o relógio que continua contando com o celular dormindo; a câmera, às vezes, o outro.
+            long t = relogioRealtime ? e.timestamp : e.timestamp - (SystemClock.elapsedRealtimeNanos() - System.nanoTime());
+            float w = e.values.length > 3 ? e.values[3] : (float) Math.sqrt(Math.max(0, 1 - e.values[0] * e.values[0] - e.values[1] * e.values[1] - e.values[2] * e.values[2]));
+            rumo.leitura(t, w, e.values[0], e.values[1], e.values[2]);
+        }
+        @Override public void onAccuracyChanged(Sensor s, int a) { }
+    };
+
+    /**
+     * Começa a mandar, em cada quadro, para onde a câmera aponta. Chamar depois de iniciar().
+     * @param anguloH ângulo que a lente enxerga na horizontal, em graus
+     * @param graus   SENSOR_ORIENTATION da câmera
+     */
+    void apontar(SensorManager sm, double anguloH, int graus) {
+        Sensor s = sm.getDefaultSensor(Sensor.TYPE_GAME_ROTATION_VECTOR);
+        if (s == null || !(anguloH > 0)) { log.L("   sem sensor de rotação ou ângulo da lente: a estação fica sem os pontos na imagem"); return; }
+        focal = 0.5 / Math.tan(Math.toRadians(anguloH / 2));
+        giroDoSensor = graus;
+        sensores = sm;
+        sm.registerListener(aoGirar, s, 5000, camHandler); // 200 por segundo, o máximo sem permissão extra
+    }
+
+    /** O que vai no cabeçalho do quadro que começou a ser exposto em "sensor" (ns), ou null. */
+    private byte[] rumoDoQuadro(long sensor) {
+        if (sensores == null) return null;
+        Map.Entry<Long, long[]> e = prontos.ceilingEntry(sensor - 1_000_000L);
+        if (e != null && Math.abs(e.getKey() - sensor) <= 1_000_000L) meioDoQuadro = (e.getValue()[1] + e.getValue()[2]) / 2;
+        return Rumo.empacotar(rumo.em(sensor + meioDoQuadro), focal, giroDoSensor);
+    }
 
     private long agora() { return relogioRealtime ? SystemClock.elapsedRealtimeNanos() : System.nanoTime(); }
 
@@ -475,6 +517,7 @@ class Transmissor {
                 synchronized (trava) { fatiasSoma += q.fatias; fatiasQuadros++; refsMax = Math.max(refsMax, q.refsAtivas); }
             }
             x.rtp.ext = x.ltr != null && q.imagem; // parâmetros soltos vão sem número de quadro
+            x.rtp.extRumo = q.imagem && x.i == 0 ? rumoDoQuadro(info.presentationTimeUs * 1000L) : null;
             try {
                 pacotes = x.rtp.enviarUnidade(dados, info.presentationTimeUs);
                 if (x.semEnviar > 0) { log.L("envio voltou; não saíram: " + x.semEnviar); x.semEnviar = 0; }
@@ -607,6 +650,7 @@ class Transmissor {
     void parar() {
         relogioStats = null;
         if (tele != null) tele.parar();
+        if (sensores != null) { sensores.unregisterListener(aoGirar); sensores = null; }
         try { if (sessao != null) { sessao.stopRepeating(); sessao.close(); } } catch (Exception ignored) { }
         try { if (dev != null) dev.close(); } catch (Exception ignored) { }
         if (cortador != null) cortador.parar(); // antes dos compressores: ele desenha nas entradas deles

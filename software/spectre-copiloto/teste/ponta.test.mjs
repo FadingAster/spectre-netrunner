@@ -17,7 +17,7 @@ const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 
 test('falar no microfone grava, marca e responde; a própria voz não vira ordem', { skip: !(await instalado()) && 'copiloto não instalado (instalar.sh)' }, async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'spectre-copiloto-')), cel = await Celular.abrir(6940, 6941);
-  const est = new Estacao({ portaCelular: 6940, portaLocal: 6941, marcas: new Marcas(dir), relogio: () => 5000, voo: { medir: () => ({ contato: true, armado: true, v: 22.43, celula: 3.74, sats: 14 }) } }); await est.abrir();
+  const est = new Estacao({ portaCelular: 6940, portaLocal: 6941, marcas: new Marcas(dir), relogio: () => 5000, voo: { lugar: () => null, medir: () => ({ contato: true, armado: true, v: 22.43, celula: 3.74, sats: 14 }) } }); await est.abrir();
   const voz = new Boca(), eco = paraOuvido(await voz.dizer('Copiloto, para de gravar.')); let fila = Buffer.alloc(0), relogio;
   const c = new Copiloto({
     obedecer: (o) => obedecer(o, est), ouvido: (aoOuvir) => new Ouvido({ aoOuvir }), boca: () => new Boca(),

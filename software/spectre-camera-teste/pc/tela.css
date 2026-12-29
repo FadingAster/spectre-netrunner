@@ -116,17 +116,17 @@ body.aberta #quadro { background: #000; }
 #ui .volume button { position: absolute; top: 0; bottom: 0; width: 43px; font-size: 18px; color: var(--ambar); } #ui .volume button:first-of-type { left: 0; padding-right: 20px; border-radius: 43px 0 0 43px; } #ui .volume button:last-of-type { right: 0; padding-left: 20px; border-radius: 0 43px 43px 0; }
 
 /* ajustes: ao lado no vídeo inteiro, por cima do vídeo no painel */
-.ajustes { position: absolute; right: 26px; top: 62px; width: 404px; height: 440px; padding: 12px 18px; background: var(--vidro); border-left: 2px solid var(--ambar); }
+.ajustes { position: absolute; right: 26px; top: 62px; width: 404px; height: 448px; padding: 12px 18px; background: var(--vidro); border-left: 2px solid var(--ambar); }
 #ui:not(.com-ajustes) .ajustes { display: none; }
 .aberta .ajustes { right: 17px; top: 17px; height: 547px; padding: 18px 20px; }
 #ui .ajustes h2 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; padding: 4px 12px; font-size: 21px; font-weight: 600; color: var(--tinta); background: var(--ambar); }
 .ajustes h2 .listras { background: repeating-linear-gradient(-60deg, var(--tinta) 0 5px, #0000 5px 9px); }
 #ui .ajustes h2.falta { color: var(--osso); background: #24251f; } .ajustes h2.falta .listras { display: none; }
-.conferir { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 12px; padding-bottom: 7px; border-bottom: 1px solid var(--fio); } .conferir div { display: flex; justify-content: space-between; align-items: center; height: 23px; padding: 0 5px; color: var(--fraco); white-space: nowrap; } .conferir b { color: var(--osso); font-size: 15px; }
+.conferir { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 12px; padding-bottom: 7px; border-bottom: 1px solid var(--fio); } .conferir div { display: flex; justify-content: space-between; align-items: center; height: 20px; padding: 0 5px; color: var(--fraco); white-space: nowrap; } .conferir b { color: var(--osso); font-size: 15px; }
 .conferir .falta, .conferir .falta b { background: var(--ambar); color: var(--tinta); }
 #ui .ajustes h3 { display: flex; justify-content: space-between; margin: 8px 0 1px; font-size: 13px; font-weight: 400; color: var(--ambar); }
-.ajuste { display: flex; justify-content: space-between; align-items: center; height: 31px; font-size: 15px; white-space: nowrap; } .ajuste div { display: flex; gap: 3px; }
-.aberta .ajuste { height: 37px; } .aberta .conferir div { height: 26px; } #ui.aberta .ajustes h3 { margin-top: 13px; }
+.ajuste { display: flex; justify-content: space-between; align-items: center; height: 26px; font-size: 15px; white-space: nowrap; } .ajuste div { display: flex; gap: 3px; }
+.aberta .ajuste { height: 33px; } .aberta .conferir div { height: 22px; } #ui.aberta .ajustes h3 { margin-top: 13px; }
 #ui .ajuste button { padding: 3px 8px; font-size: 14px; background: #24251f; color: #bdb6a5; }
 #ui .ajuste .on { background: var(--ambar); color: var(--tinta); } #ui .ajuste .indo { box-shadow: inset 0 0 0 2px var(--ambar); }
 #ui .nao-aceita, #ui .nao-aceita button { color: #7d7768; cursor: default; background: none; }

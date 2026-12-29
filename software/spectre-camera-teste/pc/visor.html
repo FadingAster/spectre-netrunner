@@ -12,15 +12,18 @@
 <div id="ui" hidden></div>
 <script type="module">
 import { mostrarTela } from '/tela.js';
+import { desenharPontos } from '/pontos.js';
 const tela = document.getElementById('tela'), moldura = document.getElementById('moldura'), aviso = document.getElementById('espera'), legenda = document.getElementById('legenda');
 // desynchronized: pede ao navegador para não passar pela fila de composição da página.
 const ctx = tela.getContext('2d', { alpha: false, desynchronized: true });
-let dec = null, usando = null, ultima = performance.now(), esperando = new Map(), medidas = [], mostrados = 0;
+let dec = null, usando = null, ultima = performance.now(), esperando = new Map(), pontos = new Map(), medidas = [], mostrados = 0;
 
 function mostrar(f) {
   const t = performance.now(), e = esperando.get(f.timestamp);
   if (tela.width !== f.displayWidth || tela.height !== f.displayHeight) { tela.width = f.displayWidth; tela.height = f.displayHeight; }
   ctx.drawImage(f, 0, 0);
+  const p = pontos.get(f.timestamp); if (p) desenharPontos(ctx, p, tela.width, tela.height); window.pontosNaTela = p ?? []; // os testes olham por aqui
+  for (const n of pontos.keys()) { if (n > f.timestamp) break; pontos.delete(n); }
   f.close();
   ultima = performance.now();
   if (e !== undefined) { medidas.push([t - e, ultima - t]); }
@@ -80,7 +83,8 @@ function quadro(d, n, hevc) {
     while (resto.length >= 24) {
       const v = new DataView(resto.buffer, resto.byteOffset), tam = v.getUint32(4, true);
       if (resto.length < 24 + tam) break;
-      quadro(resto.subarray(24, 24 + tam), v.getUint32(8, true), v.getUint32(12, true) === 1);
+      const d = resto.subarray(24, 24 + tam), n = v.getUint32(8, true);
+      if (resto[2] === 77) pontos.set(n, JSON.parse(new TextDecoder().decode(d))); else quadro(d, n, v.getUint32(12, true) === 1); // 77: "SPM1", os pontos do quadro que vem em seguida
       resto = resto.subarray(24 + tam);
     }
   }

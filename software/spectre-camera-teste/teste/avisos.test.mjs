@@ -136,10 +136,14 @@ const noAr = (voo, estado = cel(), mais = {}) => de(estado, { voo: ar(voo), ...m
 test('sem ELRS, a tela não mostra nada do drone', () => { const m = de(cel()); assert.equal(m.voo, null); assert.equal('drone' in m.status, false); });
 
 test('drone no ar: bateria, sinal do controle e voo com unidade', () => {
-  const m = noAr(); assert.deepEqual(m.voo, { simulado: false, contato: true, armado: true, carga: 0.48, lq: 98, kmh: 42.3, distancia: 179.6, direcao: 317, proa: 35 }); assert.equal(m.aviso, null);
+  const m = noAr(); assert.deepEqual(m.voo, { simulado: false, contato: true, armado: true, carga: 0.48, lq: 98, kmh: 42.3, distancia: 179.6, direcao: 317, proa: 35, bussola: null }); assert.equal(m.aviso, null);
   assert.deepEqual(m.status.drone, { texto: '22,4 V', nota: '3,73 V por célula', nivel: '' }); assert.deepEqual(m.status.controle, { texto: '98%', nota: '−62 dBm', nivel: '' });
   assert.deepEqual(m.status.altura, { texto: '25 m', nota: 'do chão', nivel: '' }); assert.deepEqual(m.status.distancia, { texto: '180 m', nota: 'da partida', nivel: '' }); assert.deepEqual(m.status.velocidade, { texto: '42 km/h', nota: '', nivel: '' });
   assert.deepEqual(m.status.modo, { texto: 'Acro', nota: 'armado', nivel: '' }); assert.deepEqual(m.status.gps, { texto: '14', nota: 'satélites', nivel: '' }); assert.deepEqual(m.status.tempo, { texto: '02:13', nota: '812 mAh gastos', nivel: '' });
+});
+
+test('para onde o nariz aponta, com o nome do lado', () => {
+  const b = (g) => noAr({ bussola: g }).status.bussola.texto; assert.deepEqual([0, 22, 23, 90, 180, 270, 312, 359.7].map(b), ['0° norte', '22° norte', '23° nordeste', '90° leste', '180° sul', '270° oeste', '312° noroeste', '0° norte']); assert.equal(b(null), '—'); assert.equal(noAr({ bussola: 12 }).voo.bussola, 12);
 });
 
 test('drone que ainda não apareceu, ou parado: nenhum número inventado e nenhum susto', () => {

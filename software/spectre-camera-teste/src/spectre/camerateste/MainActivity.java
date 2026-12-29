@@ -571,6 +571,8 @@ public class MainActivity extends Activity {
         int bitrate = op.mbps > 0 ? op.mbps * 1_000_000 : alta && lig.rc == null ? 12_000_000 : 8_000_000;
         tx = new Transmissor(cm, camHandler, camExec, this::L);
         tx.iniciar(abrir, fisica, zoom, 1280, 720, fps, alta, lig.piloto.hevc(), bitrate, lig.ip, lig.ipHorarios == null ? lig.ip : lig.ipHorarios, 5600, realtime, onde, lig.exp, 800, op);
+        Integer giro = c.ch.get(CameraCharacteristics.SENSOR_ORIENTATION);
+        tx.apontar((SensorManager) getSystemService(Context.SENSOR_SERVICE), c.fovH, giro == null ? 90 : giro);
         Comandos k = cmd;
         if (k != null) k.retorno = tx.retorno();
     }
