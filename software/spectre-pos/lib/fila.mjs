@@ -12,7 +12,7 @@ export class Fila {
 
   get parada() { return this.#parada; }
   /** estado: espera, fazendo, pronto ou erro. texto: o que está fazendo, o resultado ou o motivo. */
-  lista() { return this.#l.map(({ id, titulo, evento, pedido, estado, texto, t0, seg }) => ({ id, tipo: pedido.tipo, titulo, evento, estado, texto, seg: estado === 'fazendo' ? Math.round((Date.now() - t0) / 1000) : seg })); }
+  lista() { return this.#l.map(({ id, titulo, evento, pedido, estado, texto, t0, seg }) => ({ id, tipo: pedido.tipo, gravacao: pedido.id, titulo, evento, estado, texto, seg: estado === 'fazendo' ? Math.round((Date.now() - t0) / 1000) : seg })); }
 
   /** pedido: o que vai para trabalho.mjs. O mesmo pedido duas vezes (clique duplo) é um só. */
   por(titulo, pedido) {

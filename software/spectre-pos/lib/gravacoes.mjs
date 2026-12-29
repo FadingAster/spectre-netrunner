@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { lerMarcas } from '../../spectre-diario/lib/marcas.mjs';
+import { demora, lerAchados } from './achados.mjs';
 import { lerCamera } from './camera.mjs';
 import { abriu, momentos } from './marcas.mjs';
 import { achar, horaDoComeco, incompleta, lugarDe } from './processo.mjs';
@@ -55,9 +56,9 @@ export class Acervo {
   async gravacoes(evento) {
     const pasta = this.pasta(evento); if (!pasta) return null; const todas = cheias(pasta), r = [];
     const uma = async (v) => {
-      const leve = lugarDe(pasta, 'leve', v.id, '.mp4'), o = { id: v.id, nome: v.nome, abriu: abriu(v.id), giroscopio: !!v.movimento, som: !!(v.som && v.tempos), incompleta: incompleta(v), preparada: existsSync(leve), prontos: [], marcas: [] };
+      const leve = lugarDe(pasta, 'leve', v.id, '.mp4'), o = { id: v.id, nome: v.nome, abriu: abriu(v.id), giroscopio: !!v.movimento, som: !!(v.som && v.tempos), incompleta: incompleta(v), preparada: existsSync(leve), prontos: [], marcas: [], achados: null };
       if (!o.preparada) return o;
-      try { Object.assign(o, await this.#medir(leve, v, pasta)); o.marcas = marcados(v, todas, o.segundos, this.#voos); o.prontos = prontos(v, pasta).map((p) => ({ ...p, deitado: !!p.deitado, emPe: !!p.emPe })); } catch (e) { o.erro = e.message.slice(0, 200); }
+      try { Object.assign(o, await this.#medir(leve, v, pasta)); o.marcas = marcados(v, todas, o.segundos, this.#voos); o.prontos = prontos(v, pasta).map((p) => ({ ...p, deitado: !!p.deitado, emPe: !!p.emPe })); o.achados = lerAchados(pasta, v.id); o.demora = demora(o); } catch (e) { o.erro = e.message.slice(0, 200); }
       return o;
     };
     for (let i = 0; i < todas.length; i += 4) r.push(...await Promise.all(todas.slice(i, i + 4).map(uma)));

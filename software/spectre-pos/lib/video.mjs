@@ -23,6 +23,9 @@ export function rodar(prog, args, { aoReceber } = {}) {
   });
 }
 
+/** Lê o vídeo com a ajuda da placa de vídeo; se der errado, de novo só com o processador. A placa às vezes some por um instante, e um vídeo bom passaria por estragado. */
+export async function comPlaca(faz) { try { return await faz(['-hwaccel', 'auto']); } catch (e) { if (parado) throw e; return faz([]); } }
+
 /** Tamanho, taxa e instante de cada quadro (s, contados do primeiro). */
 export async function dadosDoVideo(arquivo) {
   const j = JSON.parse(await rodar(ffprobe, ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,avg_frame_rate,codec_name:packet=pts_time,flags', '-of', 'json', arquivo]));
@@ -43,11 +46,11 @@ export function perdas(t) {
 
 /** Giro da câmera entre quadros, no vídeo todo ou só de `de` a `ate` (s). `focal` em pixels do vídeo original. Devolve { t, y } para lib/compara.mjs. */
 export async function medirImagem(arquivo, dados, focal, { largura = 320, de = 0, ate = Infinity } = {}) {
-  const L = largura, A = Math.round(dados.altura * L / dados.largura / 2) * 2, fl = new Fluxo(L, A, focal * L / dados.largura), tam = L * A, giros = [];
+  const L = largura, A = Math.round(dados.altura * L / dados.largura / 2) * 2, tam = L * A; let giros;
   const meio = 0.5 / dados.fps, i0 = Math.max(0, dados.t.findIndex(t => t >= de - meio)), t = dados.t.filter((x, i) => i >= i0 && x < ate - meio), corte = i0 || t.length < dados.t.length ? ['-ss', Math.max(0, t[0] - meio).toFixed(6), '-t', (t.at(-1) - t[0] + 2 * meio).toFixed(6)] : [];
-  let resto = Buffer.alloc(0);
-  await rodar(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-hwaccel', 'auto', ...corte, '-i', arquivo, '-map', '0:v:0', '-an', '-fps_mode', 'passthrough', '-vf', `scale=${L}:${A}:flags=area,format=gray`, '-f', 'rawvideo', '-'], {
-    aoReceber: d => { resto = resto.length ? Buffer.concat([resto, d]) : d; let p = 0; for (; resto.length - p >= tam; p += tam) giros.push(fl.proximo(resto.subarray(p, p + tam))); resto = resto.subarray(p); } });
+  await comPlaca(placa => { const fl = new Fluxo(L, A, focal * L / dados.largura); let resto = Buffer.alloc(0); giros = [];
+  return rodar(ffmpeg, ['-hide_banner', '-loglevel', 'error', ...placa, ...corte, '-i', arquivo, '-map', '0:v:0', '-an', '-fps_mode', 'passthrough', '-vf', `scale=${L}:${A}:flags=area,format=gray`, '-f', 'rawvideo', '-'], {
+    aoReceber: d => { resto = resto.length ? Buffer.concat([resto, d]) : d; let p = 0; for (; resto.length - p >= tam; p += tam) giros.push(fl.proximo(resto.subarray(p, p + tam))); resto = resto.subarray(p); } }); });
   const n = Math.min(giros.length, t.length); if (n < 2) throw new Error('o vídeo não tem quadros suficientes'); if (t.length - n > 1) throw new Error(`li ${giros.length} quadros, mas o vídeo tem ${t.length} nesse trecho`);
   const y = new Float64Array(3 * (n - 1)).fill(NaN); for (let i = 1; i < n; i++) if (giros[i]) y.set(giros[i], 3 * (i - 1));
   return { t: t.slice(0, n), y };

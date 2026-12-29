@@ -18,7 +18,7 @@ const programa = (voos) => { const p = spawn(process.execPath, [RECEBER, '--jane
 
 test('voar, Diário e volta na mesma janela; motores ligados travam; fechar a janela fecha tudo', { skip: pular, timeout: 100_000 }, async (t) => {
   const voos = fs.mkdtempSync(path.join(os.tmpdir(), 'spectre-janela-')); t.after(() => fs.rmSync(voos, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }));
-  gravar({ pasta: voos, simulado: false }); const sessao = 'wifi-20261226-150000', dia = path.join(voos, 'pos', 'dia'); gravacao(path.join(dia, 'original'), sessao, 'voo', { seg: 120 }); const rx = programa(voos); t.after(() => rx.kill()); await espera(() => rx.texto.includes('Tela do receptor'), 'abriu: ' + rx.texto);
+  gravar({ pasta: voos, simulado: false }); const sessao = 'wifi-20261226-150000', dia = path.join(voos, 'pos', 'dia'); gravacao(path.join(dia, 'original'), sessao, 'voo', { seg: 480 }); const rx = programa(voos); t.after(() => rx.kill()); await espera(() => rx.texto.includes('Tela do receptor'), 'abriu: ' + rx.texto);
   const ff = spawn(FFMPEG, ['-v', 'error', '-re', '-f', 'lavfi', '-i', 'testsrc2=size=1280x720:rate=60', '-c:v', 'libx264', '-preset', 'ultrafast', '-tune', 'zerolatency', '-pix_fmt', 'yuv420p', '-g', '60', '-b:v', '6M', '-x264-params', 'slice-max-size=1100', '-bsf:v', 'dump_extra', '-f', 'rtp', '-rtpflags', 'h264_mode0', `rtp://127.0.0.1:${P}?pkt_size=1200`], { stdio: 'ignore' }); t.after(() => ff.kill());
   const e = await abrirEdge(`http://127.0.0.1:${P + 3}/`, P + 9); t.after(() => e.fechar());
   const onde = () => e.v('location.pathname + location.search').catch(() => null), foto = async (n) => { if (FOTOS) { await new Promise((r) => setTimeout(r, 400)); await e.foto(path.join(FOTOS, n + '.png')); } }, comVideo = () => espera(async () => (await e.texto('#espera')) === '', 'imagem na tela');
@@ -43,7 +43,7 @@ test('voar, Diário e volta na mesma janela; motores ligados travam; fechar a ja
   // Drone simulado pelo botão. Os motores ligam aos 9 s: a janela sai do Diário sozinha e trava ali.
   await foto('janela-voar'); await e.clicar('[data-simular]'); await espera(async () => (await e.v("document.querySelector('[data-simular]').getAttribute('aria-pressed')")) === 'true' && await e.ve('.simulado'), 'drone simulado ligado');
   await e.clicar('#abas a[href="/diario/"]'); await espera(async () => (await onde()) === '/diario/?simulados=1', 'Diário dos simulados');
-  // Já perto da decolagem (os motores ligam aos 9 s), pede a cópia leve de um vídeo de 2 minutos.
+  // Já perto da decolagem (os motores ligam aos 9 s), pede a cópia leve de um vídeo de 8 minutos: com 2, às vezes dava tempo de terminar.
   const leve = path.join(dia, 'leve', sessao), arquivos = () => (fs.existsSync(leve) ? fs.readdirSync(leve) : []); await new Promise((r) => setTimeout(r, 3000)); await e.clicar('#abas a[href="/gravacoes/"]'); await espera(() => e.ve('[data-faz=preparar]'), 'Gravações de novo'); await e.clicar('[data-faz=preparar]'); await espera(() => arquivos().some((f) => f.includes('.parcial')), 'o trabalho começou');
   await espera(async () => (await onde()) === '/' && (await e.v("document.body.classList.contains('aberta')")) === false && await e.ve('.simulado'), 'os motores ligaram: vídeo inteiro', 14_000); assert.equal(await e.ve('#abas'), false);
   await espera(() => arquivos().length === 0, 'motores ligados: o trabalho parou e não deixou sobra', 2000);

@@ -5,7 +5,7 @@
 - **Abrir o Spectre:** `powershell -ExecutionPolicy Bypass -File software\spectre.ps1` (com `-Icone`, põe o ícone na área de trabalho). Uma janela com a tela do voo, o Diário e as Gravações.
 - `fh8810/`: investigação somente leitura da câmera (ver `fh8810/README.md`).
 - [`spectre-camera-teste/`](spectre-camera-teste/README.md): app do celular, receptor do vídeo e tela da estação.
-- [`spectre-pos/`](spectre-pos/README.md): copia as gravações do celular, tira o tremor e corta. Pela tela das Gravações (29/12/2026) ou por comando.
+- [`spectre-pos/`](spectre-pos/README.md): copia as gravações do celular, tira o tremor, corta e mostra onde aparecem pessoas, bichos e veículos. Pela tela das Gravações (29/12/2026) ou por comando.
 - [`spectre-diario/`](spectre-diario/README.md): Diário de voo (26/12/2026, só com voo simulado).
 - [`spectre-copiloto/`](spectre-copiloto/README.md): copiloto por voz da estação (26/12/2026, só com voz sintética).
 

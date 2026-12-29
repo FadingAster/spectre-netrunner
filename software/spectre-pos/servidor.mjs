@@ -4,6 +4,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { abrirArquivo, corpo, deFora, json, mandarVideo } from '../spectre-diario/lib/web.mjs';
+import { recorte } from './lib/achados.mjs';
 import { Fila } from './lib/fila.mjs';
 import { Acervo, nomeServe, prontos } from './lib/gravacoes.mjs';
 import { lugarDe } from './lib/processo.mjs';
@@ -24,6 +25,7 @@ export function servir({ porta, videos, voos, celular = null, fila = new Fila(),
     if (x.tipo === 'copiar') return ['Copiar do celular', { tipo: 'copiar', raiz, evento: x.evento, ...(celular ? { de: celular } : {}) }];
     const v = acervo.uma(x.evento, x.id); if (!v) return 'Não achei esta gravação.';
     if (x.tipo === 'preparar') return ['Preparar ' + v.nome, { tipo: 'preparar', raiz, evento: x.evento, id: v.id }];
+    if (x.tipo === 'procurar') return ['Procurar em ' + v.nome, { tipo: 'procurar', raiz, evento: x.evento, id: v.id }];
     if (x.tipo !== 'gerar') return 'Pedido desconhecido.';
     const t = x.trecho ?? null; if (t && !(entre(t.de, 0, 1e5) && entre(t.ate, 0, 1e5) && t.ate - t.de >= 0.5)) return 'O trecho precisa ter pelo menos meio segundo.';
     if (!entre(x.centro, 0, 1) || !entre(x.suave, 0.05, 3)) return 'Pedido estranho.';
@@ -41,6 +43,7 @@ export function servir({ porta, videos, voos, celular = null, fila = new Fila(),
         if (rota === '/fila') return json(r, 200, fila.lista());
         if (rota === '/gravacoes') { const l = await acervo.gravacoes(busca.get('evento')); return l ? json(r, 200, l) : json(r, 404, { erro: 'Este evento não existe.' }); }
         if (rota === '/video') { const v = acervo.uma(busca.get('evento'), busca.get('id')), f = v && lugarDe(acervo.pasta(busca.get('evento')), 'leve', v.id, '.mp4'); return f && fs.existsSync(f) ? mandarVideo(q, r, f) : json(r, 404, { erro: 'Não achei este vídeo.' }); }
+        if (rota === '/recorte') { const v = acervo.uma(busca.get('evento'), busca.get('id')), f = v && recorte(acervo.pasta(busca.get('evento')), v.id, busca.get('qual')); if (!f) return json(r, 404, { erro: 'Não achei este recorte.' }); r.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'no-store' }); r.end(fs.readFileSync(f)); return; }
       } else if (q.method === 'POST') {
         if (q.headers['content-type'] !== 'application/json') return json(r, 400, { erro: 'Pedido estranho.' });
         const x = JSON.parse((await corpo(q, 10_000)).toString() || '{}');

@@ -1,8 +1,9 @@
-// Um trabalho pesado da tela das Gravações, num programa à parte: copiar, preparar ou gerar. Quem chama é lib/fila.mjs.
+// Um trabalho pesado da tela das Gravações, num programa à parte: copiar, preparar, gerar ou procurar. Quem chama é lib/fila.mjs.
 // Recebe o pedido, vai dizendo { fazendo }, e termina com { pronto }, { erro } ou { parado }.
 import { existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import os from 'node:os';
 import { join } from 'node:path';
+import { procurar } from './lib/achados.mjs';
 import { copiar, dePasta, doCelular } from './lib/copiar.mjs';
 import { abriu } from './lib/marcas.mjs';
 import { achar, explicar, gerar, preparar } from './lib/processo.mjs';
@@ -30,6 +31,7 @@ const FAZ = {
   async gerar({ raiz, evento, id, trecho, centro, suave, som }) {
     const pasta = join(raiz, evento), r = await gerar(uma(pasta, id), pasta, { trecho, centro, suave, som, aviso: fazendo }); return explicar(r, som).join(' ');
   },
+  procurar({ raiz, evento, id }) { const pasta = join(raiz, evento); return procurar(uma(pasta, id), pasta, fazendo); },
 };
 const uma = (pasta, id) => { const v = achar(pasta).find((x) => x.id === id); if (!v) throw new Error('não achei a gravação ' + id); return v; };
 

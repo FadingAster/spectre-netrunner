@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-29 — Spectre: onde aparece
+
+- A tela das Gravações procura pessoas, bichos e veículos no vídeo gravado e mostra os momentos, com um recorte de cada. Clicando, o vídeo pula para lá e o trecho fica escolhido. Roda neste computador, sem internet, com o RF-DETR small (Apache-2.0).
+- Para quando os motores ligam e depois continua de onde estava. No teste com o programa de verdade, parou em 31 ms.
+- Num vídeo aéreo de 4K, 40 de 41 marcas de pessoa e 72 de 72 de carro estavam certas, conferidas a olho. Bicho de longe confunde mais, e imagem tremida engana: numa gravação do Motorola dentro de casa, as três marcas estavam erradas. Falta um vídeo do Spectre.
+- Corrigido: se a placa de vídeo falhasse por um instante, um vídeo bom aparecia como estragado; agora tenta de novo sem ela. E um aviso antigo não cobre mais o botão de gerar.
+
 ## 2026-12-29 — Spectre: três câmeras, nariz firme, antenas e calor
 
 - **App e estação:** trocar em voo a câmera que filma, da frente para a do chão (tecla T). Gravando, fecha um arquivo e abre outro, sem mexer no vídeo de pilotar; se a câmera não abrir, volta à que estava. Provado só num Android virtual.

@@ -9,7 +9,7 @@ import { estabilizar } from './gyroflow.mjs';
 import { gravacoes, juntar } from './juntar.mjs';
 import { lerCelular, lerControladora, lerQuadros } from './movimento.mjs';
 import { encaixar, relogioDoSom } from './som.mjs';
-import { dadosDoVideo, ffmpeg, medirImagem, rodar, tremorDaImagem } from './video.mjs';
+import { comPlaca, dadosDoVideo, ffmpeg, medirImagem, rodar, tremorDaImagem } from './video.mjs';
 
 const MINIMO_PARA_JULGAR = 10; // s de imagem para acertar relógio e lente, mesmo que o trecho pedido seja menor
 
@@ -46,7 +46,7 @@ export async function preparar(v, pasta) {
   let video = v.video; const incompleto = incompleta(v);
   if (!video) { video = lugar(pasta, 'trabalho', v.id, '.mp4'); if (!existsSync(video)) await fazer(video, t => juntar(v.dir, v.nome, t)); }
   const leve = lugar(pasta, 'leve', v.id, '.mp4');
-  if (!existsSync(leve)) await fazer(leve, t => rodar(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-y', '-hwaccel', 'auto', '-i', video, '-map', '0:v:0', '-an', '-fps_mode', 'passthrough', '-vf', "scale='min(1280,iw)':-2:flags=area,format=yuv420p", '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-g', '30', '-enc_time_base', '1:90000', '-video_track_timescale', '90000', '-movflags', '+faststart', t]));
+  if (!existsSync(leve)) await fazer(leve, t => comPlaca(placa => rodar(ffmpeg, ['-hide_banner', '-loglevel', 'error', '-y', ...placa, '-i', video, '-map', '0:v:0', '-an', '-fps_mode', 'passthrough', '-vf', "scale='min(1280,iw)':-2:flags=area,format=yuv420p", '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-g', '30', '-enc_time_base', '1:90000', '-video_track_timescale', '90000', '-movflags', '+faststart', t])));
   return { video, leve, incompleto };
 }
 

@@ -10,7 +10,7 @@ import { juntar, gravacoes } from '../lib/juntar.mjs';
 import { copiar, dePasta } from '../lib/copiar.mjs';
 import { lerCamera } from '../lib/camera.mjs';
 import { achar, preparar, gerar, lerTrecho } from '../lib/processo.mjs';
-import { dadosDoVideo, ffmpeg, ffprobe, medirImagem, perdas, rodar, tremorDaImagem } from '../lib/video.mjs';
+import { comPlaca, dadosDoVideo, ffmpeg, ffprobe, medirImagem, perdas, rodar, tremorDaImagem } from '../lib/video.mjs';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { spawn } from 'node:child_process';
@@ -265,6 +265,11 @@ test('põe o som do microfone no lugar certo, com o relógio dele', async () => 
     const mudo = await gerar(v, pasta, { trecho: lerTrecho('1-2') }); assert.equal(mudo.som, false, 'sem pedir, sai mudo'); assert.equal((await rodar(ffprobe, ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', mudo.deitado])).toString().trim(), '');
     const semSom = await gerar({ ...v, som: null }, pasta, { trecho: lerTrecho('1-2'), som: true }); assert.equal(semSom.som, false, 'gravação antiga, sem som, continua saindo');
   } finally { rmSync(pasta, { recursive: true, force: true }); }
+});
+
+test('se a placa de vídeo falhar, tenta de novo sem ela', async () => {
+  const l = []; assert.equal(await comPlaca(async p => { l.push(p.join(' ')); if (p.length) throw new Error('Failed to create Direct3D device'); return 'leu'; }), 'leu'); assert.deepEqual(l, ['-hwaccel auto', '']);
+  await assert.rejects(comPlaca(async () => { throw new Error('estragado'); }), /estragado/);
 });
 
 test('um vídeo estragado não esconde os outros', async () => {
